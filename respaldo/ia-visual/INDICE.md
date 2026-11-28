@@ -8,7 +8,6 @@
 | 2026-11-21 | IA Visual · Sesión 3 — 5 bloques y texto en imagen (recuperada el 25-11) | https://claude.ai/artifact/CGTSuf7vopjEnuhA68cB7u |
 | 2026-11-24 | IA Visual · Sesión 4 — Iluminación (hecha el 25-11) | https://claude.ai/artifact/96DicfFkSGa1TrSnVUaeRX |
 | 2026-11-26 | IA Visual · Sesión 5 — Encuadres y óptica en palabras | https://claude.ai/artifact/HrwrhYe1jM3FnvyZ4R8drA |
-
 | 2026-11-28 | IA Visual · Sesión 6 — Etalonaje y Style DNA de 4 líneas | https://claude.ai/artifact/UaLfs3ZFHAmdUyBbd7pwtA |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
