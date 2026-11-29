@@ -11,3 +11,7 @@
 | 2026-11-27 | S2 · Entrega | CINEMA · S2 · Entrega — Tres personalidades | https://claude.ai/artifact/Gsg8uqeZdWQNjKuMReZTmQ | 2026-11-27_S2-entrega.html (+ clip vertical 2026-11-27_S2-entrega_vertical.mp4) |
 
 Propuesta de mejora de skill del Screening S1: `skill-flujo-motion_S1.md` (flujo-motion con la sección «Reglas de los screenings»).
+| 2026-11-29 | S2 · Screening | CINEMA · S2 · Screening | https://claude.ai/artifact/Kt7Sd3BFmfSFzfM35GoGtP | 2026-11-29_S2-screening.html |
+
+Corrección del 29-11: `2026-11-27_S2-entrega.html` actualizado a la versión 2 del artifact (el autoarranque se congelaba en el primer fotograma).
+Propuesta de mejora de skill del Screening S2: `skill-flujo-motion_S2.md` (reglas S1 + S2).

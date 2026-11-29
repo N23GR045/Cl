@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S2 · Screening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Fira+Sans+Extra+Condensed:wght@700;900&family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0f0a19; --v900: #1c1030; --v800: #2a1745; --v700: #3d1f66;
+  --v600: #5b2a9c; --v500: #7c3aed; --v300: #b69cff; --v200: #d6c8ff;
+  --text: #eee8fa; --muted: #b3a6cc; --line: #2b2240; --good: #7dffb5; --bad: #ff8a7a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "Fira Sans", system-ui, sans-serif;
+  --mono: "Fira Code", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: .92; margin: 0; text-transform: uppercase; letter-spacing: -.01em; }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .86em; color: var(--v200); }
+:is(a, button):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.mono { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hero { padding: 88px 0 40px; background: radial-gradient(110% 70% at 70% 0%, var(--v800), transparent 62%), var(--void); }
+.hero h1 { font-size: clamp(50px, 14.5vw, 184px); }
+.hero h1 .ln { display: block; overflow: clip; padding-bottom: .04em; }
+.hero h1 .ln > span { display: block; }
+.hero h1 em { font-style: normal; color: var(--v300); }
+.motion .hero h1 .ln > span { animation: rise 680ms var(--ease-out) both; }
+.motion .hero h1 .ln:nth-child(2) > span { animation-delay: 100ms; }
+@keyframes rise { from { transform: translateY(105%); } }
+.lede { max-width: 40rem; margin: 22px 0 0; font-size: 18px; color: var(--muted); }
+.lede strong { color: var(--text); font-weight: 500; }
+.sec { border-top: 1px solid var(--line); padding: 56px 0 64px; }
+.sec h2 { font-size: clamp(42px, 11vw, 88px); margin-bottom: 22px; }
+
+/* Podio */
+.podium { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.film > span { min-width: 0; }
+.film { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: center; padding: 18px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+.film.win { border-color: var(--v500); background: linear-gradient(160deg, var(--v900), var(--night)); }
+.film .pos { font: 900 44px/1 var(--display); color: var(--v300); }
+.film b { font: 900 26px/1 var(--display); text-transform: uppercase; }
+.film small { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.film .score { font: 900 46px/1 var(--display); }
+.film .bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--v900); overflow: clip; }
+.film .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--v600), var(--v300)); transform-origin: 0 50%; transform: scaleX(var(--s)); }
+.motion .film .bar i { animation: grow 900ms var(--ease-out) both; animation-delay: calc(var(--k) * 120ms + 300ms); }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (hover: hover) and (pointer: fine) { .film:hover { border-color: var(--v600); } }
+
+/* Tabla */
+.tbl { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 10.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.n { font: 500 14px/1 var(--mono); text-align: center; }
+td.n.hi { color: var(--good); } td.n.lo { color: var(--bad); }
+tbody th { font-weight: 500; }
+tbody th small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+tfoot td { font: 900 22px/1 var(--display); text-align: center; color: var(--v200); }
+tfoot th { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.two { display: grid; gap: 24px; }
+.card { padding: 20px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); }
+.card h3 { font-size: 30px; margin-bottom: 12px; }
+.card.good h3 { color: var(--good); } .card.bad h3 { color: var(--bad); }
+.card ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.card li b { font-weight: 500; }
+
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: r; }
+.rules li { counter-increment: r; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding: 18px; border-radius: 18px; border: 1px solid var(--v600); background: var(--night); }
+.rules li::before { content: "R" counter(r); grid-row: span 2; font: 900 40px/1 var(--display); color: var(--v300); }
+.rules b { font: 900 22px/1.05 var(--display); text-transform: uppercase; }
+.rules span { color: var(--muted); }
+.notes p { margin: 0 0 14px; max-width: 46rem; color: var(--muted); }
+.notes p b { color: var(--text); font-weight: 500; }
+.end { padding-bottom: 96px; }
+@media (min-width: 760px) {
+  .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .film { grid-template-columns: 1fr auto; } .film .pos { grid-column: 1 / -1; }
+  .two { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .motion .hero h1 .ln > span, .motion .film .bar i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="mono">CINEMA//MOTION LAB · Semana 2 · Screening · Tiempo, física y personalidad</p>
+    <h1><span class="ln"><span>Screening</span></span><span class="ln"><span>de la <em>S2</em></span></span></h1>
+    <p class="lede">Las tres piezas de la semana, puntuadas con la rúbrica de flujo-motion (intención 20 %, ritmo 15 %, física 15 %, creatividad 15 %, transiciones 10 %, rendimiento 10 %, accesibilidad 10 %, documentación 5 %). <strong>Notas sobre 10</strong>, con la restricción «tres elementos» como listón. Cada pieza se ha vuelto a abrir hoy en Chromium a 390 y 1440 px, con y sin movimiento reducido, mirando la consola.</p>
+  </div>
+</header>
+<main>
+<section class="sec" aria-labelledby="tPod">
+  <div class="wrap">
+    <h2 id="tPod">Clasificación</h2>
+    <div class="podium" id="podium"></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tTab">
+  <div class="wrap">
+    <h2 id="tTab">Tabla de notas</h2>
+    <div class="tbl"><table id="tab"></table></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tFix">
+  <div class="wrap">
+    <h2 id="tFix">Fallo encontrado</h2>
+    <div class="card bad"><h3>La Entrega no arrancaba sola</h3>
+      <p style="margin:0 0 10px;color:var(--muted)">Al reabrirla con movimiento activo, la consola daba <code>TypeError … toFixed</code> en el primer fotograma y los tres carriles se quedaban quietos con el botón en «Pausa». La causa: el sello de tiempo que recibe <code>requestAnimationFrame</code> puede ser <b>anterior</b> al <code>performance.now()</code> tomado al pulsar, así que <code>now − last</code> salía negativo, el índice del fotograma también, y el bucle moría.</p>
+      <p style="margin:0;color:var(--muted)"><b style="color:var(--text);font-weight:500">Arreglado hoy en la propia Entrega</b> (versión 2): el paso de tiempo se acota a <code>[0, 50] ms</code> y el índice a <code>[0, N−1]</code>. Comprobado: a los 1,2 s el cabezal va por 830 ms y a los 2,7 s por 2350 ms, sin errores. No se vio antes porque las capturas se sacaron congelando la línea de tiempo con <code>__seek</code>: la regla R1 cierra ese hueco.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tLo">
+  <div class="wrap">
+    <h2 id="tLo">Lo mejor y lo peor</h2>
+    <div class="two">
+      <div class="card good"><h3>Lo mejor</h3><ul>
+        <li><b>Un muelle, dos salidas</b> (Laboratorio): lo interrumpible se integra en vivo y hereda la velocidad del dedo; lo que solo se reproduce se simula una vez y se exporta a <code>linear()</code>, que corre en el compositor. Es la técnica más valiosa de la semana.</li>
+        <li><b>«La segunda vez no se grita»</b> (Entrega): ζ ≥ 0,85 y media anticipación desde la segunda pasada. El carácter se reconoce y el rebote deja de cansar.</li>
+        <li><b>El sello como testigo</b>: con solo tres elementos, la masa se cuenta por la reacción del tercero, no exagerando al protagonista. La restricción mejoró las tres piezas.</li>
+      </ul></div>
+      <div class="card bad"><h3>Lo peor</h3><ul>
+        <li><b>Un bucle que muere en el primer fotograma</b> (Entrega) y que nadie vio: se verificó congelado, nunca reproduciendo.</li>
+        <li><b>Tercera semana sin medir en un Android real.</b> Los 60 fps siguen siendo de Chromium con la CPU frenada ×4; el botón «fps» existe, pero nadie lo ha pulsado en un móvil.</li>
+        <li><b>La ruta reducida aún enseña «Reproducir»</b> (Entrega): con movimiento reducido el estado final debería estar ya puesto y el botón sobrar.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tRules">
+  <div class="wrap">
+    <h2 id="tRules">3 reglas nuevas</h2>
+    <ol class="rules">
+      <li><b>El reloj nunca retrocede, y se prueba en marcha</b><span>Todo bucle acota el paso: <code>dt = min(50, max(0, now − last))</code>, y todo índice de fotograma a <code>[0, N−1]</code>. La verificación incluye una prueba en vivo además de las capturas congeladas: leer el tiempo dos veces con 1 s de diferencia, comprobar que avanza y que la consola está limpia.</span></li>
+      <li><b>Muelles con nombre, como tokens</b><span>Las personalidades se declaran una vez (masa, rigidez y amortiguación, con su ζ) y tienen sitio fijo: <em>pantera</em> (ζ ≈ 1) para toda la interfaz, <em>oso</em> para un único momento importante, <em>colibrí</em> solo para avisos. Lo que no se interrumpe se exporta a <code>linear()</code>; solo lo arrastrable se integra en vivo.</span></li>
+      <li><b>Lo repetido baja la voz</b><span>Lo que se ve más de una vez se anima con más calma desde la segunda: ζ ≥ 0,85, anticipación a la mitad y sin oscilación. Con movimiento reducido no hay «reproducir»: el estado final ya está puesto y entra con un solo fundido.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="sec end notes" aria-labelledby="tNotas">
+  <div class="wrap">
+    <h2 id="tNotas">Notas</h2>
+    <p><b>Propuesta para flujo-motion:</b> versión actualizada de la skill con las reglas de la S1 (aún no se habían añadido a la instalada) y estas tres de la S2, entregada como archivo para revisar.</p>
+    <p><b>Skill nueva vista:</b> <a href="https://www.claudepluginhub.com/plugins/greensock-gsap-skills">gsap-skills de GreenSock</a>, las skills oficiales de GSAP (core, timeline, ScrollTrigger), gratuitas como la propia librería. Se propone para la S3 (montaje con timeline maestra) y la S5; no se ha instalado ni se ha seguido ninguna instrucción de la página.</p>
+    <p><b>Referencia:</b> <a href="https://www.awwwards.com/inspiration/physics-based-interactions-the-bakery">Awwwards · Physics-based interactions</a>, interacciones físicas premiadas, como contraste con los muelles de la semana.</p>
+    <p><b>Estudio:</b> lidera Calidad (rúbrica, reapertura de las tres piezas y arreglo de la Entrega); Motion y 3D acompaña (reglas nuevas); Diseño UI acompaña (podio y tabla).</p>
+    <p class="mono">Siguiente · lunes 30-11 · Ejercicios de la S3 «Montaje y transiciones» (09 match cut · 10 whip pan · 11 wipe e iris · 12 View Transitions · 13 morph SVG)</p>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.toggle('motion', !mq.matches);
+  const W = [['Intención', .20], ['Ritmo', .15], ['Física', .15], ['Creatividad', .15], ['Transiciones', .10], ['Rendimiento', .10], ['Accesibilidad', .10], ['Documentación', .05]];
+  const P = [
+    { name: 'Ejercicios', sub: 'Curvas, anticipación e inercia · 06–08', url: 'https://claude.ai/artifact/9dxwspaVy6y3cLhuZgtUPv', s: [8, 7, 9, 7, 6, 8, 8, 9] },
+    { name: 'Laboratorio', sub: 'UI con personalidad animal', url: 'https://claude.ai/artifact/PDCU4Pgs7mMGRS6rc1CBwH', s: [9, 8, 9, 9, 7, 8, 8, 9] },
+    { name: 'Entrega', sub: 'Tres personalidades · comparativa', url: 'https://claude.ai/artifact/Gsg8uqeZdWQNjKuMReZTmQ', s: [9, 8, 8, 8, 7, 5, 7, 9] },
+  ];
+  P.forEach(p => p.total = p.s.reduce((a, v, i) => a + v * W[i][1], 0));
+  const f = n => n.toFixed(2).replace('.', ',');
+  const rank = [...P].sort((a, b) => b.total - a.total);
+  document.getElementById('podium').innerHTML = rank.map((p, k) => `<a class="film${k ? '' : ' win'}" href="${p.url}" style="--s:${p.total / 10};--k:${k}"><span class="pos">${k + 1}º</span><span><b>${p.name}</b><small>${p.sub}</small></span><span class="score">${f(p.total)}</span><span class="bar"><i></i></span></a>`).join('');
+  const cls = v => v >= 9 ? 'hi' : v <= 6 ? 'lo' : '';
+  document.getElementById('tab').innerHTML =
+    `<thead><tr><th>Criterio</th>${P.map(p => `<th>${p.name}</th>`).join('')}</tr></thead><tbody>` +
+    W.map(([n, w], i) => `<tr><th>${n}<small>${Math.round(w * 100)} %</small></th>${P.map(p => `<td class="n ${cls(p.s[i])}">${p.s[i]}</td>`).join('')}</tr>`).join('') +
+    `</tbody><tfoot><tr><th>Total ponderado</th>${P.map(p => `<td>${f(p.total)}</td>`).join('')}</tr></tfoot>`;
+})();
+</script>
+</body>
+</html>

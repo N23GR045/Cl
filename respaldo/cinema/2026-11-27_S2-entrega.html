@@ -192,6 +192,7 @@ footer p{margin:0 0 10px;max-width:80ch}
   <p><b style="color:var(--mute)">Estudio:</b> lidera Motion y 3D (simulación de muelles precalculada y pasadas con amortiguación creciente); Diseño UI acompaña (tres elementos en la paleta del servidor, tipografía Special Gothic de la S2); Calidad acompaña (capturas a 390 y 1440 px en tres momentos, ruta reducida, teclado y medidor de fps).</p>
   <p>Reglas del Screening S1 aplicadas: línea de tiempo arrastrable, ningún <code>blur</code>, el único «golpe» (el sello en el oso) mueve la ficha 4 px y responde a un impacto visible.</p>
   <p>Fuentes de la búsqueda: <a href="https://motion.dev/tutorials/js-spring">Motion · JS spring</a> · <a href="https://kylesnav.github.io/delightful-design-system/delightful-animation.html">An animation system that sparks joy</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/motion.md">Apple HIG · Motion</a> · <a href="https://skills.sh/LottieFiles/motion-design-skill/motion-design">LottieFiles · motion-design skill</a></p>
+  <p>Corregido el 29-11 en el Screening: el primer fotograma del autoarranque podía dar un tiempo negativo y congelar los carriles; ahora el reloj nunca retrocede.</p>
   <p>Siguiente · domingo · Screening de la Semana 2.</p>
 </footer>
 </div>
@@ -269,7 +270,7 @@ footer p{margin:0 0 10px;max-width:80ch}
   const tIn = document.getElementById('t'), tv = document.getElementById('tv'), note = document.getElementById('note');
   let tMs = 0;
   function render() {
-    const i = Math.min(N - 1, Math.round(tMs / 1000 * HZ)), rm = reduced(), t = tMs / 1000;
+    const i = Math.max(0, Math.min(N - 1, Math.round(tMs / 1000 * HZ))), rm = reduced(), t = tMs / 1000;
     for (const L of lanes) {
       const o = tracks[pass][L.k].out, b = i * 6;
       if (rm) {
@@ -336,7 +337,7 @@ footer p{margin:0 0 10px;max-width:80ch}
   }
   function loop(now) {
     raf = 0; if (!playing || !visible) return;
-    tMs += Math.min(50, now - last); last = now;
+    tMs += Math.min(50, Math.max(0, now - last)); last = now;   /* el sello de tiempo de rAF puede ser anterior a performance.now() */
     if (tMs >= END * 1000) {
       tMs = END * 1000; render();
       if (queue.length) { const n = queue.shift(); setTimeout(() => { if (!playing) return; setPass(n); tMs = 0; last = performance.now(); raf = requestAnimationFrame(loop); }, 500); return; }
