@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S3 · Ejercicios — Montaje y transiciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0e0918; --v900: #1a0f2e; --v800: #271543; --v700: #3b1e63;
+  --v600: #5a2a9a; --v500: #7c3aed; --v400: #9b6bff; --v300: #b69cff; --v200: #d8ccff;
+  --text: #efe9fb; --muted: #b2a5cb; --line: #2a2140;
+  /* LA curva. No hay otra en toda la pieza: solo cambian las duraciones. */
+  --cut: cubic-bezier(.77, 0, .175, 1);
+  --display: "Anybody", "Arial Narrow", sans-serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; padding: 0 env(safe-area-inset-right) 96px env(safe-area-inset-left); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 62%; line-height: .9; margin: 0; text-transform: uppercase; letter-spacing: .005em; }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .85em; color: var(--v200); }
+button { font: 600 15px/1 var(--body); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.mono { font: 500 12px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--v500); color: #fff; padding: 12px 16px; border-radius: 10px; z-index: 99; }
+.skip:focus { top: 12px; }
+
+/* HUD: la curva siempre a la vista */
+.hud { position: fixed; z-index: 40; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; align-items: center; padding: 5px; border-radius: 999px; background: #110b1ee8; border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hud button { min-height: 44px; padding: 0 13px; border-radius: 999px; border: 0; background: transparent; font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); transition: background-color 200ms var(--cut), color 200ms var(--cut), transform 140ms var(--cut); }
+.hud button:active { transform: scale(.97); }
+.hud button[aria-pressed="true"] { background: var(--v600); color: #fff; }
+.hud .fps { min-width: 64px; text-align: center; font: 500 12px/1 var(--mono); color: #9ff5c4; }
+.hud .fps.low { color: #ff8a8a; }
+.hud .fps[hidden] { display: none; }
+.hud-curve { width: 44px; height: 44px; display: block; flex: none; }
+.hud-curve path { fill: none; stroke: var(--v400); stroke-width: 6; stroke-linecap: round; }
+.hud-curve .axis { stroke: #ffffff22; stroke-width: 3; }
+.hud-curve circle { fill: #fff; }
+@media (hover: hover) and (pointer: fine) { .hud button:hover { color: var(--text); } }
+
+/* Cabecera */
+.top { padding: 56px 0 28px; }
+.top h1 { font-size: clamp(54px, 15vw, 164px); font-stretch: 50%; font-weight: 900; margin: 14px 0 18px; }
+.top h1 span { display: block; color: var(--v300); font-stretch: 120%; font-weight: 500; font-size: .36em; letter-spacing: .02em; margin-top: .18em; }
+.lede { max-width: 640px; color: var(--muted); font-size: 18px; margin: 0; }
+.rule { margin-top: 30px; display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, var(--v900), var(--night)); }
+.rule svg { width: 112px; height: 112px; }
+@media (max-width: 559px) { .rule { grid-template-columns: 1fr; } .rule svg { width: 88px; height: 88px; } }
+.rule svg path { fill: none; stroke: var(--v400); stroke-width: 3; }
+.rule svg .axis { stroke: #ffffff26; stroke-width: 1.5; }
+.rule svg .handle { stroke: #ffffff44; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.rule svg circle { fill: var(--v200); }
+.rule b { display: block; font: 800 26px/1 var(--display); font-stretch: 70%; text-transform: uppercase; margin-bottom: 6px; }
+.rule p { margin: 0; color: var(--muted); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* Ejercicio */
+.ex { padding: 48px 0 20px; border-top: 1px solid var(--line); }
+.ex-head { display: grid; gap: 10px; margin-bottom: 18px; }
+.ex h2 { font-size: clamp(38px, 9vw, 76px); }
+.ex .what { color: var(--muted); max-width: 680px; margin: 0; }
+.moves { font: 500 12px/1.4 var(--mono); color: var(--v300); letter-spacing: .04em; }
+.stage { position: relative; overflow: hidden; border-radius: 20px; background: var(--night); border: 1px solid var(--line); aspect-ratio: 4 / 5; isolation: isolate; }
+@media (min-width: 760px) { .stage { aspect-ratio: 16 / 9; } }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff10; transition: transform 140ms var(--cut), background-color 200ms var(--cut); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--v500); border-color: transparent; color: #fff; }
+.btn[aria-pressed="true"] { background: var(--v700); border-color: var(--v400); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #ffffff1e; } .btn.primary:hover { background: var(--v600); } }
+.scrub { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-height: 44px; }
+.scrub span { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+.scrub input { flex: 1; accent-color: var(--v400); min-height: 44px; }
+.note { font-size: 14px; color: var(--muted); margin: 10px 0 0; max-width: 720px; }
+.rm .play-only, html.rm .play-only { display: none; }
+
+/* 09 · Match cut */
+.mc-a, .mc-b { position: absolute; inset: 0; }
+.mc-a { background: radial-gradient(120% 80% at 70% 10%, #3a1d66 0%, #170c2a 46%, #07050c 100%); }
+.mc-a .stars { position: absolute; inset: 0 0 40% 0; background-image: radial-gradient(1.5px 1.5px at 12% 20%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 30% 8%, #fff7 50%, transparent 51%), radial-gradient(1.5px 1.5px at 46% 30%, #fff6 50%, transparent 51%), radial-gradient(1px 1px at 58% 14%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 88% 40%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 22% 44%, #fff5 50%, transparent 51%); }
+.mc-a svg.city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
+.mc-a .cap, .mc-b .cap { position: absolute; left: 18px; bottom: 16px; z-index: 3; }
+.mc-b { background: #0b0714; display: none; }
+.stage.is-b .mc-b { display: block; }
+.stage.is-b .mc-a { display: none; }
+.card { position: absolute; inset: 9% 7%; border-radius: 18px; border: 1px solid #ffffff1c; background: linear-gradient(160deg, #1d1133, #0e0918 70%); }
+.card .lines { position: absolute; left: 50%; right: 7%; top: 18%; display: grid; gap: 14px; }
+.card .lines i { display: block; font: 500 11px/1 var(--mono); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.card .lines i::after { content: ""; display: block; height: 2px; margin-top: 8px; background: #ffffff1a; }
+.card h3 { position: absolute; left: 7%; top: 7%; font-size: clamp(16px, 3.4vw, 30px); font-stretch: 100%; color: var(--v200); }
+.slot { position: absolute; pointer-events: none; }
+.slot-a { right: 13%; top: 11%; width: 11%; aspect-ratio: 1; }
+.slot-b { left: 13%; top: 30%; width: 32%; aspect-ratio: 1; }
+@media (max-width: 759px) { .slot-a { width: 17%; right: 12%; top: 9%; } .slot-b { left: 50%; top: 22%; width: 44%; translate: -50% 0; } .card .lines { left: 9%; right: 9%; top: 64%; } }
+.disc { position: absolute; left: 0; top: 0; width: 200px; aspect-ratio: 1; border-radius: 50%; transform-origin: 0 0; z-index: 2; will-change: transform; }
+.disc .moon, .disc .seal { position: absolute; inset: 0; border-radius: 50%; }
+.disc .moon { background: radial-gradient(circle at 34% 30%, #f4eeff 0 22%, #d8ccff 48%, #9b7fe0 100%); box-shadow: 0 0 60px 10px #b69cff55; }
+.disc .moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 58%, #9b7fe099 0 9%, transparent 10%), radial-gradient(circle at 40% 70%, #9b7fe077 0 6%, transparent 7%), radial-gradient(circle at 70% 30%, #9b7fe066 0 5%, transparent 6%); }
+.disc .seal { display: none; background: radial-gradient(circle, #7c3aed 0 54%, #5a2a9a 55% 64%, #d8ccff 65% 67%, #3b1e63 68% 100%); box-shadow: 0 0 0 2px #b69cff55; }
+.disc .seal b { position: absolute; inset: 0; display: grid; place-content: center; font: 900 30px/1 var(--display); font-stretch: 60%; color: #fff; letter-spacing: .02em; }
+.stage.is-b .disc .moon { display: none; }
+.stage.is-b .disc .seal { display: block; }
+.cap { font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--v200); background: #07050ccc; padding: 6px 9px; border-radius: 8px; }
+
+/* 10 · Whip pan */
+.wp-vp { position: absolute; inset: 0; overflow: hidden; }
+.wp-strip { position: absolute; inset: 0; width: 300%; display: flex; will-change: transform; }
+.wp-ghost { pointer-events: none; }
+.shot { flex: 1; position: relative; overflow: hidden; }
+.shot h3 { position: absolute; left: 7%; bottom: 12%; font-size: clamp(46px, 11vw, 120px); font-stretch: 55%; color: #fff; }
+.shot .mono { position: absolute; left: 7%; top: 8%; color: #ffffffb0; }
+.shot svg { position: absolute; right: -6%; top: 46%; width: 62%; translate: 0 -50%; }
+.shot svg path { fill: #d8ccff1f; stroke: #d8ccff55; stroke-width: 1.5; }
+.shot[data-i="0"] { background: linear-gradient(135deg, #3b1e63, #120a22 70%); }
+.shot[data-i="1"] { background: linear-gradient(135deg, #1a0f2e, #4a2380 80%); }
+.shot[data-i="2"] { background: linear-gradient(135deg, #5a2a9a, #1a0f2e 75%); }
+.speed { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: repeating-linear-gradient(180deg, transparent 0 22px, #ffffff2a 22px 23px, transparent 23px 61px, #d8ccff22 61px 63px, transparent 63px 97px); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff10; transition: transform 140ms var(--cut), background-color 200ms var(--cut); }
+.tabs button:active { transform: scale(.97); }
+.tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--v500); border-color: transparent; color: #fff; }
+
+/* 11 · Iris y wipe */
+.lg, .db { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 24px; gap: 14px; }
+.lg { background: radial-gradient(90% 70% at 50% 30%, #2a1647, #07050c 75%); }
+.lg h3 { font-size: clamp(44px, 10vw, 96px); font-stretch: 52%; }
+.lg h3 em { font-style: normal; color: var(--v300); }
+.lg p { margin: 0; color: var(--muted); max-width: 30ch; }
+.db { z-index: 2; background: linear-gradient(160deg, #5a2a9a, #271543 55%, #12091f); clip-path: circle(0px at 50% 50%); align-content: start; justify-items: stretch; text-align: left; padding: clamp(20px, 5vw, 44px); }
+.db h3 { font-size: clamp(34px, 7vw, 68px); font-stretch: 60%; }
+.db .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.db .tile { border-radius: 14px; padding: 16px; background: #07050c55; border: 1px solid #ffffff22; min-height: 88px; display: grid; align-content: space-between; }
+.db .tile b { font: 800 22px/1 var(--display); font-stretch: 70%; text-transform: uppercase; }
+.db .tile span { font-size: 13px; color: var(--v200); }
+.db .out { justify-self: start; }
+.html-rm-fade { transition: opacity 200ms var(--cut); }
+
+/* 12 · View Transitions */
+.vt { position: absolute; inset: 0; padding: clamp(14px, 3vw, 28px); contain: layout; }
+.vt-grid { height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (min-width: 760px) { .vt-grid { grid-template-columns: repeat(4, 1fr); } }
+.role { position: relative; border: 0; padding: 0; border-radius: 16px; text-align: left; background: none; color: var(--text); overflow: hidden; transition: transform 140ms var(--cut); }
+.role:active { transform: scale(.97); }
+.role .bg { position: absolute; inset: 0; border-radius: 16px; background: var(--c); }
+.role svg { position: absolute; right: 8%; top: 10%; width: 42%; }
+.role svg path, .vt-hero svg path { fill: #ffffffd9; }
+.role h3 { position: absolute; left: 12px; right: 8px; bottom: 12px; font-size: clamp(24px, 4.6vw, 44px); font-stretch: 55%; overflow-wrap: anywhere; }
+.vt-detail { height: 100%; display: grid; grid-template-rows: 1fr auto auto auto; gap: 10px; }
+.vt-detail[hidden], .vt-grid[hidden] { display: none; }
+.vt-hero { position: relative; border-radius: 18px; background: var(--c); min-height: 0; }
+.vt-hero svg { position: absolute; right: 6%; top: 50%; height: 70%; translate: 0 -50%; }
+.vt-detail h3 { font-size: clamp(40px, 9vw, 84px); font-stretch: 55%; }
+.vt-detail p { margin: 0; color: var(--muted); max-width: 52ch; }
+.vt-detail .btn { justify-self: start; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: var(--cut); }
+::view-transition-old(*), ::view-transition-new(*) { animation-timing-function: var(--cut); }
+
+/* 13 · Morph */
+.mf { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(70% 70% at 50% 45%, #271543, #07050c 80%); }
+.mf svg { width: min(62%, 340px); height: auto; overflow: visible; }
+.mf path { fill: var(--v400); stroke: var(--v200); stroke-width: 2; stroke-linejoin: round; }
+.mf .label { position: absolute; left: 18px; top: 16px; }
+
+/* Notas */
+.notes { border-top: 1px solid var(--line); padding: 48px 0 24px; display: grid; gap: 28px; }
+@media (min-width: 860px) { .notes { grid-template-columns: 1fr 1fr; } }
+.notes h2 { font-size: clamp(34px, 7vw, 56px); margin-bottom: 12px; }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.notes li { color: var(--muted); }
+.notes li b { color: var(--text); }
+.foot { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding: 24px 0 40px; display: grid; gap: 10px; }
+
+/* Movimiento reducido: estado final puesto, un solo fundido */
+@media (prefers-reduced-motion: reduce) { .play-only { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#ex09">Saltar a los ejercicios</a>
+
+<div class="hud" role="group" aria-label="Controles de la pieza">
+  <svg class="hud-curve" viewBox="-8 -8 116 116" aria-hidden="true"><path class="axis" d="M0 100H100"/><path d="M0 100C77 100 17.5 0 100 0"/><circle id="hudDot" r="9" cx="0" cy="100"/></svg>
+  <span class="fps" id="fpsOut" hidden aria-live="off">— fps</span>
+  <button type="button" id="fpsBtn" aria-pressed="false">fps</button>
+  <button type="button" id="rmBtn" aria-pressed="false">Reducido</button>
+</div>
+
+<header class="top wrap">
+  <p class="mono">CINEMA//MOTION LAB · Semana 3 · Ejercicios · Caso Natural Life RP</p>
+  <h1>Montaje<span>y transiciones</span></h1>
+  <p class="lede">Cinco maneras de pasar de un plano a otro sin fundido: un círculo que cruza el corte, un barrido de cámara entre tres oficios de la ciudad, un iris que nace donde tocas, una ficha que se convierte en su propio detalle y un emblema que cambia de oficio.</p>
+  <div class="rule">
+    <svg viewBox="-10 -10 120 120" aria-hidden="true"><path class="axis" d="M0 100H100M0 100V0"/><path class="handle" d="M0 100L77 100M100 0L17.5 0"/><path d="M0 100C77 100 17.5 0 100 0"/><circle id="ruleDot" r="5" cx="0" cy="100"/></svg>
+    <div>
+      <b>Restricción S3 · Una sola curva</b>
+      <p><code>cubic-bezier(.77, 0, .175, 1)</code> para todo, incluidas las View Transitions. Solo cambia la duración. Si una transición no funciona con esta curva, el fallo es de la idea, no del easing. El punto del HUD sigue a la curva cada vez que algo se mueve.</p>
+    </div>
+  </div>
+  <ul class="toc">
+    <li><a href="#ex09">09 · Match cut</a></li><li><a href="#ex10">10 · Whip pan</a></li><li><a href="#ex11">11 · Iris y wipe</a></li><li><a href="#ex12">12 · View Transitions</a></li><li><a href="#ex13">13 · Morph</a></li>
+  </ul>
+</header>
+
+<main class="wrap">
+
+<section class="ex" id="ex09" aria-labelledby="t09">
+  <div class="ex-head">
+    <p class="mono">Ejercicio 09 · receta 09 · FLIP</p>
+    <h2 id="t09">La luna es el sello</h2>
+    <p class="what">Exterior noche sobre la ciudad. Corte a la ficha de personaje. El fondo corta en seco justo en el 50 %, cuando el círculo va más rápido. La luna no corta: viaja con FLIP hasta ser el sello de la ficha. El ojo sigue la forma y el corte se convierte en continuidad.</p>
+    <p class="moves">Se mueven: el círculo · el fondo (en un solo fotograma)</p>
+  </div>
+  <div class="stage" id="mcStage">
+    <div class="mc-a" aria-hidden="true">
+      <div class="stars"></div>
+      <svg class="city" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="#140a24" d="M0 120V70h18V52h14v18h10V36h22v34h8V58h16v62zM90 120V44h12V30h20v14h10v76zM132 120V64h26V48h18v72zM176 120V24h8V10h6v14h8v96zM198 120V58h30v62zM228 120V40h16V28h14v12h12v80zM270 120V66h22V54h10v66zM302 120V34h24v86zM326 120V60h18V46h20v74zM364 120V52h14V40h22v80z"/><path fill="#0a0614" d="M0 120V92h40V80h30v12h44V86h40v34z M160 120V96h60V84h36v12h70V90h74v30z"/></svg>
+      <span class="cap">Escena A · exterior noche</span>
+    </div>
+    <div class="mc-b" aria-hidden="true">
+      <div class="card"><h3>Ficha de personaje</h3><div class="lines"><i>Nombre</i><i>Oficio</i><i>Historia</i><i>Entrada · Discord</i></div></div>
+      <span class="cap">Escena B · ficha de personaje</span>
+    </div>
+    <div class="slot slot-a" data-slot="a"></div>
+    <div class="slot slot-b" data-slot="b"></div>
+    <div class="disc" aria-hidden="true"><div class="moon"></div><div class="seal"><b>NL</b></div></div>
+  </div>
+  <p class="sr-only" id="mcLive" aria-live="polite" style="position:absolute;left:-9999px">Escena A</p>
+  <div class="controls">
+    <button class="btn primary" id="mcGo" type="button">Corte a la ficha</button>
+    <label class="scrub"><span>Tiempo</span><input type="range" min="0" max="1000" value="0" id="mcRange" aria-label="Tiempo del match cut"></label>
+  </div>
+  <p class="note">700 ms. El corte del fondo no lleva transición: es un cambio de clase en el fotograma del 50 %. Mueve la barra despacio alrededor del centro para verlo.</p>
+</section>
+
+<section class="ex" id="ex10" aria-labelledby="t10">
+  <div class="ex-head">
+    <p class="mono">Ejercicio 10 · receta 10 · whip pan</p>
+    <h2 id="t10">Barrido entre oficios</h2>
+    <p class="what">La cámara salta entre tres planos de la ciudad. Sin desenfoque (regla S1): la velocidad se vende con dos copias retrasadas, líneas de velocidad y una inclinación que crecen con la derivada de la curva. Quieto no hay nada de eso. A tope de velocidad, todo.</p>
+    <p class="moves">Se mueven: la tira de planos · sus dos estelas · las líneas de velocidad</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Planos de la ciudad" id="wpTabs">
+    <button role="tab" type="button" aria-selected="true" tabindex="0" data-i="0">Comisaría</button>
+    <button role="tab" type="button" aria-selected="false" tabindex="-1" data-i="1">Taller</button>
+    <button role="tab" type="button" aria-selected="false" tabindex="-1" data-i="2">Hospital</button>
+  </div>
+  <div class="stage" id="wpStage" style="margin-top:12px" role="tabpanel" aria-live="polite" aria-label="Plano actual: Comisaría">
+    <div class="wp-vp">
+      <div class="wp-strip wp-ghost" data-ghost="2" aria-hidden="true" inert></div>
+      <div class="wp-strip wp-ghost" data-ghost="1" aria-hidden="true" inert></div>
+      <div class="wp-strip" id="wpMain"></div>
+      <div class="speed" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <label class="scrub"><span>Tiempo</span><input type="range" min="0" max="1000" value="0" id="wpRange" aria-label="Tiempo del barrido"></label>
+  </div>
+  <p class="note">520 ms por plano de distancia (de Comisaría a Hospital, 780 ms: la distancia manda en la duración, no en la curva). Flechas izquierda y derecha en las pestañas.</p>
+</section>
+
+<section class="ex" id="ex11" aria-labelledby="t11">
+  <div class="ex-head">
+    <p class="mono">Ejercicio 11 · receta 11 · clip-path</p>
+    <h2 id="t11">Entrar por el iris, salir por la cortina</h2>
+    <p class="what">El iris nace exactamente donde tocas «Entrar» y su radio llega a la esquina más lejana, ni un píxel más (si no, la última parte de la curva se gasta fuera de la pantalla). Al salir, una cortina inclinada recoge el panel hacia el lado del que vino la mano.</p>
+    <p class="moves">Se mueven: la máscara del panel (círculo o cortina)</p>
+  </div>
+  <div class="stage" id="irStage">
+    <div class="lg" id="irLogin">
+      <p class="mono">Beta abierta · 18 plazas</p>
+      <h3>Natural <em>Life</em> RP</h3>
+      <p>Rol serio, gratis y sin pay to win. Se entra por el Discord.</p>
+      <button class="btn primary" id="irIn" type="button">Entrar</button>
+    </div>
+    <div class="db" id="irDash" inert aria-hidden="true">
+      <p class="mono" style="color:var(--v200)">Panel del jugador</p>
+      <h3 id="irTitle" tabindex="-1">Bienvenido a la ciudad</h3>
+      <div class="tiles">
+        <div class="tile"><b>Normativa</b><span>Léela antes de entrar en rol</span></div>
+        <div class="tile"><b>Tu personaje</b><span>Ficha, oficio e historia</span></div>
+        <div class="tile"><b>Discord</b><span>Avisos de la beta</span></div>
+      </div>
+      <button class="btn out" id="irOut" type="button">Salir</button>
+    </div>
+  </div>
+  <div class="controls">
+    <label class="scrub"><span>Tiempo</span><input type="range" min="0" max="1000" value="0" id="irRange" aria-label="Tiempo de la máscara"></label>
+  </div>
+  <p class="note">Iris 640 ms, cortina 520 ms (la salida, más rápida que la entrada). Con teclado, el iris nace en el centro del botón.</p>
+</section>
+
+<section class="ex" id="ex12" aria-labelledby="t12">
+  <div class="ex-head">
+    <p class="mono">Ejercicio 12 · receta 12 · View Transitions</p>
+    <h2 id="t12">La ficha es su propio detalle</h2>
+    <p class="what">El fondo de la tarjeta y su título pasan a ser la cabecera y el titular del detalle: el <code>view-transition-name</code> salta de un elemento a otro dentro de la actualización. La transición va acotada a este bloque con <code>element.startViewTransition()</code> cuando el navegador lo admite, así el resto de la página sigue viva. La curva se impone también a los pseudoelementos.</p>
+    <p class="moves">Se mueven: el fondo de la tarjeta · su título</p>
+  </div>
+  <div class="stage" id="vtStage">
+    <div class="vt" id="vtScope">
+      <div class="vt-grid" id="vtGrid"></div>
+      <article class="vt-detail" id="vtDetail" hidden>
+        <div class="vt-hero" id="vtHero"></div>
+        <h3 id="vtName" tabindex="-1"></h3>
+        <p id="vtText"></p>
+        <button class="btn" id="vtBack" type="button">Volver</button>
+      </article>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="vtSlow" type="button" aria-pressed="false">Cámara lenta ×4</button>
+    <span class="mono" id="vtMode">—</span>
+  </div>
+  <p class="note">600 ms. Una View Transition no se arrastra con una barra, pero sus animaciones son WAAPI normales: se les cambia la curva y el <code>playbackRate</code> en cuanto <code>ready</code> se cumple.</p>
+</section>
+
+<section class="ex" id="ex13" aria-labelledby="t13">
+  <div class="ex-head">
+    <p class="mono">Ejercicio 13 · receta 13 · morph SVG</p>
+    <h2 id="t13">Un emblema, cuatro oficios</h2>
+    <p class="what">Escudo, cruz, engranaje y casa. Cada silueta se remuestrea a 72 puntos repartidos por igual a lo largo del perímetro, todas en sentido horario y empezando por el punto más alto: así las dos rutas tienen siempre los mismos comandos y el morph no se retuerce.</p>
+    <p class="moves">Se mueve: el emblema</p>
+  </div>
+  <div class="stage" id="mfStage">
+    <div class="mf">
+      <span class="cap label" id="mfLabel">Policía</span>
+      <svg viewBox="0 0 200 200" role="img" aria-labelledby="mfLabel"><path id="mfPath" d=""/></svg>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="tabs" id="mfBtns" role="group" aria-label="Elegir oficio"></div>
+    <label class="scrub"><span>Tiempo</span><input type="range" min="0" max="1000" value="1000" id="mfRange" aria-label="Tiempo del morph"></label>
+  </div>
+  <p class="note">560 ms. El punto de inicio importa más que el número de puntos: con el arranque mal alineado, la forma gira sobre sí misma a media transición.</p>
+</section>
+
+<section class="notes" aria-label="Notas de dirección">
+  <div>
+    <h2>Aprendizajes</h2>
+    <ul>
+      <li><b>Una curva obliga a pensar en la distancia.</b> Con un solo easing, lo único que da carácter es la duración: el barrido de dos planos dura 780 ms y el de uno 520 ms. La curva in-out además regala la cima de velocidad en el centro, justo donde va el corte.</li>
+      <li><b>El corte va en el pico de velocidad.</b> En el match cut, el fondo cambia en el 50 %, cuando el círculo se mueve más rápido y el ojo no puede comparar fondos. En el barrido, las estelas son la derivada de la curva: aparecen solas donde hacen falta.</li>
+      <li><b>Las máscaras se calculan, no se exageran.</b> Radio del iris = distancia a la esquina más lejana del punto de toque. Con un <code>circle(150%)</code> de serie, un tercio de la curva ocurre fuera de la pantalla y la entrada parece frenada.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Qué mejorar</h2>
+    <ul>
+      <li>La curva in-out tarda en arrancar: para respuestas a un toque se siente lenta los primeros 80 ms. En el Laboratorio, probar a empezar el iris en el 12 % de la curva (mismo easing, entrada adelantada) en vez de cambiar de curva.</li>
+      <li>Medir el barrido en un Android real con el botón fps: tres tiras de planos a la vez es lo más caro de la pieza.</li>
+    </ul>
+    <h2 style="margin-top:28px">Reglas aplicadas</h2>
+    <ul>
+      <li>S1 · Todo ejercicio con guion se arrastra con su barra; nada de <code>setTimeout</code>. Ningún <code>blur</code>.</li>
+      <li>S2 · El reloj acota el paso a [0, 50] ms y los bucles se paran fuera de pantalla. Con movimiento reducido no hay «reproducir»: cada acción pone el estado final con un solo fundido.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>Estudio:</b> lidera Motion y 3D (una curva, FLIP medible, estelas por derivada, máscaras calculadas, View Transitions acotadas); Diseño UI acompaña (Anybody, alternativa libre a la Roc Grotesk que sugirió Adobe para «cinemático, condensado»; paleta morada del servidor); Calidad acompaña (capturas a 390 y 1440 px en varios momentos, ruta reducida, teclado y prueba en marcha).</p>
+  <p><b>Fuentes de la búsqueda:</b> <a href="https://developer.chrome.com/blog/element-scoped-view-transitions">Chrome 147 · element-scoped view transitions</a> · <a href="https://developer.chrome.com/blog/new-in-web-ui-io26">Chrome · What's new in web UI (I/O 26)</a> · <a href="https://drafts.csswg.org/css-view-transitions-2">CSS View Transitions Level 2</a> · <a href="https://gsap.com/blog/3-15/">GSAP 3.15</a> · <a href="https://www.awwwards.com/inspiration/transition-effect">Awwwards · transition effect</a> · <a href="https://dev.to/robole/an-awesome-cross-browser-star-wars-circular-wipe-transition-css-houdini-vs-clippath-vs-mask-4ffj">Wipe circular: clip-path vs mask</a></p>
+  <p class="mono">Siguiente · miércoles 02-12 · Laboratorio «10 transiciones login → dashboard sin fade»</p>
+</footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+/* ───── La curva: la misma en CSS y en JS ───── */
+const CURVE = [.77, 0, .175, 1];
+const CURVE_CSS = 'cubic-bezier(.77, 0, .175, 1)';
+const bez = (() => {
+  const [x1, y1, x2, y2] = CURVE;
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t;
+  const dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-6) break; if (Math.abs(d) < 1e-6) break; t -= e / d; }
+    let lo = 0, hi = 1; if (Math.abs(sx(t) - x) > 1e-5) { t = x; for (let i = 0; i < 30; i++) { const v = sx(t); if (Math.abs(v - x) < 1e-6) break; v < x ? lo = t : hi = t; t = (lo + hi) / 2; } }
+    return sy(t);
+  };
+})();
+const E = p => bez(Math.min(1, Math.max(0, p)));
+const vel = p => (E(p + .01) - E(p - .01)) / .02;          // derivada de la curva
+const VMAX = Math.max(...Array.from({ length: 101 }, (_, i) => vel(i / 100)));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ───── Movimiento reducido (sistema o forzado) ───── */
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let forcedRM = false;
+const RM = () => forcedRM || mq.matches;
+const rmBtn = document.getElementById('rmBtn');
+rmBtn.addEventListener('click', () => {
+  forcedRM = !forcedRM; rmBtn.setAttribute('aria-pressed', forcedRM);
+  document.documentElement.classList.toggle('rm', forcedRM);
+  clips.forEach(c => c.stop());
+});
+// Un solo fundido para la ruta reducida
+function fadeSwap(el, apply) {
+  el.style.transition = 'none'; el.style.opacity = '0'; apply();
+  void el.offsetWidth; el.style.transition = 'opacity 200ms ' + CURVE_CSS; el.style.opacity = '1';
+}
+
+/* ───── HUD: el punto recorre la curva ───── */
+const hudDot = document.getElementById('hudDot'), ruleDot = document.getElementById('ruleDot');
+function showCurve(p) {
+  const x = clamp(p) * 100, y = 100 - E(p) * 100;
+  hudDot.setAttribute('cx', x); hudDot.setAttribute('cy', y);
+  ruleDot.setAttribute('cx', x); ruleDot.setAttribute('cy', y);
+}
+
+/* ───── Clip: línea de tiempo arrastrable con reloj acotado ───── */
+const clips = [];
+class Clip {
+  constructor({ el, range, dur, render, onEnd }) {
+    Object.assign(this, { el, range, dur, render, onEnd });
+    this.p = 0; this.raf = 0; this.playing = false; this.vis = true; this.last = 0;
+    clips.push(this);
+    if (range) range.addEventListener('input', () => { this.stop(); this.seek(range.value / 1000); });
+    new IntersectionObserver(([e]) => {
+      this.vis = e.isIntersecting;
+      if (this.vis && this.playing && !this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); }
+    }).observe(el);
+    this.tick = now => {
+      this.raf = 0;
+      if (!this.playing) return;
+      if (!this.vis) return;                                    // fuera de pantalla: el bucle se para
+      const dt = Math.min(50, Math.max(0, now - this.last)); this.last = now;
+      this.seek(this.p + dt / this.dur);
+      if (this.p >= 1) { this.playing = false; this.onEnd && this.onEnd(); return; }
+      this.raf = requestAnimationFrame(this.tick);
+    };
+  }
+  seek(p) { this.p = clamp(p); this.render(this.p, E(this.p)); if (this.range) this.range.value = Math.round(this.p * 1000); showCurve(this.p); }
+  play(from = 0) { this.stop(); this.seek(from); this.playing = true; this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); }
+  stop() { this.playing = false; if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; }
+}
+
+/* ───── Siluetas de oficio (para 10, 12 y 13) ───── */
+const N = 72;
+const SHAPES = {
+  policia: [[40,32],[100,14],[160,32],[160,96],[152,132],[130,160],[100,184],[70,160],[48,132],[40,96]],
+  ems: [[74,24],[126,24],[126,74],[176,74],[176,126],[126,126],[126,176],[74,176],[74,126],[24,126],[24,74],[74,74]],
+  mecanico: Array.from({ length: 40 }, (_, i) => { const a = -Math.PI / 2 - Math.PI / 20 + i * (Math.PI * 2 / 40) + Math.PI / 40; const r = (Math.floor((i + 1) / 2) % 2) ? 84 : 64; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; }),
+  civil: [[100,20],[180,94],[156,94],[156,178],[44,178],[44,94],[20,94]]
+};
+function resample(poly) {
+  const pts = poly.concat([poly[0]]), seg = [];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]); seg.push(l); total += l; }
+  const out = []; let i = 0, acc = 0;
+  for (let k = 0; k < N; k++) {
+    const d = k * total / N;
+    while (acc + seg[i] < d) { acc += seg[i]; i++; }
+    const t = (d - acc) / seg[i];
+    out.push([lerp(pts[i][0], pts[i+1][0], t), lerp(pts[i][1], pts[i+1][1], t)]);
+  }
+  // empezar por el punto más alto (ángulo más cercano a −90° desde el centro)
+  let best = 0, bd = 9;
+  out.forEach(([x, y], k) => { const a = Math.atan2(y - 100, x - 100); const d = Math.abs(Math.atan2(Math.sin(a + Math.PI / 2), Math.cos(a + Math.PI / 2))); if (d < bd) { bd = d; best = k; } });
+  return out.slice(best).concat(out.slice(0, best));
+}
+const PTS = Object.fromEntries(Object.entries(SHAPES).map(([k, v]) => [k, resample(v)]));
+const toD = pts => 'M' + pts.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z';
+const svgOf = k => `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="${toD(PTS[k])}"/></svg>`;
+
+/* ═════ 09 · Match cut con FLIP ═════ */
+{
+  const stage = document.getElementById('mcStage'), disc = stage.querySelector('.disc');
+  const sa = stage.querySelector('.slot-a'), sb = stage.querySelector('.slot-b');
+  const btn = document.getElementById('mcGo'), live = document.getElementById('mcLive');
+  let A, B, toB = true;
+  const measure = () => {
+    const s = stage.getBoundingClientRect(), r = el => { const b = el.getBoundingClientRect(); return { x: b.left - s.left, y: b.top - s.top, w: b.width }; };
+    A = r(sa); B = r(sb);
+  };
+  const BASE = 200;
+  const clip = new Clip({
+    el: stage, range: document.getElementById('mcRange'), dur: 700,
+    render(p, e) {
+      const k = toB ? e : 1 - e;                               // 0 = luna, 1 = sello
+      const x = lerp(A.x, B.x, k), y = lerp(A.y, B.y, k), s = lerp(A.w, B.w, k) / BASE;
+      disc.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+      stage.classList.toggle('is-b', toB ? p >= .5 : p < .5); // el corte seco, en el pico de velocidad
+    },
+    onEnd() { live.textContent = toB ? 'Escena B: ficha de personaje' : 'Escena A: exterior noche'; }
+  });
+  measure(); clip.seek(0);
+  new ResizeObserver(() => { measure(); clip.render(clip.p, E(clip.p)); }).observe(stage);
+  btn.addEventListener('click', () => {
+    const goingB = !stage.classList.contains('is-b');
+    toB = goingB; btn.textContent = goingB ? 'Corte a la noche' : 'Corte a la ficha';
+    if (RM()) { fadeSwap(stage, () => clip.seek(1)); clip.onEnd(); return; }
+    clip.play(0);
+  });
+  window.__mc = clip;
+}
+
+/* ═════ 10 · Whip pan sin desenfoque ═════ */
+{
+  const stage = document.getElementById('wpStage');
+  const SHOTS = [['Comisaría', 'Plano 1 · exterior noche', 'policia'], ['Taller', 'Plano 2 · interior', 'mecanico'], ['Hospital', 'Plano 3 · urgencias', 'ems']];
+  const html = SHOTS.map(([t, m, k], i) => `<div class="shot" data-i="${i}"><span class="mono">${m}</span>${svgOf(k)}<h3>${t}</h3></div>`).join('');
+  const strips = [...stage.querySelectorAll('.wp-strip')];
+  strips.forEach(s => s.innerHTML = html);
+  const main = document.getElementById('wpMain'), g1 = strips[1], g2 = strips[0];
+  const speed = stage.querySelector('.speed');
+  const tabs = [...document.querySelectorAll('#wpTabs [role="tab"]')];
+  let from = 0, to = 0;
+  const place = (el, shot, skew = 0, op = 1) => { el.style.transform = `translate3d(${-shot * 100 / 3}%, 0, 0) skewX(${skew}deg)`; el.style.opacity = op; };
+  const clip = new Clip({
+    el: stage, range: document.getElementById('wpRange'), dur: 520,
+    render(p, e) {
+      const dir = Math.sign(to - from) || 1, dist = Math.abs(to - from) || 1;
+      const v = vel(p) / VMAX;                                  // 0 quieto · 1 velocidad máxima
+      const pos = lerp(from, to, e);
+      place(main, pos, -dir * v * 3);
+      const lag = dir * v * .06 * dist;                         // estelas retrasadas según la velocidad
+      place(g1, pos - lag, -dir * v * 3, .32 * v);
+      place(g2, pos - lag * 2, -dir * v * 3, .16 * v);
+      speed.style.opacity = (v * v).toFixed(3);
+    }
+  });
+  clip.seek(1);
+  function go(i, focus) {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    stage.setAttribute('aria-label', 'Plano actual: ' + SHOTS[i][0]);
+    if (i === to && !clip.playing) return;
+    from = lerp(from, to, E(clip.p)); to = i;
+    clip.dur = 520 * Math.max(1, Math.abs(to - from)) ** .58;   // 1 plano 520 ms · 2 planos ≈ 780 ms
+    if (RM()) { from = to; fadeSwap(main, () => clip.seek(1)); return; }
+    clip.play(0);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => go(i));
+    t.addEventListener('keydown', ev => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+      if (k) { ev.preventDefault(); go((i + k + tabs.length) % tabs.length, true); }
+      if (ev.key === 'Home') { ev.preventDefault(); go(0, true); }
+      if (ev.key === 'End') { ev.preventDefault(); go(tabs.length - 1, true); }
+    });
+  });
+  window.__wp = { clip, go, set(f, t) { from = f; to = t; } };
+}
+
+/* ═════ 11 · Iris y cortina ═════ */
+{
+  const stage = document.getElementById('irStage'), dash = document.getElementById('irDash'), login = document.getElementById('irLogin');
+  const bIn = document.getElementById('irIn'), bOut = document.getElementById('irOut');
+  let mode = 'iris', cx = 0, cy = 0, R = 0, open = false;
+  const clip = new Clip({
+    el: stage, range: document.getElementById('irRange'), dur: 640,
+    render(p, e) {
+      if (mode === 'iris') dash.style.clipPath = `circle(${(R * e).toFixed(1)}px at ${cx}px ${cy}px)`;
+      else { const a = lerp(120, -20, e), b = a - 22; dash.style.clipPath = `polygon(0 0, ${a}% 0, ${b}% 100%, 0 100%)`; }
+    },
+    onEnd() { settle(); }
+  });
+  function settle() {
+    dash.inert = !open; dash.setAttribute('aria-hidden', !open); login.inert = open;
+    (open ? document.getElementById('irTitle') : bIn).focus({ preventScroll: true });
+  }
+  bIn.addEventListener('click', ev => {
+    const s = stage.getBoundingClientRect(), b = bIn.getBoundingClientRect();
+    const kb = ev.detail === 0;                                 // teclado: centro del botón
+    cx = Math.round((kb ? b.left + b.width / 2 : ev.clientX) - s.left);
+    cy = Math.round((kb ? b.top + b.height / 2 : ev.clientY) - s.top);
+    R = Math.max(Math.hypot(cx, cy), Math.hypot(s.width - cx, cy), Math.hypot(cx, s.height - cy), Math.hypot(s.width - cx, s.height - cy));
+    mode = 'iris'; open = true; clip.dur = 640;
+    if (RM()) { dash.style.clipPath = 'none'; fadeSwap(dash, () => {}); settle(); return; }
+    clip.play(0);
+  });
+  bOut.addEventListener('click', () => {
+    mode = 'wipe'; open = false; clip.dur = 520;
+    if (RM()) { dash.style.clipPath = 'polygon(0 0, 0 0, 0 100%, 0 100%)'; fadeSwap(login, () => {}); settle(); return; }
+    clip.play(0);
+  });
+  window.__ir = { clip, setIris(x, y) { const s = stage.getBoundingClientRect(); cx = x; cy = y; R = Math.max(Math.hypot(cx, cy), Math.hypot(s.width - cx, cy), Math.hypot(cx, s.height - cy), Math.hypot(s.width - cx, s.height - cy)); mode = 'iris'; }, setWipe() { mode = 'wipe'; } };
+}
+
+/* ═════ 12 · View Transitions acotadas ═════ */
+{
+  const ROLES = [
+    ['Policía', 'policia', '#5a2a9a', 'Patrulla, investiga y responde. Cada detención se interpreta, no se resuelve con un menú.'],
+    ['EMS', 'ems', '#7c3aed', 'Urgencias y hospital. El rol médico sostiene la ciudad cuando el caos se descontrola.'],
+    ['Mecánico', 'mecanico', '#3b1e63', 'Taller, grúa y piezas. La economía de la calle pasa por sus manos.'],
+    ['Civil', 'civil', '#271543', 'Vecinos, negocios e historias propias. El rol serio empieza aquí.']
+  ];
+  const scope = document.getElementById('vtScope'), grid = document.getElementById('vtGrid'), detail = document.getElementById('vtDetail');
+  const hero = document.getElementById('vtHero'), name = document.getElementById('vtName'), text = document.getElementById('vtText');
+  const slowBtn = document.getElementById('vtSlow'), modeOut = document.getElementById('vtMode');
+  let slow = false, last = null;
+  grid.innerHTML = ROLES.map(([t, k, c], i) => `<button class="role" type="button" data-i="${i}" style="--c:${c}"><span class="bg"></span>${svgOf(k)}<h3>${t}</h3></button>`).join('');
+  const scoped = typeof scope.startViewTransition === 'function';
+  modeOut.textContent = scoped ? 'Acotada al bloque · element.startViewTransition' : (document.startViewTransition ? 'Documento entero · document.startViewTransition' : 'Sin View Transitions · cambio directo');
+  slowBtn.addEventListener('click', () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); });
+  function tune() {
+    const anims = new Set([...document.getAnimations(), ...(scope.getAnimations ? scope.getAnimations({ subtree: true }) : [])]);
+    anims.forEach(a => { const pe = a.effect && a.effect.pseudoElement; if (pe && pe.includes('view-transition')) { a.effect.updateTiming({ easing: CURVE_CSS, duration: 600 }); a.playbackRate = slow ? .25 : 1; } });
+    showCurveSweep(slow ? 2400 : 600);
+  }
+  let sweep = 0;
+  function showCurveSweep(d) { cancelAnimationFrame(sweep); const t0 = performance.now(); const f = now => { const p = clamp((now - t0) / d); showCurve(p); if (p < 1) sweep = requestAnimationFrame(f); }; sweep = requestAnimationFrame(f); }
+  function run(update) {
+    if (RM()) { fadeSwap(scope, update); return null; }
+    let t = null;
+    try { t = scoped ? scope.startViewTransition(update) : (document.startViewTransition ? document.startViewTransition(update) : null); } catch (e) { t = null; }
+    if (!t) { update(); return null; }
+    t.ready.then(tune).catch(() => {});
+    return t;
+  }
+  const nameOf = (el, n) => { el.style.viewTransitionName = n; };
+  grid.addEventListener('click', ev => {
+    const card = ev.target.closest('.role'); if (!card) return;
+    last = card; const [t, k, c, d] = ROLES[+card.dataset.i];
+    nameOf(card.querySelector('.bg'), 'vt-bg'); nameOf(card.querySelector('h3'), 'vt-title');
+    run(() => {
+      nameOf(card.querySelector('.bg'), ''); nameOf(card.querySelector('h3'), '');
+      hero.style.setProperty('--c', c); hero.innerHTML = svgOf(k); name.textContent = t; text.textContent = d;
+      nameOf(hero, 'vt-bg'); nameOf(name, 'vt-title');
+      grid.hidden = true; detail.hidden = false; name.focus({ preventScroll: true });
+    });
+  });
+  document.getElementById('vtBack').addEventListener('click', () => {
+    const t = run(() => {
+      nameOf(hero, ''); nameOf(name, '');
+      nameOf(last.querySelector('.bg'), 'vt-bg'); nameOf(last.querySelector('h3'), 'vt-title');
+      detail.hidden = true; grid.hidden = false; last.focus({ preventScroll: true });
+    });
+    const clear = () => { nameOf(last.querySelector('.bg'), ''); nameOf(last.querySelector('h3'), ''); };
+    t ? t.finished.then(clear, clear) : clear();
+  });
+  window.__vt = { scoped };
+}
+
+/* ═════ 13 · Morph ═════ */
+{
+  const stage = document.getElementById('mfStage'), path = document.getElementById('mfPath'), label = document.getElementById('mfLabel');
+  const ORDER = [['policia', 'Policía'], ['ems', 'EMS'], ['mecanico', 'Mecánico'], ['civil', 'Civil']];
+  const wrap = document.getElementById('mfBtns');
+  wrap.innerHTML = ORDER.map(([k, t], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${t}</button>`).join('');
+  let A = PTS.policia, B = PTS.policia, cur = 'policia';
+  const clip = new Clip({
+    el: stage, range: document.getElementById('mfRange'), dur: 560,
+    render(p, e) { path.setAttribute('d', toD(A.map((a, i) => [lerp(a[0], B[i][0], e), lerp(a[1], B[i][1], e)]))); }
+  });
+  clip.seek(1);
+  wrap.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b || b.dataset.k === cur) return;
+    const e = E(clip.p);
+    A = A.map((a, i) => [lerp(a[0], B[i][0], e), lerp(a[1], B[i][1], e)]);   // interrumpible: parte de donde está
+    B = PTS[b.dataset.k]; cur = b.dataset.k;
+    wrap.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    label.textContent = b.textContent;
+    if (RM()) { fadeSwap(path, () => clip.seek(1)); return; }
+    clip.play(0);
+  });
+  window.__mf = { clip, set(a, b) { A = PTS[a]; B = PTS[b]; } };
+}
+
+/* ───── Medidor de fps (receta 24): solo corre si está encendido ───── */
+{
+  const btn = document.getElementById('fpsBtn'), out = document.getElementById('fpsOut');
+  let on = false, raf = 0, frames = 0, t0 = 0;
+  const loop = now => {
+    if (!on) return;
+    frames++;
+    if (now - t0 >= 500) { const f = Math.round(frames * 1000 / (now - t0)); out.textContent = f + ' fps'; out.classList.toggle('low', f < 50); frames = 0; t0 = now; }
+    raf = requestAnimationFrame(loop);
+  };
+  btn.addEventListener('click', () => {
+    on = !on; btn.setAttribute('aria-pressed', on); out.hidden = !on;
+    if (on) { frames = 0; t0 = performance.now(); raf = requestAnimationFrame(loop); } else cancelAnimationFrame(raf);
+  });
+}
+
+window.__seek = (id, p) => ({ mc: window.__mc, wp: window.__wp.clip, ir: window.__ir.clip, mf: window.__mf.clip })[id].seek(p);
+})();
+</script>
+</body>
+</html>

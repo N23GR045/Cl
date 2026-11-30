@@ -15,3 +15,4 @@ Propuesta de mejora de skill del Screening S1: `skill-flujo-motion_S1.md` (flujo
 
 Corrección del 29-11: `2026-11-27_S2-entrega.html` actualizado a la versión 2 del artifact (el autoarranque se congelaba en el primer fotograma).
 Propuesta de mejora de skill del Screening S2: `skill-flujo-motion_S2.md` (reglas S1 + S2).
+| 2026-11-30 | S3 · Ejercicios | CINEMA · S3 · Ejercicios — Montaje y transiciones | https://claude.ai/artifact/LJgPwhE3g5hGbtfDpmqgbp | 2026-11-30_S3-ejercicios.html |
