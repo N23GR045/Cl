@@ -10,3 +10,4 @@ Copia del HTML de cada sesión (artifact privado en claude.ai). Fotogramas, prev
 | 2026-11-23 | 04 | Luz y color (recuperada el 25-11) | https://claude.ai/artifact/5tjKgw5osQEZmUbRBSBnn5 |
 | 2026-11-25 | 05 | Prompt de Veo | https://claude.ai/artifact/9VhJxcoqMf6aQx87R2YkVv |
 | 2026-11-27 | 06 | Prompt de Kling | https://claude.ai/artifact/XdYxGvJkXHtmoN8iiaNdkb |
+| 2026-11-30 | 07 | Prompt de Seedance | https://claude.ai/artifact/JcenzAjLe7wAzEoSeAgyHf |
