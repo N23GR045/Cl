@@ -20,3 +20,4 @@ Copia de cada día del entrenamiento. Los Docs se guardan en .md, las Sheets en 
 | 2026-11-27 | 14 | Sitio de 1 página + landing | https://claude.ai/artifact/VSAm4J4TLZmGqA72K4m7Hy | 2026-11-27_dia-14.md · 2026-11-27_dia-14.html · _landing-V3.html · _landing-V5.html · _hero.webp · _emblema-blender.py · skill-flujo-web-completo_dia-14.md |
 | 2026-11-28 | 15 | Diagrama de arquitectura (Reparto de Deudas) | https://claude.ai/artifact/U877vjx8LZj3WCqSfSJKMn | 2026-11-28_dia-15.md · 2026-11-28_dia-15_pizarra.json |
 | 2026-11-29 | 16 | Mockup de 2 pantallas (Reparto de Deudas) | https://claude.ai/artifact/DhgUWLmegfJovZ29RrToj2 | 2026-11-29_dia-16.html |
+| 2026-11-30 | 17 | Threat model STRIDE (Reparto de Deudas) | https://claude.ai/artifact/5tDDWpeqzoRaCoPo1G6agG | 2026-11-30_dia-17.md · _esquema-rls.sql · _pruebas-rls.sql |
