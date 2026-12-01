@@ -11,3 +11,6 @@
 | 2026-11-28 | IA Visual · Sesión 6 — Etalonaje y Style DNA de 4 líneas | https://claude.ai/artifact/UaLfs3ZFHAmdUyBbd7pwtA |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
+| 2026-12-01 | IA Visual · Sesión 7 — Editar sin re-generar (Change / Preserve / Constraints) | https://claude.ai/artifact/FC1DWnxrrtcv3SFEwdXNkx |
+
+Sesión 7: foto base y edición de luz (Canva), versión retocada con máscara y mapa de deriva en `img/s07-*`.
