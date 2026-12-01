@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 7 — Sí falso, sí de compromiso y regla de tres</title>
+<meta name="description" content="Sesión 7 del entrenamiento de negociación: distinguir el sí falso, el de confirmación y el de compromiso, la regla de tres, simulador con un colaborador de Natural Life RP y reto del día con una compra en Wallapop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#7A8A81;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+.nobig{position:absolute;right:-10px;top:18px;z-index:-1;font-family:"Instrument Serif",serif;font-size:min(60vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(61,220,151,.22);user-select:none;pointer-events:none}
+.nobig span{display:inline-block;animation:breathe 6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:10.5px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<style>
+.nobig{font-size:min(62vw,380px);top:0;right:-4px;white-space:nowrap}
+.ladder{display:grid;gap:10px;margin-top:16px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.step .lv{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.step.f .lv{background:var(--bads);color:var(--bad)}
+.step.c .lv{background:var(--mids);color:var(--mid)}
+.step.k{border-color:rgba(61,220,151,.4)}
+.step.k .lv{background:var(--acs);color:var(--ac)}
+.step q{display:block;color:var(--tx);font-style:italic;quotes:"«" "»";margin-bottom:4px}
+.step p{font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.three div{padding:12px 10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);text-align:center;font-size:13px;color:var(--tx2)}
+.three b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;color:var(--ac);line-height:1}
+.law{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line2);font-size:14px;color:var(--tx2)}
+.law b{color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="nobig" aria-hidden="true"><span>sí³</span></div>
+  <div class="eyebrow">Entrenamiento Negociación · Semana 3 · Que el acuerdo se cumpla</div>
+  <h1>Sesión 7<br>No todos los <em>síes</em> valen</h1>
+  <p>Empieza la semana 3. Hasta ahora has aprendido a abrir conversaciones; hoy aprendes a cerrarlas de forma que lo pactado pase de verdad.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> colaborador de Natural Life RP</span>
+    <span class="pill"><b>Reto:</b> móvil de Wallapop</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section class="rv" aria-labelledby="k">
+  <div class="eyebrow">Idea clave</div>
+  <h2 id="k">En tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>Hay tres síes: el falso (para quitarte de encima), el de confirmación (un reflejo sin acción detrás) y el de compromiso (con qué, cuándo y cómo).</p></li>
+    <li><span class="n">2</span><p>Un sí sin «cómo» vale poco. Pregunta cómo se hará y qué pasará si se tuerce: ahí se nota si había compromiso.</p></li>
+    <li><span class="n">3</span><p>Regla de tres: que confirme lo mismo tres veces de formas distintas. Un sí falso suele caerse en la segunda o en la tercera.</p></li>
+  </ul>
+  <div class="ladder" aria-label="Los tres tipos de sí">
+    <div class="step f"><span class="lv">Falso</span><div><q>Sí, sí, tranqui, ya lo vemos.</q><p>Rápido, vago y sin fecha. Lo dice para cerrar el tema, no para hacerlo.</p></div></div>
+    <div class="step c"><span class="lv">Confirmación</span><div><q>Sí, eso fue lo que dijimos.</q><p>Reconoce un hecho, pero no le obliga a nada nuevo.</p></div></div>
+    <div class="step k"><span class="lv">Compromiso</span><div><q>El domingo 13 te lo subo al servidor de pruebas.</q><p>Acción concreta, fecha y algo que tú puedes comprobar.</p></div></div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="t">
+  <div class="eyebrow">La técnica</div>
+  <h2 id="t">Convertir un «vale» en un plan</h2>
+  <p style="margin-bottom:14px">Has pactado comprar un móvil de segunda mano. El vendedor te escribe: «Sí, sí, te lo guardo hasta mañana 👍».</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">¡Genial, gracias! Mañana te escribo.</div>
+      <div class="bubble">👍</div>
+      <small>Te quedas con un sí falso. Si mañana le escribe otro ofreciendo 20 € más, nada le ata a ti.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">Genial. ¿Cómo lo hacemos para que mañana no se cruce otro comprador?</div>
+      <div class="bubble">Lo marco ahora como reservado y quedamos a las 18:00 en la estación.</div>
+      <small>Una sola pregunta calibrada y él mismo propone el plan. Lo que uno decide por su cuenta lo cumple más.</small>
+    </div>
+  </div>
+  <div class="three" aria-label="Regla de tres">
+    <div><b>1</b>Resumen → «eso es»</div>
+    <div><b>2</b>«¿Cómo lo hacemos…?»</div>
+    <div><b>3</b>Por escrito + plan B</div>
+  </div>
+  <div class="law"><b>Por qué importa el seguimiento.</b> Un análisis del 9-11-2026 en Asuntos Legales sobre compromisos con autoridades de competencia llega a la misma idea: un compromiso sin vigilancia se queda en papel. Pasa igual entre personas: fecha, algo comprobable y qué hacer si falla.</div>
+</section>
+
+<section class="rv" aria-labelledby="f">
+  <div class="eyebrow">Frases modelo</div>
+  <h2 id="f">Para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla al portapapeles.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="rv" aria-labelledby="s">
+  <div class="eyebrow">Simulador</div>
+  <h2 id="s">Dani dice que sí a todo</h2>
+  <p style="margin-bottom:14px">Caso ficticio de práctica. Preparas la beta de Natural Life RP (servidor de FiveM gratis, 18 plazas). Dani, del staff, se ofrece a programar el sistema de trabajos. Es complaciente: dice que sí con facilidad. Tu objetivo es pasar de un sí falso a un compromiso real sin que se sienta presionado.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av" aria-hidden="true">D</div>
+      <div class="who"><b>Dani · desarrollador voluntario</b><span>Estilo complaciente · le cuesta decir que no</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="counters" aria-live="polite">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibradas</span></div>
+      <div class="ctr" id="c-conf"><b>0</b><span>regla de 3</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+  <p class="note">Con voluntarios no hay dinero de por medio: lo que te juegas es su confianza. Firmeza sí; amenazas o culpa, no.</p>
+</section>
+
+<section class="rv" aria-labelledby="r">
+  <div class="eyebrow">Reto del día</div>
+  <h2 id="r">Te toca a ti</h2>
+  <div class="card reto">
+    <h3>Un iPhone 15 en Wallapop</h3>
+    <p class="q">Has cerrado 430 € por un iPhone 15 de 128 GB de un particular. Te escribe: «Sí, sí, tranqui, te lo guardo hasta el sábado 👍».</p>
+    <p>Escribe aquí, en la conversación, <b>un único mensaje</b> que haga dos pasos de la regla de tres: un resumen corto de lo pactado y <b>una sola</b> pregunta calibrada de ejecución. Yo haré de vendedor 2–3 rondas y te pondré nota.</p>
+    <p class="note">Criterio objetivo: reacondicionado con garantía en Back Market, entre 478 € y 502 € (página actualizada el 2-11-2026). Seguridad: paga con el envío o el pago protegido de la app, o en mano al recogerlo; nunca adelantes un Bizum a un desconocido.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow">Aprendizajes</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Un sí rápido de alguien complaciente es una señal para preguntar más, no para celebrar.</li>
+        <li>El compromiso aparece cuando el otro dice el «cómo» con sus palabras; si lo dictas tú, sigue siendo tu plan.</li>
+        <li>Quien no está en la mesa (aquí, Marcos con el acceso) puede tumbar el acuerdo: hay que traerlo al plan.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Qué mejorar</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 6: encadenar tres preguntas seguidas baja nota en el simulador. Una pregunta y silencio.</li>
+        <li>Los retos anteriores (Wallapop, streamer de Natural Life RP, trabajo extra) siguen abiertos: puedes responderlos aquí.</li>
+        <li>Para la sesión 8: fijarte en cómo dice el sí (tono, cuántas palabras usa, si habla en tercera persona) además de en qué dice.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (técnica, escalera de los tres síes y simulador con Dani) con Crecimiento (reto de Wallapop y frases para chat); Calidad auditó la página a 390 px, el contraste, el reduced-motion, los precios con fecha y que no haya citas literales del libro.</p>
+</section>
+
+<section class="rv src" aria-labelledby="fu">
+  <div class="eyebrow">Fuentes</div>
+  <h2 id="fu" style="font-size:28px">Para el caso del día</h2>
+  <ul class="list">
+    <li><a href="https://www.asuntoslegales.com.co/analisis/gabriel-ibarra-pardo-558821/comprometerse-por-salir-del-paso-4519468" rel="noopener" target="_blank">Asuntos Legales · Comprometerse por salir del paso (Gabriel Ibarra Pardo, 9-11-2026)</a></li>
+    <li><a href="https://www.backmarket.es/es-es/c/black-friday/iphone-15-black-friday-deals" rel="noopener" target="_blank">Back Market · iPhone 15 reacondicionado: 128 GB entre 478 € y 502 € (actualizado el 2-11-2026)</a></li>
+    <li><a href="https://www.backmarket.es/es-es/price-guide/iphone-15" rel="noopener" target="_blank">Back Market · Guía de precios del iPhone 15</a></li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz (explicado con palabras propias).</li>
+  </ul>
+</section>
+
+</div>
+<div class="toast" id="toast">Copiada</div>
+
+<script>
+(function(){
+  var frases=[
+    ["¿Cómo lo hacemos para que salga bien?","ejecución"],
+    ["A ver si lo he entendido: … ¿es así?","confirmación 1"],
+    ["¿Qué podría hacer que esto se retrasara?","riesgo"],
+    ["¿Qué hacemos si llega el día y no está?","plan B"],
+    ["¿Quién más tiene que dar el visto bueno?","quién decide"],
+    ["Parece que te cuesta decirme que no.","etiqueta del sí falso"],
+    ["¿Sería una locura dejarlo por escrito?","buscar el «no»"],
+    ["¿Qué necesitas de mí para poder cumplirlo?","compromiso"]
+  ];
+  var ph=document.getElementById('phr'), toast=document.getElementById('toast'), tt;
+  frases.forEach(function(f){
+    var b=document.createElement('button'); b.type='button';
+    b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.addEventListener('click',function(){
+      var done=function(){b.classList.add('ok');b.querySelector('.u').textContent='copiada';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1400)};
+      try{navigator.clipboard.writeText(f[0]).then(done,done)}catch(e){done()}
+    });
+    ph.appendChild(b);
+  });
+
+  var T=[
+    {them:"¡Claro que sí! Me flipa Natural Life. Cuenta conmigo para el sistema de trabajos, para la beta lo tienes seguro.",
+     o:[
+      {t:"Me alegra mucho. ¿Qué te hace falta para tenerlo a tiempo?",p:2,k:["cal"],r:"Pues… tiempo, sobre todo. Estoy de exámenes, pero lo saco.",w:"g",x:"<b>Calibrada ante un sí rápido.</b> No discutes su sí: le pides el «cómo» y aparece el primer problema real."},
+      {t:"¡Genial! Entonces para la beta lo tienes, ¿verdad?",p:0.5,k:[],r:"Sí, sí, seguro.",w:"m",x:"<b>Pregunta cerrada.</b> Le pones en bandeja otro sí falso. Ahora tienes dos y ningún dato."},
+      {t:"Perfecto, te pongo en el anuncio de la beta como desarrollador.",p:0,k:[],r:"Ah… vale, guay.",w:"b",x:"<b>Cobras un sí falso.</b> Lo haces público antes de saber si puede: si falla, quedáis mal los dos."}
+     ]},
+    {them:"Estoy de exámenes hasta mediados de mes, pero por las noches saco ratos, tranqui.",
+     o:[
+      {t:"¿Por las noches?",p:2,k:["esp"],r:"Bueno… alguna noche. Si te soy sincero, igual solo los findes.",w:"g",x:"<b>Espejo.</b> Repites dos palabras, callas, y él mismo corrige su promesa a algo realista."},
+      {t:"Vale, confío en ti.",p:0.5,k:[],r:"¡Gracias! No te fallo.",w:"m",x:"<b>Amable pero ciego.</b> Refuerzas el sí sin comprobar nada: más presión para él, menos certeza para ti."},
+      {t:"Si no puedes, dímelo ya, que no quiero sorpresas.",p:0,k:[],r:"Que sí puedo, de verdad.",w:"b",x:"<b>Presión.</b> A alguien complaciente le cuesta más decir que no cuando lo exiges. Sale otro sí falso."}
+     ]},
+    {them:"Pero que sí, que lo saco. No te voy a dejar tirado.",
+     o:[
+      {t:"Parece que te sabe mal decirme que no y no quieres quedar mal con el servidor.",p:2,k:["eti","eso"],r:"Eso es… me cuesta decir que no a la gente.",w:"g",x:"<b>Etiqueta del sí falso + «eso es».</b> Nombras lo que pasa sin acusar. Ahora puede ser sincero sin quedar mal."},
+      {t:"Vale, vale.",p:0.5,k:[],r:"Venga, pues hecho.",w:"m",x:"<b>Dejas pasar la señal.</b> Insistir tanto en «que sí» era la pista de que no lo tiene claro."},
+      {t:"Eso mismo dijiste la última vez.",p:0,k:[],r:"Ya… bueno, esta vez es distinto.",w:"b",x:"<b>Reproche.</b> Le avergüenzas y se defiende con otra promesa."}
+     ]},
+    {them:"Es que me hace mucha ilusión el proyecto, pero voy justo.",
+     o:[
+      {t:"¿Sería una locura dejar para la beta solo una parte y el resto para después?",p:2,k:[],r:"No, no es ninguna locura. Eso sí lo veo.",w:"g",x:"<b>Buscar el «no».</b> Le das permiso para recortar sin sentir que te falla. Un «no» seguro abre la puerta."},
+      {t:"¿Qué parte haces? ¿Cuándo? ¿Y si no llegas qué hacemos?",p:0.5,k:["cal"],r:"Uf… pues… no sé, ¿todo?",w:"m",x:"<b>Tres preguntas seguidas.</b> Lo que mejorar de la sesión 6: se agobia y contesta a ciegas. Una pregunta y silencio."},
+      {t:"Pues entonces mejor busco a otro.",p:0,k:[],r:"No, no, ¡que lo hago yo!",w:"b",x:"<b>Amenaza velada.</b> Le empujas a prometer más todavía."}
+     ]},
+    {them:"Podría hacer el fichaje de turnos y las nóminas del juego. Los vehículos de empresa, después.",
+     o:[
+      {t:"A ver si lo he entendido: para la beta, fichaje y nóminas; los vehículos, después de abrir.",p:2,k:["conf","eso"],r:"Eso es. Así sí.",w:"g",x:"<b>Regla de tres, 1/3: resumen.</b> Corto y con sus palabras. El «eso es» confirma que lo entendéis igual."},
+      {t:"Perfecto, apuntado.",p:0.5,k:[],r:"Guay.",w:"m",x:"<b>Sin confirmar.</b> Lo apuntas tú, pero él no ha repetido nada: no sabes si pensáis lo mismo."},
+      {t:"¿Y no podrías meter también los vehículos? Son tres días.",p:0,k:[],r:"Eh… vale, sí, lo intento.",w:"b",x:"<b>Le cargas de nuevo.</b> Acaba de ser sincero y le devuelves al sí falso."}
+     ]},
+    {them:"Sí, eso lo veo factible.",
+     o:[
+      {t:"¿Cómo lo hacemos para que yo pueda probarlo antes de abrir la beta?",p:2,k:["cal","conf"],r:"Te lo subo al servidor de pruebas el domingo 13 y lo miras con dos del staff.",w:"g",x:"<b>Regla de tres, 2/3: calibrada de ejecución.</b> Él pone fecha y forma de comprobarlo. Esto ya es un sí de compromiso."},
+      {t:"¿Seguro?",p:0.5,k:[],r:"Que sí, hombre.",w:"m",x:"<b>Sí de confirmación.</b> Repite el sí pero no añade nada que puedas comprobar."},
+      {t:"Vale, pues ya está.",p:0.5,k:[],r:"¡Hecho!",w:"m",x:"<b>Cierras antes de tiempo.</b> Sin fecha ni prueba, el acuerdo depende de la buena voluntad."}
+     ]},
+    {them:"Lo que pasa es que el acceso al servidor de pruebas lo tiene Marcos.",
+     o:[
+      {t:"¿Qué necesita Marcos para darte acceso esta semana?",p:2,k:["cal"],r:"Que se lo pidas tú, que llevas la beta. Con un mensaje basta.",w:"g",x:"<b>Quien no está en la mesa.</b> Marcos podía bloquearlo todo. Ahora sabes qué hacer y quién lo hace."},
+      {t:"Ya lo arregláis entre vosotros.",p:0.5,k:[],r:"Vale… ya le diré.",w:"m",x:"<b>Dejas un cabo suelto.</b> «Ya le diré» es un sí falso nuevo, esta vez sobre otra persona."},
+      {t:"Dile que es una orden mía.",p:0,k:[],r:"Eh… vale, se lo digo así.",w:"b",x:"<b>Imponer.</b> Generas roce con alguien que ni siquiera ha participado."}
+     ]},
+    {them:"Entonces, ¿quedamos así?",
+     o:[
+      {t:"Sí. Lo dejo escrito en el canal: fichaje y nóminas en pruebas el domingo 13, y hoy hablo con Marcos. ¿Qué hacemos si el 13 ves que no llegas?",p:2,k:["cal","conf"],r:"Te aviso el jueves 10 como muy tarde y abrimos la beta solo con el fichaje. Trato.",w:"g",x:"<b>Regla de tres, 3/3: por escrito y con plan B.</b> Pactar qué pasa si falla quita el miedo a avisar a tiempo."},
+      {t:"¡Sí, a tope!",p:0.5,k:[],r:"¡A tope!",w:"m",x:"<b>Buen ambiente, acuerdo frágil.</b> Sin escrito ni plan B, el día 13 dependerá de la memoria de los dos."},
+      {t:"Sí, y si fallas te quito el rango.",p:0,k:[],r:"…Vale.",w:"b",x:"<b>Amenaza.</b> Fuera de la ética del método y la mejor forma de que no te avise si se retrasa."}
+     ]}
+  ];
+  var i=0, pts=0, c={esp:0,eti:0,cal:0,conf:0,eso:0};
+  var chat=document.getElementById('chat'), dock=document.getElementById('dock'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);return d}
+  var user=false;
+  function scroll(){if(!user)return;var s=document.getElementById('sim').getBoundingClientRect();if(s.bottom>innerHeight){window.scrollBy({top:Math.min(s.bottom-innerHeight+16,260),behavior:rm?'auto':'smooth'})}}
+  function bump(k){c[k]++;var n=document.getElementById('c-'+k);n.querySelector('b').textContent=(k==='conf'?c[k]+'/3':c[k]);n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+  function them(txt,cb){
+    var ty=el('typing','<i></i><i></i><i></i>');
+    setTimeout(function(){ty.remove();el('msg them',txt);scroll();cb&&cb()},rm?0:650);
+  }
+  function showOpts(){
+    var t=T[i]; dock.innerHTML='';
+    var box=document.createElement('div');box.className='opts';
+    box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    t.o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;
+      b.addEventListener('click',function(){pick(o)});box.appendChild(b);
+    });
+    dock.appendChild(box);
+  }
+  function pick(o){
+    user=true; dock.innerHTML='';
+    el('msg me',o.t); pts+=o.p; o.k.forEach(bump);
+    them(o.r,function(){
+      el('why '+o.w,o.x); scroll();
+      i++; bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;setTimeout(function(){them(T[i].them,showOpts)},rm?0:700)}
+      else setTimeout(end,rm?0:600);
+    });
+  }
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10;
+    var best=NaN;try{best=parseFloat(localStorage.getItem('neg-s7-best'));if(!(best>=nota)){localStorage.setItem('neg-s7-best',nota)}}catch(e){}
+    var msg=nota>=9?'Nivel negociador: has convertido el sí falso de Dani en un compromiso con fecha, prueba y plan B, sin presionarle.':nota>=6?'Buen camino. Repite y fíjate en cada sí rápido: pide el «cómo» antes de darlo por bueno.':'Te has quedado con síes falsos o has apretado demasiado. Prueba otra vez: espejo, etiqueta y luego «¿cómo lo hacemos…?».';
+    dock.innerHTML='<div class="end"><div class="eyebrow">Nota final</div><div class="score">'+nota.toString().replace('.',',')+'<small>/10</small></div><p>'+msg+'</p><p style="font-size:13.5px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · regla de tres '+c.conf+'/3 · «eso es» '+c.eso+'</p><button class="btn" type="button" id="again">Repetir el ensayo</button>'+(!isNaN(best)?'<div class="best">Tu mejor nota en este móvil: '+String(Math.max(best,nota)).replace('.',',')+'</div>':'')+'</div>';
+    document.getElementById('again').addEventListener('click',start);
+    scroll();
+  }
+  function start(){
+    i=0;pts=0;for(var k in c){c[k]=0;document.getElementById('c-'+k).querySelector('b').textContent=(k==='conf'?'0/3':0)}
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;
+    them(T[0].them,showOpts);
+  }
+  start();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(r){io.observe(r)});
+  } else rv.forEach(function(r){r.classList.add('on')});
+})();
+</script>
+</body>
+</html>
