@@ -21,3 +21,4 @@ Copia de cada día del entrenamiento. Los Docs se guardan en .md, las Sheets en 
 | 2026-11-28 | 15 | Diagrama de arquitectura (Reparto de Deudas) | https://claude.ai/artifact/U877vjx8LZj3WCqSfSJKMn | 2026-11-28_dia-15.md · 2026-11-28_dia-15_pizarra.json |
 | 2026-11-29 | 16 | Mockup de 2 pantallas (Reparto de Deudas) | https://claude.ai/artifact/DhgUWLmegfJovZ29RrToj2 | 2026-11-29_dia-16.html |
 | 2026-11-30 | 17 | Threat model STRIDE (Reparto de Deudas) | https://claude.ai/artifact/5tDDWpeqzoRaCoPo1G6agG | 2026-11-30_dia-17.md · _esquema-rls.sql · _pruebas-rls.sql |
+| 2026-12-01 | 18 | Matriz de cumplimiento (Reparto de Deudas) | https://claude.ai/artifact/Q53UV2i5noFTW7hryc5ChT | 2026-12-01_dia-18.csv · _notas.md |
