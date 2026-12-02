@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S3 · Laboratorio — Diez entradas sin fundido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0e0918; --v900: #1a0f2e; --v800: #271543; --v700: #3b1e63;
+  --v600: #5a2a9a; --v500: #7c3aed; --v400: #9b6bff; --v300: #b69cff; --v200: #d8ccff;
+  --text: #efe9fb; --muted: #b2a5cb; --line: #2a2140; --ok: #9ff5c4;
+  /* LA curva. Ninguna otra en toda la página; solo cambian las duraciones. */
+  --cut: cubic-bezier(.77, 0, .175, 1);
+  --display: "Anybody", "Arial Narrow", sans-serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; padding: 0 env(safe-area-inset-right) 96px env(safe-area-inset-left); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 62%; line-height: .9; margin: 0; text-transform: uppercase; letter-spacing: .005em; }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .85em; color: var(--v200); }
+button { font: 600 15px/1 var(--body); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+.mono { font: 500 12px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--v500); color: #fff; padding: 12px 16px; border-radius: 10px; z-index: 99; }
+.skip:focus { top: 12px; }
+
+/* HUD */
+.hud { position: fixed; z-index: 40; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; align-items: center; padding: 5px; border-radius: 999px; background: #120b20f2; border: 1px solid var(--line); box-shadow: 0 10px 40px #0009; }
+.hud button { min-height: 44px; padding: 0 13px; border-radius: 999px; border: 0; background: transparent; font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); transition: transform 140ms var(--cut), background-color 200ms var(--cut); }
+.hud button:active { transform: scale(.97); }
+.hud button[aria-pressed="true"] { background: var(--v600); color: #fff; }
+.hud .fps { min-width: 64px; text-align: center; font: 500 12px/1 var(--mono); color: var(--ok); }
+.hud .fps.low { color: #ff8a8a; }
+.hud .fps[hidden] { display: none; }
+.hud-curve { width: 44px; height: 44px; display: block; flex: none; }
+.hud-curve path { fill: none; stroke: var(--v400); stroke-width: 6; stroke-linecap: round; }
+.hud-curve .axis { stroke: #ffffff22; stroke-width: 3; }
+.hud-curve circle { fill: #fff; }
+@media (hover: hover) and (pointer: fine) { .hud button:hover { color: var(--text); } }
+
+/* Cabecera */
+.top { padding: 56px 0 28px; }
+.top h1 { font-size: clamp(54px, 15vw, 168px); font-stretch: 50%; font-weight: 900; margin: 14px 0 18px; }
+.top h1 span { display: block; color: var(--v300); font-stretch: 120%; font-weight: 500; font-size: .34em; letter-spacing: .02em; margin-top: .18em; }
+.lede { max-width: 660px; color: var(--muted); font-size: 18px; margin: 0; }
+.rules { margin-top: 28px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .rules { grid-template-columns: 1.3fr 1fr 1fr; } }
+.rule { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, var(--v900), var(--night) 70%); }
+.rule b { display: block; font: 800 24px/1 var(--display); font-stretch: 70%; text-transform: uppercase; margin-bottom: 8px; }
+.rule p { margin: 0; color: var(--muted); font-size: 15px; }
+.rule svg { width: 84px; height: 84px; float: right; margin: -4px 0 4px 10px; }
+.rule svg path { fill: none; stroke: var(--v400); stroke-width: 3; }
+.rule svg .axis { stroke: #ffffff26; stroke-width: 1.5; }
+.rule svg .lead { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 3 3; }
+
+/* Laboratorio */
+.lab { padding: 40px 0 24px; border-top: 1px solid var(--line); }
+.lab-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) { .device { width: min(100%, calc(66svh * 9 / 16), 400px); } .lab-grid { grid-template-columns: minmax(320px, 420px) 1fr; align-items: start; } .stage-col { position: sticky; top: 20px; } }
+.device { width: min(100%, calc(76svh * 9 / 16), 420px); margin-inline: auto; padding: 10px; border-radius: 40px; background: linear-gradient(160deg, #241640, #0b0714); border: 1px solid #ffffff1a; box-shadow: 0 30px 80px #000a, inset 0 1px 0 #ffffff14; }
+.screen { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 30px; background: #050309; perspective: 1100px; container-type: inline-size; isolation: isolate; }
+.layer { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-origin: 50% 50%; }
+#B { visibility: hidden; }
+#A2 { visibility: hidden; }
+
+/* Pantalla A: acceso */
+.A { z-index: 2; display: grid; grid-template-rows: auto 1fr auto; padding: 9cqw 8cqw 8cqw; text-align: center; background: radial-gradient(110% 70% at 50% 18%, #3a1d66 0%, #170c2a 48%, #07050c 100%); overflow: hidden; }
+.A .tag { justify-self: center; font: 500 3.1cqw/1 var(--mono); letter-spacing: .12em; color: var(--v200); padding: 2.4cqw 3.4cqw; border-radius: 99px; border: 1px solid #b69cff55; background: #07050c99; }
+.A .mid { display: grid; align-content: center; justify-items: center; gap: 3.6cqw; }
+.A .logo { width: 36cqw; aspect-ratio: 1; display: block; filter: drop-shadow(0 0 7cqw #7c3aed88); }
+.A h3 { font-size: 15.5cqw; font-stretch: 52%; font-weight: 900; }
+.A h3 em { font-style: normal; color: var(--v300); }
+.A p { margin: 0; color: var(--muted); font-size: 4.1cqw; line-height: 1.35; }
+.A .bottom { display: grid; gap: 3cqw; position: relative; z-index: 2; }
+.A .enter { min-height: 13.5cqw; border-radius: 99px; border: 0; background: var(--v500); color: #fff; font: 700 4.4cqw/1 var(--body); display: inline-flex; align-items: center; justify-content: center; gap: 2.4cqw; box-shadow: 0 2cqw 8cqw #7c3aed66; transition: transform 140ms var(--cut); }
+.A .enter:active { transform: scale(.97); }
+.A .enter svg { width: 5.6cqw; height: 5.6cqw; }
+.A small { color: var(--muted); font: 500 3cqw/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.A .city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; z-index: 0; }
+.A .city path { fill: #120a20; }
+.A .city .w { fill: #b69cff66; }
+
+/* Pantalla B: panel */
+.B { z-index: 1; background: linear-gradient(180deg, #160d27, #0a0712 60%); padding: 6cqw 5.5cqw 5cqw; display: grid; grid-template-rows: auto auto 1fr auto; gap: 4.2cqw; }
+.B header { display: flex; align-items: center; gap: 3cqw; }
+.B .seal { width: 12cqw; aspect-ratio: 1; flex: none; display: block; }
+.B header div { flex: 1; text-align: left; }
+.B header .mono { font-size: 2.6cqw; color: var(--v300); }
+.B header h3 { font-size: 7.4cqw; font-stretch: 70%; }
+.B .exit { min-height: 44px; min-width: 44px; padding: 0 3.6cqw; border-radius: 99px; border: 1px solid #ffffff2e; background: #ffffff10; font: 600 3.4cqw/1 var(--body); transition: transform 140ms var(--cut); }
+.B .exit:active { transform: scale(.97); }
+.B .hero { border-radius: 5cqw; padding: 5cqw; background: radial-gradient(120% 120% at 100% 0%, #7c3aed 0%, #3b1e63 45%, #1a0f2e 100%); position: relative; overflow: hidden; }
+.B .hero b { display: block; font: 900 9cqw/.92 var(--display); font-stretch: 55%; text-transform: uppercase; }
+.B .hero span { display: block; margin-top: 2cqw; font: 500 2.8cqw/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--v200); }
+.B .hero svg { position: absolute; right: -6cqw; bottom: -8cqw; width: 34cqw; opacity: .18; }
+.B .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; align-content: start; }
+.B .tile { border-radius: 4.4cqw; padding: 4cqw; border: 1px solid #ffffff17; background: #ffffff08; text-align: left; min-height: 27cqw; display: grid; align-content: space-between; gap: 2cqw; }
+.B .tile i { width: 7.4cqw; height: 7.4cqw; border-radius: 2.4cqw; display: grid; place-items: center; background: #7c3aed33; color: var(--v200); font: 700 3.6cqw/1 var(--mono); font-style: normal; }
+.B .tile b { font: 600 3.7cqw/1.15 var(--body); }
+.B .tile span { font-size: 3cqw; color: var(--muted); line-height: 1.3; }
+.B nav { display: flex; justify-content: space-around; padding: 3cqw; border-radius: 99px; background: #ffffff0a; border: 1px solid #ffffff12; }
+.B nav span { width: 8cqw; height: 1.2cqw; border-radius: 9px; background: #ffffff2a; }
+.B nav span:first-child { background: var(--v400); }
+
+/* Efectos */
+.fx { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.fx > * { position: absolute; visibility: hidden; }
+.pill { inset: 0; background: linear-gradient(160deg, #8b4dff, #5a2a9a); }
+.speedv { inset: -10% 0; background: repeating-linear-gradient(90deg, transparent 0 9%, #d8ccff30 9% 9.4%, transparent 9.4% 21%, #ffffff22 21% 21.3%, transparent 21.3% 33%); transform-origin: 50% 50%; }
+.mosaic { inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(10, 1fr); }
+.mosaic i { display: block; background: var(--v500); box-shadow: 0 0 0 1px var(--v500); transform: scale(0); }
+.mosaic i:nth-child(5n+1) { background: var(--v600); box-shadow: 0 0 0 1px var(--v600); }
+.mosaic i:nth-child(7n+2) { background: #8b4dff; box-shadow: 0 0 0 1px #8b4dff; }
+.rider { left: 0; top: 0; width: 18cqw; aspect-ratio: 1; filter: drop-shadow(0 0 4cqw #7c3aedaa); }
+.flyer { left: 0; top: 0; transform-origin: 0 0; }
+.rider svg, .flyer svg { width: 100%; height: 100%; display: block; }
+.edge { left: 0; top: 0; width: 1.4cqw; height: 140%; background: linear-gradient(180deg, transparent, var(--v200), transparent); transform-origin: 50% 0; }
+
+/* Controles */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; justify-content: center; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff10; transition: transform 140ms var(--cut), background-color 200ms var(--cut); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--v500); border-color: transparent; color: #fff; }
+.btn[aria-pressed="true"] { background: var(--v700); border-color: var(--v400); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #ffffff1e; } .btn.primary:hover { background: var(--v600); } }
+.scrub { display: flex; align-items: center; gap: 10px; flex: 1 1 100%; min-height: 44px; }
+.scrub span { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; min-width: 64px; }
+.scrub input { flex: 1; accent-color: var(--v400); min-height: 44px; }
+.readout { text-align: center; margin: 6px 0 0; font: 500 12px/1.4 var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+html.rm .play-only { display: none; }
+
+/* Lista */
+.list-col h2 { font-size: clamp(38px, 8vw, 72px); margin-bottom: 8px; }
+.list-col > p { color: var(--muted); margin: 0 0 18px; max-width: 620px; }
+.tlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tlist button { width: 100%; min-height: 56px; display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line); background: #ffffff06; transition: transform 140ms var(--cut), background-color 200ms var(--cut), border-color 200ms var(--cut); }
+.tlist button:active { transform: scale(.985); }
+.tlist button[aria-checked="true"] { background: linear-gradient(110deg, #3b1e63, #1a0f2e); border-color: var(--v400); }
+.tlist .num { font: 900 22px/1 var(--display); font-stretch: 60%; color: var(--v300); }
+.tlist .nm { font-weight: 600; }
+.tlist .nm small { display: block; font: 400 13px/1.35 var(--body); color: var(--muted); margin-top: 3px; }
+.tlist .ms { font: 500 12px/1 var(--mono); color: var(--v200); }
+@media (hover: hover) and (pointer: fine) { .tlist button:hover { border-color: #5a2a9a; } }
+.detail { margin-top: 16px; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--night); }
+.detail h3 { font-size: 34px; font-stretch: 66%; margin-bottom: 10px; }
+.detail p { margin: 0 0 10px; color: var(--muted); }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.detail dt { font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--v300); }
+.detail dd { margin: 0; }
+
+/* Veredicto */
+.sec { padding: 48px 0 12px; border-top: 1px solid var(--line); margin-top: 32px; }
+.sec h2 { font-size: clamp(38px, 8vw, 72px); margin-bottom: 14px; }
+.sec > p { color: var(--muted); max-width: 720px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--v300); background: #120b20; }
+td.n { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pick { display: inline-block; font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .06em; }
+.pick.si { background: #7c3aed; color: #fff; }
+.pick.uno { background: #3b1e63; color: var(--v200); }
+.pick.no { background: #2a1f33; color: #ff9b9b; }
+.cards { display: grid; gap: 12px; }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.cards article { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--night); }
+.cards b { display: block; font: 800 22px/1 var(--display); font-stretch: 72%; text-transform: uppercase; margin-bottom: 8px; color: var(--v200); }
+.cards p { margin: 0; color: var(--muted); font-size: 15px; }
+ul.plain { padding-left: 20px; color: var(--muted); }
+ul.plain li { margin-bottom: 8px; }
+ul.plain b { color: var(--text); }
+footer { padding: 40px 0 20px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 32px; }
+
+/* Movimiento reducido: la única opacidad de la página, y solo aquí */
+@keyframes rmIn { from { opacity: 0; } to { opacity: 1; } }
+.rm-in { animation: rmIn 160ms var(--cut) both; }
+@media (prefers-reduced-motion: reduce) { .btn, .tlist button, .hud button { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#lab">Saltar al laboratorio</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gEmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8ccff"/><stop offset=".45" stop-color="#9b6bff"/><stop offset="1" stop-color="#5a2a9a"/></linearGradient>
+    <symbol id="emb" viewBox="0 0 100 100">
+      <path d="M50 3 91 26v48L50 97 9 74V26Z" fill="url(#gEmb)"/>
+      <path d="M50 12 83 31v38L50 88 17 69V31Z" fill="#1a0f2e"/>
+      <path d="M31 66V34h6l14 20V34h6v32h-6L37 46v20Zm31 0V34h6v26h13v6Z" fill="#efe9fb"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="hud" role="toolbar" aria-label="Controles de la página">
+  <svg class="hud-curve" viewBox="0 0 100 100" aria-hidden="true"><path class="axis" d="M10 90H90M10 90V10"/><path id="hudPath" d=""/><circle id="hudDot" r="8" cx="10" cy="90"/></svg>
+  <span class="fps" id="fpsOut" hidden aria-live="off">— fps</span>
+  <button type="button" id="fpsBtn" aria-pressed="false">fps</button>
+  <button type="button" id="rmBtn" aria-pressed="false">Reducido</button>
+</div>
+
+<header class="top wrap">
+  <div class="mono">CINEMA//MOTION LAB · Semana 3 · Laboratorio · Caso Natural Life RP</div>
+  <h1>Diez entradas<span>sin un solo fundido</span></h1>
+  <p class="lede">Un móvil, una pantalla de acceso y un panel del jugador. Diez maneras de pasar de una a otra cuando alguien pulsa «Entrar con Discord», y ninguna toca la opacidad: solo máscaras, posición, escala y giro. Al final, cuál se queda el servidor y por qué.</p>
+  <div class="rules">
+    <div class="rule">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path class="axis" d="M8 92H92M8 92V8"/><path id="ruleCurve" d=""/><path class="lead" id="ruleLead" d=""/></svg>
+      <b>Una sola curva</b>
+      <p><code>cubic-bezier(.77, 0, .175, 1)</code> para las diez, incluidas las rejillas y las persianas. Solo cambia la duración. La línea verde marca el arranque adelantado al 12 % que pedía el lunes.</p>
+    </div>
+    <div class="rule"><b>Sin fundido</b><p>Nada de <code>opacity</code> en ninguna transición. Si una idea solo funciona fundiendo, se descarta. La única opacidad de la página es la ruta de movimiento reducido.</p></div>
+    <div class="rule"><b>Todo tiene causa</b><p>El movimiento nace donde está el dedo o donde está la marca. Pulsa el botón dentro del móvil, no solo los controles de fuera.</p></div>
+  </div>
+</header>
+
+<main>
+<section class="lab wrap" id="lab" aria-labelledby="labTitle">
+  <div class="lab-grid">
+    <div class="stage-col">
+      <div class="device">
+        <div class="screen" id="screen">
+          <div class="layer A" id="A" aria-label="Pantalla de acceso" role="group">
+            <span class="tag">BETA ABIERTA · 18 PLAZAS</span>
+            <div class="mid">
+              <svg class="logo" id="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg>
+              <h3>Natural <em>Life</em> RP</h3>
+              <p>Rol serio. Gratis.<br>Sin pay to win.</p>
+            </div>
+            <div class="bottom">
+              <button type="button" class="enter" id="enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Entrar con Discord</button>
+              <small>La normativa está en el Discord</small>
+            </div>
+            <svg class="city" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70h22V48h18v30h14V36h26v44h12V58h20v62h14V28h30v52h10V60h24V40h16v40h12V66h22v-8h18v62h18V52h26v68Z"/><rect class="w" x="64" y="50" width="4" height="4"/><rect class="w" x="164" y="40" width="4" height="4"/><rect class="w" x="172" y="58" width="4" height="4"/><rect class="w" x="242" y="54" width="4" height="4"/><rect class="w" x="330" y="66" width="4" height="4"/></svg>
+          </div>
+
+          <div class="layer B" id="B" aria-label="Panel del jugador" role="group">
+            <header>
+              <svg class="seal" id="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg>
+              <div><span class="mono">Natural Life RP</span><h3 id="bTitle" tabindex="-1">Panel del jugador</h3></div>
+              <button type="button" class="exit" id="exit">Salir</button>
+            </header>
+            <div class="hero"><b>Bienvenido<br>a la ciudad</b><span>Beta abierta · 18 plazas</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg></div>
+            <div class="tiles">
+              <div class="tile"><i>01</i><b>Tu personaje</b><span>Ficha sin crear todavía</span></div>
+              <div class="tile"><i>02</i><b>Normativa</b><span>Léela antes de entrar en rol</span></div>
+              <div class="tile"><i>03</i><b>Avisos</b><span>En el canal de la beta</span></div>
+              <div class="tile"><i>04</i><b>Testers</b><span>Los más activos tendrán recompensa</span></div>
+            </div>
+            <nav aria-hidden="true"><span></span><span></span><span></span><span></span></nav>
+          </div>
+
+          <div class="fx" id="fx" aria-hidden="true">
+            <div class="pill" id="pill"></div>
+            <div class="speedv" id="speedv"></div>
+            <div class="mosaic" id="mosaic"></div>
+            <div class="edge" id="edge"></div>
+            <div class="rider" id="rider"><svg viewBox="0 0 100 100"><use href="#emb"/></svg></div>
+            <div class="flyer" id="flyer"><svg viewBox="0 0 100 100"><use href="#emb"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn primary" id="goIn">Entrar</button>
+        <button type="button" class="btn" id="goOut">Salir</button>
+        <button type="button" class="btn play-only" id="reel" aria-pressed="false">Pase de las 10</button>
+        <button type="button" class="btn play-only" id="slow" aria-pressed="false">Lento ×4</button>
+        <label class="scrub"><span id="scrubOut">0 ms</span><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Posición de la transición"></label>
+      </div>
+      <p class="readout" id="readout" aria-live="polite">Pantalla de acceso</p>
+    </div>
+
+    <div class="list-col">
+      <h2 id="labTitle">Las diez</h2>
+      <p>Elige una y pulsa «Entrar con Discord» dentro del móvil. La barra recorre la transición fotograma a fotograma. Con las flechas te mueves por la lista.</p>
+      <ol class="tlist" id="tlist" role="radiogroup" aria-label="Transición"></ol>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="vTitle">
+  <h2 id="vTitle">Veredicto</h2>
+  <p>Cada transición se ha medido reproduciéndola entera en Chromium sin interfaz, a 390 px y con la CPU frenada ×4 (aproximación a un Android de gama media; aún no es un móvil real). Mediana de tres pasadas; «peor» es el fotograma más lento. Ninguna baja de 56 fps de mediana, pero la cortina dio 48 en una pasada: su máscara poligonal repinta la pantalla entera en cada fotograma. Durante la prueba apareció una lectura de <code>offsetWidth</code> dentro del bucle de la cortina (forzaba un cálculo de diseño por fotograma) y se movió a la medición inicial.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Transición</th><th>Duración</th><th>Qué cuenta</th><th>Medido ×4</th><th>Para Natural Life</th></tr></thead>
+      <tbody id="vbody"></tbody>
+    </table>
+  </div>
+  <div class="cards" style="margin-top:16px">
+    <article><b>Se queda: el botón se hace pantalla</b><p>Para entrar. La causa es el propio botón morado: crece hasta ocupar el móvil y se retira hacia arriba dejando el panel. Lo que el jugador pulsó es literalmente la puerta, y el color de la marca llena la pantalla un instante.</p></article>
+    <article><b>Para todo lo demás: empuje</b><p>Dentro del panel, entre secciones, el empuje con paralaje. Es el que menos cuesta, dice hacia dónde vas y se puede ver cien veces al día sin cansar.</p></article>
+    <article><b>Una vez: el mosaico</b><p>Se guarda para un único momento, como la apertura cuando acabe la beta. Es el más llamativo y el más caro; repetido, molestaría.</p></article>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="aTitle">
+  <h2 id="aTitle">Aprendizajes</h2>
+  <ul class="plain">
+    <li><b>Sin fundido, la continuidad la pone la geometría.</b> Las diez funcionan porque algo ocupa siempre el mismo sitio o viaja de un sitio a otro (el botón, el sello, el borde de la cortina). El fundido tapaba que no había ninguna relación entre las dos pantallas.</li>
+    <li><b>Una curva, muchos ritmos: el desfase también es duración.</b> La persiana y el mosaico usan la misma curva por celda, pero repartida en el tiempo. El carácter sale de cuánto se solapan las piezas, no de la forma del easing.</li>
+    <li><b>Adelantar el arranque funciona.</b> Empezar en el 12 % de la curva quita 77 ms de espera en el iris y 74 ms en el botón, y el salto inicial es invisible: la curva solo ha avanzado un 1 % en ese punto.</li>
+  </ul>
+  <h2 style="font-size:clamp(30px,6vw,52px);margin-top:28px">Qué mejorar</h2>
+  <ul class="plain">
+    <li><b>Medir en un Android real</b> con el botón fps, sobre todo el mosaico (60 piezas) y el cubo (dos capas en 3D). Sigue siendo la deuda de las tres semanas.</li>
+    <li><b>La salida es la entrada al revés.</b> Para la Entrega, diseñar salidas propias: la del botón debería volver a encogerse hacia el botón, pero desde donde el jugador pulsó «Salir».</li>
+  </ul>
+  <p class="mono" style="margin-top:20px">Reglas aplicadas · S1: todo se arrastra con su barra, sin setTimeout, ningún blur · S2: el reloj acota el paso a [0, 50] ms; con movimiento reducido no hay «reproducir», cada acción pone el estado final con un solo fundido de 160 ms · S3: una curva.</p>
+</section>
+
+<footer class="wrap">
+  <p><b>Estudio:</b> lidera Motion y 3D (diez transiciones con un único motor <code>render(p)</code>, máscaras calculadas desde el punto de toque, cubo con <code>rotateY</code> sobre aristas compartidas, rejillas con desfase por distancia); Diseño UI acompaña (pantalla de acceso y panel del jugador con el morado del servidor, Anybody y Hanken Grotesk como el lunes); Calidad acompaña (medición de cada transición con la CPU frenada, capturas a 390 y 1440 px en tres momentos, ruta reducida, teclado y prueba en marcha).</p>
+  <p><b>Fuentes de la búsqueda:</b> <a href="https://www.awwwards.com/inspiration/transition-effect">Awwwards · transition effect</a> · <a href="https://www.awwwards.com/inspiration/page-transition-kwp-partners">Awwwards · page transition KWP Partners</a> · <a href="https://developer.chrome.com/blog/element-scoped-view-transitions">Chrome 147 · element-scoped view transitions</a> · <a href="https://developer.chrome.com/docs/css-ui/view-transitions/nested-view-transition-groups">Chrome · nested view transition groups</a> · <a href="https://emilkowal.ski/ui/the-magic-of-clip-path">Emil Kowalski · The magic of clip-path</a> · <a href="https://codepen.io/smfr/pen/XJWOjvw">CodePen · smfr</a></p>
+  <p><b>Siguiente</b> · viernes 04-12 · Entrega de la S3: reel de 10 transiciones, con salidas propias y la elegida montada en el flujo completo.</p>
+</footer>
+</main>
+
+<script>window.__MEASURED = {"iris":{"fps":58,"worst":33.3},"boton":{"fps":58,"worst":33.4},"persiana":{"fps":60,"worst":16.8},"whip":{"fps":56,"worst":33.4},"puertas":{"fps":59,"worst":33.3},"cubo":{"fps":59,"worst":33.2},"cortina":{"fps":59,"worst":33.4},"mosaico":{"fps":60,"worst":33.2},"sello":{"fps":60,"worst":16.8},"empuje":{"fps":58,"worst":33.4}};</script>
+<script>
+(() => {
+  'use strict';
+  // ---------- La curva ----------
+  const X1 = .77, Y1 = 0, X2 = .175, Y2 = 1;
+  const bz = (u, a, b) => 3 * a * (1 - u) * (1 - u) * u + 3 * b * (1 - u) * u * u + u * u * u;
+  const E = t => {
+    if (t <= 0) return 0; if (t >= 1) return 1;
+    let lo = 0, hi = 1, u = t;
+    for (let i = 0; i < 22; i++) { u = (lo + hi) / 2; if (bz(u, X1, X2) < t) lo = u; else hi = u; }
+    return bz(u, Y1, Y2);
+  };
+  const V = p => (E(Math.min(1, p + .01)) - E(Math.max(0, p - .01))) / (Math.min(1, p + .01) - Math.max(0, p - .01));
+  let VMAX = 0; for (let i = 0; i <= 200; i++) VMAX = Math.max(VMAX, V(i / 200));
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const LEAD = .12;
+
+  const curveD = (s, o) => { let d = ''; for (let i = 0; i <= 40; i++) { const u = i / 40; d += (i ? 'L' : 'M') + (o + bz(u, X1, X2) * s).toFixed(1) + ' ' + (o + s - bz(u, Y1, Y2) * s).toFixed(1); } return d; };
+  document.getElementById('hudPath').setAttribute('d', curveD(80, 10));
+  document.getElementById('ruleCurve').setAttribute('d', curveD(84, 8));
+  document.getElementById('ruleLead').setAttribute('d', `M${8 + LEAD * 84} 8V92`);
+  const hudDot = document.getElementById('hudDot');
+
+  // ---------- Catálogo ----------
+  const T = [
+    { id: 'iris', n: 'Iris desde el toque', d: 640, lead: true, causa: 'El dedo sobre «Entrar con Discord»', idea: 'El panel se abre como un círculo que nace exactamente en el centro del botón y llega justo a la esquina más lejana.', moves: 'La máscara del panel', cuenta: 'Has abierto una puerta aquí mismo', pick: 'uno', pickT: 'Alternativa' },
+    { id: 'boton', n: 'El botón se hace pantalla', d: 620, lead: true, causa: 'El propio botón', idea: 'La píldora morada crece desde su sitio hasta llenar el móvil y luego se retira hacia arriba, descubriendo el panel. El jugador entra por lo que ha pulsado.', moves: 'La máscara del panel · la píldora', cuenta: 'Lo que pulsaste era la puerta', pick: 'si', pickT: 'Entrada' },
+    { id: 'persiana', n: 'Persiana', d: 760, causa: 'La lectura de arriba abajo', idea: 'Ocho lamas del panel bajan una tras otra con la misma curva, desfasadas 46 ms. La pantalla de acceso sube un poco detrás.', moves: 'Ocho lamas en una sola máscara', cuenta: 'Orden, se carga por partes', pick: 'no', pickT: 'Lenta para entrar' },
+    { id: 'whip', n: 'Latigazo vertical', d: 520, causa: 'El gesto de deslizar hacia arriba', idea: 'Las dos pantallas viajan juntas como una tira. Sin desenfoque: las líneas de velocidad y la inclinación siguen a la derivada de la curva y desaparecen al parar.', moves: 'Las dos pantallas · líneas de velocidad', cuenta: 'Un salto rápido de sitio', pick: 'no', pickT: 'Demasiado brusca' },
+    { id: 'puertas', n: 'Puertas de la ciudad', d: 700, causa: 'La metáfora de entrar', idea: 'La pantalla de acceso se parte por la mitad y cada hoja se aparta; el panel se acerca desde el fondo.', moves: 'Dos hojas · el panel', cuenta: 'Se abre la ciudad', pick: 'uno', pickT: 'Tráiler' },
+    { id: 'cubo', n: 'Cubo', d: 720, causa: 'Un lugar que está al lado', idea: 'Las dos pantallas son caras de un cubo que gira sobre la arista que comparten.', moves: 'Dos caras en 3D', cuenta: 'El panel es la habitación de al lado', pick: 'no', pickT: 'Marea en móvil' },
+    { id: 'cortina', n: 'Cortina con sello', d: 680, causa: 'El sello del servidor', idea: 'Una cortina inclinada barre de izquierda a derecha y el emblema viaja montado en su borde, girando una vuelta.', moves: 'La máscara · el sello · el filo', cuenta: 'La marca te lleva dentro', pick: 'uno', pickT: 'Vídeos' },
+    { id: 'mosaico', n: 'Mosaico desde el toque', d: 880, causa: 'El dedo', idea: '60 baldosas moradas cubren la pantalla en ondas desde el botón y se recogen en el mismo orden ya sobre el panel. Corte limpio en el 50 %.', moves: '60 baldosas', cuenta: 'Algo grande acaba de pasar', pick: 'uno', pickT: 'Un solo momento' },
+    { id: 'sello', n: 'Match cut del sello', d: 700, causa: 'El emblema', idea: 'El emblema grande del acceso vuela hasta ser el sello de la cabecera del panel. El fondo corta en seco en el 50 %, cuando el emblema va más rápido.', moves: 'El emblema · el fondo en un fotograma', cuenta: 'Sigues siendo el mismo, ya dentro', pick: 'uno', pickT: 'Alternativa' },
+    { id: 'empuje', n: 'Empuje con paralaje', d: 560, causa: 'La dirección de navegación', idea: 'El panel entra por la derecha y empuja al acceso, que se va más despacio y se hunde un poco.', moves: 'Dos pantallas', cuenta: 'Avanzas un paso', pick: 'si', pickT: 'Navegación' },
+  ];
+
+  // ---------- Nodos ----------
+  const $ = id => document.getElementById(id);
+  const screen = $('screen'), A = $('A'), B = $('B');
+  const A2 = A.cloneNode(true);
+  A2.id = 'A2'; A2.setAttribute('aria-hidden', 'true'); A2.inert = true; A2.removeAttribute('role'); A2.removeAttribute('aria-label');
+  A2.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  A.after(A2);
+  const pill = $('pill'), speedv = $('speedv'), mosaic = $('mosaic'), rider = $('rider'), flyer = $('flyer'), edge = $('edge');
+  const cells = []; for (let i = 0; i < 60; i++) { const c = document.createElement('i'); mosaic.appendChild(c); cells.push(c); }
+  const scrub = $('scrub'), scrubOut = $('scrubOut'), readout = $('readout');
+
+  let cur = T[1], p = 0, anim = 0, slow = 1, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let usedMosaic = false;
+  const ctx = { W: 0, H: 0 };
+  document.documentElement.classList.toggle('rm', rm);
+
+  const relRect = (el, s) => { const r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
+
+  function clearStyles() {
+    for (const el of [A, B, A2]) { el.style.transform = ''; el.style.clipPath = ''; el.style.zIndex = ''; el.style.transformOrigin = ''; el.style.visibility = ''; el.style.boxShadow = ''; }
+    for (const el of [pill, speedv, rider, flyer, edge, mosaic]) { el.style.cssText = ''; }
+    $('logo').style.visibility = ''; $('seal').style.visibility = '';
+    if (usedMosaic) { for (const c of cells) c.style.transform = ''; usedMosaic = false; }
+  }
+
+  function measure() {
+    clearStyles();
+    const s = screen.getBoundingClientRect();
+    ctx.W = s.width; ctx.H = s.height;
+    ctx.btn = relRect($('enter'), s);
+    ctx.logo = relRect($('logo'), s);
+    ctx.seal = relRect($('seal'), s);
+    ctx.rider = .18 * ctx.W;
+    const bx = ctx.btn.x + ctx.btn.w / 2, by = ctx.btn.y + ctx.btn.h / 2;
+    ctx.bx = bx; ctx.by = by;
+    ctx.R = Math.max(Math.hypot(bx, by), Math.hypot(ctx.W - bx, by), Math.hypot(bx, ctx.H - by), Math.hypot(ctx.W - bx, ctx.H - by));
+    // retardo de cada baldosa: distancia a la baldosa del botón
+    const cw = ctx.W / 6, ch = ctx.H / 10; let max = 0; const ds = [];
+    for (let i = 0; i < 60; i++) { const cx = (i % 6 + .5) * cw, cy = (Math.floor(i / 6) + .5) * ch; const d = Math.hypot(cx - bx, cy - by); ds.push(d); max = Math.max(max, d); }
+    ctx.delay = ds.map(d => .35 * d / max);
+    render(p);
+  }
+
+  // ---------- Motor: un solo render(p) por transición ----------
+  const FX = {
+    iris(e) {
+      B.style.zIndex = 3;
+      B.style.clipPath = `circle(${(e * ctx.R).toFixed(1)}px at ${ctx.bx.toFixed(1)}px ${ctx.by.toFixed(1)}px)`;
+    },
+    boton(e, t) {
+      const { btn, W, H } = ctx, k = 1 - e;
+      const top = btn.y * k, left = btn.x * k, right = (W - btn.x - btn.w) * k, bottom = (H - btn.y - btn.h) * k;
+      const r = btn.h / 2 * k + 30 * e;
+      B.style.zIndex = 3;
+      B.style.clipPath = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round ${r.toFixed(1)}px)`;
+      // la píldora tapa el panel y se retira hacia abajo con la misma curva, empezando en el 35 %
+      const q = E(clamp((t - .35) / .65));
+      const h = H - top - bottom;
+      pill.style.visibility = q < 1 ? 'visible' : 'hidden';
+      pill.style.zIndex = 4;
+      pill.style.clipPath = `inset(${(top + h * q).toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round ${r.toFixed(1)}px)`;
+      A.style.transform = `scale(${1 - .05 * e})`;
+    },
+    persiana(e, t) {
+      const n = 8, d = .06, win = 1 - (n - 1) * d, { W, H } = ctx, sh = H / n; let pts = [];
+      for (let i = 0; i < n; i++) {
+        const y0 = i * sh, h = sh * E(clamp((t - i * d) / win)) + (i ? 0 : 0);
+        const y1 = Math.min(H, y0 + h + (h > 0 ? .6 : 0));
+        pts.push(`0 ${y0.toFixed(1)}px`, `${W}px ${y0.toFixed(1)}px`, `${W}px ${y1.toFixed(1)}px`, `0 ${y1.toFixed(1)}px`);
+      }
+      B.style.zIndex = 3;
+      B.style.clipPath = `polygon(${pts.join(',')})`;
+      A.style.transform = `translateY(${(-4 * e).toFixed(2)}%)`;
+    },
+    whip(e, t) {
+      const v = V(t) / VMAX, { H } = ctx;
+      A.style.transform = `translateY(${(-H * e).toFixed(1)}px) skewY(${(-3 * v).toFixed(2)}deg)`;
+      B.style.transform = `translateY(${(H * (1 - e)).toFixed(1)}px) skewY(${(-3 * v).toFixed(2)}deg)`;
+      speedv.style.visibility = v > .02 ? 'visible' : 'hidden';
+      speedv.style.transform = `scaleY(${v.toFixed(3)})`;
+    },
+    puertas(e) {
+      const { W } = ctx;
+      A.style.clipPath = 'inset(0 50% 0 0)';
+      A2.style.clipPath = 'inset(0 0 0 50%)';
+      A.style.transform = `translateX(${(-W * .52 * e).toFixed(1)}px)`;
+      A2.style.transform = `translateX(${(W * .52 * e).toFixed(1)}px)`;
+      A2.style.zIndex = 2;
+      B.style.transform = `scale(${(.86 + .14 * e).toFixed(4)})`;
+    },
+    cubo(e) {
+      const { W } = ctx;
+      A.style.transformOrigin = '100% 50%';
+      B.style.transformOrigin = '0% 50%';
+      A.style.transform = `translateX(${(-W * e).toFixed(1)}px) rotateY(${(-90 * e).toFixed(2)}deg)`;
+      B.style.transform = `translateX(${(W * (1 - e)).toFixed(1)}px) rotateY(${(90 * (1 - e)).toFixed(2)}deg)`;
+    },
+    cortina(e) {
+      const { W, H } = ctx, s = .38 * W, xt = (W + s) * e, xb = xt - s;
+      B.style.zIndex = 3;
+      B.style.clipPath = `polygon(0 0, ${xt.toFixed(1)}px 0, ${xb.toFixed(1)}px ${H}px, 0 ${H}px)`;
+      const on = e > 0 && e < 1, size = ctx.rider;
+      rider.style.visibility = edge.style.visibility = on ? 'visible' : 'hidden';
+      rider.style.transform = `translate(${((xt + xb) / 2 - size / 2).toFixed(1)}px, ${(H / 2 - size / 2).toFixed(1)}px) rotate(${(360 * e).toFixed(1)}deg)`;
+      const ang = Math.atan2(s, H) * 180 / Math.PI;
+      edge.style.transform = `translate(${xt.toFixed(1)}px, ${(-.2 * H).toFixed(1)}px) rotate(${ang.toFixed(2)}deg)`;
+    },
+    mosaico(e, t) {
+      usedMosaic = true;
+      const cover = t < .5, h = cover ? t * 2 : t * 2 - 1;
+      mosaic.style.visibility = t > 0 && t < 1 ? 'visible' : 'hidden';
+      for (let i = 0; i < 60; i++) {
+        const s = E(clamp((h - ctx.delay[i]) / .65));
+        cells[i].style.transform = `scale(${(cover ? s : 1 - s).toFixed(3)})`;
+      }
+    },
+    sello(e, t) {
+      const { logo, seal } = ctx;
+      const x = logo.x + (seal.x - logo.x) * e, y = logo.y + (seal.y - logo.y) * e;
+      const sc = 1 + (seal.w / logo.w - 1) * e;
+      const on = t > 0 && t < 1;
+      flyer.style.width = logo.w + 'px'; flyer.style.height = logo.h + 'px';
+      flyer.style.visibility = on ? 'visible' : 'hidden';
+      flyer.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+      if (on) { $('logo').style.visibility = 'hidden'; $('seal').style.visibility = 'hidden'; }
+    },
+    empuje(e) {
+      const { W } = ctx;
+      B.style.zIndex = 3;
+      B.style.boxShadow = '-30px 0 60px #000c';
+      B.style.transform = `translateX(${(W * (1 - e)).toFixed(1)}px)`;
+      A.style.transform = `translateX(${(-.3 * W * e).toFixed(1)}px) scale(${(1 - .06 * e).toFixed(4)})`;
+    },
+  };
+
+  function render(t) {
+    p = clamp(t);
+    if (!ctx.W) return;
+    clearStyles();
+    const e = E(p), id = cur.id;
+    if (p > 0 && p < 1) FX[id](e, p);
+    // visibilidad: cortes secos donde la idea lo pide
+    let showA = p < 1, showB = p > 0;
+    if (id === 'mosaico' || id === 'sello') { showA = p < .5; showB = p >= .5; }
+    A.style.visibility = showA ? 'visible' : 'hidden';
+    B.style.visibility = showB ? 'visible' : 'hidden';
+    A2.style.visibility = id === 'puertas' && p > 0 && p < 1 ? 'visible' : 'hidden';
+    hudDot.setAttribute('cx', (10 + p * 80).toFixed(1));
+    hudDot.setAttribute('cy', (90 - e * 80).toFixed(1));
+    scrub.value = Math.round(p * 1000);
+    scrubOut.textContent = Math.round(p * cur.d) + ' ms';
+  }
+
+  function settle() {
+    const inB = p >= 1;
+    A.inert = inB; B.inert = !inB;
+    readout.textContent = inB ? 'Panel del jugador' : 'Pantalla de acceso';
+  }
+
+  const frame = () => new Promise(r => requestAnimationFrame(r));
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(screen);
+
+  function stop() { if (anim) { cancelAnimationFrame(anim); anim = 0; } }
+
+  function play(dir) {
+    stop();
+    if (!ctx.W) measure(); else { const keep = p; ctx.W = 0; measure(); p = keep; }
+    const target = dir > 0 ? 1 : 0;
+    const focusIn = screen.contains(document.activeElement);
+    if (rm) {
+      render(target); settle();
+      const inc = dir > 0 ? B : A; inc.classList.remove('rm-in'); void inc.offsetWidth; inc.classList.add('rm-in');
+      if (focusIn) (dir > 0 ? $('bTitle') : $('enter')).focus();
+      return Promise.resolve();
+    }
+    let t = p;
+    if (dir > 0 && t === 0 && cur.lead) t = LEAD;
+    if (dir > 0 && t >= 1) t = 0;
+    if (dir < 0 && t <= 0) t = 1;
+    const dur = cur.d * (dir > 0 ? 1 : .8) * slow;
+    A.inert = B.inert = false;
+    return new Promise(res => {
+      let last = performance.now();
+      render(t);
+      const step = now => {
+        if (!visible) { last = now; anim = requestAnimationFrame(step); return; }
+        const dt = Math.min(50, Math.max(0, now - last)); last = now;
+        t += dir * dt / dur;
+        if ((dir > 0 && t >= 1) || (dir < 0 && t <= 0)) {
+          anim = 0; render(target); settle();
+          if (focusIn) (dir > 0 ? $('bTitle') : $('enter')).focus({ preventScroll: true });
+          res(); return;
+        }
+        render(t); anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    });
+  }
+
+  // ---------- Lista ----------
+  const list = $('tlist'), detail = $('detail');
+  T.forEach((tr, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" role="radio" aria-checked="false" tabindex="-1" data-i="${i}"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="nm">${tr.n}<small>Causa: ${tr.causa}</small></span><span class="ms">${tr.d} ms</span></button>`;
+    list.appendChild(li);
+  });
+  const radios = [...list.querySelectorAll('button')];
+  function select(i, focus) {
+    stop();
+    cur = T[i];
+    radios.forEach((b, j) => { b.setAttribute('aria-checked', j === i); b.tabIndex = j === i ? 0 : -1; });
+    if (focus) radios[i].focus();
+    detail.innerHTML = `<div class="mono">Transición ${String(i + 1).padStart(2, '0')} · ${cur.d} ms${cur.lead ? ' · arranca en el 12 %' : ''}</div><h3>${cur.n}</h3><p>${cur.idea}</p><dl><dt>Causa</dt><dd>${cur.causa}</dd><dt>Se mueve</dt><dd>${cur.moves}</dd><dt>Cuenta</dt><dd>${cur.cuenta}</dd></dl>`;
+    render(p >= .5 ? 1 : 0); settle();
+  }
+  radios.forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
+  list.addEventListener('keydown', ev => {
+    const i = T.indexOf(cur);
+    let j = null;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') j = (i + 1) % T.length;
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') j = (i - 1 + T.length) % T.length;
+    if (ev.key === 'Home') j = 0; if (ev.key === 'End') j = T.length - 1;
+    if (j !== null) { ev.preventDefault(); select(j, true); }
+  });
+
+  // tabla del veredicto
+  const M = window.__MEASURED || {};
+  $('vbody').innerHTML = T.map((tr, i) => {
+    const m = M[tr.id];
+    return `<tr><td class="n">${String(i + 1).padStart(2, '0')}</td><td><b>${tr.n}</b></td><td class="n">${tr.d} ms${tr.lead ? '<br><small>desde el 12 %</small>' : ''}</td><td>${tr.cuenta}</td><td class="n">${m ? m.fps + ' fps<br><small>peor ' + m.worst + ' ms</small>' : '—'}</td><td><span class="pick ${tr.pick}">${tr.pickT}</span></td></tr>`;
+  }).join('');
+
+  // ---------- Controles ----------
+  $('enter').addEventListener('click', () => play(1));
+  $('exit').addEventListener('click', () => play(-1));
+  $('goIn').addEventListener('click', () => play(1));
+  $('goOut').addEventListener('click', () => play(-1));
+  scrub.addEventListener('pointerdown', () => { stop(); if (!ctx.W) measure(); });
+  scrub.addEventListener('input', () => { stop(); A.inert = B.inert = false; render(scrub.value / 1000); });
+  scrub.addEventListener('change', settle);
+  $('slow').addEventListener('click', ev => { slow = slow === 1 ? 4 : 1; ev.currentTarget.setAttribute('aria-pressed', slow === 4); });
+
+  let reeling = false;
+  const reelBtn = $('reel');
+  async function hold(ms) { let acc = 0, last = performance.now(); while (acc < ms && reeling) { const now = await frame(); if (visible) acc += Math.min(50, Math.max(0, now - last)); last = now; } }
+  reelBtn.addEventListener('click', async () => {
+    if (reeling) { reeling = false; reelBtn.setAttribute('aria-pressed', 'false'); reelBtn.textContent = 'Pase de las 10'; return; }
+    reeling = true; reelBtn.setAttribute('aria-pressed', 'true'); reelBtn.textContent = 'Parar el pase';
+    for (let i = 0; i < T.length && reeling; i++) {
+      select(i); render(0); settle();
+      await hold(380); if (!reeling) break;
+      await play(1); await hold(820);
+    }
+    reeling = false; reelBtn.setAttribute('aria-pressed', 'false'); reelBtn.textContent = 'Pase de las 10';
+  });
+
+  const rmBtn = $('rmBtn');
+  rmBtn.setAttribute('aria-pressed', rm);
+  rmBtn.addEventListener('click', () => { rm = !rm; rmBtn.setAttribute('aria-pressed', rm); document.documentElement.classList.toggle('rm', rm); if (rm) { reeling = false; stop(); render(p >= .5 ? 1 : 0); settle(); } });
+  [A, B].forEach(el => el.addEventListener('animationend', () => el.classList.remove('rm-in')));
+
+  // fps
+  const fpsBtn = $('fpsBtn'), fpsOut = $('fpsOut'); let fpsOn = false;
+  fpsBtn.addEventListener('click', () => {
+    fpsOn = !fpsOn; fpsBtn.setAttribute('aria-pressed', fpsOn); fpsOut.hidden = !fpsOn;
+    if (!fpsOn) return;
+    let n = 0, t0 = performance.now();
+    const loop = now => { if (!fpsOn) return; n++; if (now - t0 >= 500) { const f = Math.round(n * 1000 / (now - t0)); fpsOut.textContent = f + ' fps'; fpsOut.classList.toggle('low', f < 55); n = 0; t0 = now; } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { fpsOn && fpsBtn.click(); } });
+
+  new ResizeObserver(() => { const keep = p; ctx.W = 0; measure(); render(keep); }).observe(screen);
+
+  // gancho de verificación
+  window.__lab = { get p() { return p; }, get id() { return cur.id; }, T, select, play, render: t => { if (!ctx.W) measure(); render(t); if (p === 0 || p === 1) settle(); }, E };
+
+  select(1);
+  measure(); settle();
+})();
+</script>
+</body>
+</html>
