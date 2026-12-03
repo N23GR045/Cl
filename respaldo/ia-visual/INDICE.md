@@ -10,6 +10,8 @@
 | 2026-11-26 | IA Visual · Sesión 5 — Encuadres y óptica en palabras | https://claude.ai/artifact/HrwrhYe1jM3FnvyZ4R8drA |
 | 2026-11-28 | IA Visual · Sesión 6 — Etalonaje y Style DNA de 4 líneas | https://claude.ai/artifact/UaLfs3ZFHAmdUyBbd7pwtA |
 | 2026-12-01 | IA Visual · Sesión 7 — Editar sin re-generar (Change / Preserve / Constraints) | https://claude.ai/artifact/FC1DWnxrrtcv3SFEwdXNkx |
+| 2026-12-03 | IA Visual · Sesión 8 — De-slop | https://claude.ai/artifact/Vvc35x2YcGmk9iJ91Mgzgz |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
 Sesión 7: foto base y edición de luz (Canva), versión retocada con máscara y mapa de deriva en `img/s07-*`.
+Sesión 8: paciente revelada (de-slop), script de revelado y vistas previas de Canva (prompt flojo y de director) en `img/s08-*`.
