@@ -1,0 +1,40 @@
+# Entrenamiento · Día 20 — Checklist DevSecOps (propuesta para Reparto de Deudas)
+# Copiar a .github/workflows/devsecops.yml del repo de la app y el script a scripts/devsecops-checks.mjs.
+# NO está aplicado: esta tarea no tiene acceso a N23GR045/Reparto-de-deudas-.
+# Antes de usarlo, sustituir cada <SHA-...> por el SHA de 40 caracteres del tag indicado,
+# comprobando que el commit está en una rama del repo oficial (el SHA da inmutabilidad, no autoría).
+name: devsecops
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # lunes: vuelve a pasar audit con avisos nuevos
+
+permissions:
+  contents: read           # mínimo; ningún job pide más
+
+concurrency:
+  group: devsecops-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobaciones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@<SHA-checkout-v4>  # v4
+        with:
+          persist-credentials: false            # el token no se queda en .git/config
+      - uses: actions/setup-node@<SHA-setup-node-v4>  # v4
+        with:
+          node-version: 22
+      - name: Instalar sin scripts de terceros
+        run: npm ci --ignore-scripts
+      - name: Firmas y procedencia del registro npm
+        run: npm audit signatures
+      - name: Avisos conocidos (falla en high o critical)
+        run: npm audit --audit-level=high --omit=dev
+      - name: Controles propios (Capacitor, allowBackup, CSP, innerHTML, eval, SHA, secretos)
+        run: node scripts/devsecops-checks.mjs
