@@ -9,3 +9,4 @@
 | 2026-11-26 | 05 | Negociación · Sesión 5 — Conseguir el «eso es» y resúmenes | https://claude.ai/artifact/BEQTqk1KucyRmUAJUYzi8X |
 | 2026-11-28 | 06 | Negociación · Sesión 6 — Preguntas calibradas | https://claude.ai/artifact/UtoeEWYUmEvAGMTL2e7dGY |
 | 2026-12-01 | 07 | Negociación · Sesión 7 — Sí falso, sí de compromiso y regla de tres | https://claude.ai/artifact/GagvJCt6KMvoaZH6Hzh23N |
+| 2026-12-03 | 08 | Negociación · Sesión 8 — Señales: tono, palabras y quién decide | https://claude.ai/artifact/5tFvwv2hHELAq21Tqr4Zqh |
