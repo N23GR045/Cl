@@ -24,3 +24,4 @@ Copia de cada día del entrenamiento. Los Docs se guardan en .md, las Sheets en 
 | 2026-12-01 | 18 | Matriz de cumplimiento (Reparto de Deudas) | https://claude.ai/artifact/Q53UV2i5noFTW7hryc5ChT | 2026-12-01_dia-18.csv · _notas.md |
 | 2026-12-02 | 19 | Registro de riesgos (Reparto de Deudas) | https://claude.ai/artifact/CrUHFEr6rJ7FjA7Dh7jk7h | 2026-12-02_dia-19.csv · _notas.md |
 | 2026-12-03 | 20 | Checklist DevSecOps (Reparto de Deudas) | https://claude.ai/artifact/NtC12ddxoE6QfTVc5nAMuQ | 2026-12-03_dia-20.csv · _notas.md · _devsecops.yml · _devsecops-checks.mjs |
+| 2026-12-04 | 21 | Documento de diseño seguro (Reparto de Deudas) · entregable S3 | https://claude.ai/artifact/KwZNg3hgxW9UWh88Eu8h4h | 2026-12-04_dia-21.md · skill-auditor-seguridad_dia-21.md |
