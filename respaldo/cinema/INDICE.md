@@ -17,3 +17,4 @@ Corrección del 29-11: `2026-11-27_S2-entrega.html` actualizado a la versión 2 
 Propuesta de mejora de skill del Screening S2: `skill-flujo-motion_S2.md` (reglas S1 + S2).
 | 2026-11-30 | S3 · Ejercicios | CINEMA · S3 · Ejercicios — Montaje y transiciones | https://claude.ai/artifact/LJgPwhE3g5hGbtfDpmqgbp | 2026-11-30_S3-ejercicios.html |
 | 2026-12-02 | S3 · Laboratorio | CINEMA · S3 · Laboratorio — Diez entradas sin fundido | https://claude.ai/artifact/LSVRqfg15EzBn163N2ense | 2026-12-02_S3-laboratorio.html |
+| 2026-12-04 | S3 · Entrega | CINEMA · S3 · Entrega — Reel de diez transiciones | https://claude.ai/artifact/V1ow82o5mie4L94KC3Zg7D | 2026-12-04_S3-entrega.html (+ clip vertical 2026-12-04_S3-entrega_vertical.mp4) |

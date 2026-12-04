@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S3 · Entrega — Reel de diez transiciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0e0918; --v900: #1a0f2e; --v800: #271543; --v700: #3b1e63;
+  --v600: #5a2a9a; --v500: #7c3aed; --v400: #9b6bff; --v300: #b69cff; --v200: #d8ccff;
+  --text: #efe9fb; --muted: #b2a5cb; --line: #2a2140; --ok: #9ff5c4;
+  /* LA curva. Ninguna otra en toda la página; solo cambian las duraciones. */
+  --cut: cubic-bezier(.77, 0, .175, 1);
+  --display: "Anybody", "Arial Narrow", sans-serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; padding: 0 env(safe-area-inset-right) 96px env(safe-area-inset-left); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 62%; line-height: .9; margin: 0; text-transform: uppercase; letter-spacing: .005em; }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .85em; color: var(--v200); }
+button { font: 600 15px/1 var(--body); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+.mono { font: 500 12px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--v500); color: #fff; padding: 12px 16px; border-radius: 10px; z-index: 99; }
+.skip:focus { top: 12px; }
+
+/* HUD */
+.hud { position: fixed; z-index: 40; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; align-items: center; padding: 5px; border-radius: 999px; background: #120b20f2; border: 1px solid var(--line); box-shadow: 0 10px 40px #0009; }
+.hud button { min-height: 44px; padding: 0 13px; border-radius: 999px; border: 0; background: transparent; font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); transition: transform 140ms var(--cut), background-color 200ms var(--cut); }
+.hud button:active { transform: scale(.97); }
+.hud button[aria-pressed="true"] { background: var(--v600); color: #fff; }
+.hud .fps { min-width: 64px; text-align: center; font: 500 12px/1 var(--mono); color: var(--ok); }
+.hud .fps.low { color: #ff8a8a; }
+.hud .fps[hidden] { display: none; }
+.hud-curve { width: 44px; height: 44px; display: block; flex: none; }
+.hud-curve path { fill: none; stroke: var(--v400); stroke-width: 6; stroke-linecap: round; }
+.hud-curve .axis { stroke: #ffffff22; stroke-width: 3; }
+.hud-curve circle { fill: #fff; }
+@media (hover: hover) and (pointer: fine) { .hud button:hover { color: var(--text); } }
+
+/* Cabecera */
+.top { padding: 56px 0 28px; }
+.top h1 { font-size: clamp(54px, 15vw, 168px); font-stretch: 50%; font-weight: 900; margin: 14px 0 18px; }
+.top h1 span { display: block; color: var(--v300); font-stretch: 120%; font-weight: 500; font-size: .34em; letter-spacing: .02em; margin-top: .18em; }
+.lede { max-width: 660px; color: var(--muted); font-size: 18px; margin: 0; }
+.rules { margin-top: 28px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .rules { grid-template-columns: 1.3fr 1fr 1fr; } }
+.rule { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, var(--v900), var(--night) 70%); }
+.rule b { display: block; font: 800 24px/1 var(--display); font-stretch: 70%; text-transform: uppercase; margin-bottom: 8px; }
+.rule p { margin: 0; color: var(--muted); font-size: 15px; }
+.rule svg { width: 84px; height: 84px; float: right; margin: -4px 0 4px 10px; }
+.rule svg path { fill: none; stroke: var(--v400); stroke-width: 3; }
+.rule svg .axis { stroke: #ffffff26; stroke-width: 1.5; }
+.rule svg .lead { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 3 3; }
+
+/* Laboratorio */
+.lab { padding: 40px 0 24px; border-top: 1px solid var(--line); }
+.lab-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) { .device { width: min(100%, calc(66svh * 9 / 16), 400px); } .lab-grid { grid-template-columns: minmax(320px, 420px) 1fr; align-items: start; } .stage-col { position: sticky; top: 20px; } }
+.device { width: min(100%, calc(76svh * 9 / 16), 420px); margin-inline: auto; padding: 10px; border-radius: 40px; background: linear-gradient(160deg, #241640, #0b0714); border: 1px solid #ffffff1a; box-shadow: 0 30px 80px #000a, inset 0 1px 0 #ffffff14; }
+.screen { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 30px; background: #050309; perspective: 1100px; container-type: inline-size; isolation: isolate; }
+.layer { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-origin: 50% 50%; }
+.B, .C { visibility: hidden; }
+.A2 { visibility: hidden; }
+
+/* Pantalla A: acceso */
+.A { z-index: 2; display: grid; grid-template-rows: auto 1fr auto; padding: 9cqw 8cqw 8cqw; text-align: center; background: radial-gradient(110% 70% at 50% 18%, #3a1d66 0%, #170c2a 48%, #07050c 100%); overflow: hidden; }
+.A .tag { justify-self: center; font: 500 3.1cqw/1 var(--mono); letter-spacing: .12em; color: var(--v200); padding: 2.4cqw 3.4cqw; border-radius: 99px; border: 1px solid #b69cff55; background: #07050c99; }
+.A .mid { display: grid; align-content: center; justify-items: center; gap: 3.6cqw; }
+.A .logo { width: 36cqw; aspect-ratio: 1; display: block; filter: drop-shadow(0 0 7cqw #7c3aed88); }
+.A h3 { font-size: 15.5cqw; font-stretch: 52%; font-weight: 900; }
+.A h3 em { font-style: normal; color: var(--v300); }
+.A p { margin: 0; color: var(--muted); font-size: 4.1cqw; line-height: 1.35; }
+.A .bottom { display: grid; gap: 3cqw; position: relative; z-index: 2; }
+.A .enter { min-height: 13.5cqw; border-radius: 99px; border: 0; background: var(--v500); color: #fff; font: 700 4.4cqw/1 var(--body); display: inline-flex; align-items: center; justify-content: center; gap: 2.4cqw; box-shadow: 0 2cqw 8cqw #7c3aed66; transition: transform 140ms var(--cut); }
+.A .enter:active { transform: scale(.97); }
+.A .enter svg { width: 5.6cqw; height: 5.6cqw; }
+.A small { color: var(--muted); font: 500 3cqw/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.A .city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; z-index: 0; }
+.A .city path { fill: #120a20; }
+.A .city .w { fill: #b69cff66; }
+
+/* Pantalla B: panel */
+.B { z-index: 1; background: linear-gradient(180deg, #160d27, #0a0712 60%); padding: 6cqw 5.5cqw 5cqw; display: grid; grid-template-rows: auto auto 1fr auto; gap: 4.2cqw; }
+.B header { display: flex; align-items: center; gap: 3cqw; }
+.B .seal { width: 12cqw; aspect-ratio: 1; flex: none; display: block; }
+.B header div { flex: 1; text-align: left; }
+.B header .mono { font-size: 2.6cqw; color: var(--v300); }
+.B header h3 { font-size: 7.4cqw; font-stretch: 70%; }
+.B .exit { min-height: 44px; min-width: 44px; padding: 0 3.6cqw; border-radius: 99px; border: 1px solid #ffffff2e; background: #ffffff10; font: 600 3.4cqw/1 var(--body); transition: transform 140ms var(--cut); }
+.B .exit:active { transform: scale(.97); }
+.B .hero { border-radius: 5cqw; padding: 5cqw; background: radial-gradient(120% 120% at 100% 0%, #7c3aed 0%, #3b1e63 45%, #1a0f2e 100%); position: relative; overflow: hidden; }
+.B .hero b { display: block; font: 900 9cqw/.92 var(--display); font-stretch: 55%; text-transform: uppercase; }
+.B .hero span { display: block; margin-top: 2cqw; font: 500 2.8cqw/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--v200); }
+.B .hero svg { position: absolute; right: -6cqw; bottom: -8cqw; width: 34cqw; opacity: .18; }
+.B .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; align-content: start; }
+.B .tile { border-radius: 4.4cqw; padding: 4cqw; border: 1px solid #ffffff17; background: #ffffff08; text-align: left; min-height: 27cqw; display: grid; align-content: space-between; gap: 2cqw; }
+.B .tile i { width: 7.4cqw; height: 7.4cqw; border-radius: 2.4cqw; display: grid; place-items: center; background: #7c3aed33; color: var(--v200); font: 700 3.6cqw/1 var(--mono); font-style: normal; }
+.B .tile b { font: 600 3.7cqw/1.15 var(--body); }
+.B .tile span { font-size: 3cqw; color: var(--muted); line-height: 1.3; }
+.B nav { display: flex; justify-content: space-around; padding: 3cqw; border-radius: 99px; background: #ffffff0a; border: 1px solid #ffffff12; }
+.B nav span { width: 8cqw; height: 1.2cqw; border-radius: 9px; background: #ffffff2a; }
+.B nav span:first-child { background: var(--v400); }
+
+/* Efectos */
+.fx { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.fx > * { position: absolute; visibility: hidden; }
+.pill { inset: 0; background: linear-gradient(160deg, #8b4dff, #5a2a9a); }
+.speedv { inset: -10% 0; background: repeating-linear-gradient(90deg, transparent 0 9%, #d8ccff30 9% 9.4%, transparent 9.4% 21%, #ffffff22 21% 21.3%, transparent 21.3% 33%); transform-origin: 50% 50%; }
+.mosaic { inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(10, 1fr); }
+.mosaic i { display: block; background: var(--v500); box-shadow: 0 0 0 1px var(--v500); transform: scale(0); }
+.mosaic i:nth-child(5n+1) { background: var(--v600); box-shadow: 0 0 0 1px var(--v600); }
+.mosaic i:nth-child(7n+2) { background: #8b4dff; box-shadow: 0 0 0 1px #8b4dff; }
+.rider { left: 0; top: 0; width: 18cqw; aspect-ratio: 1; filter: drop-shadow(0 0 4cqw #7c3aedaa); }
+.flyer { left: 0; top: 0; transform-origin: 0 0; }
+.rider svg, .flyer svg { width: 100%; height: 100%; display: block; }
+.edge { left: 0; top: 0; width: 1.4cqw; height: 140%; background: linear-gradient(180deg, transparent, var(--v200), transparent); transform-origin: 50% 0; }
+
+/* Controles */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; justify-content: center; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff10; transition: transform 140ms var(--cut), background-color 200ms var(--cut); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--v500); border-color: transparent; color: #fff; }
+.btn[aria-pressed="true"] { background: var(--v700); border-color: var(--v400); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #ffffff1e; } .btn.primary:hover { background: var(--v600); } }
+.scrub { display: flex; align-items: center; gap: 10px; flex: 1 1 100%; min-height: 44px; }
+.scrub span { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; min-width: 64px; }
+.scrub input { flex: 1; accent-color: var(--v400); min-height: 44px; }
+.readout { text-align: center; margin: 6px 0 0; font: 500 12px/1.4 var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+html.rm .play-only { display: none; }
+
+/* Lista */
+.list-col h2 { font-size: clamp(38px, 8vw, 72px); margin-bottom: 8px; }
+.list-col > p { color: var(--muted); margin: 0 0 18px; max-width: 620px; }
+.tlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tlist button { width: 100%; min-height: 56px; display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line); background: #ffffff06; transition: transform 140ms var(--cut), background-color 200ms var(--cut), border-color 200ms var(--cut); }
+.tlist button:active { transform: scale(.985); }
+.tlist button[aria-checked="true"] { background: linear-gradient(110deg, #3b1e63, #1a0f2e); border-color: var(--v400); }
+.tlist .num { font: 900 22px/1 var(--display); font-stretch: 60%; color: var(--v300); }
+.tlist .nm { font-weight: 600; }
+.tlist .nm small { display: block; font: 400 13px/1.35 var(--body); color: var(--muted); margin-top: 3px; }
+.tlist .ms { font: 500 12px/1 var(--mono); color: var(--v200); }
+@media (hover: hover) and (pointer: fine) { .tlist button:hover { border-color: #5a2a9a; } }
+.detail { margin-top: 16px; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--night); }
+.detail h3 { font-size: 34px; font-stretch: 66%; margin-bottom: 10px; }
+.detail p { margin: 0 0 10px; color: var(--muted); }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.detail dt { font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--v300); }
+.detail dd { margin: 0; }
+
+/* Veredicto */
+.sec { padding: 48px 0 12px; border-top: 1px solid var(--line); margin-top: 32px; }
+.sec h2 { font-size: clamp(38px, 8vw, 72px); margin-bottom: 14px; }
+.sec > p { color: var(--muted); max-width: 720px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--v300); background: #120b20; }
+td.n { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pick { display: inline-block; font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .06em; }
+.pick.si { background: #7c3aed; color: #fff; }
+.pick.uno { background: #3b1e63; color: var(--v200); }
+.pick.no { background: #2a1f33; color: #ff9b9b; }
+.cards { display: grid; gap: 12px; }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.cards article { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--night); }
+.cards b { display: block; font: 800 22px/1 var(--display); font-stretch: 72%; text-transform: uppercase; margin-bottom: 8px; color: var(--v200); }
+.cards p { margin: 0; color: var(--muted); font-size: 15px; }
+ul.plain { padding-left: 20px; color: var(--muted); }
+ul.plain li { margin-bottom: 8px; }
+ul.plain b { color: var(--text); }
+footer { padding: 40px 0 20px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 32px; }
+
+/* Movimiento reducido: la única opacidad de la página, y solo aquí */
+@keyframes rmIn { from { opacity: 0; } to { opacity: 1; } }
+.rm-in { animation: rmIn 160ms var(--cut) both; }
+@media (prefers-reduced-motion: reduce) { .btn, .tlist button, .hud button { transition: none; } }
+
+
+/* ---------- Entrega S3 ---------- */
+.top h1 span { font-stretch: 110%; }
+.B button.tile { font: inherit; color: inherit; cursor: pointer; transition: transform 140ms var(--cut), border-color 200ms var(--cut); }
+.B button.tile:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .B button.tile:hover { border-color: #9b6bff66; } }
+
+/* Pantalla C: sección */
+.C { z-index: 1; background: linear-gradient(180deg, #1b1030, #0a0712 55%); padding: 6cqw 6cqw 6cqw; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 3.6cqw; text-align: left; }
+.C header { display: flex; justify-content: space-between; align-items: center; }
+.C .back { min-height: 44px; display: inline-flex; align-items: center; gap: 1.4cqw; padding: 0 3.6cqw 0 2.4cqw; border-radius: 99px; border: 1px solid #ffffff2e; background: #ffffff10; font: 600 3.4cqw/1 var(--body); transition: transform 140ms var(--cut); }
+.C .back:active { transform: scale(.97); }
+.C .back svg { width: 4.6cqw; height: 4.6cqw; }
+.C header .mono { font-size: 3cqw; color: var(--v300); }
+.C h3 { font-size: 15cqw; font-stretch: 52%; font-weight: 900; margin-top: 4cqw; }
+.C .lead { margin: 0; color: var(--v200); font-size: 4cqw; }
+.C ul { list-style: none; margin: 2cqw 0 0; padding: 0; display: grid; gap: 2.6cqw; align-content: start; }
+.C li { padding: 3.6cqw 4cqw; border-radius: 4cqw; background: #ffffff08; border: 1px solid #ffffff14; font-size: 3.7cqw; line-height: 1.35; display: grid; grid-template-columns: 6cqw 1fr; gap: 2cqw; }
+.C li i { font: 700 3cqw/1.5 var(--mono); font-style: normal; color: var(--v300); }
+.C .note { margin: 0; font: 500 2.6cqw/1.4 var(--mono); color: var(--muted); letter-spacing: .04em; }
+
+/* Efectos nuevos */
+.chip { left: 0; top: 0; background: var(--v500); border-radius: 999px; transform-origin: 0 0; box-shadow: 0 2cqw 8cqw #7c3aed66; }
+.speedh { inset: 0 -10%; background: repeating-linear-gradient(0deg, transparent 0 9%, #d8ccff30 9% 9.4%, transparent 9.4% 21%, #ffffff22 21% 21.3%, transparent 21.3% 33%); transform-origin: 50% 50%; }
+.flyer { transform-origin: 0 0; }
+
+/* Reel */
+.reel { padding: 36px 0 24px; border-top: 1px solid var(--line); }
+.reel-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) { .reel-grid { grid-template-columns: minmax(320px, 420px) 1fr; align-items: start; } .reel .stage-col { position: sticky; top: 20px; } }
+.reel .screen [data-k] , .reel .screen button { pointer-events: none; }
+.slate { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; margin: 16px auto 0; max-width: 420px; min-height: 78px; padding: 14px 16px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); }
+.slate .big { grid-row: span 2; font: 900 46px/.9 var(--display); font-stretch: 55%; color: var(--v300); min-width: 2ch; }
+.slate .nm { font: 800 22px/1 var(--display); font-stretch: 70%; text-transform: uppercase; }
+.slate .ph { font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.slate .ph b { color: var(--ok); font-weight: 500; }
+.slate .ph b.out { color: #ffb38a; }
+.tc { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .05em; text-align: center; margin: 10px 0 0; }
+.track { position: relative; height: 10px; margin: 12px auto 0; max-width: 420px; border-radius: 99px; overflow: hidden; background: #ffffff0d; display: flex; }
+.track i { display: block; height: 100%; border-right: 2px solid var(--void); }
+.track i.in { background: #7c3aed55; }
+.track i.out { background: #ffb38a40; }
+.track i.hold { background: transparent; }
+.track .head { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #fff; transform-origin: 0 0; }
+.chapters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+.chapters button { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #ffffff06; font: 700 15px/1 var(--display); font-stretch: 70%; color: var(--muted); transition: transform 140ms var(--cut), background-color 200ms var(--cut), border-color 200ms var(--cut); }
+.chapters button:active { transform: scale(.96); }
+.chapters button[aria-current="true"] { background: var(--v700); color: #fff; border-color: var(--v400); }
+.pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pairs li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: #ffffff05; display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; transition: border-color 200ms var(--cut), background-color 200ms var(--cut); }
+.pairs li.on { border-color: var(--v400); background: linear-gradient(110deg, #271543, #120b20); }
+.pairs .num { grid-row: span 3; font: 900 26px/1 var(--display); font-stretch: 60%; color: var(--v300); }
+.pairs b { font-weight: 600; }
+.pairs .io { font-size: 14px; color: var(--muted); }
+.pairs .io em { font-style: normal; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-radius: 6px; margin-right: 6px; vertical-align: 1px; }
+.pairs .io em.i { background: #7c3aed33; color: var(--v200); }
+.pairs .io em.o { background: #ffb38a22; color: #ffcfb3; }
+
+/* Flujo */
+.flow { padding: 40px 0 24px; border-top: 1px solid var(--line); }
+.flow-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) { .flow-grid { grid-template-columns: 1fr minmax(320px, 420px); align-items: start; } .flow .stage-col { position: sticky; top: 20px; order: 2; } }
+.flow h2, .reel h2 { font-size: clamp(38px, 8vw, 72px); margin-bottom: 10px; }
+.flow .copy > p { color: var(--muted); max-width: 620px; }
+.beats { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; counter-reset: b; }
+.beats li { counter-increment: b; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: baseline; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: #ffffff05; transition: border-color 200ms var(--cut), background-color 200ms var(--cut); }
+.beats li::before { content: counter(b, decimal-leading-zero); font: 900 20px/1 var(--display); font-stretch: 60%; color: var(--v300); }
+.beats li.on { border-color: var(--v400); background: linear-gradient(110deg, #271543, #120b20); }
+.beats li span { color: var(--muted); font-size: 14px; display: block; }
+.beats li code { white-space: nowrap; }
+
+html.rm .play-only { display: none !important; }
+html:not(.rm) .rm-only { display: none !important; }
+.rm-note { margin: 12px auto 0; max-width: 420px; color: var(--muted); font-size: 14px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .chapters button, .pairs li, .beats li, .B button.tile { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#reel">Saltar al reel</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gEmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8ccff"/><stop offset=".45" stop-color="#9b6bff"/><stop offset="1" stop-color="#5a2a9a"/></linearGradient>
+    <symbol id="emb" viewBox="0 0 100 100">
+      <path d="M50 3 91 26v48L50 97 9 74V26Z" fill="url(#gEmb)"/>
+      <path d="M50 12 83 31v38L50 88 17 69V31Z" fill="#1a0f2e"/>
+      <path d="M31 66V34h6l14 20V34h6v32h-6L37 46v20Zm31 0V34h6v26h13v6Z" fill="#efe9fb"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="hud" role="toolbar" aria-label="Controles de la página">
+  <svg class="hud-curve" viewBox="0 0 100 100" aria-hidden="true"><path class="axis" d="M10 90H90M10 90V10"/><path id="hudPath" d=""/><circle id="hudDot" r="8" cx="10" cy="90"/></svg>
+  <span class="fps" id="fpsOut" hidden aria-live="off">— fps</span>
+  <button type="button" id="fpsBtn" aria-pressed="false">fps</button>
+  <button type="button" id="slowBtn" class="play-only" aria-pressed="false">×4</button>
+  <button type="button" id="rmBtn" aria-pressed="false">Reducido</button>
+</div>
+
+<header class="top wrap">
+  <div class="mono">CINEMA//MOTION LAB · Semana 3 · Entrega · Caso Natural Life RP</div>
+  <h1>Diez entradas<span>y diez salidas que no rebobinan</span></h1>
+  <p class="lede">El miércoles cada transición tenía una entrada y su salida era la misma película al revés. Hoy cada una tiene una salida propia, con su causa: el botón «Salir» está arriba a la derecha, no abajo donde se entró, y la marcha atrás no siempre significa lo mismo. Las veinte forman un reel de un tirón, y la elegida está montada en el flujo completo del servidor.</p>
+  <div class="rules">
+    <div class="rule">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path class="axis" d="M8 92H92M8 92V8"/><path id="ruleCurve" d=""/></svg>
+      <b>Sigue siendo una curva</b>
+      <p><code>cubic-bezier(.77, 0, .175, 1)</code> en las veinte. Las salidas son más cortas que las entradas (entre un 13 y un 26 %), nunca otra curva.</p>
+    </div>
+    <div class="rule"><b>La salida no es la entrada al revés</b><p>Nueve de diez cambian de origen, de dirección o de metáfora. La décima, el empuje, es espejo a propósito: navegar hacia atrás tiene que ser lo contrario de navegar hacia delante.</p></div>
+    <div class="rule"><b>Sin fundido</b><p>Ni una <code>opacity</code> en las veinte. Solo máscaras, posición, escala y giro. La opacidad vive únicamente en la ruta de movimiento reducido.</p></div>
+  </div>
+</header>
+
+<main>
+<section class="reel wrap" id="reel" aria-labelledby="reelTitle">
+  <div class="reel-grid">
+    <div class="stage-col">
+      <div class="device" id="reelDevice" role="img" aria-label="Reel: las diez transiciones de acceso a panel, cada una con su entrada y su salida, una detrás de otra">
+        <div class="screen" data-k="screen">
+  <div class="layer A" data-k="A" role="group" aria-label="Pantalla de acceso">
+    <span class="tag">BETA ABIERTA · 18 PLAZAS</span>
+    <div class="mid">
+      <svg class="logo" data-k="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg>
+      <h3>Natural <em>Life</em> RP</h3>
+      <p>Rol serio. Gratis.<br>Sin pay to win.</p>
+    </div>
+    <div class="bottom">
+      <button type="button" class="enter" data-k="enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Entrar con Discord</button>
+      <small>La normativa está en el Discord</small>
+    </div>
+    <svg class="city" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70h22V48h18v30h14V36h26v44h12V58h20v62h14V28h30v52h10V60h24V40h16v40h12V66h22v-8h18v62h18V52h26v68Z"/><rect class="w" x="64" y="50" width="4" height="4"/><rect class="w" x="164" y="40" width="4" height="4"/><rect class="w" x="172" y="58" width="4" height="4"/><rect class="w" x="242" y="54" width="4" height="4"/><rect class="w" x="330" y="66" width="4" height="4"/></svg>
+  </div>
+
+  <div class="layer B" data-k="B" role="group" aria-label="Panel del jugador">
+    <header>
+      <svg class="seal" data-k="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg>
+      <div><span class="mono">Natural Life RP</span><h3 data-k="bTitle" tabindex="-1">Panel del jugador</h3></div>
+      <button type="button" class="exit" data-k="exit">Salir</button>
+    </header>
+    <div class="hero"><b>Bienvenido<br>a la ciudad</b><span>Beta abierta · 18 plazas</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg></div>
+    <div class="tiles">
+      <button type="button" class="tile" data-tile="0"><i>01</i><b>Tu personaje</b><span>Ficha sin crear todavía</span></button>
+      <button type="button" class="tile" data-tile="1"><i>02</i><b>Normativa</b><span>Léela antes de entrar en rol</span></button>
+      <button type="button" class="tile" data-tile="2"><i>03</i><b>Avisos</b><span>En el canal de la beta</span></button>
+      <button type="button" class="tile" data-tile="3"><i>04</i><b>Testers</b><span>Los más activos tendrán recompensa</span></button>
+    </div>
+    <nav aria-hidden="true"><span></span><span></span><span></span><span></span></nav>
+  </div>
+
+  <div class="layer C" data-k="C" role="group" aria-label="Sección del panel">
+    <header>
+      <button type="button" class="back" data-k="back" aria-label="Volver al panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Panel</button>
+      <span class="mono" data-k="cNum">02</span>
+    </header>
+    <h3 data-k="cTitle" tabindex="-1">Normativa</h3>
+    <p class="lead" data-k="cLead">Léela antes de entrar en rol</p>
+    <ul data-k="cList"></ul>
+    <p class="note">Contenido de muestra para el prototipo. Lo oficial está en el Discord del servidor.</p>
+  </div>
+
+  <div class="fx" aria-hidden="true">
+    <div class="pill" data-k="pill"></div>
+    <div class="chip" data-k="chip"></div>
+    <div class="speedv" data-k="speedv"></div>
+    <div class="speedh" data-k="speedh"></div>
+    <div class="mosaic" data-k="mosaic"></div>
+    <div class="edge" data-k="edge"></div>
+    <div class="rider" data-k="rider"><svg viewBox="0 0 100 100"><use href="#emb"/></svg></div>
+    <div class="flyer" data-k="flyer"><svg viewBox="0 0 100 100"><use href="#emb"/></svg></div>
+  </div>
+</div>
+
+      </div>
+      <div class="slate" aria-hidden="true">
+        <span class="big" id="slNum">01</span>
+        <span class="nm" id="slName">Iris desde el toque</span>
+        <span class="ph" id="slPh">Pantalla de acceso</span>
+      </div>
+      <div class="track" id="track" aria-hidden="true"><span class="head" id="head"></span></div>
+      <p class="tc" id="tc">00:00.00 / 00:00.00</p>
+      <div class="controls">
+        <button type="button" class="btn primary play-only" id="playBtn" aria-pressed="false">Reproducir el reel</button>
+        <label class="scrub"><span id="scrubOut">0,0 s</span><input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Posición en el reel"></label>
+      </div>
+      <p class="rm-note rm-only">Con movimiento reducido el reel no se reproduce solo. Elige un número para ver el panel de esa transición, o arrastra la barra para recorrerla a tu ritmo.</p>
+    </div>
+
+    <div class="list-col">
+      <h2 id="reelTitle">El reel</h2>
+      <p style="color:var(--muted);margin:0 0 14px;max-width:620px">Veintitrés segundos y medio. Cada transición entra, deja ver el panel y sale por su propio camino. La barra de arriba es la línea de tiempo maestra: morado son las entradas, naranja las salidas. Los números saltan a cada una.</p>
+      <div class="chapters" id="chapters" role="group" aria-label="Saltar a una transición"></div>
+      <ol class="pairs" id="pairs" style="margin-top:16px"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="flow wrap" id="flow" aria-labelledby="flowTitle">
+  <div class="flow-grid">
+    <div class="stage-col">
+      <div class="device" id="flowDevice">
+        <div class="screen" data-k="screen">
+  <div class="layer A" data-k="A" role="group" aria-label="Pantalla de acceso">
+    <span class="tag">BETA ABIERTA · 18 PLAZAS</span>
+    <div class="mid">
+      <svg class="logo" data-k="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg>
+      <h3>Natural <em>Life</em> RP</h3>
+      <p>Rol serio. Gratis.<br>Sin pay to win.</p>
+    </div>
+    <div class="bottom">
+      <button type="button" class="enter" data-k="enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Entrar con Discord</button>
+      <small>La normativa está en el Discord</small>
+    </div>
+    <svg class="city" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70h22V48h18v30h14V36h26v44h12V58h20v62h14V28h30v52h10V60h24V40h16v40h12V66h22v-8h18v62h18V52h26v68Z"/><rect class="w" x="64" y="50" width="4" height="4"/><rect class="w" x="164" y="40" width="4" height="4"/><rect class="w" x="172" y="58" width="4" height="4"/><rect class="w" x="242" y="54" width="4" height="4"/><rect class="w" x="330" y="66" width="4" height="4"/></svg>
+  </div>
+
+  <div class="layer B" data-k="B" role="group" aria-label="Panel del jugador">
+    <header>
+      <svg class="seal" data-k="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg>
+      <div><span class="mono">Natural Life RP</span><h3 data-k="bTitle" tabindex="-1">Panel del jugador</h3></div>
+      <button type="button" class="exit" data-k="exit">Salir</button>
+    </header>
+    <div class="hero"><b>Bienvenido<br>a la ciudad</b><span>Beta abierta · 18 plazas</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#emb"/></svg></div>
+    <div class="tiles">
+      <button type="button" class="tile" data-tile="0"><i>01</i><b>Tu personaje</b><span>Ficha sin crear todavía</span></button>
+      <button type="button" class="tile" data-tile="1"><i>02</i><b>Normativa</b><span>Léela antes de entrar en rol</span></button>
+      <button type="button" class="tile" data-tile="2"><i>03</i><b>Avisos</b><span>En el canal de la beta</span></button>
+      <button type="button" class="tile" data-tile="3"><i>04</i><b>Testers</b><span>Los más activos tendrán recompensa</span></button>
+    </div>
+    <nav aria-hidden="true"><span></span><span></span><span></span><span></span></nav>
+  </div>
+
+  <div class="layer C" data-k="C" role="group" aria-label="Sección del panel">
+    <header>
+      <button type="button" class="back" data-k="back" aria-label="Volver al panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Panel</button>
+      <span class="mono" data-k="cNum">02</span>
+    </header>
+    <h3 data-k="cTitle" tabindex="-1">Normativa</h3>
+    <p class="lead" data-k="cLead">Léela antes de entrar en rol</p>
+    <ul data-k="cList"></ul>
+    <p class="note">Contenido de muestra para el prototipo. Lo oficial está en el Discord del servidor.</p>
+  </div>
+
+  <div class="fx" aria-hidden="true">
+    <div class="pill" data-k="pill"></div>
+    <div class="chip" data-k="chip"></div>
+    <div class="speedv" data-k="speedv"></div>
+    <div class="speedh" data-k="speedh"></div>
+    <div class="mosaic" data-k="mosaic"></div>
+    <div class="edge" data-k="edge"></div>
+    <div class="rider" data-k="rider"><svg viewBox="0 0 100 100"><use href="#emb"/></svg></div>
+    <div class="flyer" data-k="flyer"><svg viewBox="0 0 100 100"><use href="#emb"/></svg></div>
+  </div>
+</div>
+
+      </div>
+      <div class="controls">
+        <button type="button" class="btn primary play-only" id="tourBtn" aria-pressed="false">Ver el recorrido</button>
+        <button type="button" class="btn" id="resetBtn">Volver al acceso</button>
+      </div>
+      <p class="readout" id="flowOut" aria-live="polite">Pantalla de acceso</p>
+    </div>
+    <div class="copy">
+      <h2 id="flowTitle">El flujo montado</h2>
+      <p>Este móvil funciona de verdad: pulsa dentro. Entrar usa la transición elegida el miércoles, las secciones del panel usan el empuje y salir usa la salida nueva del botón. Tres gestos para toda la app, cada uno con su sitio y su frecuencia.</p>
+      <ol class="beats" id="beats">
+        <li data-b="in"><div><b>Entrar con Discord</b><span>El botón crece hasta ser la pantalla y se retira hacia arriba. Una vez por sesión: puede ser la más rica.</span></div><code>620 ms</code></li>
+        <li data-b="push"><div><b>Abrir una sección</b><span>Empuje con paralaje desde la derecha. Se repite muchas veces: la más barata y la más clara.</span></div><code>560 ms</code></li>
+        <li data-b="pop"><div><b>Volver al panel</b><span>El mismo empuje, en espejo y más corto. Atrás es lo contrario de adelante, sin sorpresas.</span></div><code>450 ms</code></li>
+        <li data-b="out"><div><b>Salir</b><span>El panel se recoge en el botón «Salir», se vuelve píldora morada y viaja hasta su marco: el botón de entrar. La sesión se cierra en el mismo objeto con el que se abrió.</span></div><code>680 ms</code></li>
+      </ol>
+      <p style="color:var(--muted);margin-top:16px">Con el teclado: el foco salta al título de cada pantalla al llegar, y al volver o salir regresa al botón que te trajo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="vTitle">
+  <h2 id="vTitle">Las veinte, medidas</h2>
+  <p>Cada entrada y cada salida se ha reproducido entera en Chromium sin interfaz, a 390 px y con la CPU frenada ×4 (aproximación a un Android de gama media; sigue sin ser un móvil real). Mediana de tres pasadas; «peor» es el fotograma más lento. Las entradas son las medidas del miércoles; las salidas, las de hoy.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Transición</th><th>Entrada</th><th>Salida propia</th><th>Causa de la salida</th><th>Medido ×4 (entra · sale)</th></tr></thead>
+      <tbody id="vbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="aTitle">
+  <h2 id="aTitle">Aprendizajes</h2>
+  <ul class="plain">
+    <li><b>La salida tiene su propia causa, y casi nunca está donde estaba la de la entrada.</b> «Entrar» está abajo y «Salir» arriba a la derecha. Solo con mover el origen al botón de salir, el iris, el mosaico y el botón dejan de parecer un rebobinado.</li>
+    <li><b>Un corte se esconde en el instante de menos información.</b> En la moneda, el fondo cambia justo cuando el sello está de canto (el 50 % de la curva, donde mide cero de ancho). En el botón, el panel se vuelve píldora cuando ya cabe en 44 px. Nadie ve el cambio porque no hay nada que ver.</li>
+    <li><b>Simetría donde el usuario necesita orientarse, asimetría donde cuenta algo.</b> Navegar entre secciones es espejo exacto (y más corto); entrar y salir de la ciudad no, porque son momentos distintos de la historia del jugador.</li>
+  </ul>
+  <h2 style="font-size:clamp(30px,6vw,52px);margin-top:28px">Qué mejorar</h2>
+  <ul class="plain">
+    <li><b>Medir en un Android real</b>: cuarta semana con la misma deuda. El botón fps está en la barra inferior; la prueba es abrir esta página en el móvil y lanzar el reel.</li>
+    <li><b>Interrumpir a mitad.</b> Hoy una transición en curso bloquea la siguiente pulsación (dura menos de 0,7 s). Lo correcto es que «Salir» pulsado durante la entrada recoja desde el punto actual: es justo lo que trae <code>easeReverse</code> de GSAP 3.15, y merece probarse en la S5.</li>
+  </ul>
+  <p class="mono" style="margin-top:20px">Reglas aplicadas · S1: todo se arrastra con su barra, sin setTimeout, ningún blur · S2: el reloj acota el paso a [0, 50] ms y se ha probado en marcha; con movimiento reducido no hay «reproducir» · S3: una curva, sin fundido, salida más corta que la entrada.</p>
+</section>
+
+<footer class="wrap">
+  <p><b>Estudio:</b> lidera Motion y 3D (diez salidas nuevas sobre el motor <code>render(p)</code> del miércoles, línea de tiempo maestra de 40 tramos que se puede arrastrar, moneda con <code>|cos πe|</code>, píldora viajera de «Salir» a «Entrar»); Diseño UI acompaña (pantalla de sección, ritmo de la claqueta y la pista de colores); Calidad acompaña (medición de las veinte con la CPU frenada, capturas a 390 y 1440 px en varios momentos, ruta reducida, teclado, prueba en marcha y clip vertical renderizado fotograma a fotograma).</p>
+  <p><b>Fuentes de la búsqueda:</b> <a href="https://gsap.com/blog/3-15/">GSAP 3.15 · easeReverse</a> · <a href="https://tympanus.net/codrops/?p=65427">Codrops · Unreveal effects</a> · <a href="https://dev.to/raxxostudios/view-transitions-api-5-patterns-i-use-across-raxxo-sites-in-2026-3ki6">View Transitions · 5 patrones (2026)</a> · <a href="https://www.awwwards.com/inspiration/page-transition-fakin-studio">Awwwards · page transition Fakin Studio</a> · <a href="https://emilkowal.ski/ui/the-magic-of-clip-path">Emil Kowalski · The magic of clip-path</a></p>
+  <p><b>Siguiente</b> · domingo 06-12 · Screening de la S3: puntuar ejercicios, laboratorio y esta entrega, con la crítica de tres webs de transiciones premiadas.</p>
+</footer>
+</main>
+
+<script>window.__MEASURED = {"iris":{"fps":58,"worst":33.3},"boton":{"fps":58,"worst":33.4},"persiana":{"fps":60,"worst":16.8},"whip":{"fps":56,"worst":33.4},"puertas":{"fps":59,"worst":33.3},"cubo":{"fps":59,"worst":33.2},"cortina":{"fps":59,"worst":33.4},"mosaico":{"fps":60,"worst":33.2},"sello":{"fps":60,"worst":16.8},"empuje":{"fps":58,"worst":33.4}};
+window.__MEASURED_OUT = {"iris":{"fps":60,"worst":20.6},"boton":{"fps":60,"worst":21.3},"persiana":{"fps":60,"worst":22.4},"whip":{"fps":60,"worst":21.6},"puertas":{"fps":60,"worst":20.7},"cubo":{"fps":60,"worst":19.1},"cortina":{"fps":60,"worst":20.5},"mosaico":{"fps":60,"worst":20.8},"sello":{"fps":60,"worst":19},"empuje":{"fps":60,"worst":20.7}};</script>
+<script>
+(() => {
+  'use strict';
+  // ---------- La curva (única) ----------
+  const X1 = .77, Y1 = 0, X2 = .175, Y2 = 1;
+  const bz = (u, a, b) => 3 * a * (1 - u) * (1 - u) * u + 3 * b * (1 - u) * u * u + u * u * u;
+  const E = t => {
+    if (t <= 0) return 0; if (t >= 1) return 1;
+    let lo = 0, hi = 1, u = t;
+    for (let i = 0; i < 22; i++) { u = (lo + hi) / 2; if (bz(u, X1, X2) < t) lo = u; else hi = u; }
+    return bz(u, Y1, Y2);
+  };
+  const V = p => (E(Math.min(1, p + .01)) - E(Math.max(0, p - .01))) / (Math.min(1, p + .01) - Math.max(0, p - .01));
+  let VMAX = 0; for (let i = 0; i <= 200; i++) VMAX = Math.max(VMAX, V(i / 200));
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const LEAD = .12;
+  const f1 = n => n.toFixed(1);
+  const $ = id => document.getElementById(id);
+
+  const curveD = (s, o) => { let d = ''; for (let i = 0; i <= 40; i++) { const u = i / 40; d += (i ? 'L' : 'M') + f1(o + bz(u, X1, X2) * s) + ' ' + f1(o + s - bz(u, Y1, Y2) * s); } return d; };
+  $('hudPath').setAttribute('d', curveD(80, 10));
+  $('ruleCurve').setAttribute('d', curveD(84, 8));
+  const hudDot = $('hudDot');
+  const hud = t => { hudDot.setAttribute('cx', f1(10 + t * 80)); hudDot.setAttribute('cy', f1(90 - E(t) * 80)); };
+
+  // ---------- Catálogo: entrada y salida propia ----------
+  const T = [
+    { id: 'iris', n: 'Iris', d: 640, lead: true, causa: 'El dedo sobre «Entrar»', o: 520, on: 'Iris que se cierra en «Salir»', oc: 'El dedo sobre «Salir»', oi: 'El círculo se cierra hacia el botón de salir, arriba a la derecha: la puerta se cierra donde la empujaste, no donde entraste.' },
+    { id: 'boton', n: 'El botón se hace pantalla', d: 620, lead: true, causa: 'El propio botón', o: 680, on: 'El panel se recoge en «Salir»', oc: 'El botón «Salir» y su marco', oi: 'El panel se encoge hasta caber en «Salir», se vuelve píldora morada y viaja hasta su sitio de siempre: el botón de entrar.' },
+    { id: 'persiana', n: 'Persiana', d: 760, causa: 'La lectura de arriba abajo', o: 620, on: 'Persiana que se enrolla', oc: 'Recoger, de abajo arriba', oi: 'Las lamas suben empezando por la de abajo, como una persiana que se enrolla; el acceso baja a su sitio.' },
+    { id: 'whip', n: 'Latigazo vertical', d: 520, causa: 'Deslizar hacia arriba', o: 460, on: 'Latigazo lateral', oc: 'Volver es ir a un lado', oi: 'Salir no deshace el viaje vertical: la tira se va de lado, con las líneas de velocidad en horizontal.' },
+    { id: 'puertas', n: 'Puertas de la ciudad', d: 700, causa: 'La metáfora de entrar', o: 560, on: 'Compuertas', oc: 'La ciudad cierra', oi: 'Ya no son puertas que se abren: el acceso cae en dos compuertas, desde arriba y desde abajo, que se juntan en el centro.' },
+    { id: 'cubo', n: 'Cubo', d: 720, causa: 'Un lugar al lado', o: 600, on: 'El cubo sigue girando', oc: 'Un lugar al otro lado', oi: 'No rebobina: el giro continúa en el mismo sentido y el acceso aparece por la otra cara. Entrar y salir son dos cuartos de vuelta.' },
+    { id: 'cortina', n: 'Cortina con sello', d: 680, causa: 'El sello del servidor', o: 600, on: 'Telón', oc: 'Fin de la función', oi: 'El acceso cae desde arriba como un telón inclinado y el sello rueda por su borde, ahora en horizontal.' },
+    { id: 'mosaico', n: 'Mosaico', d: 880, causa: 'El dedo, abajo', o: 760, on: 'Mosaico desde «Salir»', oc: 'El dedo, ahora arriba', oi: 'Las mismas 60 baldosas, pero la onda nace en «Salir» y baja por la pantalla.' },
+    { id: 'sello', n: 'Match cut del sello', d: 700, causa: 'El emblema', o: 600, on: 'La moneda', oc: 'El sello se devuelve', oi: 'El sello vuelve a ser emblema girando como una moneda. Queda de canto justo en el 50 %, cuando corta el fondo: el corte se esconde en el giro.' },
+    { id: 'empuje', n: 'Empuje con paralaje', d: 560, causa: 'Navegar hacia delante', o: 460, on: 'Empuje de vuelta (espejo a propósito)', oc: 'Navegar hacia atrás', oi: 'La única salida en espejo, y es a propósito: atrás tiene que ser lo contrario de adelante para que nadie se pierda. Más corta.' },
+  ];
+
+  // ---------- Móvil ----------
+  function makePhone(root) {
+    const q = k => root.querySelector(`[data-k="${k}"]`);
+    const P = { root, ctx: { W: 0 }, cells: [], usedMosaic: false };
+    for (const k of ['screen', 'A', 'B', 'C', 'pill', 'chip', 'speedv', 'speedh', 'mosaic', 'edge', 'rider', 'flyer', 'logo', 'seal', 'enter', 'exit', 'back', 'bTitle', 'cTitle', 'cLead', 'cList', 'cNum']) P[k] = q(k);
+    const A2 = P.A.cloneNode(true);
+    A2.removeAttribute('data-k'); A2.classList.add('A2'); A2.setAttribute('aria-hidden', 'true'); A2.inert = true; A2.removeAttribute('role'); A2.removeAttribute('aria-label');
+    A2.querySelectorAll('[data-k]').forEach(n => n.removeAttribute('data-k'));
+    P.A.after(A2); P.A2 = A2;
+    for (let i = 0; i < 60; i++) { const c = document.createElement('i'); P.mosaic.appendChild(c); P.cells.push(c); }
+    P.visible = true;
+    new IntersectionObserver(es => { P.visible = es[0].isIntersecting; if (P.visible && P.onShow) P.onShow(); }).observe(P.screen);
+    return P;
+  }
+  const rel = (el, s) => { const r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
+
+  function clearStyles(P) {
+    for (const el of [P.A, P.B, P.C, P.A2]) { const s = el.style; s.transform = ''; s.clipPath = ''; s.zIndex = ''; s.transformOrigin = ''; s.visibility = ''; s.boxShadow = ''; }
+    for (const el of [P.pill, P.chip, P.speedv, P.speedh, P.rider, P.flyer, P.edge, P.mosaic]) el.style.cssText = '';
+    P.logo.style.visibility = ''; P.seal.style.visibility = ''; P.enter.style.visibility = '';
+    if (P.usedMosaic) { for (const c of P.cells) c.style.transform = ''; P.usedMosaic = false; }
+  }
+
+  function measure(P) {
+    clearStyles(P);
+    const s = P.screen.getBoundingClientRect(), c = P.ctx;
+    c.W = s.width; c.H = s.height;
+    c.btn = rel(P.enter, s); c.ex = rel(P.exit, s); c.logo = rel(P.logo, s); c.seal = rel(P.seal, s);
+    c.rider = .18 * c.W;
+    const far = (x, y) => Math.max(Math.hypot(x, y), Math.hypot(c.W - x, y), Math.hypot(x, c.H - y), Math.hypot(c.W - x, c.H - y));
+    c.bx = c.btn.x + c.btn.w / 2; c.by = c.btn.y + c.btn.h / 2; c.R = far(c.bx, c.by);
+    c.xx = c.ex.x + c.ex.w / 2; c.xy = c.ex.y + c.ex.h / 2; c.Rx = far(c.xx, c.xy);
+    const delays = (px, py) => { const cw = c.W / 6, ch = c.H / 10; const ds = []; let max = 0; for (let i = 0; i < 60; i++) { const d = Math.hypot((i % 6 + .5) * cw - px, (Math.floor(i / 6) + .5) * ch - py); ds.push(d); max = Math.max(max, d); } return ds.map(d => .35 * d / max); };
+    c.delay = delays(c.bx, c.by); c.delayX = delays(c.xx, c.xy);
+  }
+
+  // ---------- Entradas (las del miércoles) ----------
+  const IN = {
+    iris(P, e) { const c = P.ctx; P.B.style.zIndex = 3; P.B.style.clipPath = `circle(${f1(e * c.R)}px at ${f1(c.bx)}px ${f1(c.by)}px)`; },
+    boton(P, e, t) {
+      const { btn, W, H } = P.ctx, k = 1 - e;
+      const top = btn.y * k, left = btn.x * k, right = (W - btn.x - btn.w) * k, bottom = (H - btn.y - btn.h) * k, r = btn.h / 2 * k + 30 * e;
+      P.B.style.zIndex = 3;
+      P.B.style.clipPath = `inset(${f1(top)}px ${f1(right)}px ${f1(bottom)}px ${f1(left)}px round ${f1(r)}px)`;
+      const q = E(clamp((t - .35) / .65)), h = H - top - bottom;
+      P.pill.style.visibility = q < 1 ? 'visible' : 'hidden'; P.pill.style.zIndex = 4;
+      P.pill.style.clipPath = `inset(${f1(top + h * q)}px ${f1(right)}px ${f1(bottom)}px ${f1(left)}px round ${f1(r)}px)`;
+      P.A.style.transform = `scale(${1 - .05 * e})`;
+    },
+    persiana(P, e, t) {
+      const n = 8, d = .06, win = 1 - (n - 1) * d, { W, H } = P.ctx, sh = H / n, pts = [];
+      for (let i = 0; i < n; i++) { const y0 = i * sh, h = sh * E(clamp((t - i * d) / win)), y1 = Math.min(H, y0 + h + (h > 0 ? .6 : 0)); pts.push(`0 ${f1(y0)}px`, `${W}px ${f1(y0)}px`, `${W}px ${f1(y1)}px`, `0 ${f1(y1)}px`); }
+      P.B.style.zIndex = 3; P.B.style.clipPath = `polygon(${pts.join(',')})`;
+      P.A.style.transform = `translateY(${(-4 * e).toFixed(2)}%)`;
+    },
+    whip(P, e, t) {
+      const v = V(t) / VMAX, { H } = P.ctx;
+      P.A.style.transform = `translateY(${f1(-H * e)}px) skewY(${(-3 * v).toFixed(2)}deg)`;
+      P.B.style.transform = `translateY(${f1(H * (1 - e))}px) skewY(${(-3 * v).toFixed(2)}deg)`;
+      P.speedv.style.visibility = v > .02 ? 'visible' : 'hidden'; P.speedv.style.transform = `scaleY(${v.toFixed(3)})`;
+    },
+    puertas(P, e) {
+      const { W } = P.ctx;
+      P.A.style.clipPath = 'inset(0 50% 0 0)'; P.A2.style.clipPath = 'inset(0 0 0 50%)';
+      P.A.style.transform = `translateX(${f1(-W * .52 * e)}px)`; P.A2.style.transform = `translateX(${f1(W * .52 * e)}px)`;
+      P.A2.style.zIndex = 2; P.B.style.transform = `scale(${(.86 + .14 * e).toFixed(4)})`;
+    },
+    cubo(P, e) {
+      const { W } = P.ctx;
+      P.A.style.transformOrigin = '100% 50%'; P.B.style.transformOrigin = '0% 50%';
+      P.A.style.transform = `translateX(${f1(-W * e)}px) rotateY(${(-90 * e).toFixed(2)}deg)`;
+      P.B.style.transform = `translateX(${f1(W * (1 - e))}px) rotateY(${(90 * (1 - e)).toFixed(2)}deg)`;
+    },
+    cortina(P, e) {
+      const { W, H, rider: size } = P.ctx, s = .38 * W, xt = (W + s) * e, xb = xt - s;
+      P.B.style.zIndex = 3; P.B.style.clipPath = `polygon(0 0, ${f1(xt)}px 0, ${f1(xb)}px ${H}px, 0 ${H}px)`;
+      P.rider.style.visibility = P.edge.style.visibility = 'visible';
+      P.rider.style.transform = `translate(${f1((xt + xb) / 2 - size / 2)}px, ${f1(H / 2 - size / 2)}px) rotate(${f1(360 * e)}deg)`;
+      P.edge.style.transform = `translate(${f1(xt)}px, ${f1(-.2 * H)}px) rotate(${(Math.atan2(s, H) * 180 / Math.PI).toFixed(2)}deg)`;
+    },
+    mosaico(P, e, t) { tiles(P, t, P.ctx.delay); },
+    sello(P, e) {
+      const { logo, seal } = P.ctx;
+      flyer(P, logo.x + (seal.x - logo.x) * e, logo.y + (seal.y - logo.y) * e, 1 + (seal.w / logo.w - 1) * e, 1);
+    },
+    empuje(P, e) { push(P, P.A, P.B, e, true); },
+  };
+
+  // ---------- Salidas propias (nuevas) ----------
+  const OUT = {
+    iris(P, e) { const c = P.ctx; P.B.style.zIndex = 3; P.B.style.clipPath = `circle(${f1((1 - e) * c.Rx)}px at ${f1(c.xx)}px ${f1(c.xy)}px)`; },
+    boton(P, e, t) {
+      const { ex, btn, W, H } = P.ctx;
+      const k = E(clamp(t / .62));
+      const top = ex.y * k, left = ex.x * k, right = (W - ex.x - ex.w) * k, bottom = (H - ex.y - ex.h) * k, r = 30 * (1 - k) + ex.h / 2 * k;
+      P.B.style.zIndex = 3;
+      P.B.style.clipPath = `inset(${f1(top)}px ${f1(right)}px ${f1(bottom)}px ${f1(left)}px round ${f1(r)}px)`;
+      P.A.style.transform = `scale(${(.95 + .05 * k).toFixed(4)})`;
+      P.enter.style.visibility = 'hidden';
+      if (t >= .55) {
+        const m = E((t - .55) / .45);
+        const w = ex.w + (btn.w - ex.w) * m, h = ex.h + (btn.h - ex.h) * m;
+        const ch = P.chip.style;
+        ch.visibility = 'visible'; ch.width = btn.w + 'px'; ch.height = btn.h + 'px'; ch.zIndex = 4;
+        ch.transform = `translate(${f1(ex.x + (btn.x - ex.x) * m)}px, ${f1(ex.y + (btn.y - ex.y) * m)}px) scale(${(w / btn.w).toFixed(4)}, ${(h / btn.h).toFixed(4)})`;
+      }
+    },
+    persiana(P, e, t) {
+      const n = 8, d = .06, win = 1 - (n - 1) * d, { W, H } = P.ctx, sh = H / n, pts = [];
+      for (let i = 0; i < n; i++) { const j = n - 1 - i, y0 = i * sh, h = sh * (1 - E(clamp((t - j * d) / win))), y1 = Math.min(H, y0 + h + (h > 0 ? .6 : 0)); pts.push(`0 ${f1(y0)}px`, `${W}px ${f1(y0)}px`, `${W}px ${f1(y1)}px`, `0 ${f1(y1)}px`); }
+      P.B.style.zIndex = 3; P.B.style.clipPath = `polygon(${pts.join(',')})`;
+      P.A.style.transform = `translateY(${(-4 * (1 - e)).toFixed(2)}%)`;
+    },
+    whip(P, e, t) {
+      const v = V(t) / VMAX, { W } = P.ctx;
+      P.B.style.transform = `translateX(${f1(W * e)}px) skewX(${(-3 * v).toFixed(2)}deg)`;
+      P.A.style.transform = `translateX(${f1(-W * (1 - e))}px) skewX(${(-3 * v).toFixed(2)}deg)`;
+      P.speedh.style.visibility = v > .02 ? 'visible' : 'hidden'; P.speedh.style.transform = `scaleX(${v.toFixed(3)})`;
+    },
+    puertas(P, e) {
+      const { H } = P.ctx, k = 1 - e;
+      P.A.style.clipPath = 'inset(0 0 50% 0)'; P.A2.style.clipPath = 'inset(50% 0 0 0)';
+      P.A.style.transform = `translateY(${f1(-H * .52 * k)}px)`; P.A2.style.transform = `translateY(${f1(H * .52 * k)}px)`;
+      P.A.style.zIndex = 2; P.A2.style.zIndex = 2;
+      P.B.style.transform = `scale(${(1 - .14 * e).toFixed(4)})`;
+    },
+    cubo(P, e) {
+      const { W } = P.ctx;
+      P.B.style.transformOrigin = '100% 50%'; P.A.style.transformOrigin = '0% 50%';
+      P.B.style.transform = `translateX(${f1(-W * e)}px) rotateY(${(-90 * e).toFixed(2)}deg)`;
+      P.A.style.transform = `translateX(${f1(W * (1 - e))}px) rotateY(${(90 * (1 - e)).toFixed(2)}deg)`;
+    },
+    cortina(P, e) {
+      const { W, H, rider: size } = P.ctx, s = .3 * H, yl = (H + s) * e, yr = yl - s;
+      P.A.style.zIndex = 3; P.A.style.clipPath = `polygon(0 0, ${W}px 0, ${W}px ${f1(yr)}px, 0 ${f1(yl)}px)`;
+      P.rider.style.visibility = P.edge.style.visibility = 'visible'; P.rider.style.zIndex = P.edge.style.zIndex = 1;
+      P.rider.style.transform = `translate(${f1(W / 2 - size / 2)}px, ${f1((yl + yr) / 2 - size / 2)}px) rotate(${f1(-360 * e)}deg)`;
+      P.edge.style.transform = `translate(0px, ${f1(yl)}px) rotate(${(-90 + Math.atan2(yr - yl, W) * 180 / Math.PI).toFixed(2)}deg)`;
+    },
+    mosaico(P, e, t) { tiles(P, t, P.ctx.delayX); },
+    sello(P, e) {
+      const { logo, seal } = P.ctx;
+      // la moneda: de canto exactamente en el 50 %, cuando corta el fondo
+      flyer(P, seal.x + (logo.x - seal.x) * e, seal.y + (logo.y - seal.y) * e, seal.w / logo.w + (1 - seal.w / logo.w) * e, Math.max(.015, Math.abs(Math.cos(Math.PI * e))));
+    },
+    empuje(P, e) { push(P, P.B, P.A, e, false); },
+  };
+
+  function tiles(P, t, delay) {
+    P.usedMosaic = true;
+    const cover = t < .5, h = cover ? t * 2 : t * 2 - 1;
+    P.mosaic.style.visibility = 'visible';
+    for (let i = 0; i < 60; i++) { const s = E(clamp((h - delay[i]) / .65)); P.cells[i].style.transform = `scale(${(cover ? s : 1 - s).toFixed(3)})`; }
+  }
+  function flyer(P, x, y, sc, sx) {
+    const w = P.ctx.logo.w, st = P.flyer.style;
+    st.width = w + 'px'; st.height = P.ctx.logo.h + 'px'; st.visibility = 'visible';
+    st.transform = `translate(${f1(x + w * sc / 2)}px, ${f1(y)}px) scale(${(sc * sx).toFixed(4)}, ${sc.toFixed(4)}) translate(${f1(-w / 2)}px, 0)`;
+    P.logo.style.visibility = 'hidden'; P.seal.style.visibility = 'hidden';
+  }
+  // empuje genérico: hacia delante «over» entra por la derecha; hacia atrás «from» se va por la derecha
+  function push(P, from, to, e, forward) {
+    const { W } = P.ctx;
+    if (forward) {
+      to.style.zIndex = 3; to.style.boxShadow = '-30px 0 60px #000c';
+      to.style.transform = `translateX(${f1(W * (1 - e))}px)`;
+      from.style.transform = `translateX(${f1(-.3 * W * e)}px) scale(${(1 - .06 * e).toFixed(4)})`;
+    } else {
+      from.style.zIndex = 3; from.style.boxShadow = '-30px 0 60px #000c';
+      from.style.transform = `translateX(${f1(W * e)}px)`;
+      to.style.transform = `translateX(${f1(-.3 * W * (1 - e))}px) scale(${(.94 + .06 * e).toFixed(4)})`;
+    }
+  }
+
+  // dibuja un instante: dir 'in' (acceso → panel) u 'out' (panel → acceso)
+  function draw(P, id, dir, t) {
+    if (!P.ctx.W) measure(P);
+    clearStyles(P);
+    t = clamp(t);
+    if (t > 0 && t < 1) (dir === 'in' ? IN : OUT)[id](P, E(t), t);
+    const cut = id === 'mosaico' || id === 'sello';
+    let showA, showB;
+    if (dir === 'in') { showA = t < 1; showB = t > 0; if (cut) { showA = t < .5; showB = t >= .5; } }
+    else { showA = t > 0; showB = t < 1; if (cut) { showB = t < .5; showA = t >= .5; } if (id === 'boton') showB = t < .55; }
+    P.A.style.visibility = showA ? 'visible' : 'hidden';
+    P.B.style.visibility = showB ? 'visible' : 'hidden';
+    P.A2.style.visibility = id === 'puertas' && t > 0 && t < 1 ? 'visible' : 'hidden';
+    P.C.style.visibility = 'hidden';
+    hud(t);
+  }
+
+  // ---------- Reloj ----------
+  let slow = 1, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.toggle('rm', rm);
+  const frame = () => new Promise(r => requestAnimationFrame(r));
+  // anima de 0 a 1 en dur ms; el paso se acota a [0, 50] ms y se para fuera de pantalla
+  async function run(P, dur, fn, from = 0) {
+    let t = from, last = performance.now();
+    fn(t);
+    while (t < 1) {
+      const now = await frame();
+      const dt = Math.min(50, Math.max(0, now - last)); last = now;
+      if (!P.visible) continue;
+      t = Math.min(1, t + dt / (dur * slow));
+      fn(t);
+    }
+  }
+
+  // ================= REEL =================
+  const R = makePhone($('reelDevice'));
+  R.root.querySelectorAll('.layer').forEach(l => { l.inert = true; });
+  const HOLD_A = 340, HOLD_B = 720, TAIL = 500;
+  const segs = []; let total = 0;
+  T.forEach((tr, i) => {
+    const din = tr.lead ? Math.round(tr.d * (1 - LEAD)) : tr.d;
+    for (const [kind, d] of [['holdA', HOLD_A], ['in', din], ['holdB', HOLD_B], ['out', tr.o]]) { segs.push({ i, kind, d, s: total }); total += d; }
+  });
+  segs.push({ i: T.length - 1, kind: 'tail', d: TAIL, s: total }); total += TAIL;
+  const chapterStart = i => segs.find(s => s.i === i && s.kind === 'holdA').s;
+
+  // pista de colores
+  const track = $('track'), head = $('head');
+  segs.forEach(s => { const el = document.createElement('i'); el.className = s.kind === 'in' ? 'in' : s.kind === 'out' ? 'out' : 'hold'; el.style.width = (100 * s.d / total) + '%'; track.insertBefore(el, head); });
+
+  const scrub = $('scrub'); scrub.max = total;
+  const slNum = $('slNum'), slName = $('slName'), slPh = $('slPh'), tc = $('tc'), scrubOut = $('scrubOut');
+  const chapters = $('chapters'), pairs = $('pairs');
+  T.forEach((tr, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i + 1).padStart(2, '0'); b.setAttribute('aria-label', `${i + 1}: ${tr.n}`); b.dataset.i = i; chapters.appendChild(b);
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span><b>${tr.n}</b><span class="io"><em class="i">Entra</em>${tr.causa} · ${tr.d} ms</span><span class="io"><em class="o">Sale</em><b style="color:var(--text);font-weight:600">${tr.on}</b> · ${tr.o} ms — ${tr.oi}</span>`;
+    pairs.appendChild(li);
+  });
+  const chBtns = [...chapters.children], pairLis = [...pairs.children];
+  const fmt = ms => { const s = ms / 1000, m = Math.floor(s / 60); return String(m).padStart(2, '0') + ':' + (s - m * 60).toFixed(2).padStart(5, '0'); };
+
+  let pos = 0, lastI = -1, lastPh = '';
+  function seek(ms) {
+    pos = clamp(ms, 0, total);
+    let k = segs.length - 1; for (let j = 0; j < segs.length; j++) if (pos < segs[j].s + segs[j].d) { k = j; break; }
+    const sg = segs[k], tr = T[sg.i], u = clamp((pos - sg.s) / sg.d);
+    let ph;
+    if (sg.kind === 'holdA') { draw(R, tr.id, 'in', 0); ph = 'Pantalla de acceso'; }
+    else if (sg.kind === 'in') { draw(R, tr.id, 'in', tr.lead ? LEAD + (1 - LEAD) * u : u); ph = '<b>Entra</b> · ' + tr.causa; }
+    else if (sg.kind === 'holdB') { draw(R, tr.id, 'out', 0); ph = 'Panel del jugador'; }
+    else if (sg.kind === 'out') { draw(R, tr.id, 'out', u); ph = '<b class="out">Sale</b> · ' + tr.on; }
+    else { draw(R, tr.id, 'out', 1); ph = 'Fin del reel'; }
+    if (sg.i !== lastI) {
+      lastI = sg.i; slNum.textContent = String(sg.i + 1).padStart(2, '0'); slName.textContent = tr.n;
+      chBtns.forEach((b, j) => b.setAttribute('aria-current', j === sg.i));
+      pairLis.forEach((l, j) => l.classList.toggle('on', j === sg.i));
+    }
+    if (ph !== lastPh) { lastPh = ph; slPh.innerHTML = ph; }
+    head.style.transform = `translateX(${f1(track.clientWidth * pos / total)}px)`;
+    scrub.value = Math.round(pos);
+    tc.textContent = fmt(pos) + ' / ' + fmt(total);
+    scrubOut.textContent = (pos / 1000).toFixed(1).replace('.', ',') + ' s';
+  }
+
+  const playBtn = $('playBtn');
+  let playing = false, raf = 0, last = 0;
+  function setPlaying(on) {
+    playing = on && !rm;
+    playBtn.setAttribute('aria-pressed', playing);
+    playBtn.textContent = playing ? 'Pausa' : pos >= total ? 'Repetir el reel' : pos > 0 ? 'Seguir' : 'Reproducir el reel';
+    cancelAnimationFrame(raf); raf = 0;
+    if (playing && R.visible) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    raf = 0;
+    if (!playing || !R.visible) return;
+    const dt = Math.min(50, Math.max(0, now - last)); last = now;
+    seek(pos + dt / slow);
+    if (pos >= total) { setPlaying(false); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  let autoplayed = false;
+  R.onShow = () => {
+    if (!autoplayed && !rm) { autoplayed = true; setPlaying(true); return; }
+    if (playing && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  };
+  playBtn.addEventListener('click', () => { if (playing) return setPlaying(false); if (pos >= total) seek(0); setPlaying(true); });
+  scrub.addEventListener('input', () => { setPlaying(false); seek(+scrub.value); });
+  chapters.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i;
+    if (rm) { seek(chapterStart(i) + HOLD_A + segs.find(s => s.i === i && s.kind === 'in').d + 1); fadeIn(R.B); return; }
+    seek(chapterStart(i)); if (!playing) setPlaying(true);
+  });
+  chapters.addEventListener('keydown', ev => {
+    const i = chBtns.indexOf(document.activeElement); if (i < 0) return;
+    let j = null;
+    if (ev.key === 'ArrowRight') j = (i + 1) % 10; if (ev.key === 'ArrowLeft') j = (i + 9) % 10;
+    if (ev.key === 'Home') j = 0; if (ev.key === 'End') j = 9;
+    if (j !== null) { ev.preventDefault(); chBtns[j].focus(); }
+  });
+  function fadeIn(el) { el.classList.remove('rm-in'); void el.offsetWidth; el.classList.add('rm-in'); }
+
+  // ================= FLUJO =================
+  const F = makePhone($('flowDevice'));
+  const flowOut = $('flowOut'), beats = [...$('beats').children];
+  const SECTIONS = [
+    { t: 'Tu personaje', l: 'Ficha sin crear todavía', items: ['Nombre y pasado de tu personaje', 'Se crea dentro del servidor, en la beta', 'El progreso de la beta se mantiene en la apertura'] },
+    { t: 'Normativa', l: 'Léela antes de entrar en rol', items: ['Rol serio: tu personaje vive en la ciudad', 'Lo que pasa fuera del juego se queda fuera', 'Respeta la escena de los demás', 'La versión completa está en el Discord'] },
+    { t: 'Avisos', l: 'En el canal de la beta', items: ['Cambios y reinicios se anuncian en el Discord', 'Los fallos se reportan en su canal', 'Nada de esto se paga: el servidor es gratis'] },
+    { t: 'Testers', l: 'Los más activos tendrán recompensa', items: ['18 plazas en la beta abierta', 'Recompensas estéticas, nunca ventajas', 'Sin pay to win'] },
+  ];
+  let state = 'A', busy = false, lastTile = null;
+  const setBeat = b => beats.forEach(li => li.classList.toggle('on', li.dataset.b === b));
+  function settleFlow(s) {
+    state = s;
+    clearStyles(F);
+    F.A.style.visibility = s === 'A' ? 'visible' : 'hidden';
+    F.B.style.visibility = s === 'B' ? 'visible' : 'hidden';
+    F.C.style.visibility = s === 'C' ? 'visible' : 'hidden';
+    F.A2.style.visibility = 'hidden';
+    F.A.inert = s !== 'A'; F.B.inert = s !== 'B'; F.C.inert = s !== 'C';
+    flowOut.textContent = s === 'A' ? 'Pantalla de acceso' : s === 'B' ? 'Panel del jugador' : 'Sección: ' + F.cTitle.textContent;
+  }
+  function fillC(i) {
+    const S = SECTIONS[i];
+    F.cNum.textContent = String(i + 1).padStart(2, '0'); F.cTitle.textContent = S.t; F.cLead.textContent = S.l;
+    F.cList.innerHTML = S.items.map((x, j) => `<li><i>${String(j + 1).padStart(2, '0')}</i><span>${x}</span></li>`).join('');
+  }
+  function drawPush(t, fwd) {
+    if (!F.ctx.W) measure(F);
+    clearStyles(F);
+    const e = E(t);
+    F.B.style.visibility = 'visible'; F.C.style.visibility = 'visible'; F.A.style.visibility = 'hidden'; F.A2.style.visibility = 'hidden';
+    if (fwd) push(F, F.B, F.C, e, true); else push(F, F.C, F.B, e, false);
+    hud(t);
+  }
+  async function go(kind, arg) {
+    if (busy) return; busy = true;
+    const focusIn = F.screen.contains(document.activeElement) || arg === 'kbd';
+    F.A.inert = F.B.inert = F.C.inert = true;
+    setBeat(kind);
+    measure(F);
+    let to, focusEl;
+    if (kind === 'in') { to = 'B'; focusEl = F.bTitle; if (!rm) await run(F, T[1].d, t => draw(F, 'boton', 'in', t), LEAD); }
+    if (kind === 'out') { to = 'A'; focusEl = F.enter; if (!rm) await run(F, T[1].o, t => draw(F, 'boton', 'out', t)); }
+    if (kind === 'push') { to = 'C'; focusEl = F.cTitle; if (!rm) await run(F, 560, t => drawPush(t, true)); }
+    if (kind === 'pop') { to = 'B'; focusEl = lastTile || F.bTitle; if (!rm) await run(F, 450, t => drawPush(t, false)); }
+    settleFlow(to);
+    if (rm) fadeIn(to === 'A' ? F.A : to === 'B' ? F.B : F.C);
+    if (focusIn) focusEl.focus({ preventScroll: true });
+    busy = false;
+  }
+  F.enter.addEventListener('click', () => go('in'));
+  F.exit.addEventListener('click', () => go('out'));
+  F.back.addEventListener('click', () => go('pop'));
+  F.B.querySelectorAll('[data-tile]').forEach(b => b.addEventListener('click', () => { if (busy) return; lastTile = b; fillC(+b.dataset.tile); go('push'); }));
+  $('resetBtn').addEventListener('click', () => { if (busy) return; touring = false; tourBtn.setAttribute('aria-pressed', 'false'); tourBtn.textContent = 'Ver el recorrido'; setBeat(''); settleFlow('A'); });
+
+  const tourBtn = $('tourBtn'); let touring = false;
+  async function waitMs(ms) { let acc = 0, l = performance.now(); while (acc < ms && touring) { const n = await frame(); if (F.visible) acc += Math.min(50, Math.max(0, n - l)); l = n; } }
+  tourBtn.addEventListener('click', async () => {
+    if (touring) { touring = false; tourBtn.setAttribute('aria-pressed', 'false'); tourBtn.textContent = 'Ver el recorrido'; return; }
+    if (busy) return;
+    touring = true; tourBtn.setAttribute('aria-pressed', 'true'); tourBtn.textContent = 'Parar el recorrido';
+    settleFlow('A'); await waitMs(500);
+    const tile = F.B.querySelector('[data-tile="1"]');
+    const steps = [() => go('in'), () => { lastTile = tile; fillC(1); return go('push'); }, () => go('pop'), () => go('out')];
+    for (const s of steps) { if (!touring) break; await s(); await waitMs(1100); }
+    touring = false; tourBtn.setAttribute('aria-pressed', 'false'); tourBtn.textContent = 'Ver el recorrido';
+  });
+
+  // ---------- HUD ----------
+  const slowBtn = $('slowBtn');
+  slowBtn.addEventListener('click', () => { slow = slow === 1 ? 4 : 1; slowBtn.setAttribute('aria-pressed', slow === 4); });
+  const rmBtn = $('rmBtn');
+  rmBtn.setAttribute('aria-pressed', rm);
+  rmBtn.addEventListener('click', () => {
+    rm = !rm; rmBtn.setAttribute('aria-pressed', rm); document.documentElement.classList.toggle('rm', rm);
+    if (rm) { setPlaying(false); touring = false; seek(pos); }
+  });
+  document.querySelectorAll('.layer').forEach(el => el.addEventListener('animationend', () => el.classList.remove('rm-in')));
+  const fpsBtn = $('fpsBtn'), fpsOut = $('fpsOut'); let fpsOn = false;
+  fpsBtn.addEventListener('click', () => {
+    fpsOn = !fpsOn; fpsBtn.setAttribute('aria-pressed', fpsOn); fpsOut.hidden = !fpsOn;
+    if (!fpsOn) return;
+    let n = 0, t0 = performance.now();
+    const loop = now => { if (!fpsOn) return; n++; if (now - t0 >= 500) { const f = Math.round(n * 1000 / (now - t0)); fpsOut.textContent = f + ' fps'; fpsOut.classList.toggle('low', f < 55); n = 0; t0 = now; } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && fpsOn) fpsBtn.click(); });
+
+  // ---------- Tabla ----------
+  const MI = window.__MEASURED || {}, MO = window.__MEASURED_OUT || {};
+  const m = x => x ? `${x.fps} fps <small>(peor ${x.worst} ms)</small>` : '—';
+  $('vbody').innerHTML = T.map((tr, i) => `<tr><td class="n">${String(i + 1).padStart(2, '0')}</td><td><b>${tr.n}</b></td><td class="n">${tr.d} ms</td><td><b>${tr.on}</b><br><small class="n">${tr.o} ms</small></td><td>${tr.oc}</td><td class="n">${m(MI[tr.id])}<br>${m(MO[tr.id])}</td></tr>`).join('');
+
+  // ---------- Medidas y arranque ----------
+  new ResizeObserver(() => { R.ctx.W = 0; measure(R); seek(pos); }).observe(R.screen);
+  new ResizeObserver(() => { F.ctx.W = 0; measure(F); settleFlow(state); }).observe(F.screen);
+  settleFlow('A');
+  seek(0);
+  if (rm) setPlaying(false);
+
+  // gancho de verificación
+  window.__reel = { get total() { return total; }, get pos() { return pos; }, seek: ms => { setPlaying(false); seek(ms); }, play: () => setPlaying(true), pause: () => setPlaying(false), chapterStart, T,
+    async measureOne(id, dir) { setPlaying(false); const tr = T.find(x => x.id === id); measure(R); const dts = []; let l = performance.now(); await run(R, dir === 'in' ? tr.d : tr.o, t => { const n = performance.now(); dts.push(n - l); l = n; draw(R, id, dir, t); }); dts.shift(); const s = [...dts].sort((a, b) => a - b); return { fps: Math.round(1000 / s[Math.floor(s.length / 2)]), worst: +Math.max(...dts).toFixed(1), n: dts.length }; } };
+  window.__flow = { go, get state() { return state; }, fillC };
+})();
+
+</script>
+</body>
+</html>
