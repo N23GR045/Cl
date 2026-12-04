@@ -12,3 +12,4 @@ Copia del HTML de cada sesión (artifact privado en claude.ai). Fotogramas, prev
 | 2026-11-27 | 06 | Prompt de Kling | https://claude.ai/artifact/XdYxGvJkXHtmoN8iiaNdkb |
 | 2026-11-30 | 07 | Prompt de Seedance | https://claude.ai/artifact/JcenzAjLe7wAzEoSeAgyHf |
 | 2026-12-02 | 08 | Imagen a vídeo desde fotogramas clave | https://claude.ai/artifact/PFnB6xJDvzQwLVTa6nbwhy |
+| 2026-12-04 | 09 | Personaje constante | https://claude.ai/artifact/Kx9RN5WHZThRBDZ8eAr4sk |
