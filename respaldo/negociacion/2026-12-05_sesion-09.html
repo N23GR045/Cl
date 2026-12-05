@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 9 — Estilos: analítico, complaciente y asertivo</title>
+<meta name="description" content="Sesión 9 del entrenamiento de negociación: reconocer el estilo del otro (analítico, complaciente o asertivo) y adaptarte a él. Detector de estilos, simulador con Lorena y el propietario, y reto con un creador de contenido para Natural Life RP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#7A8A81;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+.nobig{position:absolute;right:-10px;top:18px;z-index:-1;font-family:"Instrument Serif",serif;font-size:min(60vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(61,220,151,.22);user-select:none;pointer-events:none}
+.nobig span{display:inline-block;animation:breathe 6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:10.5px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<style>
+.nobig{font-size:min(46vw,300px);top:6px;right:-4px;letter-spacing:-.04em}
+.nobig span:nth-child(2){animation-delay:.4s}.nobig span:nth-child(3){animation-delay:.8s}
+.sty{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:660px){.sty{grid-template-columns:repeat(3,1fr)}}
+.st{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.st .lt{font-family:"Instrument Serif",serif;font-size:44px;line-height:1;color:var(--c)}
+.st h3{color:var(--tx);margin:4px 0 8px;font-size:17px}
+.st dl{display:grid;gap:7px;font-size:14px}
+.st dt{color:var(--tx3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.st dd{color:var(--tx2);margin:0 0 2px}
+.st dd b{color:var(--tx);font-weight:600}
+.gold{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line2);font-size:14.5px;color:var(--tx2)}
+.gold b{color:var(--tx)}
+/* detector */
+.det{display:grid;gap:12px}
+.dq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dq .from{font-size:12px;color:var(--tx3);margin-bottom:6px}
+.dq .wa{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;color:var(--tx);font-size:15px}
+.dq .ch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.dq .ch button{all:unset;cursor:pointer;text-align:center;padding:10px 4px;border-radius:12px;border:1px solid var(--line2);font-size:13.5px;color:var(--tx);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.dq .ch button:hover{border-color:var(--ac)}
+.dq .ch button:active{transform:scale(.97)}
+.dq .ch button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dq .ch button.y{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+.dq .ch button.n{background:var(--bads);border-color:var(--bad);color:var(--bad)}
+.dq .ch button[disabled]{cursor:default}
+.dq .fb{font-size:13.5px;margin-top:10px;padding:10px 12px;border-radius:12px;border-left:3px solid var(--ac);background:var(--acs);color:#CFF5E3;animation:in .42s var(--ease) both}
+.dq .fb.no{border-color:var(--bad);background:var(--bads);color:#FFD3CD}
+.detscore{font-size:13.5px;color:var(--tx3);text-align:right}
+.av.v{background:linear-gradient(135deg,#8FB8FF,#3B5BA8);color:#071022}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--tx3);margin-bottom:2px}
+.msg.them.v{border-color:rgba(143,184,255,.35)}
+.msg.them.v .nm{color:#9FC2FF}
+.msg.them.l .nm{color:var(--ac)}
+.msg.sil{align-self:center;background:none;border:1px dashed var(--line2);color:var(--tx3);font-size:13px;padding:6px 12px;border-radius:99px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="nobig" aria-hidden="true"><span>A</span><span>C</span><span>A</span></div>
+  <div class="eyebrow">Entrenamiento Negociación · Semana 3 · Que el acuerdo se cumpla</div>
+  <h1>Sesión 9<br>Negocia con <em>su</em> estilo</h1>
+  <p>En la sesión 8 te pedí que adivinaras el estilo de Lorena. Hablaba mucho, cuidaba la relación, decía «te soy sincera» y «lo intento»: es <b style="color:var(--tx)">complaciente</b>. Hoy vuelves a la mesa con ella y con el propietario, que es de otro estilo muy distinto. Ganas si te adaptas a cada uno, no si haces lo que te sale natural.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> llamada con la agente y el propietario</span>
+    <span class="pill"><b>Reto:</b> colaboración para Natural Life RP</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section class="rv" aria-labelledby="k">
+  <div class="eyebrow">Idea clave</div>
+  <h2 id="k">En tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>Hay tres estilos habituales: el analítico (datos y tiempo), el complaciente (relación y armonía) y el asertivo (rapidez y ser escuchado).</p></li>
+    <li><span class="n">2</span><p>El error típico es tratar al otro como te gustaría que te trataran a ti. Trátalo como necesita él.</p></li>
+    <li><span class="n">3</span><p>El silencio significa cosas distintas: el analítico piensa, el complaciente está molesto y el asertivo cree que te toca hablar.</p></li>
+  </ul>
+</section>
+
+<section class="rv" aria-labelledby="es">
+  <div class="eyebrow">Los tres estilos</div>
+  <h2 id="es">Cómo reconocerlos y qué hacer</h2>
+  <div class="sty">
+    <div class="st" style="--c:#8FB8FF">
+      <div class="lt">A</div>
+      <h3>Analítico</h3>
+      <dl>
+        <dt>Se le nota en</dt><dd>Frases cortas, pide datos, prepara, «déjame mirarlo».</dd>
+        <dt>Le molesta</dt><dd>Sorpresas, prisas y anécdotas en vez de cifras.</dd>
+        <dt>Su silencio</dt><dd>Está pensando. <b>No lo rellenes.</b></dd>
+        <dt>Adáptate</dt><dd>Datos con fuente, por escrito y tiempo para revisarlos. Etiquetas, sí; ruegos, no.</dd>
+      </dl>
+    </div>
+    <div class="st" style="--c:#3DDC97">
+      <div class="lt">C</div>
+      <h3>Complaciente</h3>
+      <dl>
+        <dt>Se le nota en</dt><dd>Habla mucho, cercanía, «seguro que nos entendemos».</dd>
+        <dt>Le molesta</dt><dd>El conflicto abierto y sentirse usado.</dd>
+        <dt>Su silencio</dt><dd>Algo le ha sentado mal. <b>Etiquétalo.</b></dd>
+        <dt>Adáptate</dt><dd>Cuida la relación, pero cada «sí» necesita un «¿cómo lo hacemos?». Promete más de lo que puede cumplir.</dd>
+      </dl>
+    </div>
+    <div class="st" style="--c:#F5C451">
+      <div class="lt">A</div>
+      <h3>Asertivo</h3>
+      <dl>
+        <dt>Se le nota en</dt><dd>Va al grano, plazos cortos, «¿qué gano yo?».</dd>
+        <dt>Le molesta</dt><dd>Sentir que no le escuchas o que le haces perder el tiempo.</dd>
+        <dt>Su silencio</dt><dd>Te está dando el turno. <b>Usa espejos y resume.</b></dd>
+        <dt>Adáptate</dt><dd>Déjale hablar primero, resume hasta el «eso es» y luego una pregunta calibrada.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="gold"><b>¿Y tú?</b> Si te sale ir al grano, cuidado con los complacientes; si te sale agradar, cuidado con los asertivos; si te sale preparar, cuidado con callarte demasiado delante de un asertivo. Y con cualquiera: si tu estilo es complaciente, revisa tus propios «sí».</p>
+</section>
+
+<section class="rv" aria-labelledby="dt">
+  <div class="eyebrow">Detector de estilos</div>
+  <h2 id="dt">¿Quién es quién?</h2>
+  <p style="margin-bottom:12px">Tres mensajes de casos de práctica. Elige el estilo de cada uno.</p>
+  <div class="det" id="det"></div>
+  <p class="detscore" id="detscore" aria-live="polite"></p>
+</section>
+
+<section class="rv" aria-labelledby="t">
+  <div class="eyebrow">La técnica</div>
+  <h2 id="t">Adaptarte en una frase</h2>
+  <p style="margin-bottom:14px">El propietario, analítico, acaba de leer tu propuesta y te dice: «Necesito entender en qué se basa».</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">¡Uy, pues mira, es lo que pagan mis amigos por la zona, y yo soy súper responsable, de verdad!</div>
+      <div class="bubble">Ya. Lo miraré.</div>
+      <small>Anécdota, emoción y prisa a un analítico. «Lo miraré» aquí significa que te ha descartado.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">Le paso tres datos y se los dejo por escrito: precio medio por metro de Idealista en noviembre, metros del piso y duración que propongo. ¿Qué dato echa en falta?</div>
+      <div class="bubble">Ninguno. Déjeme pensarlo un momento.</div>
+      <small>Datos con fuente, por escrito y una pregunta calibrada. Después, silencio: está pensando, no rechazando.</small>
+    </div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="f">
+  <div class="eyebrow">Frases modelo</div>
+  <h2 id="f">Para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla al portapapeles.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="rv" aria-labelledby="s">
+  <div class="eyebrow">Simulador</div>
+  <h2 id="s">La llamada del viernes</h2>
+  <p style="margin-bottom:14px">Caso ficticio que sigue la sesión 8. Lorena (complaciente) te ha puesto en una llamada con Vicente, el propietario del piso de Benimaclet: 65 m², anunciado a 1.250 €. Tú propusiste 1.110 € con contrato indefinido, pago domiciliado el día 1 y tres años. Vicente es analítico. Tu objetivo: adaptarte a cada uno y salir con un acuerdo que se cumpla.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av" aria-hidden="true">L</div>
+      <div class="av v" aria-hidden="true" style="margin-left:-18px;border:2px solid var(--card)">V</div>
+      <div class="who"><b>Lorena y Vicente</b><span>Complaciente · Analítico</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="counters" aria-live="polite">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibradas</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-ada"><b>0</b><span>adaptado</span></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+  <p class="note">Las cifras del piso son de práctica. El precio medio de València y el índice del INE son datos reales con fuente abajo.</p>
+</section>
+
+<section class="rv" aria-labelledby="r">
+  <div class="eyebrow">Reto del día</div>
+  <h2 id="r">Te toca a ti</h2>
+  <div class="card reto">
+    <h3>El creador con prisa</h3>
+    <p class="q">Un creador de contenido de FiveM te escribe por Discord sobre Natural Life RP: «Voy directo, que tengo poco tiempo. Me han hablado de vuestro servidor. Si queréis que lo meta en mis directos, decidme qué gano yo. Tenéis dos minutos».</p>
+    <p>Es un asertivo de libro. Escribe aquí, en la conversación, <b>un único mensaje</b> adaptado a su estilo: corto, que le deje sentirse escuchado (espejo o resumen) y que acabe en <b>una sola</b> pregunta calibrada para saber qué busca de verdad. Yo haré de creador 2–3 rondas y te pondré nota.</p>
+    <p class="note">Recuerda lo que es Natural Life RP hoy: servidor gratuito en beta de 18 plazas. No prometas cifras de audiencia ni dinero que no existen; ofrece lo que sí tienes.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow">Aprendizajes</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Al analítico se le convence con datos con fuente y tiempo; su silencio es trabajo, no rechazo.</li>
+        <li>El complaciente dice «sí» enseguida: tu tarea es convertirlo en un «cómo» por escrito, sin dejarlo mal delante de nadie.</li>
+        <li>Cuando hay dos estilos en la mesa, habla a cada uno en su idioma, pero cierra con un resumen que valga para los dos.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Qué mejorar</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 8: Lorena vuelve y su estilo queda resuelto (complaciente); el simulador cuenta cuántas veces te adaptas.</li>
+        <li>Sigue valiendo lo de la sesión 6: una pregunta y silencio. Con Vicente, el silencio vale el doble.</li>
+        <li>Para la sesión 10 (aversión a la pérdida, plazos y «justo»): fíjate en qué perdería Vicente si el piso sigue vacío otro mes.</li>
+        <li>Los retos de las sesiones 5 a 8 siguen abiertos: puedes responder cualquiera aquí.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (los tres estilos, el detector y el simulador con dos estilos a la vez) con Crecimiento (reto del creador para Natural Life RP y frases para copiar); Calidad auditó la página a 390 px, el contraste, el reduced-motion, las cifras con fecha y fuente y que no haya citas literales del libro.</p>
+</section>
+
+<section class="rv src" aria-labelledby="fu">
+  <div class="eyebrow">Fuentes</div>
+  <h2 id="fu" style="font-size:28px">Para el caso del día</h2>
+  <ul class="list">
+    <li><a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/" rel="noopener" target="_blank">Idealista · Informe de precios del alquiler, noviembre de 2026: València 16,6 €/m² (+5,4 % anual)</a></li>
+    <li><a href="https://www.raisin.com/es-es/noticias/irav-octubre-2026-subida-alquiler-record/" rel="noopener" target="_blank">Raisin · Los alquileres que se actualicen con el IRAV de octubre de 2026 subirán un 2,57 %, su máximo histórico</a></li>
+    <li><a href="https://www.democrata.es/economia/el-nuevo-indice-del-ine-para-actualizar-alquileres-marca-un-record-del-2-57-en-octubre/" rel="noopener" target="_blank">Demócrata · El nuevo índice del INE para actualizar alquileres marca un récord del 2,57 % en octubre</a></li>
+    <li>Base legal: el índice de referencia para la actualización anual de contratos de vivienda (IRAV) lo publica el INE desde 2025 por la Ley 12/2023. Antes de firmar, revisa la cláusula de actualización con la skill abogado-espana o en el BOE.</li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz (explicado con palabras propias).</li>
+  </ul>
+</section>
+
+</div>
+<div class="toast" id="toast">Copiada</div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frases=[
+    ["Le paso los datos por escrito para que los revise con calma.","analítico"],
+    ["¿Qué dato echa en falta para valorarlo?","analítico · calibrada"],
+    ["Antes de cerrar, ¿cómo lo dejamos por escrito?","complaciente"],
+    ["Parece que te incomoda decirle que no al propietario.","complaciente · etiqueta"],
+    ["Déjame ver si lo he entendido: lo que buscas es…","asertivo · resumen"],
+    ["¿Qué tendría que tener esto para que te merezca la pena?","asertivo · calibrada"],
+    ["¿Poco tiempo?","asertivo · espejo"],
+    ["Tómate el tiempo que necesites; ¿cuándo te va bien que lo hablemos?","analítico · tiempo"]
+  ];
+  var ph=document.getElementById('phr'), toast=document.getElementById('toast'), tt;
+  frases.forEach(function(f){
+    var b=document.createElement('button'); b.type='button';
+    b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.addEventListener('click',function(){
+      var done=function(){b.classList.add('ok');b.querySelector('.u').textContent='copiada';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1400)};
+      try{navigator.clipboard.writeText(f[0]).then(done,done)}catch(e){done()}
+    });
+    ph.appendChild(b);
+  });
+
+  /* Detector */
+  var D=[
+    {from:"Proveedor de camisetas para un evento · email",txt:"Antes de daros precio necesito el número exacto de unidades, tallas, plazo de entrega y forma de pago. Os respondo el lunes.",a:0,fb:"<b>Analítico.</b> Pide datos, se toma su tiempo y no quiere sorpresas. Mándale todo en una tabla y no le metas prisa antes del lunes."},
+    {from:"Un amigo que te debe dinero · WhatsApp",txt:"¡Claro que sí, tío! Lo de los 300 € te lo devuelvo seguro 😊 A ver si quedamos y nos tomamos algo, que hace mil que no te veo.",a:1,fb:"<b>Complaciente.</b> Sí rápido y mucha relación, pero sin fecha ni cantidad por pago. Pregunta con cariño: «¿cómo lo hacemos para que te venga bien?»."},
+    {from:"Una marca de periféricos · Discord",txt:"Hemos visto vuestro servidor. Vamos rápido: o cerramos algo esta semana o pasamos al siguiente. ¿Qué ofrecéis exactamente?",a:2,fb:"<b>Asertivo.</b> Prisa, plazo y «¿qué ofrecéis?». Primero un espejo o un resumen para que se sienta escuchado; luego una pregunta calibrada sobre qué necesita."}
+  ];
+  var N=["Analítico","Complaciente","Asertivo"], det=document.getElementById('det'), ds=document.getElementById('detscore'), ok=0, done=0;
+  D.forEach(function(q){
+    var d=document.createElement('div');d.className='dq';
+    d.innerHTML='<div class="from">'+q.from+'</div><div class="wa">'+q.txt+'</div><div class="ch"></div>';
+    var ch=d.querySelector('.ch');
+    N.forEach(function(n,k){
+      var b=document.createElement('button');b.type='button';b.textContent=n;
+      b.addEventListener('click',function(){
+        var bs=ch.querySelectorAll('button');bs.forEach(function(x){x.disabled=true});
+        bs[q.a].classList.add('y'); if(k!==q.a)b.classList.add('n'); else ok++;
+        done++;
+        var f=document.createElement('div');f.className='fb'+(k===q.a?'':' no');f.innerHTML=(k===q.a?'Bien visto. ':'Casi. ')+q.fb;d.appendChild(f);
+        if(done===D.length)ds.textContent='Aciertos: '+ok+' de '+D.length;
+      });
+      ch.appendChild(b);
+    });
+    det.appendChild(d);
+  });
+
+  /* Simulador */
+  var T=[
+    {who:"l",them:"¡Hola! Qué ilusión que por fin estemos los tres. Vicente, te presento: es el chico del que te hablé, ya verás qué majo. ¡Seguro que nos entendemos todos!",
+     o:[
+      {t:"Gracias, Lorena. Vicente, imagino que habrá preparado sus números. ¿Le parece si empieza usted y luego le paso los míos?",p:2,k:["ada"],r:["v","Sí, prefiero así. Lo he revisado todo esta mañana."],w:"g",x:"<b>Le hablas a cada uno en su idioma.</b> Agradeces el calor de Lorena y le das a Vicente lo que un analítico quiere: orden y que sus cálculos cuenten."},
+      {t:"Encantado. Bueno, vamos al grano: ¿acepta 1.110 €?",p:0.5,k:[],r:["v","No lo sé. Ni siquiera hemos hablado de cómo ha llegado a esa cifra."],w:"m",x:"<b>Estilo asertivo con un analítico.</b> Le pides un sí antes de darle datos. Se pone en guardia."},
+      {t:"¡Qué bien! Lorena, si ya me dijiste que no habría problema, ¿no?",p:0,k:[],r:["l","Bueno… yo dije que lo intentaría…"],w:"b",x:"<b>Usas la amabilidad de la complaciente contra ella.</b> La dejas mal delante del propietario y ella se echa atrás."}
+     ]},
+    {who:"v",them:"He visto su propuesta. 1.110 € está un 11 % por debajo de lo que pido. Necesito entender en qué se basa.",
+     o:[
+      {t:"Se lo dejo por escrito: Idealista da 16,6 €/m² de media en València en noviembre; con 65 m² salen unos 1.080 €. Y firmo tres años con pago domiciliado. ¿Qué dato echa en falta para valorarlo?",p:2,k:["cal","ada"],r:["v","Ninguno, de momento. Déjeme pensarlo."],w:"g",x:"<b>Datos con fuente y por escrito.</b> Es justo lo que necesita un analítico. La pregunta calibrada le invita a buscar huecos contigo, no contra ti."},
+      {t:"Es lo que pagan mis amigos por la zona.",p:0.5,k:[],r:["v","Sus amigos no viven en mi piso."],w:"m",x:"<b>Una anécdota no es un dato.</b> Para un analítico no vale como criterio."},
+      {t:"Es que 1.250 € es carísimo, todo el mundo lo sabe.",p:0,k:[],r:["v","Pues no parece que todo el mundo, porque hay gente interesada."],w:"b",x:"<b>Opinión y ataque.</b> Le obligas a defender su precio en vez de revisarlo."}
+     ]},
+    {who:"sil",them:"(Silencio de seis segundos. Lorena carraspea.)",
+     o:[
+      {t:"[Te callas y esperas.]",p:2,k:["ada"],r:["v","Vale. Le he estado dando vueltas."],w:"g",x:"<b>El silencio del analítico es pensar.</b> Si lo rellenas, le interrumpes. Al esperar, vuelve él solo con su objeción real."},
+      {t:"¿Sigue ahí? ¿Le parece bien o no?",p:0.5,k:[],r:["v","Sí, sigo aquí. Estaba pensando."],w:"m",x:"<b>Le metes prisa.</b> Para él es una presión innecesaria y pierdes un poco de su confianza."},
+      {t:"Si le parece poco, puedo subir a 1.180 €.",p:0,k:[],r:["v","Ah. Pues 1.180 € ya me suena mejor. Aun así…"],w:"b",x:"<b>Negocias contra ti mismo.</b> Nadie te ha pedido nada y regalas 70 € al mes solo por un silencio."}
+     ]},
+    {who:"v",them:"El dato de Idealista es de media, y mi piso no es de media: está reformado en 2024 y tiene ascensor.",
+     o:[
+      {t:"¿Reformado en 2024?",p:2,k:["esp"],r:["v","Cocina y baño nuevos. Me costó lo suyo, y no por gusto."],w:"g",x:"<b>Espejo.</b> Tres palabras y te cuenta lo que de verdad le preocupa: no es solo la renta, es el estado del piso."},
+      {t:"Ya, pero en la zona hay muchos pisos con ascensor.",p:0.5,k:[],r:["v","Reformados, pocos."],w:"m",x:"<b>Discutes el dato.</b> Puede que tengas razón, pero entras en una batalla de cifras y no descubres nada nuevo."},
+      {t:"Las reformas son cosa suya, no mía.",p:0,k:[],r:["v","Entonces no sé si somos la mejor combinación."],w:"b",x:"<b>Desprecias su inversión.</b> Para un analítico, lo que ha preparado y pagado cuenta."}
+     ]},
+    {who:"v",them:"Le seré franco: el último inquilino me destrozó la cocina anterior en un año.",
+     o:[
+      {t:"Parece que lo que necesita no es solo la renta, sino estar seguro de que el piso seguirá como está.",p:2,k:["eti","eso"],r:["v","Eso es. Exactamente eso."],w:"g",x:"<b>Etiqueta que da en el centro.</b> Llega el «eso es»: ya no negocias solo precio, negocias tranquilidad, y eso se puede ofrecer."},
+      {t:"Yo soy muy cuidadoso, se lo prometo.",p:0.5,k:[],r:["v","Eso me dijo el anterior."],w:"m",x:"<b>Promesa sin prueba.</b> A un analítico no le basta con tu palabra; necesita algo que pueda comprobar."},
+      {t:"Bueno, pero eso fue otro inquilino.",p:0,k:[],r:["v","Ya. Y usted es otro que todavía no conozco."],w:"b",x:"<b>Quitas peso a su miedo.</b> Lo que no etiquetas, sigue en la mesa."}
+     ]},
+    {who:"l",them:"¡Pues ya está! Vicente, de verdad, yo respondo por él. ¿Cerramos y lo celebramos?",
+     o:[
+      {t:"Gracias, Lorena, de verdad. Para que Vicente esté tranquilo, ¿cómo lo dejamos por escrito? Se me ocurre un inventario con fotos firmado por los dos.",p:2,k:["cal","ada"],r:["v","Eso me gusta. Eso sí me da tranquilidad."],w:"g",x:"<b>Al complaciente, «sí» con «cómo».</b> No la dejas mal: le agradeces el apoyo y conviertes su entusiasmo en algo que Vicente puede comprobar."},
+      {t:"¡Genial, cerrado!",p:0,k:[],r:["v","Perdone, ¿cerrado a qué precio?"],w:"b",x:"<b>Sí falso a tres bandas.</b> Nadie ha dicho una cifra. Es el «sí» complaciente de la sesión 7 y te lo has contagiado."},
+      {t:"Lorena, déjanos a Vicente y a mí, que esto es cosa nuestra.",p:0.5,k:[],r:["l","Ah… vale, vale. Perdón."],w:"m",x:"<b>Con razón en el fondo, mal en la forma.</b> Pierdes a una aliada que puede defender tu perfil cuando no estés."}
+     ]},
+    {who:"v",them:"Si añadimos una visita al año para ver el piso, podría moverme. Pero 1.110 € no. ¿Qué le parece 1.150 €?",
+     o:[
+      {t:"Inventario y visita anual, de acuerdo. Me cuesta llegar a 1.150 €: ¿cómo se supone que lo hago si mi presupuesto, con margen, está en 1.120 €?",p:2,k:["cal"],r:["v","Si firma tres años… 1.130 €. Y la actualización anual con el índice oficial del INE, sin más."],w:"g",x:"<b>El «no» amable.</b> No regateas a ciegas: le das tu límite con calma y le dejas a él buscar la salida. Su contraoferta baja y añade un criterio objetivo."},
+      {t:"Partimos la diferencia: 1.130 €.",p:0.5,k:[],r:["v","Hm. Bueno."],w:"m",x:"<b>Partir la diferencia.</b> Llegas a la misma cifra, pero sin saber si podía bajar más ni qué pedirle a cambio. Lo verás en la sesión 11."},
+      {t:"Vale, 1.150 €, lo que usted diga.",p:0,k:[],r:["v","Perfecto."],w:"b",x:"<b>Concedes sin pedir nada.</b> Has actuado como un complaciente: el acuerdo cierra, pero 40 € al mes más caro."}
+     ]},
+    {who:"v",them:"Pues así lo dejaríamos. Lorena, ¿lo preparas tú?",
+     o:[
+      {t:"Lo resumo para que lo tengamos los tres: 1.130 € al mes, tres años, actualización anual con el índice del INE, inventario con fotos el día de la entrega y una visita al año. Lorena, ¿cómo lo hacemos para tener el borrador antes del viernes?",p:2,k:["cal","eso","ada"],r:["v","Eso es, así lo veo. Lorena, mándaselo por escrito hoy."],w:"g",x:"<b>Cierre que se cumple.</b> El resumen satisface al analítico, el «¿cómo lo hacemos?» compromete a la complaciente con una fecha. Y llega otro «eso es»."},
+      {t:"Trato hecho, ¡gracias a los dos!",p:0.5,k:[],r:["l","¡Genial! Ya te iré contando."],w:"m",x:"<b>Acuerdo en el aire.</b> «Ya te iré contando» es el típico sí de una complaciente sin fecha."},
+      {t:"Ya que estamos, ¿lo dejamos en 1.100 €?",p:0,k:[],r:["v","Pensaba que habíamos llegado a un acuerdo. Me lo voy a pensar."],w:"b",x:"<b>Mordisco final.</b> Para un analítico, reabrir lo cerrado es una falta de seriedad. Pierdes su confianza justo al final."}
+     ]}
+  ];
+  var NM={l:"Lorena",v:"Vicente"};
+  var i=0, pts=0, c={esp:0,eti:0,cal:0,eso:0,ada:0}, ADA=5;
+  var chat=document.getElementById('chat'), dock=document.getElementById('dock'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  function el(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);return d}
+  var user=false;
+  function scroll(){if(!user)return;var s=document.getElementById('sim').getBoundingClientRect();if(s.bottom>innerHeight){window.scrollBy({top:Math.min(s.bottom-innerHeight+16,260),behavior:rm?'auto':'smooth'})}}
+  function lab(k){return k==='ada'?c[k]+'/'+ADA:c[k]}
+  function bump(k){c[k]++;var n=document.getElementById('c-'+k);n.querySelector('b').textContent=lab(k);n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+  function them(who,txt,cb){
+    var ty=el('typing','<i></i><i></i><i></i>');
+    setTimeout(function(){ty.remove();
+      if(who==='sil')el('msg sil',txt);else el('msg them '+who,'<span class="nm">'+NM[who]+'</span>'+txt);
+      scroll();cb&&cb()},rm?0:650);
+  }
+  function showOpts(){
+    var t=T[i]; dock.innerHTML='';
+    var box=document.createElement('div');box.className='opts';
+    box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    t.o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;
+      b.addEventListener('click',function(){pick(o)});box.appendChild(b);
+    });
+    dock.appendChild(box);
+  }
+  function pick(o){
+    user=true; dock.innerHTML='';
+    el('msg me',o.t); pts+=o.p; o.k.forEach(bump);
+    them(o.r[0],o.r[1],function(){
+      el('why '+o.w,o.x); scroll();
+      i++; bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;setTimeout(function(){them(T[i].who,T[i].them,showOpts)},rm?0:700)}
+      else setTimeout(end,rm?0:600);
+    });
+  }
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10;
+    var best=NaN;try{best=parseFloat(localStorage.getItem('neg-s9-best'));if(!(best>=nota)){localStorage.setItem('neg-s9-best',nota)}}catch(e){}
+    var msg=nota>=9?'Nivel negociador: datos y silencio para Vicente, «cómo» para Lorena y un cierre por escrito que los dos pueden cumplir.':nota>=6?'Buen camino. Repite y fíjate en a quién hablas en cada turno: con Vicente, datos y paciencia; con Lorena, convierte cada «sí» en un «cómo».':'Has negociado con tu estilo, no con el suyo. Prueba otra vez: no rellenes los silencios de Vicente y no te contagies del «sí» fácil de Lorena.';
+    dock.innerHTML='<div class="end"><div class="eyebrow">Nota final</div><div class="score">'+nota.toString().replace('.',',')+'<small>/10</small></div><p>'+msg+'</p><p style="font-size:13.5px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · «eso es» '+c.eso+' · adaptado '+c.ada+'/'+ADA+'</p><button class="btn" type="button" id="again">Repetir el ensayo</button>'+(!isNaN(best)?'<div class="best">Tu mejor nota en este dispositivo: '+String(Math.max(best,nota)).replace('.',',')+'</div>':'')+'</div>';
+    document.getElementById('again').addEventListener('click',start);
+    scroll();
+  }
+  function start(){
+    i=0;pts=0;for(var k in c){c[k]=0;document.getElementById('c-'+k).querySelector('b').textContent=lab(k)}
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;
+    them(T[0].who,T[0].them,showOpts);
+  }
+  start();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(r){io.observe(r)});
+  } else rv.forEach(function(r){r.classList.add('on')});
+})();
+</script>
+</body>
+</html>
