@@ -11,7 +11,9 @@
 | 2026-11-28 | IA Visual · Sesión 6 — Etalonaje y Style DNA de 4 líneas | https://claude.ai/artifact/UaLfs3ZFHAmdUyBbd7pwtA |
 | 2026-12-01 | IA Visual · Sesión 7 — Editar sin re-generar (Change / Preserve / Constraints) | https://claude.ai/artifact/FC1DWnxrrtcv3SFEwdXNkx |
 | 2026-12-03 | IA Visual · Sesión 8 — De-slop | https://claude.ai/artifact/Vvc35x2YcGmk9iJ91Mgzgz |
+| 2026-12-05 | IA Visual · Sesión 9 — Foto de producto | https://claude.ai/artifact/S2KAns8NHrax5VLZ1g6E2M |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
 Sesión 7: foto base y edición de luz (Canva), versión retocada con máscara y mapa de deriva en `img/s07-*`.
 Sesión 8: paciente revelada (de-slop), script de revelado y vistas previas de Canva (prompt flojo y de director) en `img/s08-*`.
+Sesión 9: renders de Blender del disco y pinza genéricos con tres luces (flash, catálogo, héroe), catálogo revelado con aspecto de cámara y sus dos scripts en `img/s09-*`. Canva sin cuota de IA: sin imágenes generadas.
