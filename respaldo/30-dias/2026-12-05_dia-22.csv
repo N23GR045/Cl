@@ -1,0 +1,60 @@
+Unit economics · Reparto de Deudas (USD al mes)
+
+Supuestos (hipótesis)
+Supuesto,"A · Hoy, círculo",B · Abierta + sync,C · Escala,Unidad,Origen
+Usuarios con la app instalada,10,1000,60000,usuarios,Hipótesis: A = tu círculo de hoy
+Activos al mes,70%,40%,35%,% de instalados,Hipótesis
+Activos que activan la sync,0%,30%,30%,% de activos,Hipótesis: hoy no hay sync
+Datos por usuario con sync,50,50,50,KB,Hipótesis: ~200 gastos en JSON
+Tráfico por usuario con sync,5,5,5,MB/mes,Hipótesis: la más sensible
+Eventos de analítica por activo (opt-in),0,30,30,eventos/mes,Hipótesis: solo si se añade PostHog
+Errores por activo,0,0.05,0.05,errores/mes,Hipótesis: solo si se añade Sentry
+Minutos de CI,20,40,60,min/mes,Hipótesis: builds del APK
+¿Repo público?,1,1,1,"1 = sí, 0 = no",Hoy: por verificar
+Donaciones u otros ingresos,0,0,0,USD/mes,Pon solo cifras reales
+Resultados (no tocar: salen de los supuestos y de Precios),,,,,
+Resultado,"A · Hoy, círculo",B · Abierta + sync,C · Escala,Unidad,Cómo se calcula
+Usuarios activos (MAU),=B6*B7,=C6*C7,=D6*D7,usuarios,instalados × % activos
+Usuarios con sync,=B19*B8,=C19*C8,=D19*D8,usuarios,MAU × % con sync
+Base de datos usada,=B20*B9/1024,=C20*C9/1024,=D20*D9/1024,MB,sync × KB / 1024
+Tráfico de salida (egress),=B20*B10/1024,=C20*C10/1024,=D20*D10/1024,GB/mes,sync × MB / 1024
+Eventos de analítica,=B19*B11,=C19*C11,=D19*D11,eventos/mes,MAU × eventos
+Errores registrados,=B19*B12,=C19*C12,=D19*D12,errores/mes,MAU × errores
+Plan de Supabase necesario,"=IF(B20=0,""Ninguno"",IF(AND(B20<=Precios!$B$4,B21<=Precios!$B$5,B22<=Precios!$B$6),""Free"",""Pro""))","=IF(C20=0,""Ninguno"",IF(AND(C20<=Precios!$B$4,C21<=Precios!$B$5,C22<=Precios!$B$6),""Free"",""Pro""))","=IF(D20=0,""Ninguno"",IF(AND(D20<=Precios!$B$4,D21<=Precios!$B$5,D22<=Precios!$B$6),""Free"",""Pro""))",plan,Free si cabe en los 3 límites
+Coste Supabase,"=IF(B25=""Pro"",Precios!$B$8+MAX(0,B20-Precios!$B$9)*Precios!$B$10+MAX(0,B22-Precios!$B$11)*Precios!$B$12,0)","=IF(C25=""Pro"",Precios!$B$8+MAX(0,C20-Precios!$B$9)*Precios!$B$10+MAX(0,C22-Precios!$B$11)*Precios!$B$12,0)","=IF(D25=""Pro"",Precios!$B$8+MAX(0,D20-Precios!$B$9)*Precios!$B$10+MAX(0,D22-Precios!$B$11)*Precios!$B$12,0)",USD/mes,Pro + excesos de MAU y egress
+Coste Sentry,"=IF(B24<=Precios!$B$19,0,Precios!$B$20)","=IF(C24<=Precios!$B$19,0,Precios!$B$20)","=IF(D24<=Precios!$B$19,0,Precios!$B$20)",USD/mes,Team si pasa de 5.000 errores
+Coste CI (GitHub Actions),"=IF(B14=1,Precios!$B$14,MAX(0,B13*Precios!$B$16-Precios!$B$15))","=IF(C14=1,Precios!$B$14,MAX(0,C13*Precios!$B$16-Precios!$B$15))","=IF(D14=1,Precios!$B$14,MAX(0,D13*Precios!$B$16-Precios!$B$15))",USD/mes,0 en repo público
+Coste total,=B26+B27+B28,=C26+C27+C28,=D26+D27+D28,USD/mes,suma de costes
+Coste por usuario activo,"=IFERROR(B29/B19,0)","=IFERROR(C29/C19,0)","=IFERROR(D29/D19,0)",USD/MAU/mes,total / MAU
+Coste anual por instalación,"=IFERROR(B29*12/B6,0)","=IFERROR(C29*12/C6,0)","=IFERROR(D29*12/D6,0)",USD/año,total × 12 / instalados
+Ingresos reales,=B15,=C15,=D15,USD/mes,donaciones
+Resultado mensual,=B32-B29,=C32-C29,=D32-D29,USD/mes,ingresos − costes
+Uso del límite gratis más cercano,"=MAX(B20/Precios!$B$4,B21/Precios!$B$5,B22/Precios!$B$6,B23/Precios!$B$17,B24/Precios!$B$19)","=MAX(C20/Precios!$B$4,C21/Precios!$B$5,C22/Precios!$B$6,C23/Precios!$B$17,C24/Precios!$B$19)","=MAX(D20/Precios!$B$4,D21/Precios!$B$5,D22/Precios!$B$6,D23/Precios!$B$17,D24/Precios!$B$19)",% del límite,el mayor de los 5
+Instalaciones que aguanta gratis,"=IF(MIN(B40:B44)>=1E9,""Sin límite"",MIN(B40:B44))","=IF(MIN(C40:C44)>=1E9,""Sin límite"",MIN(C40:C44))","=IF(MIN(D40:D44)>=1E9,""Sin límite"",MIN(D40:D44))",usuarios,el límite que antes se agota
+Límite que se agota primero,"=IF(B35=""Sin límite"",""Ninguno: todo es local"",INDEX($A$40:$A$44,MATCH(B35,B40:B44,0)))","=IF(C35=""Sin límite"",""Ninguno: todo es local"",INDEX($A$40:$A$44,MATCH(C35,C40:C44,0)))","=IF(D35=""Sin límite"",""Ninguno: todo es local"",INDEX($A$40:$A$44,MATCH(D35,D40:D44,0)))",límite,nombre del límite
+Detalle del límite gratuito,,,,,
+Detalle: instalaciones hasta cada límite gratis,"A · Hoy, círculo",B · Abierta + sync,C · Escala,Unidad,Nota
+Hasta el límite de MAU con sync,"=IFERROR(Precios!$B$4/(B7*B8),1E9)","=IFERROR(Precios!$B$4/(C7*C8),1E9)","=IFERROR(Precios!$B$4/(D7*D8),1E9)",instalaciones,1.000.000.000 = no aplica
+Hasta el límite de base de datos,"=IFERROR(Precios!$B$5*1024/(B7*B8*B9),1E9)","=IFERROR(Precios!$B$5*1024/(C7*C8*C9),1E9)","=IFERROR(Precios!$B$5*1024/(D7*D8*D9),1E9)",instalaciones,1.000.000.000 = no aplica
+Hasta el límite de egress,"=IFERROR(Precios!$B$6*1024/(B7*B8*B10),1E9)","=IFERROR(Precios!$B$6*1024/(C7*C8*C10),1E9)","=IFERROR(Precios!$B$6*1024/(D7*D8*D10),1E9)",instalaciones,1.000.000.000 = no aplica
+Hasta el límite de eventos,"=IFERROR(Precios!$B$17/(B7*B11),1E9)","=IFERROR(Precios!$B$17/(C7*C11),1E9)","=IFERROR(Precios!$B$17/(D7*D11),1E9)",instalaciones,1.000.000.000 = no aplica
+Hasta el límite de errores,"=IFERROR(Precios!$B$19/(B7*B12),1E9)","=IFERROR(Precios!$B$19/(C7*C12),1E9)","=IFERROR(Precios!$B$19/(D7*D12),1E9)",instalaciones,1.000.000.000 = no aplica
+
+Precios (hoja Precios)
+Supabase Free MAU,50000
+Supabase Free BD MB,500
+Supabase Free egress GB,5
+Supabase Free pausa días,7
+Supabase Pro USD/mes,25
+Pro MAU incluidos,100000
+Pro MAU extra USD,0.00325
+Pro egress GB,250
+Pro egress extra USD/GB,0.09
+Pro disco GB,8
+GH Actions repo público USD,0
+GH Free crédito privado USD,12
+GH min Linux 2c USD (por verificar),0.006
+PostHog eventos gratis,1000000
+PostHog excepciones gratis,100000
+Sentry errores gratis,5000
+Sentry Team USD/mes,29
