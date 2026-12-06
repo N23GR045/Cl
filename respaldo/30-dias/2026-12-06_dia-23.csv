@@ -1,0 +1,42 @@
+Modelo a 12 meses · Reparto de Deudas (hoja Modelo; escenario elegido en Supuestos!B1)
+Escenario,=Supuestos!B1
+Activos en diciembre de 2027,=D21
+Instalaciones acumuladas a final de 2027,=C21
+Cruza el techo gratis en,"=IF(COUNTIF(F10:F21,"">1"")=0,""No lo cruza en 2027"",INDEX(A10:A21,13-COUNTIF(F10:F21,"">1"")))"
+Activos que caben gratis con sync,"=MIN(Precios!B2,Precios!B4*1024/Supuestos!E12)/Supuestos!E11"
+Coste de 2027 (USD),=H22
+Resultado 2027,=Supuestos!E14*12-H22
+
+Mes,Nuevas,Instaladas,Activos,Con sync,Uso del límite gratis,Plan Supabase,Coste USD,Egress GB,Base de datos MB
+2027-01-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A10)-1),=Supuestos!$E$5+B10,=B10+Supuestos!$E$5*Supuestos!$E$9,"=IF(MONTH(A10)>=Supuestos!$E$10,D10*Supuestos!$E$11,0)","=MAX(E10/Precios!$B$2,I10/Precios!$B$4,J10/Precios!$B$3)","=IF(E10=0,""Sin servidor"",IF(F10<=1,""Free"",""Pro""))","=IF(G10=""Pro"",Precios!$B$7+MAX(0,E10-Precios!$B$8)*Precios!$B$9+MAX(0,I10-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E10*Supuestos!$E$12/1024,"=IF(MONTH(A10)>=Supuestos!$E$10,C10*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-02-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A11)-1),=C10+B11,=B11+Supuestos!$E$5*Supuestos!$E$9+(C10-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A11)>=Supuestos!$E$10,D11*Supuestos!$E$11,0)","=MAX(E11/Precios!$B$2,I11/Precios!$B$4,J11/Precios!$B$3)","=IF(E11=0,""Sin servidor"",IF(F11<=1,""Free"",""Pro""))","=IF(G11=""Pro"",Precios!$B$7+MAX(0,E11-Precios!$B$8)*Precios!$B$9+MAX(0,I11-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E11*Supuestos!$E$12/1024,"=IF(MONTH(A11)>=Supuestos!$E$10,C11*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-03-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A12)-1),=C11+B12,=B12+Supuestos!$E$5*Supuestos!$E$9+(C11-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A12)>=Supuestos!$E$10,D12*Supuestos!$E$11,0)","=MAX(E12/Precios!$B$2,I12/Precios!$B$4,J12/Precios!$B$3)","=IF(E12=0,""Sin servidor"",IF(F12<=1,""Free"",""Pro""))","=IF(G12=""Pro"",Precios!$B$7+MAX(0,E12-Precios!$B$8)*Precios!$B$9+MAX(0,I12-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E12*Supuestos!$E$12/1024,"=IF(MONTH(A12)>=Supuestos!$E$10,C12*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-04-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A13)-1),=C12+B13,=B13+Supuestos!$E$5*Supuestos!$E$9+(C12-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A13)>=Supuestos!$E$10,D13*Supuestos!$E$11,0)","=MAX(E13/Precios!$B$2,I13/Precios!$B$4,J13/Precios!$B$3)","=IF(E13=0,""Sin servidor"",IF(F13<=1,""Free"",""Pro""))","=IF(G13=""Pro"",Precios!$B$7+MAX(0,E13-Precios!$B$8)*Precios!$B$9+MAX(0,I13-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E13*Supuestos!$E$12/1024,"=IF(MONTH(A13)>=Supuestos!$E$10,C13*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-05-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A14)-1),=C13+B14,=B14+Supuestos!$E$5*Supuestos!$E$9+(C13-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A14)>=Supuestos!$E$10,D14*Supuestos!$E$11,0)","=MAX(E14/Precios!$B$2,I14/Precios!$B$4,J14/Precios!$B$3)","=IF(E14=0,""Sin servidor"",IF(F14<=1,""Free"",""Pro""))","=IF(G14=""Pro"",Precios!$B$7+MAX(0,E14-Precios!$B$8)*Precios!$B$9+MAX(0,I14-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E14*Supuestos!$E$12/1024,"=IF(MONTH(A14)>=Supuestos!$E$10,C14*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-06-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A15)-1),=C14+B15,=B15+Supuestos!$E$5*Supuestos!$E$9+(C14-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A15)>=Supuestos!$E$10,D15*Supuestos!$E$11,0)","=MAX(E15/Precios!$B$2,I15/Precios!$B$4,J15/Precios!$B$3)","=IF(E15=0,""Sin servidor"",IF(F15<=1,""Free"",""Pro""))","=IF(G15=""Pro"",Precios!$B$7+MAX(0,E15-Precios!$B$8)*Precios!$B$9+MAX(0,I15-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E15*Supuestos!$E$12/1024,"=IF(MONTH(A15)>=Supuestos!$E$10,C15*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-07-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A16)-1),=C15+B16,=B16+Supuestos!$E$5*Supuestos!$E$9+(C15-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A16)>=Supuestos!$E$10,D16*Supuestos!$E$11,0)","=MAX(E16/Precios!$B$2,I16/Precios!$B$4,J16/Precios!$B$3)","=IF(E16=0,""Sin servidor"",IF(F16<=1,""Free"",""Pro""))","=IF(G16=""Pro"",Precios!$B$7+MAX(0,E16-Precios!$B$8)*Precios!$B$9+MAX(0,I16-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E16*Supuestos!$E$12/1024,"=IF(MONTH(A16)>=Supuestos!$E$10,C16*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-08-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A17)-1),=C16+B17,=B17+Supuestos!$E$5*Supuestos!$E$9+(C16-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A17)>=Supuestos!$E$10,D17*Supuestos!$E$11,0)","=MAX(E17/Precios!$B$2,I17/Precios!$B$4,J17/Precios!$B$3)","=IF(E17=0,""Sin servidor"",IF(F17<=1,""Free"",""Pro""))","=IF(G17=""Pro"",Precios!$B$7+MAX(0,E17-Precios!$B$8)*Precios!$B$9+MAX(0,I17-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E17*Supuestos!$E$12/1024,"=IF(MONTH(A17)>=Supuestos!$E$10,C17*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-09-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A18)-1),=C17+B18,=B18+Supuestos!$E$5*Supuestos!$E$9+(C17-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A18)>=Supuestos!$E$10,D18*Supuestos!$E$11,0)","=MAX(E18/Precios!$B$2,I18/Precios!$B$4,J18/Precios!$B$3)","=IF(E18=0,""Sin servidor"",IF(F18<=1,""Free"",""Pro""))","=IF(G18=""Pro"",Precios!$B$7+MAX(0,E18-Precios!$B$8)*Precios!$B$9+MAX(0,I18-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E18*Supuestos!$E$12/1024,"=IF(MONTH(A18)>=Supuestos!$E$10,C18*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-10-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A19)-1),=C18+B19,=B19+Supuestos!$E$5*Supuestos!$E$9+(C18-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A19)>=Supuestos!$E$10,D19*Supuestos!$E$11,0)","=MAX(E19/Precios!$B$2,I19/Precios!$B$4,J19/Precios!$B$3)","=IF(E19=0,""Sin servidor"",IF(F19<=1,""Free"",""Pro""))","=IF(G19=""Pro"",Precios!$B$7+MAX(0,E19-Precios!$B$8)*Precios!$B$9+MAX(0,I19-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E19*Supuestos!$E$12/1024,"=IF(MONTH(A19)>=Supuestos!$E$10,C19*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-11-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A20)-1),=C19+B20,=B20+Supuestos!$E$5*Supuestos!$E$9+(C19-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A20)>=Supuestos!$E$10,D20*Supuestos!$E$11,0)","=MAX(E20/Precios!$B$2,I20/Precios!$B$4,J20/Precios!$B$3)","=IF(E20=0,""Sin servidor"",IF(F20<=1,""Free"",""Pro""))","=IF(G20=""Pro"",Precios!$B$7+MAX(0,E20-Precios!$B$8)*Precios!$B$9+MAX(0,I20-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E20*Supuestos!$E$12/1024,"=IF(MONTH(A20)>=Supuestos!$E$10,C20*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+2027-12-01,=Supuestos!$E$6*(1+Supuestos!$E$7)^(MONTH(A21)-1),=C20+B21,=B21+Supuestos!$E$5*Supuestos!$E$9+(C20-Supuestos!$E$5)*Supuestos!$E$8,"=IF(MONTH(A21)>=Supuestos!$E$10,D21*Supuestos!$E$11,0)","=MAX(E21/Precios!$B$2,I21/Precios!$B$4,J21/Precios!$B$3)","=IF(E21=0,""Sin servidor"",IF(F21<=1,""Free"",""Pro""))","=IF(G21=""Pro"",Precios!$B$7+MAX(0,E21-Precios!$B$8)*Precios!$B$9+MAX(0,I21-Precios!$B$10)*Precios!$B$11,0)+Precios!$B$12",=E21*Supuestos!$E$12/1024,"=IF(MONTH(A21)>=Supuestos!$E$10,C21*Supuestos!$E$11*Supuestos!$E$13/1024,0)"
+Total 2027,=SUM(B10:B21),,,,,,=SUM(H10:H21)
+
+Supuestos (hoja Supuestos)
+Supuesto,Conservador,Base,Optimista,Unidad,Origen
+Instalaciones al empezar (1-ene-2027),10,10,10,instalaciones,Día 22
+Nuevas instalaciones en enero,5,20,100,instalaciones/mes,Hipótesis
+Crecimiento mensual de las nuevas,5%,25%,50%,% al mes,Hipótesis
+Retención de meses anteriores,7%,12%,15%,% activos al mes,"UXCam 2026, fintech día 30"
+Activos del círculo inicial,70%,70%,70%,%,Día 22
+Mes en que llega la sync,7,4,3,nº de mes 2027,Hipótesis
+Activos que activan la sync,30%,30%,30%,% de activos,Día 22
+Tráfico por usuario con sync,5,5,5,MB/mes,Día 22
+Datos por usuario con sync,50,50,50,KB,Día 22
+Ingresos reales,0,0,0,USD/mes,Solo cifras reales
+
+Resultado por escenario (hoja Escenarios)
+,Conservador,Base,Optimista
+Activos en diciembre,21,342,11222
+Cruza el techo gratis en,No en 2027,No en 2027,octubre 2027
+Coste del año (USD),0,0,75
