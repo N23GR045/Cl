@@ -1,0 +1,36 @@
+Impacto (hoja Impacto) · valores calculados el 7-12-2026
+Escenario,Activos dic. 2027,Usuarios con datos en el servidor,Personas expuestas,Datos expuestos (MB),Expuestas si solo guardas activos,Bajada con retención,Afectados por APK malicioso (I2),Horas (I1),¿Notificar AEPD?,¿Comunicar?
+Conservador,21,27,94.5,1.3,22.05,77%,73.5,18,"Sí, en 72 h","Sí, sin dilación"
+Base,342,328.2,1148.7,16.0,359.1,69%,1197,18,"Sí, en 72 h","Sí, sin dilación"
+Optimista,11222,7727.7,27046.95,377.3,11783.1,56%,39277,18,"Sí, en 72 h","Sí, sin dilación"
+Fórmulas (fila Base),=Supuestos!C4,"=IF(Supuestos!C10=""Sí"",Supuestos!C4,Supuestos!C5)*Supuestos!C6",=C8*(1+Supuestos!C7*(1-Supuestos!C8)),=C8*Supuestos!C9/1024,=Supuestos!C4*Supuestos!C6*(1+Supuestos!C7*(1-Supuestos!C8)),"=IF(D8=0,0,1-F8/D8)",=Supuestos!C4*(1+Supuestos!C7*(1-Supuestos!C8)),=Incidentes!$H$3
+
+Incidentes (hoja Incidentes) · SE = DPC × EI + CB (ENISA)
+ID,Incidente,Nivel,SE,Afectados (Base),¿Notificar AEPD?,¿Comunicar?,Horas,Probabilidad,Prioridad,Alcance,¿Servidor?,¿Fallo en la app?,DPC,EI,CB,Por qué,Riesgo,Control
+I1,Tablas sin RLS o clave service_role en el APK,"=IF(D3>=4,""Muy alto"",IF(D3>=3,""Alto"",IF(D3>=2,""Medio"",""Bajo"")))",=N3*O3+P3,"=IF(K3=""Servidor"",Impacto!$D$8,IF(K3=""Activos"",Impacto!$H$8,1+Supuestos!$C$7))","=IF(L3=""Sí"",IF(D3>=2,""Sí, en 72 h"",""Solo registrarla""),""No eres responsable; avisa igual"")","=IF(D3>=3,IF(L3=""Sí"",""Sí, sin dilación"",""Aviso público recomendado""),""No"")","=Supuestos!$B$14+IF(L3=""Sí"",Supuestos!$B$15+Supuestos!$B$16,0)+IF(AND(L3=""Sí"",D3>=2),Supuestos!$B$17,0)+IF(D3>=3,Supuestos!$B$18,0)+IF(M3=""Sí"",Supuestos!$B$19,0)+Supuestos!$B$20",4,=I3*D3,Servidor,Sí,Sí,3,0.75,1,"Financieros, identificables, desconocidos y mala intención",RR-01,RLS + pruebas en CI
+I2,Cuenta de GitHub o workflow comprometido: APK malicioso,"=IF(D4>=4,""Muy alto"",IF(D4>=3,""Alto"",IF(D4>=2,""Medio"",""Bajo"")))",=N4*O4+P4,"=IF(K4=""Servidor"",Impacto!$D$8,IF(K4=""Activos"",Impacto!$H$8,1+Supuestos!$C$7))","=IF(L4=""Sí"",IF(D4>=2,""Sí, en 72 h"",""Solo registrarla""),""No eres responsable; avisa igual"")","=IF(D4>=3,IF(L4=""Sí"",""Sí, sin dilación"",""Aviso público recomendado""),""No"")","=Supuestos!$B$14+IF(L4=""Sí"",Supuestos!$B$15+Supuestos!$B$16,0)+IF(AND(L4=""Sí"",D4>=2),Supuestos!$B$17,0)+IF(D4>=3,Supuestos!$B$18,0)+IF(M4=""Sí"",Supuestos!$B$19,0)+Supuestos!$B$20",2,=I4*D4,Activos,No,Sí,3,0.75,1,Afecta incluso sin servidor,RR-09,"2FA, SHA fijados, main protegida"
+I3,Copia JSON en claro filtrada,"=IF(D5>=4,""Muy alto"",IF(D5>=3,""Alto"",IF(D5>=2,""Medio"",""Bajo"")))",=N5*O5+P5,"=IF(K5=""Servidor"",Impacto!$D$8,IF(K5=""Activos"",Impacto!$H$8,1+Supuestos!$C$7))","=IF(L5=""Sí"",IF(D5>=2,""Sí, en 72 h"",""Solo registrarla""),""No eres responsable; avisa igual"")","=IF(D5>=3,IF(L5=""Sí"",""Sí, sin dilación"",""Aviso público recomendado""),""No"")","=Supuestos!$B$14+IF(L5=""Sí"",Supuestos!$B$15+Supuestos!$B$16,0)+IF(AND(L5=""Sí"",D5>=2),Supuestos!$B$17,0)+IF(D5>=3,Supuestos!$B$18,0)+IF(M5=""Sí"",Supuestos!$B$19,0)+Supuestos!$B$20",4,=I5*D5,Uno,No,No,3,0.75,0.25,Un usuario y sus nombrados,RR-05,Cifrado opcional
+I4,Móvil perdido o allowBackup,"=IF(D6>=4,""Muy alto"",IF(D6>=3,""Alto"",IF(D6>=2,""Medio"",""Bajo"")))",=N6*O6+P6,"=IF(K6=""Servidor"",Impacto!$D$8,IF(K6=""Activos"",Impacto!$H$8,1+Supuestos!$C$7))","=IF(L6=""Sí"",IF(D6>=2,""Sí, en 72 h"",""Solo registrarla""),""No eres responsable; avisa igual"")","=IF(D6>=3,IF(L6=""Sí"",""Sí, sin dilación"",""Aviso público recomendado""),""No"")","=Supuestos!$B$14+IF(L6=""Sí"",Supuestos!$B$15+Supuestos!$B$16,0)+IF(AND(L6=""Sí"",D6>=2),Supuestos!$B$17,0)+IF(D6>=3,Supuestos!$B$18,0)+IF(M6=""Sí"",Supuestos!$B$19,0)+Supuestos!$B$20",3,=I6*D6,Uno,No,Sí,3,0.75,0.25,Un usuario y sus nombrados,RR-11,allowBackup=false
+I5,CVE-2026-103922 de Capacitor,"=IF(D7>=4,""Muy alto"",IF(D7>=3,""Alto"",IF(D7>=2,""Medio"",""Bajo"")))",=N7*O7+P7,"=IF(K7=""Servidor"",Impacto!$D$8,IF(K7=""Activos"",Impacto!$H$8,1+Supuestos!$C$7))","=IF(L7=""Sí"",IF(D7>=2,""Sí, en 72 h"",""Solo registrarla""),""No eres responsable; avisa igual"")","=IF(D7>=3,IF(L7=""Sí"",""Sí, sin dilación"",""Aviso público recomendado""),""No"")","=Supuestos!$B$14+IF(L7=""Sí"",Supuestos!$B$15+Supuestos!$B$16,0)+IF(AND(L7=""Sí"",D7>=2),Supuestos!$B$17,0)+IF(D7>=3,Supuestos!$B$18,0)+IF(M7=""Sí"",Supuestos!$B$19,0)+Supuestos!$B$20",2,=I7*D7,Uno,No,Sí,3,0.75,1,"Dirigido, un usuario por clic",RR-08,Capacitor 8.4.3/8.5.1+
+"Resultados: I1 Alto 3,25 · 1.149 afectados (Base) · 18 h · prioridad 13 | I2 Alto 3,25 · 1.197 · 11 h · 6,5 | I3 Medio 2,5 · 6 · 6 h · 10 | I4 Medio 2,5 · 6 · 9 h · 7,5 | I5 Alto 3,25 · 6 · 11 h · 6,5"
+
+Supuestos (hoja Supuestos)
+Supuesto,Conservador,Base,Optimista,Unidad,Origen
+Activos en diciembre de 2027,21,342,11222,personas,Día 23
+Instalaciones acumuladas 2027,90,1094,25759,instalaciones,Día 23 recalculado
+Activos que activan la sync,30%,30%,30%,%,Día 22
+Personas que nombra cada usuario,5,5,5,personas,Hipótesis
+Solape (nombrados que ya son usuarios),50%,50%,50%,%,Hipótesis
+Datos por usuario con sync,50,50,50,KB,Día 22
+¿Borras datos de inactivos?,No,No,No,Sí/No,Día 27
+Tarea,Horas,Cuándo
+Contener,3,Siempre
+Averiguar qué se leyó,4,Si hay servidor
+Registro interno (art. 33.5),1,Si hay servidor
+Notificar a la AEPD,2,Servidor y SE≥2
+Comunicar a afectados,2,SE≥3
+Nuevo APK,3,Fallo en la app
+Post-mortem,3,Siempre
+Valor hora (opcional),0,€/h
+Retención de logs Supabase Free,1,días
+Duración media de una brecha (IBM 2026),247,días

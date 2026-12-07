@@ -27,3 +27,4 @@ Copia de cada día del entrenamiento. Los Docs se guardan en .md, las Sheets en 
 | 2026-12-04 | 21 | Documento de diseño seguro (Reparto de Deudas) · entregable S3 | https://claude.ai/artifact/KwZNg3hgxW9UWh88Eu8h4h | 2026-12-04_dia-21.md · skill-auditor-seguridad_dia-21.md |
 | 2026-12-05 | 22 | Calculadora de unit economics (Reparto de Deudas) | https://claude.ai/artifact/7NtWDYjSB7tWSzsDvg8Qbv | 2026-12-05_dia-22.csv · _notas.md |
 | 2026-12-06 | 23 | Modelo a 12 meses (Reparto de Deudas) | https://claude.ai/artifact/RShznH6YXzabKYujQn6zU1 | 2026-12-06_dia-23.csv · _notas.md |
+| 2026-12-07 | 24 | Impacto de una brecha (Reparto de Deudas) | https://claude.ai/artifact/5MsSwriMYoPnETSd5jcezR | 2026-12-07_dia-24.csv · _notas.md |
