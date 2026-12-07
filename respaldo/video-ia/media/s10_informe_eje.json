@@ -1,0 +1,61 @@
+{
+ "motor": "BLENDER_EEVEE",
+ "planos": [
+  {
+   "plano": "P1_general",
+   "lado_linea": -8.31,
+   "x_A": 0.83,
+   "x_B": 0.26,
+   "B_izquierda_A_derecha": true,
+   "nota": "bueno"
+  },
+  {
+   "plano": "P2_medio_A",
+   "lado_linea": -2.75,
+   "x_A": 0.5,
+   "x_B": -2.88,
+   "B_izquierda_A_derecha": true,
+   "nota": "bueno"
+  },
+  {
+   "plano": "P3_tres_cuartos_B",
+   "lado_linea": -2.1,
+   "x_A": -151.18,
+   "x_B": 0.5,
+   "B_izquierda_A_derecha": false,
+   "nota": "bueno"
+  },
+  {
+   "plano": "P4_inserto_tarro",
+   "lado_linea": -1.92,
+   "x_A": 3.69,
+   "x_B": -2.06,
+   "B_izquierda_A_derecha": true,
+   "nota": "bueno"
+  },
+  {
+   "plano": "X1_salto_de_eje",
+   "lado_linea": 3.27,
+   "x_A": -23.48,
+   "x_B": 0.5,
+   "B_izquierda_A_derecha": false,
+   "nota": "cruza la línea"
+  },
+  {
+   "plano": "X2_trapo_otra_mano",
+   "lado_linea": -2.75,
+   "x_A": 0.5,
+   "x_B": -2.88,
+   "B_izquierda_A_derecha": true,
+   "nota": "atrezo"
+  },
+  {
+   "plano": "X3_llave_cambiada",
+   "lado_linea": -2.1,
+   "x_A": -151.18,
+   "x_B": 0.5,
+   "B_izquierda_A_derecha": false,
+   "nota": "luz"
+  }
+ ]
+}
