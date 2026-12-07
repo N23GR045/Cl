@@ -21,3 +21,4 @@ Propuesta de mejora de skill del Screening S2: `skill-flujo-motion_S2.md` (regla
 | 2026-12-06 | S3 · Screening | CINEMA · S3 · Screening | https://claude.ai/artifact/TF38bUPe3q1amjokYp5MK5 | 2026-12-06_S3-screening.html |
 
 Propuesta de mejora de skill del Screening S3: `skill-flujo-motion_S3.md` (reglas S1 + S2 + S3).
+| 2026-12-07 | S4 · Ejercicios | CINEMA · S4 · Ejercicios — Materiales imposibles | https://claude.ai/artifact/Fs8Lj7hhJQv8XPtkW3Svrb | 2026-12-07_S4-ejercicios.html |
