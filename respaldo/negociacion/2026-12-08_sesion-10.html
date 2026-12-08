@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 10 — Aversión a la pérdida, plazos y «justo»</title>
+<meta name="description" content="Sesión 10 del entrenamiento de negociación: aversión a la pérdida, plazos que se ablandan y la palabra «justo». Marco que se da la vuelta, simulador con Vicente y reto de la subida del 2 % con el IPC real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#7A8A81;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+.nobig{position:absolute;right:-10px;top:18px;z-index:-1;font-family:"Instrument Serif",serif;font-size:min(60vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(61,220,151,.22);user-select:none;pointer-events:none}
+.nobig span{display:inline-block;animation:breathe 6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:10.5px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<style>
+.nobig{font-size:min(52vw,320px);top:4px;right:-6px;letter-spacing:-.04em}
+.nobig span:nth-child(2){animation-delay:.5s}
+.trio{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:660px){.trio{grid-template-columns:repeat(3,1fr)}}
+.st{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.st .lt{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--c)}
+.st h3{color:var(--tx);margin:6px 0 8px;font-size:17px}
+.st p{font-size:14.5px}
+.st p b{color:var(--tx);font-weight:600}
+/* flip */
+.flips{display:grid;gap:10px}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .35s var(--ease),background .35s var(--ease)}
+.fl .ctx{font-size:12px;color:var(--tx3);margin-bottom:8px;letter-spacing:.02em}
+.fl .face{display:grid}
+.fl .face p{grid-area:1/1;color:var(--tx);font-size:15.5px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.fl .face .lo{opacity:0;transform:translateY(8px)}
+.fl.on{border-color:rgba(61,220,151,.45);background:#132019}
+.fl.on .face .ga{opacity:0;transform:translateY(-8px)}
+.fl.on .face .lo{opacity:1;transform:none}
+.fl .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.fl .lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--mids);color:var(--mid)}
+.fl.on .lab{background:var(--acs);color:var(--ac)}
+.fl button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ac);padding:8px 12px;border-radius:99px;border:1px solid rgba(61,220,151,.35);transition:background .2s,transform .2s var(--ease)}
+.fl button:hover{background:var(--acs)}
+.fl button:active{transform:scale(.97)}
+.fl button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fl .why2{font-size:13.5px;color:var(--tx3);margin-top:8px;display:none}
+.fl.on .why2{display:block;animation:in .42s var(--ease) both}
+/* reloj */
+.clock{display:grid;gap:8px;margin-top:12px}
+.clock li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2)}
+.clock li .t{flex:none;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ac);font-size:13px;padding-top:2px}
+.clock li p{color:var(--tx);font-size:15px}
+.av.v{background:linear-gradient(135deg,#8FB8FF,#3B5BA8);color:#071022}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#9FC2FF;margin-bottom:2px}
+.msg.them{border-color:rgba(143,184,255,.35)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.sum b{display:block;font-family:"Instrument Serif",serif;font-size:30px;line-height:1;color:var(--ac);font-weight:400}
+.sum span{font-size:12px;color:var(--tx3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="nobig" aria-hidden="true"><span>−</span><span>€</span></div>
+  <div class="eyebrow">Entrenamiento Negociación · Semana 4 · Cifras</div>
+  <h1>Sesión 10<br>Lo que se <em>pierde</em> pesa más</h1>
+  <p>El viernes cerraste el piso de Benimaclet a 1.130 €. Hoy Vicente te llama: hay otra persona que ofrece más, te pide que iguales «porque es lo justo» y quiere la respuesta mañana a las 12. Tienes las tres palancas de hoy delante a la vez: <b style="color:var(--tx)">pérdida, plazo y «justo»</b>.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> Vicente reabre el alquiler</span>
+    <span class="pill"><b>Reto:</b> la subida del 2 % «para todos»</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section class="rv" aria-labelledby="k">
+  <div class="eyebrow">Idea clave</div>
+  <h2 id="k">En tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>Perder algo duele más de lo que alegra ganar lo mismo. Enseña al otro, con datos verdaderos, lo que se juega si no hay acuerdo.</p></li>
+    <li><span class="n">2</span><p>Casi todos los plazos son más blandos de lo que suenan. Pregunta qué pasa si se pasan antes de dejar que te aprieten.</p></li>
+    <li><span class="n">3</span><p>«Justo» es una palabra que remueve. No la uses para presionar; si te la lanzan, haz que la definan con calma.</p></li>
+  </ul>
+</section>
+
+<section class="rv" aria-labelledby="tr">
+  <div class="eyebrow">Las tres palancas</div>
+  <h2 id="tr">Qué hacer con cada una</h2>
+  <div class="trio">
+    <div class="st" style="--c:#3DDC97">
+      <div class="lt">−</div>
+      <h3>Pérdida</h3>
+      <p>Habla de lo que <b>dejaría de tener</b>, no de lo que ganaría: un mes vacío, la cocina nueva, la tranquilidad. Siempre con hechos ciertos y cifras que él pueda comprobar.</p>
+    </div>
+    <div class="st" style="--c:#8FB8FF">
+      <div class="lt">⏱</div>
+      <h3>Plazo</h3>
+      <p>Un «mañana a las 12» suele ser una preferencia, no un muro. Prueba con <b>«¿qué pasaría si…?»</b>. Y recuerda que el otro también tiene un reloj: a él también le cuesta esperar.</p>
+    </div>
+    <div class="st" style="--c:#F5C451">
+      <div class="lt">=</div>
+      <h3>«Justo»</h3>
+      <p>Si te lo dicen como arma, devuélvelo en espejo: <b>«¿lo justo?»</b>, y que lo definan. Y úsalo tú solo para dar seguridad: «si en algún momento sientes que no te trato bien, dímelo».</p>
+    </div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="gp">
+  <div class="eyebrow">Interactivo</div>
+  <h2 id="gp">Dale la vuelta al marco</h2>
+  <p style="margin-bottom:12px">Misma propuesta, mismos datos. Toca «Dale la vuelta» y mira cómo cambia cuando se habla de pérdida.</p>
+  <div class="flips" id="flips"></div>
+</section>
+
+<section class="rv" aria-labelledby="t">
+  <div class="eyebrow">La técnica</div>
+  <h2 id="t">Cuando te lanzan «lo justo»</h2>
+  <p style="margin-bottom:14px">Compras un móvil de segunda mano. El vendedor: «Por 360 € es lo justo, y tengo a otro que viene mañana». (Cifras de práctica.)</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">¿Justo? Lo justo sería 280 €, que ese modelo ya está muy visto. No me toméis el pelo.</div>
+      <div class="bubble">Pues espero al de mañana.</div>
+      <small>Te defiendes atacando. Le has dado una razón para ponerse firme y su plazo ha ganado.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">¿Lo justo? … Quiero que nos vaya bien a los dos. ¿Cómo has llegado a 360 €?</div>
+      <div class="bubble">Bueno, es lo que vi en otros anuncios… aunque esos tenían la caja y el cargador.</div>
+      <small>Espejo, voz tranquila y una pregunta calibrada. Él mismo te da el motivo para bajar, sin que tú tengas que discutir.</small>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Cuando te ponen un reloj</h3>
+    <ul class="clock">
+      <li><span class="t">1</span><p>«¿Qué pasaría si lo cerramos el lunes en vez de mañana?»</p></li>
+      <li><span class="t">2</span><p>«¿Qué es lo que hace que tenga que ser mañana?»</p></li>
+      <li><span class="t">3</span><p>«No tengo prisa; prefiero hacerlo bien a hacerlo hoy.» (voz grave y lenta)</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="f">
+  <div class="eyebrow">Frases modelo</div>
+  <h2 id="f">Para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla al portapapeles.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="rv" aria-labelledby="s">
+  <div class="eyebrow">Simulador</div>
+  <h2 id="s">Vicente reabre el trato</h2>
+  <p style="margin-bottom:14px">Caso ficticio que sigue la sesión 9. Acordasteis 1.130 €, tres años, inventario con fotos y una visita al año, pero aún no hay nada firmado. Vicente es analítico y sigue preocupado por su cocina reformada. Tu objetivo: no subir sin motivo, no mentir y salir con firma y fecha.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av v" aria-hidden="true">V</div>
+      <div class="who"><b>Vicente</b><span>Propietario · analítico</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="counters" aria-live="polite">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibradas</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-pal"><b>0/5</b><span>palancas</span></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+  <p class="note">«Palancas» cuenta las veces que usas bien la pérdida, el plazo o «justo». Las cifras del piso son de práctica; los datos de mercado tienen fuente abajo.</p>
+</section>
+
+<section class="rv" aria-labelledby="r">
+  <div class="eyebrow">Reto del día</div>
+  <h2 id="r">Te toca a ti</h2>
+  <div class="card reto">
+    <h3>La subida «para todos»</h3>
+    <p class="q">Tu jefa te dice por Teams: «Cerramos presupuestos este viernes. La subida va a ser del 2 % para todo el equipo, que es lo justo. ¿Te parece bien?».</p>
+    <p>Escribe aquí, en la conversación, <b>un único mensaje</b> que haga tres cosas: recoger el «justo» sin atacar, comprobar si el viernes es un muro y enseñar con un dato real lo que pierdes. Yo haré de jefa 2–3 rondas y te pondré nota.</p>
+    <div class="sum">
+      <div><b>2 %</b><span>subida ofrecida</span></div>
+      <div><b>4,1 %</b><span>IPC adelantado nov. 2026</span></div>
+      <div><b>−2,1</b><span>puntos de poder de compra</span></div>
+    </div>
+    <p class="note">Datos del INE (27-11-2026). La resta es aproximada y sirve para enmarcar, no como cálculo exacto. No inventes otras ofertas que no tienes: lo que vale es lo que puedas demostrar.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow">Aprendizajes</div>
+      <ul class="list" style="margin-top:10px">
+        <li>La pérdida mueve más que la ganancia, pero solo funciona con hechos verdaderos que el otro pueda comprobar.</li>
+        <li>Un plazo que nadie ha puesto a prueba no es un plazo: pregunta qué pasa si se pasa y deja que el otro lo ablande.</li>
+        <li>«Justo» se desarma con un espejo y una pregunta, y se usa bien para dar seguridad, nunca para acusar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Qué mejorar</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 9: el simulador gira en torno a lo que Vicente perdería (piso parado, cocina, tranquilidad).</li>
+        <li>Sigue valiendo: una pregunta y silencio. Con un plazo encima, el silencio parece más largo; aguántalo.</li>
+        <li>Para la sesión 11 (anclas y rangos): piensa cuál sería tu rango de subida y por qué no vas a partir la diferencia.</li>
+        <li>Los retos de las sesiones 5 a 9 siguen abiertos: puedes responder cualquiera aquí.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (las tres palancas, el marco que se da la vuelta y el simulador de Vicente) con Crecimiento (reto de la subida con el IPC real y frases para copiar); Calidad auditó la página a 390 px, el contraste, el reduced-motion, las cifras con fecha y fuente, la ética (nada de ofertas inventadas) y que no haya citas literales del libro.</p>
+</section>
+
+<section class="rv src" aria-labelledby="fu">
+  <div class="eyebrow">Fuentes</div>
+  <h2 id="fu" style="font-size:28px">Para el caso del día</h2>
+  <ul class="list">
+    <li><a href="https://ine.es/dyngs/Prensa/en/adIPC1126.htm?print=1" rel="noopener" target="_blank">INE · IPC adelantado de noviembre de 2026: 4,1 % anual (4,9 % en octubre), subyacente 2,6 %</a></li>
+    <li><a href="https://orain.eus/es/actualidad/economia/2026/11/27/el-ipc-baja-al-41-en-noviembre-segun-el-dato-adelantado/" rel="noopener" target="_blank">Orain · El IPC baja al 4,1 % en noviembre, según el dato adelantado (27-11-2026)</a></li>
+    <li><a href="https://www.que.es/2026/07/07/alquiler-rapido-pisos-menos-tres-meses/" rel="noopener" target="_blank">Qué! · Nueve de cada diez pisos se alquilan antes de tres meses en nueve capitales, Valencia incluida (ULI, datos del 4.º trimestre de 2025)</a></li>
+    <li><a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" rel="noopener" target="_blank">El Español · En Valencia, el 11 % de los pisos alquilados con Idealista no llevaba ni 24 horas anunciado (4.º trimestre de 2025)</a></li>
+    <li><a href="https://www.eurekalert.org/news-releases/1110732" rel="noopener" target="_blank">Indiana University (EurekAlert) · Mucha gente evita negociar y pagaría más por no hacerlo; necesitan ver un ahorro del 21–36 % para que les compense</a></li>
+    <li><a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/" rel="noopener" target="_blank">Idealista · Informe de precios del alquiler, noviembre de 2026: València 16,6 €/m² (dato de la sesión 9)</a></li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz (explicado con palabras propias). Para el alquiler, antes de firmar revisa el contrato con la skill abogado-espana.</li>
+  </ul>
+</section>
+
+</div>
+<div class="toast" id="toast">Copiada</div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frases=[
+    ["¿Lo justo?","«justo» · espejo"],
+    ["Quiero que sientas que te trato bien; si en algún momento no lo sientes, párame.","«justo» bien usado"],
+    ["¿Qué pasaría si lo cerramos el lunes en vez de mañana?","plazo · calibrada"],
+    ["No tengo prisa; prefiero hacerlo bien a hacerlo hoy.","plazo · voz grave"],
+    ["¿Qué perderías si esto no sale adelante?","pérdida · calibrada"],
+    ["Cada mes parado son 1.130 € que no vuelven.","pérdida · dato"],
+    ["Parece que te preocupa dejar dinero encima de la mesa.","etiqueta"],
+    ["¿Cómo has llegado a esa cifra?","calibrada"]
+  ];
+  var ph=document.getElementById('phr'), toast=document.getElementById('toast'), tt;
+  frases.forEach(function(f){
+    var b=document.createElement('button'); b.type='button';
+    b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.addEventListener('click',function(){
+      var done=function(){b.classList.add('ok');b.querySelector('.u').textContent='copiada';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1400)};
+      try{navigator.clipboard.writeText(f[0]).then(done,done)}catch(e){done()}
+    });
+    ph.appendChild(b);
+  });
+
+  /* Dale la vuelta */
+  var F=[
+    {ctx:"Alquiler · a Vicente",ga:"Conmigo ganaría un inquilino estable durante tres años.",lo:"Cada mes que el piso esté parado son 1.130&nbsp;€ que no recupera, y con un inquilino que no quiere inventario se arriesga a la cocina nueva.",w:"Mismos hechos. Pero «no recupera» y «se arriesga» pesan más que «ganaría»."},
+    {ctx:"Sueldo · a tu jefa",ga:"Con un 4 % estaría más motivado.",lo:"Con el IPC de noviembre al 4,1 %, un 2 % significa que este año cobraré menos en la práctica que el anterior.",w:"La primera suena a capricho; la segunda es un dato oficial y una pérdida que ella entiende."},
+    {ctx:"Natural Life RP · a un creador",ga:"Si haces directos en el servidor, puedes conseguir contenido nuevo.",lo:"Son 18 plazas en la beta; si esperas a la versión abierta, otros creadores habrán contado la historia antes que tú.",w:"Escasez real (18 plazas) en vez de una promesa vaga. Sin inventar cifras de audiencia."}
+  ];
+  var fl=document.getElementById('flips');
+  F.forEach(function(x){
+    var d=document.createElement('div');d.className='fl';
+    d.innerHTML='<div class="ctx">'+x.ctx+'</div><div class="face"><p class="ga">'+x.ga+'</p><p class="lo">'+x.lo+'</p></div><div class="row"><span class="lab">Ganancia</span><button type="button" aria-pressed="false">Dale la vuelta</button></div><p class="why2">'+x.w+'</p>';
+    var b=d.querySelector('button'),l=d.querySelector('.lab');
+    b.addEventListener('click',function(){var on=d.classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?'Ver la de ganancia':'Dale la vuelta';l.textContent=on?'Pérdida':'Ganancia'});
+    fl.appendChild(d);
+  });
+
+  /* Simulador */
+  var T=[
+    {them:"Le llamo porque ha surgido algo. Hay otra persona que ofrece 1.200 € y puede entrar ya. Lo justo sería que usted igualara, ¿no le parece?",
+     o:[
+      {t:"¿Lo justo?",p:2,k:["esp","pal"],r:"Bueno… quiero decir pagar lo que paga el mercado.",w:"g",x:"<b>Espejo a la palabra «justo».</b> Sin discutir, le obligas a definirla. Y en cuanto la define, ya no es un arma: es un criterio del que se puede hablar."},
+      {t:"Pues me parece injusto, ya habíamos llegado a un acuerdo.",p:0.5,k:[],r:"No habíamos firmado nada. Y no me parece injusto pedir lo que otro ofrece.",w:"m",x:"<b>Respondes a «justo» con «injusto».</b> Tienes parte de razón, pero ahora él tiene que defenderse y se aferra a su cifra."},
+      {t:"Vale, vale, igualo a 1.200 €.",p:0,k:[],r:"Perfecto. Me alegra que lo vea así.",w:"b",x:"<b>Has cedido 70 € al mes por una sola palabra.</b> Ni has preguntado quién es el otro ni qué ofrece. Así funciona «justo» cuando no lo desactivas."}
+     ]},
+    {them:"Pagar lo que paga el mercado. Usted mismo me pasó el dato de Idealista.",
+     o:[
+      {t:"Quiero que sienta que le trato bien; si en algún momento no lo siente, dígamelo. Parece que le preocupa dejar dinero encima de la mesa.",p:2,k:["eti","pal"],r:"Pues sí, un poco. Nadie quiere quedarse corto.",w:"g",x:"<b>«Justo» bien usado y etiqueta.</b> Le das seguridad en vez de pelear, y nombras el miedo real: quedarse corto. Ya puedes hablar de él."},
+      {t:"El dato daba unos 1.080 €, así que 1.130 € ya es más que el mercado.",p:0.5,k:[],r:"Le dije que mi piso no es de media.",w:"m",x:"<b>Argumento correcto, momento equivocado.</b> Vuelves a la batalla de cifras de la sesión 9 sin saber todavía qué le preocupa."},
+      {t:"Usted lo que quiere es aprovecharse de que hay mucha demanda.",p:0,k:[],r:"No le consiento que me hable así.",w:"b",x:"<b>Acusación.</b> Con un analítico, atacar su honestidad cierra la puerta."}
+     ]},
+    {them:"Y necesito saberlo mañana a las 12, porque el otro no va a esperar.",
+     o:[
+      {t:"¿Qué pasaría si lo cerramos el lunes en vez de mañana?",p:2,k:["cal","pal"],r:"Pues… supongo que nada grave. El otro tampoco ha firmado nada.",w:"g",x:"<b>Pones a prueba el plazo.</b> Una pregunta tranquila y el «mañana a las 12» se ablanda solo. Era una preferencia, no un muro."},
+      {t:"De acuerdo, le contesto mañana antes de las 12.",p:0.5,k:[],r:"Bien. Quedo a la espera.",w:"m",x:"<b>Aceptas su reloj sin mirarlo.</b> No pasa nada grave, pero negocias con prisa y él lo sabe."},
+      {t:"Pues dígale que sí al otro, a ver qué tal le va.",p:0,k:[],r:"A lo mejor lo hago.",w:"b",x:"<b>Desafío en vez de pregunta.</b> Le empujas hacia su alternativa justo cuando querías que dudara de ella."}
+     ]},
+    {them:"Lo que pasa es que al otro no le conozco de nada.",
+     o:[
+      {t:"¿No le conoce de nada?",p:2,k:["esp"],r:"No. Y cuando le hablé del inventario con fotos me dijo que eso eran tonterías.",w:"g",x:"<b>Espejo y silencio.</b> Aparece la información que lo cambia todo: el otro no quiere inventario. Es su miedo de la sesión 9 con nombre y apellidos."},
+      {t:"Seguro que es buena gente.",p:0.5,k:[],r:"Puede ser.",w:"m",x:"<b>Le quitas tú mismo la duda.</b> Era el momento de escuchar y has cerrado el tema."},
+      {t:"¿Y por qué me presiona entonces?",p:0,k:[],r:"No le estoy presionando, le estoy informando.",w:"b",x:"<b>«¿Por qué?» suena a acusación.</b> Se defiende y no te cuenta nada nuevo."}
+     ]},
+    {them:"Ya… y la cocina es nueva, como le dije.",
+     o:[
+      {t:"La diferencia son 70 € al mes, 840 € al año. ¿Cuánto le costó dejar la cocina como está?",p:2,k:["cal","pal"],r:"Bastante más que eso, se lo aseguro.",w:"g",x:"<b>Marco de pérdida con datos ciertos.</b> No le asustas ni exageras: pones al lado lo que gana con el otro y lo que se arriesga a perder. Él mismo hace la cuenta."},
+      {t:"Conmigo ganaría tranquilidad.",p:0.5,k:[],r:"Eso dicen todos.",w:"m",x:"<b>Marco de ganancia y sin dato.</b> «Tranquilidad» es abstracto; la cocina que ya pagó, no."},
+      {t:"Si se la vuelven a destrozar, luego no me llame.",p:0,k:[],r:"No pensaba hacerlo.",w:"b",x:"<b>Amenaza velada.</b> La pérdida se enseña, no se usa para intimidar. Firmeza sí, malos modos no."}
+     ]},
+    {them:"Visto así… Pero si me quedo con usted, ¿qué me garantiza que no se va al año?",
+     o:[
+      {t:"Lo que hablamos: tres años, pago domiciliado el día 1 e inventario firmado. ¿Qué más necesitaría para estar tranquilo?",p:2,k:["cal"],r:"Con eso, si de verdad se cumple, me vale.",w:"g",x:"<b>Pregunta calibrada sobre su miedo.</b> Le dejas decir qué necesita; como analítico, quiere poder comprobarlo."},
+      {t:"Yo no soy de irme, se lo prometo.",p:0.5,k:[],r:"Ya.",w:"m",x:"<b>Promesa sin prueba.</b> A Vicente no le basta tu palabra."},
+      {t:"Nada, eso no se puede garantizar.",p:0,k:[],r:"Entonces seguimos como estábamos.",w:"b",x:"<b>Verdad, pero sin salida.</b> Le dejas con su miedo y sin nada que lo sustituya."}
+     ]},
+    {them:"Para que sea justo para los dos: 1.150 € y lo dejamos.",
+     o:[
+      {t:"Me cuesta. Ya subí de 1.110 a 1.130 €. ¿Cómo se supone que llego a 1.150? Lo que sí puedo es firmar el jueves, así el piso no está parado ni un día.",p:2,k:["cal","pal"],r:"El jueves… Bien. 1.130 € y firmamos el jueves.",w:"g",x:"<b>El «no» amable y un plazo que le ayuda a él.</b> No partes la diferencia: ofreces algo que no te cuesta dinero y que le quita una pérdida (el piso vacío)."},
+      {t:"Partimos la diferencia: 1.140 €.",p:0.5,k:[],r:"Hecho.",w:"m",x:"<b>Partir la diferencia.</b> 10 € al mes que no hacía falta dar. Lo verás a fondo en la sesión 11."},
+      {t:"Vale, 1.150 €, que no quiero perder el piso.",p:0,k:[],r:"Perfecto.",w:"b",x:"<b>La aversión a la pérdida, contra ti.</b> Has negociado con tu miedo en vez de con el suyo."}
+     ]},
+    {them:"Pues quedamos así. El jueves firmamos.",
+     o:[
+      {t:"Lo resumo: 1.130 € al mes, tres años, actualización anual con el índice oficial del INE, inventario con fotos y una visita al año; firma el jueves. ¿Cómo lo hacemos para tener el borrador el miércoles?",p:2,k:["cal","eso"],r:"Eso es. Le pido a Lorena que se lo mande mañana.",w:"g",x:"<b>Resumen y «cómo».</b> Llega el «eso es» y el acuerdo tiene fecha y responsable."},
+      {t:"¡Genial, hasta el jueves!",p:0.5,k:[],r:"Hasta el jueves.",w:"m",x:"<b>Bien, pero sin borrador ni responsable.</b> Si el otro candidato vuelve a llamar el miércoles, no hay nada por escrito."},
+      {t:"Ya que dice que es justo, ¿lo dejamos en 1.110 €?",p:0,k:[],r:"Ahora sí que me lo voy a pensar.",w:"b",x:"<b>Mordisco final con su propia palabra.</b> Usas «justo» como arma: reabres lo cerrado y pierdes su confianza."}
+     ]}
+  ];
+  var i=0, pts=0, c={esp:0,eti:0,cal:0,eso:0,pal:0}, PAL=5;
+  var chat=document.getElementById('chat'), dock=document.getElementById('dock'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  function el(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);return d}
+  var user=false;
+  function scroll(){if(!user)return;var s=document.getElementById('sim').getBoundingClientRect();if(s.bottom>innerHeight){window.scrollBy({top:Math.min(s.bottom-innerHeight+16,260),behavior:rm?'auto':'smooth'})}}
+  function lab(k){return k==='pal'?c[k]+'/'+PAL:c[k]}
+  function bump(k){c[k]++;var n=document.getElementById('c-'+k);n.querySelector('b').textContent=lab(k);n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+  function them(txt,cb){
+    var ty=el('typing','<i></i><i></i><i></i>');
+    setTimeout(function(){ty.remove();el('msg them','<span class="nm">Vicente</span>'+txt);scroll();cb&&cb()},rm?0:650);
+  }
+  function showOpts(){
+    var t=T[i]; dock.innerHTML='';
+    var box=document.createElement('div');box.className='opts';
+    box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    t.o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;
+      b.addEventListener('click',function(){pick(o)});box.appendChild(b);
+    });
+    dock.appendChild(box);
+  }
+  function pick(o){
+    user=true; dock.innerHTML='';
+    el('msg me',o.t); pts+=o.p; o.k.forEach(bump);
+    them(o.r,function(){
+      el('why '+o.w,o.x); scroll();
+      i++; bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;setTimeout(function(){them(T[i].them,showOpts)},rm?0:700)}
+      else setTimeout(end,rm?0:600);
+    });
+  }
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10;
+    var best=NaN;try{best=parseFloat(localStorage.getItem('neg-s10-best'));if(!(best>=nota)){localStorage.setItem('neg-s10-best',nota)}}catch(e){}
+    var msg=nota>=9?'Nivel negociador: desactivaste «justo», ablandaste el plazo y le enseñaste a Vicente lo que perdía, todo con hechos ciertos. Y sales con firma el jueves.':nota>=6?'Buen camino. Repite y fíjate en los turnos de presión: «justo» se contesta con un espejo y el plazo con un «¿qué pasaría si…?».':'Las palancas han jugado contra ti. Prueba otra vez: no cedas por una palabra, pregunta por el reloj y habla de lo que pierde él, no de tu miedo.';
+    dock.innerHTML='<div class="end"><div class="eyebrow">Nota final</div><div class="score">'+nota.toString().replace('.',',')+'<small>/10</small></div><p>'+msg+'</p><p style="font-size:13.5px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · «eso es» '+c.eso+' · palancas '+c.pal+'/'+PAL+'</p><button class="btn" type="button" id="again">Repetir el ensayo</button>'+(!isNaN(best)?'<div class="best">Tu mejor nota en este dispositivo: '+String(Math.max(best,nota)).replace('.',',')+'</div>':'')+'</div>';
+    document.getElementById('again').addEventListener('click',start);
+    scroll();
+  }
+  function start(){
+    i=0;pts=0;for(var k in c){c[k]=0;document.getElementById('c-'+k).querySelector('b').textContent=lab(k)}
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;
+    them(T[0].them,showOpts);
+  }
+  start();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(r){io.observe(r)});
+  } else rv.forEach(function(r){r.classList.add('on')});
+})();
+</script>
+</body>
+</html>
