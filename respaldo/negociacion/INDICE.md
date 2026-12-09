@@ -12,3 +12,10 @@
 | 2026-12-03 | 08 | Negociación · Sesión 8 — Señales: tono, palabras y quién decide | https://claude.ai/artifact/5tFvwv2hHELAq21Tqr4Zqh |
 | 2026-12-05 | 09 | Negociación · Sesión 9 — Estilos: analítico, complaciente y asertivo | https://claude.ai/artifact/JjRSX8eqyY8LnKq4rvFYFG |
 | 2026-12-08 | 10 | Negociación · Sesión 10 — Aversión a la pérdida, plazos y «justo» | https://claude.ai/artifact/EpCfiEFcPYhFrYnB58EsFc |
+
+## Extras (maratón)
+
+| Fecha | Bloque | Título | Artifact |
+|---|---|---|---|
+| 2026-12-09 | Extra 1a | Negociación · Extra 09-12 · Bloque 1 — Gimnasio: PC gaming en Wallapop | https://claude.ai/artifact/5JNH87QpjQhy93FDvFmKUH |
+| 2026-12-09 | Extra 1b | Negociación · Extra 09-12 · Bloque 1 — Gimnasio: mejores condiciones en el trabajo | https://claude.ai/artifact/BNGzCzVeHqjijRhEdk6E6Q |

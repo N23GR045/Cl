@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Extra 09-12 · Bloque 1 — Gimnasio: PC gaming en Wallapop</title>
+<meta name="description" content="Gimnasio de negociación, bloque 1 de la maratón del 09-12: comprar un PC gaming de segunda mano en Wallapop con tope de 700 €. Simulador de 10 turnos con Dani, frases clave y precios reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#7A8A81;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+.nobig{position:absolute;right:-10px;top:18px;z-index:-1;font-family:"Instrument Serif",serif;font-size:min(60vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(61,220,151,.22);user-select:none;pointer-events:none}
+.nobig span{display:inline-block;animation:breathe 6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:10.5px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+.nobig{font-size:min(52vw,320px);top:4px;right:-6px;letter-spacing:-.04em}
+.nobig span:nth-child(2){animation-delay:.5s}
+.trio{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:660px){.trio{grid-template-columns:repeat(3,1fr)}}
+.st{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.st .lt{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--c)}
+.st h3{color:var(--tx);margin:6px 0 8px;font-size:17px}
+.st p{font-size:14.5px}
+.st p b{color:var(--tx);font-weight:600}
+/* flip */
+.flips{display:grid;gap:10px}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .35s var(--ease),background .35s var(--ease)}
+.fl .ctx{font-size:12px;color:var(--tx3);margin-bottom:8px;letter-spacing:.02em}
+.fl .face{display:grid}
+.fl .face p{grid-area:1/1;color:var(--tx);font-size:15.5px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.fl .face .lo{opacity:0;transform:translateY(8px)}
+.fl.on{border-color:rgba(61,220,151,.45);background:#132019}
+.fl.on .face .ga{opacity:0;transform:translateY(-8px)}
+.fl.on .face .lo{opacity:1;transform:none}
+.fl .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.fl .lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--mids);color:var(--mid)}
+.fl.on .lab{background:var(--acs);color:var(--ac)}
+.fl button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ac);padding:8px 12px;border-radius:99px;border:1px solid rgba(61,220,151,.35);transition:background .2s,transform .2s var(--ease)}
+.fl button:hover{background:var(--acs)}
+.fl button:active{transform:scale(.97)}
+.fl button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fl .why2{font-size:13.5px;color:var(--tx3);margin-top:8px;display:none}
+.fl.on .why2{display:block;animation:in .42s var(--ease) both}
+/* reloj */
+.clock{display:grid;gap:8px;margin-top:12px}
+.clock li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2)}
+.clock li .t{flex:none;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ac);font-size:13px;padding-top:2px}
+.clock li p{color:var(--tx);font-size:15px}
+.av.v{background:linear-gradient(135deg,#8FB8FF,#3B5BA8);color:#071022}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#9FC2FF;margin-bottom:2px}
+.msg.them{border-color:rgba(143,184,255,.35)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.sum b{display:block;font-family:"Instrument Serif",serif;font-size:30px;line-height:1;color:var(--ac);font-weight:400}
+.sum span{font-size:12px;color:var(--tx3)}
+
+.meterw{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--tx3)}
+.meterw .m{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.meterw .m i{display:block;height:100%;width:50%;transition:width .5s var(--ease),background .5s}
+.meterw b{color:var(--tx2);font-weight:600;min-width:96px;text-align:right}
+.counters{grid-template-columns:repeat(4,1fr)}
+.datos{display:grid;gap:10px}
+.dt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.dt b{flex:none;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1;color:var(--ac);min-width:92px}
+.dt p{color:var(--tx);font-size:15px}.dt small{display:block;color:var(--tx3);font-size:12.5px;margin-top:4px}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#9FC2FF;margin-bottom:2px}
+.msg.them{border-color:rgba(143,184,255,.35)}
+.av.v{background:linear-gradient(135deg,#8FB8FF,#3B5BA8);color:#071022}
+.opt:disabled{opacity:.45;cursor:default}
+.ficha{border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.ficha .fh{padding:12px 16px;background:var(--acs);color:var(--ac);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ficha ol{padding:10px 16px 14px 36px;display:grid;gap:6px}
+.ficha li{color:var(--tx);font-size:15px}.ficha li span{color:var(--tx3);font-size:12.5px}
+.nobig{font-size:min(56vw,340px);top:6px;right:-8px}
+[hidden]{display:none!important}
+.chat{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:12px}
+.sum{grid-template-columns:repeat(4,1fr)}
+.sum b{font-size:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="nobig" aria-hidden="true"><span>700</span></div>
+  <div class="eyebrow">Gimnasio de negociación · Extra 09-12 · Bloque 1 de 4</div>
+  <h1>Compra el PC<br>sin pasar de <em>700</em></h1>
+  <p>Dani vende en Wallapop un PC con una RTX 4070, un Ryzen 5 7600 y 32 GB de DDR5 por <b>900 €</b>. Tu tope real son <b>700 €</b> y no te lo vas a saltar. Aquí juntas todo lo de las sesiones 1 a 10: espejos, etiquetas, el «no», preguntas calibradas, el «eso es» y la pérdida.</p>
+  <div class="meta"><span class="pill"><b>Caso:</b> PC gaming usado</span><span class="pill"><b>Tú:</b> comprador, tope 700 €</span><span class="pill"><b>Otra parte:</b> Dani, se muda en enero</span></div>
+</header>
+
+<section class="rv"><div class="eyebrow">Idea clave</div><h2>Tres líneas</h2><ul class="key"><li><span class="n">1</span><p>Antes de dar una cifra, averigua <b>por qué vende</b> y <b>qué le resuelve la vida</b>: casi nunca es solo dinero.</p></li><li><span class="n">2</span><p>Lo que no es dinero también se paga: recoger tú, pagar al momento, ayudarle con algo. Ofrécelo junto a la cifra.</p></li><li><span class="n">3</span><p>Tu tope es tu MAAN: si se pasa, hay más PCs. Subes poco, cada vez menos, y acabas en un <b>número que no sea redondo</b>.</p></li></ul></section>
+
+<section class="rv"><div class="eyebrow">La técnica en acción</div><h2>Malo y bueno</h2>
+<div class="cmp"><div class="ex bad"><span class="tag">Así no</span><div class="bubble me">Hola, ¿me lo dejas en 600?</div><div class="bubble">Ni de broma. 900 y ya es barato.</div><div class="bubble me">Pues 650 y lo dejamos.</div><small>Abres con una cifra sin saber nada, la subes tú solo y le enseñas que regateas contra ti mismo.</small></div>
+<div class="ex good"><span class="tag">Así sí</span><div class="bubble me">¿Varios preguntando?</div><div class="bubble">Bueno, dos o tres… me voy a Irlanda en enero y quiero dejarlo vendido.</div><div class="bubble me">¿Qué sería lo más cómodo para ti para dejarlo vendido antes de irte?</div><small>Un espejo y una calibrada destapan su plazo y lo que de verdad quiere: rapidez y cero líos. Eso vale dinero.</small></div></div></section>
+
+<section class="rv" id="sim"><div class="eyebrow">Simulador · 10 turnos</div><h2>Ensaya con Dani</h2>
+<p style="margin-bottom:14px">En cada turno eliges una de tres respuestas. Dani reacciona y ves por qué funciona o falla. Los fallos le ponen a la defensiva y cambian lo que te dice.</p>
+<div class="sim">
+ <div class="simhead"><div class="av v">D</div><div class="who"><b>Dani</b><span>Vendedor · Wallapop · 4,8 ★</span></div><div class="prog" id="prog">1 / 10</div></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="meterw" id="meter"><span>Confianza</span><div class="m"><i></i></div><b id="meterL">Neutral</b></div>
+ <div class="counters">
+  <div class="ctr" id="c-espejo"><b>0</b><span>espejos</span></div>
+  <div class="ctr" id="c-etiqueta"><b>0</b><span>etiquetas</span></div>
+  <div class="ctr" id="c-calibrada"><b>0</b><span>calibradas</span></div>
+  <div class="ctr" id="c-esoes"><b>0</b><span>«eso es»</span></div>
+ </div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="opts" id="opts"></div>
+ <div class="end" id="end" hidden>
+  <div class="eyebrow">Nota final</div>
+  <div class="score" id="score"></div>
+  <p id="outcome"></p>
+  <div class="sum" id="sum"></div>
+  <p class="best" id="best"></p>
+  <button class="btn" id="again" type="button">Repetir con otras respuestas</button>
+ </div>
+</div></section>
+
+<section class="rv"><div class="eyebrow">Para copiar</div><h2>Frases modelo</h2><div class="phr"><button type="button"><span><span class="f">¿Varios preguntando?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Espejo</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">Parece que lo has cuidado mucho y te fastidia venderlo por menos de lo que vale.</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Etiqueta</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">Seguro que te han escrito muchos pidiendo rebaja y luego no aparecen. No quiero ser uno de esos.</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Auditoría</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">¿Sería mala idea que lo pruebe 30 minutos antes de pagar?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Buscar el «no»</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">¿Qué sería lo más cómodo para ti para dejarlo vendido antes de irte?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Calibrada</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">¿Cómo se supone que voy a hacer eso?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Calibrada</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">693 €, voy yo el sábado, lo pruebo y te pago al momento. ¿Te parece mal?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Cierre</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">Que no salga de la app: pago con el envío o la compra protegida de Wallapop, o en mano tras probarlo.</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Seguridad</span></span><span class="u">Copiar</span></button></div></section>
+
+<section class="rv"><div class="eyebrow">Datos reales · diciembre 2026</div><h2>Tu criterio objetivo</h2><div class="datos"><div class="dt"><b>899,99 €</b><p>precio que cita MuyComputer para una RTX 5070 nueva tras las subidas de otoño: una referencia para situar lo que vale una 4070 usada<small>MuyComputer, 21-10-2026</small></p></div><div class="dt"><b>10–15 %</b><p>nueva subida de la DDR5 entre fabricantes en otoño<small>MuyComputer, 21-10-2026</small></p></div><div class="dt"><b>30 min</b><p>test de estrés que se recomienda pedir antes de pagar una gráfica usada<small>PcComponentes, blog 2026</small></p></div></div><p class="note">Dani y sus cifras (1.300 €, 900 €) son del caso de ensayo, no precios de mercado. Antes de negociar de verdad, mira 10–15 anuncios iguales al tuyo en Wallapop y anota la mediana: ese es tu criterio objetivo.</p></section>
+
+<section class="rv"><div class="card"><div class="eyebrow">Ojo</div><h3 style="margin:6px 0 10px;color:var(--tx)">Antes de cerrar de verdad</h3><ul class="list"><li>No salgas de la app para pagar ni aceptes enlaces de pago por WhatsApp: es el timo más habitual.</li><li>En mano: queda en un sitio con gente o en su casa con alguien, pruébalo antes y paga cuando esté funcionando.</li><li>Pide la factura de la gráfica si la tiene: es la garantía que te puede quedar.</li></ul></div></section>
+
+<section class="rv"><div class="ficha"><div class="fh">Ficha de bolsillo · frases clave en orden</div><ol><li>¿Varios preguntando? <span>· Espejo</span></li><li>Parece que lo has cuidado mucho y te fastidia venderlo por menos de lo que vale. <span>· Etiqueta</span></li><li>Seguro que te han escrito muchos pidiendo rebaja y luego no aparecen. No quiero ser uno de esos. <span>· Auditoría</span></li><li>¿Sería mala idea que lo pruebe 30 minutos antes de pagar? <span>· Buscar el «no»</span></li><li>¿Qué sería lo más cómodo para ti para dejarlo vendido antes de irte? <span>· Calibrada</span></li><li>¿Cómo se supone que voy a hacer eso? <span>· Calibrada</span></li><li>693 €, voy yo el sábado, lo pruebo y te pago al momento. ¿Te parece mal? <span>· Cierre</span></li><li>Que no salga de la app: pago con el envío o la compra protegida de Wallapop, o en mano tras probarlo. <span>· Seguridad</span></li></ol></div></section>
+
+<section class="rv"><div class="card reto"><div class="eyebrow">Reto para el chat</div><p class="q">Dani te contesta por la noche: «Me ha escrito otro que me da 750 sin probarlo. Si quieres a 693, decide ya». No sabes si es verdad. Escribe tu respuesta en este chat: sin acusarle, sin pasar de 700 y sin mentir.</p><p>Contesta aquí en el chat: hago de Dani durante 2 o 3 rondas y te pongo nota.</p></div></section>
+
+<section class="rv"><div class="grid2">
+<div class="card"><div class="eyebrow">Aprendizajes</div><ul class="list" style="margin-top:10px"><li>Pregunta por qué vende antes de dar ninguna cifra: el plazo y la comodidad del otro valen dinero.</li><li>Sube poco y cada vez menos (610 → 670 → 693), y termina con un número no redondo.</li><li>Tu tope no se toca: si se pasa, hay más PCs. Esa es tu fuerza.</li></ul></div>
+<div class="card"><div class="eyebrow">Qué mejorar</div><ul class="list" style="margin-top:10px"><li>De la sesión 10: aquí la pérdida se señala (Irlanda, rabia de perder dinero) sin restregarla. En el turno 3 la opción que la usa como arma falla a propósito.</li><li>Próximo bloque: aplica el mismo rango a algo que no sea dinero (horario, teletrabajo). Fíjate en cuándo sueltas la cifra: tarde es mejor.</li></ul></div>
+</div>
+<p class="studio">Estudio: lidera Contenido (caso de Dani, 10 turnos y explicaciones) con Crecimiento (precios de octubre y seguridad en Wallapop); Calidad revisó la página a 390 px, el contraste, el reduced-motion y que no haya mentiras ni amenazas premiadas.</p>
+<div class="src" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">Fuentes</div><ul class="list"><li><a href="https://www.muycomputer.com/2026/10/21/la-ddr5-y-las-tarjetas-graficas-vuelven-a-subir-de-precio/" target="_blank" rel="noopener">MuyComputer — La DDR5 y las tarjetas gráficas vuelven a subir de precio (21-10-2026)</a></li><li><a href="https://www.xataka.com/componentes/mejor-momento-para-comprar-gpu-fue-ayer-segundo-mejor-hoy-nvidia-rtx-preparan-subidas-30" target="_blank" rel="noopener">Xataka — Las Nvidia RTX preparan subidas de hasta el 30 % (30-07-2026)</a></li><li><a href="https://www.pccomponentes.com/blog/tarjeta-grafica-segunda-mano" target="_blank" rel="noopener">PcComponentes — Comprar una tarjeta gráfica de segunda mano</a></li><li><a href="https://wwwhatsnew.com/2026/10/26/estafas-wallapop-vinted-envio-pago-timos/" target="_blank" rel="noopener">WWWhat&#x27;s New — Estafas en Wallapop y Vinted: timos de envío y pago (26-10-2026)</a></li></ul></div>
+<p class="note">Técnicas de «Rompe la barrera del no» (Chris Voss) y del método Harvard explicadas con palabras propias. Firmeza sí, engaño no: en este simulador las mentiras y las amenazas siempre pierden.</p>
+</section>
+</div>
+<div class="toast" role="status">Frase copiada</div>
+<script>window.SIM={"id": "neg-2026-12-09_extra-bloque-1a_pc-wallapop", "who": "Dani", "turns": [{"them": "Hola, sí, sigue disponible. 900 € y está como nuevo. Ya te digo que no bajo mucho, que tengo a varios preguntando.", "o": [{"t": "¿Varios preguntando?", "q": "g", "k": ["espejo"], "r": "Sí, bueno… dos o tres. Uno me quería cambiar una moto, imagínate. Pero vamos, que se vende.", "w": "El espejo le hace ampliar sin presión, y descubres que la «mucha gente» es menos de lo que parecía."}, {"t": "Hola Dani, ¿me lo dejarías en 700?", "q": "m", "r": "¿700? Eso es casi regalarlo, tío.", "w": "Gastas tu primera cifra sin saber nada de él. Y encima es tu tope: ya no te queda margen."}, {"t": "900 es una locura, en Amazon hay PCs mejores por menos.", "q": "b", "r": "Pues cómpratelo en Amazon, no pasa nada.", "w": "Atacas el precio con un dato que no puedes demostrar. Se pone a la defensiva en la primera frase."}], "cold": "Hola, sí, sigue disponible. 900 € y está como nuevo. Ya te digo que no bajo mucho, que tengo a varios preguntando."}, {"them": "Lo monté hace año y medio: 4070, Ryzen 5 7600 y 32 de DDR5. Con lo que está subiendo la RAM, 900 es buen precio.", "cold": "Te lo repito: 4070, 7600 y 32 de DDR5. Con cómo está la RAM, 900 es lo que vale.", "o": [{"t": "Parece que lo has cuidado mucho y te fastidia venderlo por menos de lo que vale.", "q": "g", "k": ["etiqueta"], "r": "Pues sí, la verdad. Lo vendo porque me voy a Irlanda en enero y no me lo puedo llevar.", "w": "La etiqueta pone nombre a lo que siente. A cambio te da información de oro: tiene una fecha límite."}, {"t": "Ya, la RAM está carísima, es verdad.", "q": "m", "r": "Exacto, por eso no lo voy a malvender.", "w": "Es cierto (la DDR5 volvió a subir en otoño), pero solo refuerzas su ancla sin sacar nada a cambio."}, {"t": "Ya, pero tiene año y medio de uso. Eso baja el precio.", "q": "b", "r": "Y funciona perfecto. Si no te encaja, sin problema.", "w": "Discutir el valor de su cosa le obliga a defenderla. Lo que buscas es que hable, no que se atrinchere."}]}, {"them": "En enero me piro, así que quiero dejarlo vendido antes de Navidad.", "cold": "Lo vendo porque me mudo, nada más.", "o": [{"t": "¿Qué sería lo más cómodo para ti para dejarlo vendido antes de irte?", "q": "g", "k": ["calibrada"], "r": "Pues que alguien venga, lo pruebe y se lo lleve. Sin envíos ni historias, que no tengo ni la caja original.", "w": "Pregunta calibrada: «qué» y «cómo» le hacen pensar en su problema. Ya sabes qué valora: rapidez y cero líos."}, {"t": "Yo puedo pasarme este sábado.", "q": "m", "r": "Vale, lo tengo en cuenta.", "w": "Es buena oferta, pero la lanzas antes de saber si eso es lo que él valora. Pregunta primero."}, {"t": "Pues si te vas en enero, te corre prisa. Bájalo.", "q": "b", "r": "No me corre tanta prisa, eh. Hay tiempo.", "w": "Usar su urgencia como un arma le hace negarla. La pérdida se le hace ver, no se le restriega."}]}, {"them": "Lo que no quiero es gente que regatee por regatear y luego ni aparezca.", "cold": "Mira, estoy harto de gente que regatea y luego ni aparece.", "o": [{"t": "Seguro que te han escrito muchos pidiendo rebaja y luego desaparecen. No quiero ser uno de esos.", "q": "g", "k": ["etiqueta"], "r": "Jaja, cuatro esta semana. Vale, al menos lo dices claro.", "w": "Auditoría de acusaciones: dices tú lo peor que él podría pensar de ti y se desactiva."}, {"t": "Tranquilo, yo soy serio, de verdad.", "q": "m", "r": "Eso dicen todos…", "w": "Decir «soy serio» no convence: hay que demostrarlo o adelantarse a la sospecha."}, {"t": "Bueno, regatear en Wallapop es lo normal.", "q": "b", "r": "Normal o no, a mí no me hace gracia.", "w": "Le quitas la razón justo en lo que le molesta. Pierdes confianza."}]}, {"them": "Bueno, ¿y qué me ofreces?", "cold": "Venga, dime qué ofreces, que no tengo todo el día.", "o": [{"t": "Antes de cifras: ¿sería mala idea que lo pruebe 30 minutos en tu casa, con un test de estrés y un par de juegos?", "q": "g", "r": "No, para nada. Tráete lo que quieras y lo ves.", "w": "Pregunta orientada al «no»: decir «no es mala idea» le da control. Y probarlo antes de pagar es lo primero que recomiendan para gráficas usadas."}, {"t": "¿Cuál es lo mínimo que aceptarías?", "q": "m", "r": "Lo mínimo es 900.", "w": "Pedir su mínimo casi nunca funciona: le invitas a repetir su ancla."}, {"t": "Te doy 500 y me lo llevo hoy.", "q": "b", "r": "Paso. Suerte.", "w": "Un ancla extrema sin rapport ni razones se siente como un insulto. Te quedas sin trato."}]}, {"them": "Vale. Pero dime un número, que tengo que contestar a más gente.", "cold": "Un número. Ya.", "o": [{"t": "Te soy claro: 610 € y voy yo el sábado, lo pruebo y te pago al momento. Sin envíos ni esperas.", "q": "g", "r": "Uf, 610 es muy poco. Por menos de 800 no lo dejo.", "w": "Primera oferta firme, lejos de tu tope, y junto a lo que sí valora (rapidez y sin líos). Te deja margen para subir poco a poco."}, {"t": "¿650?", "q": "m", "r": "Ni para ti ni para mí: 850.", "w": "Una cifra suelta, sin razones ni nada que le sirva a él, invita a partir la diferencia."}, {"t": "Tengo otro igual por 600, así que 600.", "q": "b", "r": "Pues cómprate ese, ¿no?", "w": "Es mentira, y además se puede comprobar. Firmeza sí, engaño no: si te pilla, se acaba todo."}]}, {"them": "Por menos de 800 no lo dejo.", "cold": "800. No bajo de ahí.", "o": [{"t": "¿Por menos de 800 no…?", "q": "g", "k": ["espejo"], "r": "Hombre… es que me costó 1.300 hace año y medio. Por menos de 800 siento que lo estoy regalando.", "w": "Espejo y silencio. Te cuenta de dónde sale su número: no es el mercado, es lo que le duele perder."}, {"t": "¿Y 700?", "q": "m", "r": "Ya te he dicho que no.", "w": "Subes demasiado rápido y llegas a tu tope en la segunda oferta."}, {"t": "Venga ya, eso no lo vale ni de broma.", "q": "b", "r": "Pues nada, a otro.", "w": "Le quitas valor a su cosa otra vez. Ataca el problema, no a la persona."}]}, {"them": "Es que me da mucha rabia perderle tanto dinero.", "cold": "Me da rabia perder tanto dinero, la verdad.", "o": [{"t": "Normal. Le metiste 1.300, lo has cuidado y te vas en enero sin tiempo para esperar al comprador perfecto. Quieres algo rápido y sin líos, pero sin regalarlo.", "q": "g", "k": ["esoes", "etiqueta"], "r": "Eso es. Justo eso.", "w": "Resumen con etiqueta: le describes su situación mejor de lo que lo haría él. Ese «eso es» significa que se siente entendido."}, {"t": "Ya, pero todo pierde valor con el tiempo.", "q": "m", "r": "Ya lo sé, por eso pido 800 y no 1.300.", "w": "Es verdad, pero suena a sermón. Primero hay que reconocer lo que siente."}, {"t": "Bueno, eso no es problema mío.", "q": "b", "r": "Ni el tuyo mío. Hasta luego.", "w": "Cierto, pero dicho así rompe la relación justo cuando estabas cerca."}]}, {"them": "Va, mira. 750 y es tuyo.", "cold": "750. Última vez que bajo.", "o": [{"t": "¿Cómo se supone que voy a hacer eso? Lo que sí puedo hacer: 670, el sábado a las 10, y te pago allí mismo.", "q": "g", "k": ["calibrada"], "r": "670… Déjame pensarlo. Me estás apretando, eh.", "w": "El «¿cómo se supone que…?» le pide que resuelva él el problema, sin decirle que no ni enseñarle tu tope. Y subes poco: de 610 a 670."}, {"t": "Venga, partimos la diferencia: 680.", "q": "m", "r": "Mejor 700 y lo cerramos.", "w": "Partir la diferencia premia a quien abrió más alto y te deja justo en tu tope, sin margen."}, {"t": "Vale, 750, venga.", "q": "b", "r": "¡Trato! ¿Cuándo vienes?", "w": "Te has saltado tu MAAN. Hay más PCs: el tope está para respetarlo."}]}, {"them": "Mmm. ¿No puedes subir aunque sea un poco más?", "cold": "Si no subes algo más, no hay trato.", "o": [{"t": "Mi oferta final es 693 €. El sábado a las 10 lo pruebo 30 minutos, te pago por Bizum allí mismo y te ayudo a bajar las cajas de la mudanza. ¿Te parece mal?", "q": "g", "r": "Jaja, venga. Trato. Sábado a las 10, te paso la dirección por aquí.", "w": "Número no redondo (suena calculado y final), algo que no es dinero pero le sirve, y una pregunta orientada al «no». Cierras por debajo de tu tope."}, {"t": "700 y cerramos.", "q": "m", "r": "Venga, 700. Trato.", "w": "Cierras, pero justo en tu tope y con un número redondo: parece que aún había margen."}, {"t": "Si no, me voy al otro anuncio.", "q": "b", "r": "Pues adelante.", "w": "Una amenaza al final borra todo lo que habías construido."}]}], "out": ["Trato por debajo de tu tope y con Dani contento. Has comprado el PC y además has sacado lo que había detrás del precio.", "Trato razonable. Revisa en qué turnos diste cifras demasiado pronto o sin razones.", "Te faltó escuchar. Tu cifra llegó antes que la información: repite usando un espejo cada vez que Dani suelte algo raro.", "Sin trato o pagando de más. Vuelve a probar: primero etiqueta, luego pregunta y deja las cifras para el final."]};</script>
+<script>(function(){
+const D=window.SIM, $=s=>document.querySelector(s);
+const chat=$('#chat'), opts=$('#opts'), bar=$('#bar'), prog=$('#prog'), meter=$('#meter i'), meterL=$('#meterL');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=RM?0:1;
+let st;
+const KEYS=['espejo','etiqueta','calibrada','esoes'];
+function reset(){
+  st={i:0,pts:0,mood:0,c:{espejo:0,etiqueta:0,calibrada:0,esoes:0},hist:[]};
+  chat.innerHTML='';$('#end').hidden=true;opts.hidden=false;
+  KEYS.forEach(k=>{$('#c-'+k+' b').textContent='0'});
+  setMood();turn();
+}
+function add(cls,html,name){
+  const d=document.createElement('div');d.className=cls;
+  d.innerHTML=(name?'<span class="nm">'+name+'</span>':'')+html;chat.appendChild(d);
+  chat.scrollTo({top:chat.scrollHeight,behavior:RM?'auto':'smooth'});return d;
+}
+function typing(cb){
+  const t=document.createElement('div');t.className='typing';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i></i><i></i>';
+  chat.appendChild(t);chat.scrollTo({top:chat.scrollHeight});setTimeout(()=>{t.remove();cb()},W?650:0);
+}
+function setMood(){
+  const v=Math.max(-3,Math.min(3,st.mood));meter.style.width=((v+3)/6*100)+'%';
+  meter.style.background=v>0?'var(--ac)':v<0?'var(--bad)':'var(--mid)';
+  meterL.textContent=v>1?'Confía en ti':v>0?'Abierto':v<-1?'A la defensiva':v<0?'Desconfía':'Neutral';
+}
+function turn(){
+  const T=D.turns[st.i];
+  prog.textContent=(st.i+1)+' / '+D.turns.length;
+  bar.style.width=(st.i/D.turns.length*100)+'%';
+  const line=(st.mood<0&&T.cold)?T.cold:T.them;
+  opts.innerHTML='<div class="lbl">Elige tu respuesta</div>';
+  typing(()=>{
+    add('msg them',line,D.who);
+    // barajar sin perder el orden determinista por turno
+    const order=T.o.map((x,k)=>k).sort((a,b)=>((a*7+st.i*3)%5)-((b*7+st.i*3)%5));
+    order.forEach(k=>{
+      const o=T.o[k];const b=document.createElement('button');b.className='opt';b.type='button';
+      b.textContent=o.t;b.onclick=()=>pick(o);opts.appendChild(b);
+    });
+    const f=opts.querySelector('.opt'); if(f&&st.i>0) f.focus({preventScroll:true});
+  });
+}
+function pick(o){
+  opts.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  add('msg me',o.t);
+  st.pts+=o.q==='g'?1:o.q==='m'?.5:0;
+  st.mood+=o.q==='g'?1:o.q==='b'?-2:0;setMood();
+  (o.k||[]).forEach(k=>{st.c[k]++;const el=$('#c-'+k);el.querySelector('b').textContent=st.c[k];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')});
+  st.hist.push(o.q);
+  typing(()=>{
+    add('msg them',o.r,D.who);
+    const lab=o.q==='g'?'Funciona':o.q==='m'?'A medias':'Falla';
+    add('why '+o.q,'<b>'+lab+'.</b> '+o.w);
+    st.i++;
+    if(st.i<D.turns.length) setTimeout(turn,W?500:0); else setTimeout(finish,W?500:0);
+  });
+}
+function finish(){
+  bar.style.width='100%';opts.hidden=true;
+  const n=Math.round(st.pts/D.turns.length*100)/10;
+  const e=$('#end');e.hidden=false;
+  $('#score').innerHTML=String(n).replace('.',',')+'<small>/10</small>';
+  const out=n>=8.5?D.out[0]:n>=6?D.out[1]:n>=4?D.out[2]:D.out[3];
+  $('#outcome').textContent=out;
+  $('#sum').innerHTML=KEYS.map(k=>'<div><b>'+st.c[k]+'</b><span>'+(k==='esoes'?'«eso es»':({espejo:'espejo',etiqueta:'etiqueta',calibrada:'calibrada'})[k]+(st.c[k]===1?'':'s'))+'</span></div>').join('');
+  let best=0;try{best=+localStorage.getItem(D.id)||0;if(n>best){localStorage.setItem(D.id,n);}}catch(_){}
+  $('#best').textContent=best?('Tu mejor nota anterior: '+String(best).replace('.',',')):'Primera vez que lo terminas en este móvil.';
+  e.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+$('#again').onclick=()=>{reset();$('#sim').scrollIntoView({behavior:RM?'auto':'smooth'})};
+// frases para copiar
+document.querySelectorAll('.phr button').forEach(b=>b.onclick=async()=>{
+  const t=b.querySelector('.f').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNodeContents(b.querySelector('.f'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  b.classList.add('ok');b.querySelector('.u').textContent='Copiada';
+  const tt=$('.toast');tt.classList.add('on');setTimeout(()=>tt.classList.remove('on'),1400);
+  setTimeout(()=>{b.classList.remove('ok');b.querySelector('.u').textContent='Copiar'},1800);
+});
+// aparición
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+reset();
+})();
+</script>
+</body>
+</html>

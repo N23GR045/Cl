@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Extra 09-12 · Bloque 1 — Gimnasio: mejores condiciones en el trabajo</title>
+<meta name="description" content="Gimnasio de negociación, bloque 1 de la maratón del 09-12: pedir dos días de teletrabajo y entrada flexible a tu jefa. Simulador de 10 turnos con Marta, frases clave y datos reales de España.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#7A8A81;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+.nobig{position:absolute;right:-10px;top:18px;z-index:-1;font-family:"Instrument Serif",serif;font-size:min(60vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(61,220,151,.22);user-select:none;pointer-events:none}
+.nobig span{display:inline-block;animation:breathe 6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:10.5px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+.nobig{font-size:min(52vw,320px);top:4px;right:-6px;letter-spacing:-.04em}
+.nobig span:nth-child(2){animation-delay:.5s}
+.trio{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:660px){.trio{grid-template-columns:repeat(3,1fr)}}
+.st{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.st .lt{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--c)}
+.st h3{color:var(--tx);margin:6px 0 8px;font-size:17px}
+.st p{font-size:14.5px}
+.st p b{color:var(--tx);font-weight:600}
+/* flip */
+.flips{display:grid;gap:10px}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .35s var(--ease),background .35s var(--ease)}
+.fl .ctx{font-size:12px;color:var(--tx3);margin-bottom:8px;letter-spacing:.02em}
+.fl .face{display:grid}
+.fl .face p{grid-area:1/1;color:var(--tx);font-size:15.5px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.fl .face .lo{opacity:0;transform:translateY(8px)}
+.fl.on{border-color:rgba(61,220,151,.45);background:#132019}
+.fl.on .face .ga{opacity:0;transform:translateY(-8px)}
+.fl.on .face .lo{opacity:1;transform:none}
+.fl .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.fl .lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--mids);color:var(--mid)}
+.fl.on .lab{background:var(--acs);color:var(--ac)}
+.fl button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ac);padding:8px 12px;border-radius:99px;border:1px solid rgba(61,220,151,.35);transition:background .2s,transform .2s var(--ease)}
+.fl button:hover{background:var(--acs)}
+.fl button:active{transform:scale(.97)}
+.fl button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fl .why2{font-size:13.5px;color:var(--tx3);margin-top:8px;display:none}
+.fl.on .why2{display:block;animation:in .42s var(--ease) both}
+/* reloj */
+.clock{display:grid;gap:8px;margin-top:12px}
+.clock li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2)}
+.clock li .t{flex:none;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ac);font-size:13px;padding-top:2px}
+.clock li p{color:var(--tx);font-size:15px}
+.av.v{background:linear-gradient(135deg,#8FB8FF,#3B5BA8);color:#071022}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#9FC2FF;margin-bottom:2px}
+.msg.them{border-color:rgba(143,184,255,.35)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.sum b{display:block;font-family:"Instrument Serif",serif;font-size:30px;line-height:1;color:var(--ac);font-weight:400}
+.sum span{font-size:12px;color:var(--tx3)}
+
+.meterw{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--tx3)}
+.meterw .m{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.meterw .m i{display:block;height:100%;width:50%;transition:width .5s var(--ease),background .5s}
+.meterw b{color:var(--tx2);font-weight:600;min-width:96px;text-align:right}
+.counters{grid-template-columns:repeat(4,1fr)}
+.datos{display:grid;gap:10px}
+.dt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.dt b{flex:none;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1;color:var(--ac);min-width:92px}
+.dt p{color:var(--tx);font-size:15px}.dt small{display:block;color:var(--tx3);font-size:12.5px;margin-top:4px}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#9FC2FF;margin-bottom:2px}
+.msg.them{border-color:rgba(143,184,255,.35)}
+.av.v{background:linear-gradient(135deg,#8FB8FF,#3B5BA8);color:#071022}
+.opt:disabled{opacity:.45;cursor:default}
+.ficha{border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.ficha .fh{padding:12px 16px;background:var(--acs);color:var(--ac);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ficha ol{padding:10px 16px 14px 36px;display:grid;gap:6px}
+.ficha li{color:var(--tx);font-size:15px}.ficha li span{color:var(--tx3);font-size:12.5px}
+.nobig{font-size:min(56vw,340px);top:6px;right:-8px}
+[hidden]{display:none!important}
+.chat{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:12px}
+.sum{grid-template-columns:repeat(4,1fr)}
+.sum b{font-size:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="nobig" aria-hidden="true"><span>2</span></div>
+  <div class="eyebrow">Gimnasio de negociación · Extra 09-12 · Bloque 1 de 4</div>
+  <h1>Dos días en casa<br>sin <em>pelearte</em></h1>
+  <p>Llevas dos años en el equipo y vas sobrado. Quieres <b>dos días de teletrabajo a la semana</b> y <b>entrar entre las 8 y las 9:30</b>. Tu jefa, Marta, no es mala, pero la dirección «no quiere teletrabajo». No pides dinero: pides condiciones. Y eso se negocia igual de bien.</p>
+  <div class="meta"><span class="pill"><b>Caso:</b> condiciones laborales</span><span class="pill"><b>Tú:</b> quieres 2 días en casa + horario</span><span class="pill"><b>Otra parte:</b> Marta, jefa de equipo</span></div>
+</header>
+
+<section class="rv"><div class="eyebrow">Idea clave</div><h2>Tres líneas</h2><ul class="key"><li><span class="n">1</span><p>Tu jefa no decide sola: averigua <b>quién decide de verdad</b> y qué teme esa persona.</p></li><li><span class="n">2</span><p>Pide en forma de <b>prueba</b> con fecha y criterios: un «sí, a ver qué tal» cuesta menos que un «sí para siempre».</p></li><li><span class="n">3</span><p>Ten tu MAAN claro y nunca lo uses como amenaza: si hace falta, se menciona con calma y con hechos.</p></li></ul></section>
+
+<section class="rv"><div class="eyebrow">La técnica en acción</div><h2>Malo y bueno</h2>
+<div class="cmp"><div class="ex bad"><span class="tag">Así no</span><div class="bubble me">Marta, quiero teletrabajar dos días o me busco otra cosa.</div><div class="bubble">Pues no es algo que pueda darte así, la verdad.</div><div class="bubble me">Ya, como siempre.</div><small>Ultimátum en la primera frase. Marta tiene que defender a la empresa y tú te quedas sin salida.</small></div>
+<div class="ex good"><span class="tag">Así sí</span><div class="bubble me">Parece que el teletrabajo es un tema delicado arriba.</div><div class="bubble">Mucho. A Jorge le preocupa que el equipo se desconecte.</div><div class="bubble me">¿Qué tendría que pasar para que Jorge se quedara tranquilo?</div><small>La etiqueta saca el miedo real (desconexión) y la calibrada te pone a diseñar con ella la forma de calmarlo.</small></div></div></section>
+
+<section class="rv" id="sim"><div class="eyebrow">Simulador · 10 turnos</div><h2>Ensaya con Marta</h2>
+<p style="margin-bottom:14px">En cada turno eliges una de tres respuestas. Marta reacciona y ves por qué funciona o falla. Los fallos le ponen a la defensiva y cambian lo que te dice.</p>
+<div class="sim">
+ <div class="simhead"><div class="av v">M</div><div class="who"><b>Marta</b><span>Jefa de equipo · Reunión a solas</span></div><div class="prog" id="prog">1 / 10</div></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="meterw" id="meter"><span>Confianza</span><div class="m"><i></i></div><b id="meterL">Neutral</b></div>
+ <div class="counters">
+  <div class="ctr" id="c-espejo"><b>0</b><span>espejos</span></div>
+  <div class="ctr" id="c-etiqueta"><b>0</b><span>etiquetas</span></div>
+  <div class="ctr" id="c-calibrada"><b>0</b><span>calibradas</span></div>
+  <div class="ctr" id="c-esoes"><b>0</b><span>«eso es»</span></div>
+ </div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="opts" id="opts"></div>
+ <div class="end" id="end" hidden>
+  <div class="eyebrow">Nota final</div>
+  <div class="score" id="score"></div>
+  <p id="outcome"></p>
+  <div class="sum" id="sum"></div>
+  <p class="best" id="best"></p>
+  <button class="btn" id="again" type="button">Repetir con otras respuestas</button>
+ </div>
+</div></section>
+
+<section class="rv"><div class="eyebrow">Para copiar</div><h2>Frases modelo</h2><div class="phr"><button type="button"><span><span class="f">Parece que el teletrabajo es un tema delicado arriba.</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Etiqueta</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">Seguro que piensas que, si te lo doy a ti, me lo pedirá todo el equipo.</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Auditoría</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">¿Qué tendría que pasar para que Jorge se quedara tranquilo?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Calibrada</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">¿Te parecería mal probarlo ocho semanas y revisarlo con datos?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Buscar el «no»</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">¿Cómo vamos a medir que funciona?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Calibrada</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">Martes y jueves en casa, conectado de 9 a 17 y en la oficina los días de reunión. ¿Lo ves imposible?</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Propuesta</span></span><span class="u">Copiar</span></button><button type="button"><span><span class="f">Entonces quedamos así: empiezo el martes 12 de enero, revisamos el 9 de marzo y te lo mando por escrito hoy.</span> <span class="u2" style="color:var(--tx3);font-size:12px">· Cierre</span></span><span class="u">Copiar</span></button></div></section>
+
+<section class="rv"><div class="eyebrow">Datos reales · diciembre 2026</div><h2>Tu criterio objetivo</h2><div class="datos"><div class="dt"><b>≈33 %</b><p>de las ofertas de empleo activas permite algún tipo de teletrabajo, frente al 42 % del pico tras la pandemia<small>Qué!, 28-06-2026 (datos de consultoras)</small></p></div><div class="dt"><b>≈40 %</b><p>en tecnología, marketing y consultoría siguen ofreciendo teletrabajo<small>Qué!, 28-06-2026</small></p></div><div class="dt"><b>Art. 34.8 ET</b><p>derecho a pedir adaptar jornada, horario o lugar de trabajo para conciliar; la empresa abre una negociación de hasta 15 días y responde por escrito: acepta, propone otra opción o se niega con razones objetivas<small>Estatuto de los Trabajadores</small></p></div></div><p class="note">Los porcentajes vienen de consultoras sin cifra oficial única: úsalos para situarte, no como argumento delante de Marta. El art. 34.8 sirve si tu motivo es cuidar de hijos o familiares; si no, esto es una negociación normal. Tu convenio puede tener reglas propias de teletrabajo.</p></section>
+
+<section class="rv"><div class="card"><div class="eyebrow">Ojo</div><h3 style="margin:6px 0 10px;color:var(--tx)">Antes de cerrar de verdad</h3><ul class="list"><li>Si lo pides para conciliar (hijos o familiares), hazlo por escrito citando el art. 34.8 del Estatuto de los Trabajadores. Si la empresa no responde o dice que no sin motivos, un abogado laboralista o tu sindicato te dirán qué hacer.</li><li>El teletrabajo regular (más del 30 % de la jornada en tres meses) se pacta por escrito: el acuerdo debe recoger horario, medios y gastos (Ley 10/2021).</li><li>No pongas en el correo nada que no harías: lo escrito es el compromiso.</li></ul></div></section>
+
+<section class="rv"><div class="ficha"><div class="fh">Ficha de bolsillo · frases clave en orden</div><ol><li>Parece que el teletrabajo es un tema delicado arriba. <span>· Etiqueta</span></li><li>Seguro que piensas que, si te lo doy a ti, me lo pedirá todo el equipo. <span>· Auditoría</span></li><li>¿Qué tendría que pasar para que Jorge se quedara tranquilo? <span>· Calibrada</span></li><li>¿Te parecería mal probarlo ocho semanas y revisarlo con datos? <span>· Buscar el «no»</span></li><li>¿Cómo vamos a medir que funciona? <span>· Calibrada</span></li><li>Martes y jueves en casa, conectado de 9 a 17 y en la oficina los días de reunión. ¿Lo ves imposible? <span>· Propuesta</span></li><li>Entonces quedamos así: empiezo el martes 12 de enero, revisamos el 9 de marzo y te lo mando por escrito hoy. <span>· Cierre</span></li></ol></div></section>
+
+<section class="rv"><div class="card reto"><div class="eyebrow">Reto para el chat</div><p class="q">Marta te escribe el viernes: «Jorge dice que vale la prueba, pero solo un día en casa, no dos». Escribe aquí tu respuesta: sin aceptar ni rechazar todavía y con una etiqueta y una calibrada.</p><p>Contesta aquí en el chat: hago de Marta durante 2 o 3 rondas y te pongo nota.</p></div></section>
+
+<section class="rv"><div class="grid2">
+<div class="card"><div class="eyebrow">Aprendizajes</div><ul class="list" style="margin-top:10px"><li>Detrás del «no» de tu jefa suele haber un miedo de otra persona. Etiquétalo y pregunta qué lo calmaría.</li><li>Una prueba con fecha y forma de medirla es más fácil de aprobar que un cambio permanente.</li><li>Dale a tu aliado el texto para convencer a quien decide: un correo de una página vale más que una buena charla.</li></ul></div>
+<div class="card"><div class="eyebrow">Qué mejorar</div><ul class="list" style="margin-top:10px"><li>De la sesión 8 (quién decide de verdad): aquí la que decide es Jorge, y todo el simulador gira en torno a darle a Marta con qué convencerle.</li><li>Próximo bloque: practica el regateo con números (Ackerman) en un caso nuevo, sin repetir alquiler ni Wallapop.</li></ul></div>
+</div>
+<p class="studio">Estudio: lidera Contenido (caso de Marta y Jorge, 10 turnos y explicaciones) con Crecimiento (datos de teletrabajo 2026 y marco legal con abogado-espana); Calidad revisó la página a 390 px, el contraste, el reduced-motion y que las cifras lleven fuente y fecha.</p>
+<div class="src" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">Fuentes</div><ul class="list"><li><a href="https://www.que.es/2026/06/28/teletrabajo-espana-2026-recortes-ofertas/" target="_blank" rel="noopener">Qué! — Teletrabajo en España 2026: las empresas recortan ofertas (28-06-2026)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34" target="_blank" rel="noopener">BOE — Estatuto de los Trabajadores, art. 34.8</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" target="_blank" rel="noopener">BOE — Ley 10/2021, de trabajo a distancia</a></li></ul></div>
+<p class="note">Técnicas de «Rompe la barrera del no» (Chris Voss) y del método Harvard explicadas con palabras propias. Firmeza sí, engaño no: en este simulador las mentiras y las amenazas siempre pierden.</p>
+</section>
+</div>
+<div class="toast" role="status">Frase copiada</div>
+<script>window.SIM={"id": "neg-2026-12-09_extra-bloque-1b_condiciones-trabajo", "who": "Marta", "turns": [{"them": "Dime, que tenía apuntado que querías hablar de algo.", "o": [{"t": "Sí. Antes de nada: igual piensas que vengo a pedir algo complicado justo a final de año. Y un poco sí.", "q": "g", "k": ["etiqueta"], "r": "Jaja, vale, me has asustado. Cuéntame.", "w": "Auditoría de acusaciones: adelantas lo que ella teme y le quitas fuerza. Rebaja la tensión desde el principio."}, {"t": "Quería pedirte dos días de teletrabajo.", "q": "m", "r": "Uf. Ya sabes cómo está eso arriba.", "w": "Directo y honesto, pero sin preparar el terreno: le das un «no» fácil."}, {"t": "Quiero teletrabajo o me tendré que buscar otra cosa.", "q": "b", "r": "Vaya… no empezamos bien.", "w": "Un ultimátum abre la conversación a la defensiva. Tu MAAN se tiene, no se enseña así."}], "cold": "Dime, que tenía apuntado que querías hablar de algo."}, {"them": "Vale. ¿Qué tienes en mente?", "cold": "A ver, ¿qué es lo que quieres exactamente?", "o": [{"t": "Dos días a la semana en casa y poder entrar entre las 8 y las 9:30. Lo he pensado para que el equipo no lo note.", "q": "g", "r": "Ya. El problema no soy yo, eh. Es arriba.", "w": "Pides claro y concreto, y unes la petición a lo que a ella le importa: el equipo."}, {"t": "Algo de flexibilidad, lo que se pueda.", "q": "m", "r": "Bueno, ya veremos qué se puede hacer.", "w": "Muy vago. Si no pides algo concreto, te dan lo mínimo o nada."}, {"t": "Cuatro días en casa. En otras empresas ya es lo normal.", "q": "b", "r": "Eso aquí no va a pasar, te lo digo ya.", "w": "Anclar fuera de lo razonable y comparar con otras empresas suena a reproche. Además, hoy solo un tercio de las ofertas permite teletrabajo."}]}, {"them": "Sinceramente, a mí me parece bien, pero Jorge no quiere ni oír hablar del teletrabajo.", "cold": "Jorge no quiere teletrabajo, y punto.", "o": [{"t": "Parece que el teletrabajo es un tema delicado arriba.", "q": "g", "k": ["etiqueta"], "r": "Mucho. Jorge piensa que el equipo se desconecta y que luego no hay forma de pillar a nadie.", "w": "La etiqueta saca el miedo real de quien decide: la desconexión. Ahora sabes qué tienes que resolver."}, {"t": "¿Y no puedes hablar tú con Jorge?", "q": "m", "r": "Puedo, pero no sé qué le voy a decir.", "w": "Es la dirección correcta, pero le echas el trabajo encima sin darle con qué convencerle."}, {"t": "Jorge vive en 2015.", "q": "b", "r": "Oye, no hables así de él.", "w": "Criticar a quien decide pone a tu jefa en el papel de defenderle."}]}, {"them": "Además, si te lo doy a ti, mañana me lo piden los otros cinco.", "cold": "Y si te lo doy a ti, me lo pide todo el equipo.", "o": [{"t": "¿Los otros cinco?", "q": "g", "k": ["espejo"], "r": "Bueno… Lucía seguro. Los demás no sé, la verdad. A Rafa le encanta venir.", "w": "El espejo ablanda una frase exagerada: «todos» se convierte en una persona."}, {"t": "Pues que lo pidan, sería bueno para todos.", "q": "m", "r": "Para mí sería un lío, te lo aseguro.", "w": "Puede ser verdad, pero ignoras lo que le preocupa: organizar al equipo."}, {"t": "Eso no es mi problema, yo hablo de mí.", "q": "b", "r": "Ya, pero para mí sí lo es.", "w": "Desprecias su problema. Si ella pierde, tú no ganas."}]}, {"them": "Ya. Es que no sé cómo vendérselo a Jorge.", "cold": "Sigo sin saber cómo le vendo esto a Jorge.", "o": [{"t": "¿Qué tendría que pasar para que Jorge se quedara tranquilo?", "q": "g", "k": ["calibrada"], "r": "Que no baje nada lo que entregas y que cuando te necesitemos estés. Y verlo con datos, no con promesas.", "w": "La calibrada le pide que diseñe la solución contigo. Ahora tienes sus criterios: entregas, disponibilidad y datos."}, {"t": "Dile que rindo igual o más.", "q": "m", "r": "Eso se lo dicen todos.", "w": "Una afirmación sin pruebas. Mejor pregunta qué le convencería."}, {"t": "Pues dile que si no, me voy.", "q": "b", "r": "No voy a ir a Jorge con amenazas.", "w": "Le pides que sea ella quien amenace a su jefe. Así no sale."}]}, {"them": "Es que algo para siempre no te lo va a firmar.", "cold": "Para siempre no lo va a firmar, olvídate.", "o": [{"t": "¿Te parecería mal probarlo ocho semanas y revisarlo con datos el 9 de marzo?", "q": "g", "r": "No, eso no me parece mal. Una prueba se puede vender.", "w": "Pregunta orientada al «no» y prueba con fecha: cuesta poco decir que sí a algo que se puede revisar."}, {"t": "Pues para siempre no, pero al menos un año.", "q": "m", "r": "Un año sigue siendo mucho para empezar.", "w": "Ajustas el plazo, pero sigue siendo un compromiso grande para quien tiene miedo."}, {"t": "Pues entonces no vale la pena.", "q": "b", "r": "Vale, como quieras.", "w": "Abandonas justo cuando aparecía una salida."}]}, {"them": "Vale. ¿Y cómo lo hacemos para que funcione?", "cold": "Bueno, y si lo probamos, ¿cómo sería?", "o": [{"t": "Martes y jueves en casa, conectado de 9 a 17 y en la oficina siempre que haya reunión de equipo. ¿Cómo vamos a medir que funciona?", "q": "g", "k": ["calibrada"], "r": "Pues las entregas a tiempo y que respondas rápido en el chat. Y una revisión rápida cada dos semanas.", "w": "Propuesta concreta que responde a su miedo y, al final, otra calibrada: los criterios los pone ella, así que también son suyos."}, {"t": "Como tú veas.", "q": "m", "r": "Pues… ya lo pensaré.", "w": "Dejarlo todo en sus manos alarga la decisión y te quita influencia."}, {"t": "Pues los días que me vengan bien según la semana.", "q": "b", "r": "Eso es imposible de organizar.", "w": "La incertidumbre es justo lo que teme Jorge. Has elegido lo contrario de lo que necesitaba."}]}, {"them": "Lo del horario de entrada es lo que más me cuesta. Por las mañanas llama el cliente.", "cold": "Lo del horario ni lo sueñes, que el cliente llama a primera hora.", "o": [{"t": "Ya. Te preocupa que el cliente llame a las 8:30 y no haya nadie que coja el teléfono.", "q": "g", "k": ["etiqueta"], "r": "Exacto. Eso es lo que me quita el sueño.", "w": "Etiquetas su preocupación concreta. Ahora puedes resolverla en vez de discutirla."}, {"t": "Bueno, pues lo del horario lo dejamos.", "q": "m", "r": "Vale, mejor.", "w": "Ceder sin pedir nada a cambio. Era una concesión que podías intercambiar."}, {"t": "El cliente puede esperar media hora.", "q": "b", "r": "No, no puede. Es nuestro mejor cliente.", "w": "Le quitas importancia a su mayor preocupación."}]}, {"them": "Exacto. Si no hay nadie a primera hora, me cae la bronca a mí.", "cold": "Si no hay nadie a primera hora, la bronca me la llevo yo.", "o": [{"t": "Entonces lo que necesitas es que a primera hora haya alguien seguro. Los lunes y miércoles entro a las 8 y cubro yo el teléfono; los viernes entro a las 9:30. Tú quedas cubierta y yo concilio.", "q": "g", "k": ["esoes"], "r": "Eso es. Así sí. Eso se lo puedo explicar a Jorge.", "w": "Resumes su necesidad y la conviertes en tu propuesta. El «eso es» indica que se siente entendida y que se lo hace suyo."}, {"t": "Puedo entrar a las 8 algún día, si hace falta.", "q": "m", "r": "«Algún día» no me sirve para organizar.", "w": "Buena idea, pero poco concreta. Concretar es lo que convierte una idea en un acuerdo."}, {"t": "Pues que lo cubra Rafa, que le encanta venir.", "q": "b", "r": "No voy a cargar a Rafa con lo tuyo.", "w": "Pasarle el problema a un compañero no es una solución: es crearle otro problema a ella."}]}, {"them": "Bueno… Lo hablo con Jorge esta semana.", "cold": "Lo hablaré con Jorge, pero no te prometo nada.", "o": [{"t": "Gracias. Te mando hoy un correo de una página con la prueba: martes y jueves en casa, entrada a las 8 lunes y miércoles, revisión el 9 de marzo y cómo lo medimos. Así se lo puedes enseñar tal cual. ¿Te parece mal?", "q": "g", "r": "Al contrario, me lo pones fácil. Mándamelo y se lo enseño el jueves.", "w": "Le das la herramienta para convencer a quien decide y lo dejas por escrito. Un sí de compromiso, no un «ya veremos»."}, {"t": "Vale, gracias. Ya me dirás.", "q": "m", "r": "Sí, te digo algo.", "w": "Amable, pero dejas que lo cuente ella con sus palabras. Muchas peticiones mueren en esa conversación."}, {"t": "Vale, pero si Jorge dice que no, me lo tendré que plantear.", "q": "b", "r": "Entendido… ya veremos.", "w": "Una amenaza al final hace que todo lo anterior suene a presión."}]}], "out": ["Prueba de ocho semanas pactada, Marta de tu lado y un correo que ella puede enseñar a Jorge. Así se negocian condiciones.", "Vas bien, pero hubo momentos en que pediste sin entender qué le preocupaba. Revisa los turnos en amarillo.", "Mucha petición y poca escucha. Repite con una etiqueta en cada objeción de Marta.", "Sin acuerdo. Las amenazas y las prisas cerraron la puerta: vuelve a intentarlo empezando por la auditoría de acusaciones."]};</script>
+<script>(function(){
+const D=window.SIM, $=s=>document.querySelector(s);
+const chat=$('#chat'), opts=$('#opts'), bar=$('#bar'), prog=$('#prog'), meter=$('#meter i'), meterL=$('#meterL');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=RM?0:1;
+let st;
+const KEYS=['espejo','etiqueta','calibrada','esoes'];
+function reset(){
+  st={i:0,pts:0,mood:0,c:{espejo:0,etiqueta:0,calibrada:0,esoes:0},hist:[]};
+  chat.innerHTML='';$('#end').hidden=true;opts.hidden=false;
+  KEYS.forEach(k=>{$('#c-'+k+' b').textContent='0'});
+  setMood();turn();
+}
+function add(cls,html,name){
+  const d=document.createElement('div');d.className=cls;
+  d.innerHTML=(name?'<span class="nm">'+name+'</span>':'')+html;chat.appendChild(d);
+  chat.scrollTo({top:chat.scrollHeight,behavior:RM?'auto':'smooth'});return d;
+}
+function typing(cb){
+  const t=document.createElement('div');t.className='typing';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i></i><i></i>';
+  chat.appendChild(t);chat.scrollTo({top:chat.scrollHeight});setTimeout(()=>{t.remove();cb()},W?650:0);
+}
+function setMood(){
+  const v=Math.max(-3,Math.min(3,st.mood));meter.style.width=((v+3)/6*100)+'%';
+  meter.style.background=v>0?'var(--ac)':v<0?'var(--bad)':'var(--mid)';
+  meterL.textContent=v>1?'Confía en ti':v>0?'Abierto':v<-1?'A la defensiva':v<0?'Desconfía':'Neutral';
+}
+function turn(){
+  const T=D.turns[st.i];
+  prog.textContent=(st.i+1)+' / '+D.turns.length;
+  bar.style.width=(st.i/D.turns.length*100)+'%';
+  const line=(st.mood<0&&T.cold)?T.cold:T.them;
+  opts.innerHTML='<div class="lbl">Elige tu respuesta</div>';
+  typing(()=>{
+    add('msg them',line,D.who);
+    // barajar sin perder el orden determinista por turno
+    const order=T.o.map((x,k)=>k).sort((a,b)=>((a*7+st.i*3)%5)-((b*7+st.i*3)%5));
+    order.forEach(k=>{
+      const o=T.o[k];const b=document.createElement('button');b.className='opt';b.type='button';
+      b.textContent=o.t;b.onclick=()=>pick(o);opts.appendChild(b);
+    });
+    const f=opts.querySelector('.opt'); if(f&&st.i>0) f.focus({preventScroll:true});
+  });
+}
+function pick(o){
+  opts.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  add('msg me',o.t);
+  st.pts+=o.q==='g'?1:o.q==='m'?.5:0;
+  st.mood+=o.q==='g'?1:o.q==='b'?-2:0;setMood();
+  (o.k||[]).forEach(k=>{st.c[k]++;const el=$('#c-'+k);el.querySelector('b').textContent=st.c[k];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')});
+  st.hist.push(o.q);
+  typing(()=>{
+    add('msg them',o.r,D.who);
+    const lab=o.q==='g'?'Funciona':o.q==='m'?'A medias':'Falla';
+    add('why '+o.q,'<b>'+lab+'.</b> '+o.w);
+    st.i++;
+    if(st.i<D.turns.length) setTimeout(turn,W?500:0); else setTimeout(finish,W?500:0);
+  });
+}
+function finish(){
+  bar.style.width='100%';opts.hidden=true;
+  const n=Math.round(st.pts/D.turns.length*100)/10;
+  const e=$('#end');e.hidden=false;
+  $('#score').innerHTML=String(n).replace('.',',')+'<small>/10</small>';
+  const out=n>=8.5?D.out[0]:n>=6?D.out[1]:n>=4?D.out[2]:D.out[3];
+  $('#outcome').textContent=out;
+  $('#sum').innerHTML=KEYS.map(k=>'<div><b>'+st.c[k]+'</b><span>'+(k==='esoes'?'«eso es»':({espejo:'espejo',etiqueta:'etiqueta',calibrada:'calibrada'})[k]+(st.c[k]===1?'':'s'))+'</span></div>').join('');
+  let best=0;try{best=+localStorage.getItem(D.id)||0;if(n>best){localStorage.setItem(D.id,n);}}catch(_){}
+  $('#best').textContent=best?('Tu mejor nota anterior: '+String(best).replace('.',',')):'Primera vez que lo terminas en este móvil.';
+  e.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+$('#again').onclick=()=>{reset();$('#sim').scrollIntoView({behavior:RM?'auto':'smooth'})};
+// frases para copiar
+document.querySelectorAll('.phr button').forEach(b=>b.onclick=async()=>{
+  const t=b.querySelector('.f').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNodeContents(b.querySelector('.f'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  b.classList.add('ok');b.querySelector('.u').textContent='Copiada';
+  const tt=$('.toast');tt.classList.add('on');setTimeout(()=>tt.classList.remove('on'),1400);
+  setTimeout(()=>{b.classList.remove('ok');b.querySelector('.u').textContent='Copiar'},1800);
+});
+// aparición
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+reset();
+})();
+</script>
+</body>
+</html>
