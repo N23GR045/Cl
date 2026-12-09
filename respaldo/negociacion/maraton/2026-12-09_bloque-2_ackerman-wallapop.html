@@ -1,0 +1,180 @@
+<title>Negociación · Maratón 2026-12-09 · Bloque 2 — Ackerman en Wallapop</title>
+<meta name="claude:search" content="Entrenamiento de negociación en español: regateo Ackerman aplicado a comprar un coche de segunda mano a un particular. Tiene una escalera de cifras, un simulador de conversación de 12 turnos con nota, frases modelo y una calculadora de ofertas. Parecido a un gimnasio o sparring de negociación.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: gimnasio de negociación, cálido y serio
+   IDEA una sala de entrenamiento: la técnica dibujada como aparato y un sparring por turnos
+   PICTURE el aparato de la técnica (escalera de cifras o barra de rango) a todo el ancho
+   COLOUR fondo #0f1412, tinta #e9efe9, verde #3DDC97 manda, ámbar #f2b84b avisa, rojo #ff6b5e falla
+   TYPE Inter Tight 800 + Inter
+   LAYOUT título arriba, aparato debajo a todo el ancho, sparring en panel; en móvil todo en una columna */
+:root{color-scheme:dark;--bg:#0f1412;--bg2:#151c19;--panel:#1a2320;--line:#2a3631;--ink:#e9efe9;--mut:#a7b5ae;--acc:#3DDC97;--accd:#1f6b4b;--amb:#f2b84b;--red:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800;max-width:18ch}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(180deg,#123024,var(--bg) 85%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.kick{color:var(--acc);font-weight:600;margin-bottom:10px}
+.lead{font-size:18px;color:var(--ink);max-width:62ch;margin-top:14px}
+.alt{background:var(--bg2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:#22302a;color:var(--acc);margin:0 6px 6px 0}
+.bad{border-left:3px solid var(--red)}
+.good{border-left:3px solid var(--acc)}
+.bad h3{color:var(--red)}.good h3{color:var(--acc)}
+.quote{font-size:17px;padding:10px 0;border-top:1px solid var(--line)}
+.quote:first-child{border-top:0}
+.quote b{color:var(--acc);font-weight:600}
+/* aparato */
+.app{margin-top:26px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) max-content;gap:12px;align-items:center;margin:10px 0}
+.step .lab{font-weight:600;color:var(--mut);font-size:14px;white-space:nowrap;line-height:1.2}
+.bar{height:38px;border-radius:8px;background:#1d2925;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--accd),var(--acc));border-radius:8px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.step .val{font:700 20px/1 "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.step.dim .bar i{background:linear-gradient(90deg,#4a3b1a,var(--amb))}
+.rng{position:relative;height:120px;margin:28px 0 8px}
+.rng .track{position:absolute;left:0;right:0;top:56px;height:10px;border-radius:9px;background:#24322c}
+.rng .zone{position:absolute;top:50px;height:22px;border-radius:6px;background:var(--acc);opacity:.9}
+.rng .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap;line-height:1.2}
+.rng .mk b{display:block;font:700 18px/1.1 "Inter Tight",sans-serif}
+.rng .mk::after{content:"";display:block;width:2px;height:22px;background:currentColor;margin:4px auto 0}
+.rng .mk.low{top:78px}.rng .mk.low::after{display:none}.rng .mk.low::before{content:"";display:block;width:2px;height:12px;background:currentColor;margin:0 auto 2px}
+/* simulador */
+.simtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.counters{display:flex;flex-wrap:wrap;gap:8px}
+.cnt{background:#22302a;border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut)}
+.cnt b{color:var(--ink);font-size:16px;margin-left:4px;font-variant-numeric:tabular-nums}
+.score{font:800 28px/1 "Inter Tight",sans-serif;color:var(--acc);white-space:nowrap;line-height:1.2}
+.prog{height:6px;background:#24322c;border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.log{display:flex;flex-direction:column;gap:10px;max-height:min(62vh,560px);overflow-y:auto;padding:4px 2px 8px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;animation:in .35s ease both;overflow-wrap:anywhere}
+.them{background:#25312c;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--accd);align-self:flex-end;border-bottom-right-radius:4px}
+.who{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.me .who{color:#bdf3da}
+.why{align-self:stretch;border-radius:12px;padding:10px 14px;font-size:15px;background:#121a17;border:1px dashed var(--line);animation:in .35s ease both}
+.why .pts{font-weight:700}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{font:inherit;text-align:left;color:var(--ink);background:#1e2a25;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.opt:active{transform:scale(.99)}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:var(--acc);color:#06140e;cursor:pointer}
+.btn.sec{background:#24322c;color:var(--ink)}
+.final{background:#132a20;border:1px solid var(--accd);border-radius:14px;padding:16px;animation:in .4s ease both}
+.final .big{font:800 56px/1 "Inter Tight",sans-serif;color:var(--acc)}
+.meter{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.meter b{color:var(--amb);font-size:16px}
+/* herramienta */
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=number]{font:16px Inter,sans-serif;width:100%;max-width:240px;padding:10px 12px;border-radius:10px;border:1px solid #3a4a43;background:#101715;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.out .row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.say{margin-top:12px;padding:12px;border-radius:10px;background:#101715;border:1px solid var(--line);font-size:15px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
+.src a{color:var(--acc);overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.msg{max-width:94%}.step{gap:8px}.step .val{font-size:17px}.final .big{font-size:44px}}
+</style>
+
+<header class="band hero"><div class="wrap">
+<p class="kick">Negociación · Maratón 2026-12-09 · Bloque 2</p>
+<h1>Ackerman: cómo subir tu oferta sin regalar nada</h1>
+<p class="lead">Fija tu cifra objetivo antes de hablar y súbela en escalones cada vez más pequeños, con empatía y un «¿cómo…?» antes de cada paso. La última cifra va exacta y con un extra que no te cueste. Caso: un Seat Ibiza de 2018 anunciado a 9.900 € en Wallapop (ejemplo).</p>
+<div class="app"><div class="panel"><p class="mut small" style="margin:0 0 6px">Escalera Ackerman para un objetivo de 8.700&nbsp;€ (coche anunciado a 9.900&nbsp;€)</p><div class="step dim"><span class="lab">Ancla<br>65 %</span><div class="bar"><i data-w="65"></i></div><span class="val">5.655 €</span></div><div class="step"><span class="lab">Paso 2<br>85 %</span><div class="bar"><i data-w="85"></i></div><span class="val">7.395 €</span></div><div class="step"><span class="lab">Paso 3<br>95 %</span><div class="bar"><i data-w="95"></i></div><span class="val">8.265 €</span></div><div class="step"><span class="lab">Final<br>100 %</span><div class="bar"><i data-w="100"></i></div><span class="val">8.685 €</span></div><p class="small mut" style="margin:8px 0 0">En ámbar, el escalón que te saltas en Wallapop: con precio público y comparables, el 65 % insulta. Empieza en el 85 %.</p></div></div>
+</div></header>
+
+<section class="band" id="sim"><div class="wrap">
+<h2>Sparring: comprarle el coche a Toni</h2>
+<p class="mut">12 turnos. Elige una respuesta en cada uno: verás cómo reacciona, por qué funciona o falla y tu nota. El progreso se guarda en este navegador si se puede.</p>
+<div class="panel">
+<div class="simtop"><div class="counters" id="cnts"></div><div class="score"><span class="small mut" style="font:500 14px Inter,sans-serif">Nota </span><span id="score">–</span></div></div>
+<div class="prog"><i id="prog"></i></div>
+<div class="meter"><span>Precio sobre la mesa</span><b id="meterv">9.900 €</b></div>
+<div class="log" id="log" aria-live="polite"></div>
+<div class="opts" id="opts"></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>La misma situación, mal y bien</h2>
+<div class="grid2">
+<div class="panel bad"><h3>Así se pierde</h3><p>«Hola, ¿lo dejas en 7.000?» → «No.» → «¿8.000?» → «9.500.» → «Venga, 9.000.»</p><p class="mut small">Cifras redondas, concesiones grandes y sin pedir nada a cambio: cada salto le dice que te queda mucho margen. Acabas pagando lo que él quería.</p></div>
+<div class="panel good"><h3>Así se gana</h3><p>Espejo y etiqueta para sacar información (prisa por su viaje, cobrar ya). Ancla con criterio: «Vas a pensar que es poco… 7.395 € y te pago hoy». Subidas 8.265 → 8.685 €, cada una más pequeña y tras un «¿cómo…?».</p><p class="mut small">Cierras por debajo de tu objetivo y él se va contento porque cobra hoy y sin más citas.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div><h2>Frases para llevar</h2><div><div class="quote"><b>Auditoría:</b> «Vas a pensar que soy el típico que regatea por regatear.»</div><div class="quote"><b>Espejo:</b> «¿Poco negociable…?» (y callar)</div><div class="quote"><b>Etiqueta:</b> «Parece que lo has cuidado y no quieres malvenderlo.»</div><div class="quote"><b>Calibrada:</b> «¿Qué tendría que pasar para que te cuadrara venderlo esta semana?»</div><div class="quote"><b>El no amable:</b> «¿Cómo se supone que llego a esa cifra si los parecidos están por debajo?»</div><div class="quote"><b>Escalón:</b> «Lo entiendo. Puedo subir a 8.265 € y pagarte hoy.»</div><div class="quote"><b>Final:</b> «8.685 €. Es lo que tengo calculado, y el cambio de nombre lo gestiono yo.»</div><div class="quote"><b>Ejecución:</b> «¿Cómo lo hacemos: contrato, transferencia al firmar, llaves y papeles?»</div></div></div>
+<div><h2>Calculadora de escalones</h2><div class="panel"><label for="obj">Tu objetivo (€)</label><input id="obj" type="number" inputmode="numeric" min="100" step="10" value="8700">
+<label class="chk"><input id="wp" type="checkbox" checked> Hay precio público (Wallapop, Coches.net…)</label>
+<div class="out" id="ack"></div><div class="say" id="acksay"></div></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap grid2">
+<div class="panel"><h3>Aprendizajes</h3><ul class="clean"><li>Tu objetivo se fija antes de mirar su precio: lo marcan los comparables, no su anuncio.</li><li>Concesiones decrecientes (85 → 95 → 100 %) le dicen que te queda poco sin tener que decirlo.</li><li>La cifra final exacta (8.685 €) parece calculada; la redonda invita a regatear.</li><li>Lo que el otro necesita (cobrar ya, no quedar más) vale dinero: búscalo con preguntas.</li><li>El mercado está caro: la mediana de la oferta online de 5 a 8 años ronda los 15.355 € (octubre de 2026), así que los comparables del modelo concreto pesan más que cualquier media.</li></ul></div>
+<div class="panel"><h3>Qué mejorar</h3><ul class="clean"><li>Haz al menos un espejo en los 3 primeros mensajes: es la forma más barata de sacar datos.</li><li>Antes de cada subida, una etiqueta o un «¿cómo…?». Nunca dos cifras seguidas.</li><li>No pagues nada (ni Bizum de señal) sin contrato, llaves y ficha técnica delante.</li><li>Comprueba el historial del coche (informe de la DGT) antes de negociar: es tu mejor criterio objetivo.</li><li>Reto: repite el sparring y cierra con 4 calibradas o más.</li></ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3>Fuentes</h3>
+<ul class="clean src"><li><a href="https://noticias.coches.com/informes/precios-coches-ocasion-q4-2026/579157">Coches.com · precio del coche de ocasión, datos de octubre de 2026 (30-11-2026)</a></li><li><a href="https://www.motor.es/noticias/ventas-coches-ocasion-2026-noviembre-2026118093.html">Motor.es · ventas de ocasión en noviembre de 2026, datos de GANVAM (04-12-2026)</a></li></ul>
+<p class="small" style="margin-top:14px">Caso, nombres y comparables (8.400–9.600 €) son un ejemplo para entrenar. Método explicado con palabras propias a partir de «Rompe la barrera del no» (Chris Voss) y del método Harvard. Firmeza sí, engaño no.</p>
+</div></footer>
+
+<script>
+{
+const SIM={"key": "neg-maraton-20261209-b2-coche", "other": "Toni (vendedor)", "counters": ["espejo", "etiqueta", "calibrada", "esoes"], "meter": "9.900 €", "verdict": ["Nivel negociador: cerraste por debajo de tu objetivo sin romper la relación.", "Vas por buen camino: revisa las respuestas en ámbar y rojo.", "Aún regateas a pelo: repite y prueba las opciones con espejo, etiqueta y «¿cómo…?»."], "tip": "Objetivo del ejercicio: llegar a 8.685 € o menos con al menos 2 espejos, 2 etiquetas, 3 preguntas calibradas y un «eso es».", "turns": [{"o": "Hola, sí, sigue disponible. Son 9.900 €, poco negociable.", "a": [{"t": "Poco negociable…", "k": ["espejo"], "p": 10, "r": "Sí, hombre, lo tengo bien de precio. Le cambié la distribución en marzo, tengo la factura.", "w": "Un espejo de dos palabras y silencio: él solo amplía y te da un dato (distribución nueva) que antes no tenías."}, {"t": "¿Me lo dejas en 7.000?", "k": [], "p": 2, "r": "No, gracias.", "w": "Cifra redonda, sin contexto y sin relación: le pones fácil decir que no y cerrar la conversación."}, {"t": "Perfecto, ¿cuándo puedo verlo?", "k": [], "p": 6, "r": "Cuando quieras, entre semana por la tarde.", "w": "Avanzas, pero desperdicias el momento de sacarle información gratis."}]}, {"o": "Lo vendo porque me han dado coche de empresa y no lo uso.", "a": [{"t": "Parece que lo has cuidado y no quieres malvenderlo.", "k": ["etiqueta", "esoes"], "p": 10, "r": "Eso es. Lo he llevado siempre al taller, no lo quiero regalar.", "w": "Etiqueta su emoción y te gana un «eso es»: ahora te ve como alguien que le entiende, no como un regateador."}, {"t": "¿Y por qué lo vendes de verdad?", "k": [], "p": 3, "r": "Ya te lo he dicho. ¿Te interesa o no?", "w": "El «¿por qué?» suena a acusación y lo pone a la defensiva."}, {"t": "Vale. ¿Tiene la ITV pasada?", "k": [], "p": 6, "r": "Sí, en septiembre, sin defectos.", "w": "Pregunta útil pero fría: no construyes nada de relación."}]}, {"o": "Pasó la ITV en septiembre sin defectos. Ya me han escrito varios.", "a": [{"t": "Seguro que te parezco el típico de Wallapop que regatea por regatear, y te escriben muchos así.", "k": [], "p": 10, "r": "Jaja, alguno hay, sí. Tú pareces serio. Dime.", "w": "Auditoría de acusaciones: dices tú primero lo peor que podría pensar y se desactiva."}, {"t": "Si te escriben tantos, ¿cómo es que sigue a la venta?", "k": [], "p": 3, "r": "Porque no se lo doy al primero que pasa.", "w": "Suena a pillarle. Puede ser verdad que no tiene tantos, pero provocarle no te sirve."}, {"t": "Me interesa muchísimo, de verdad, es justo lo que busco.", "k": [], "p": 5, "r": "Pues ya sabes el precio.", "w": "Enseñas tus ganas: le acabas de decir que tienes poca alternativa."}]}, {"o": "¿Cuándo quieres verlo? Mañana por la tarde puedo.", "a": [{"t": "Mañana a las 18:00. Antes una pregunta: ¿qué tendría que pasar para que te cuadrara venderlo esta semana?", "k": ["calibrada"], "p": 10, "r": "Pues que no me marees y pagues por transferencia inmediata, que me voy de viaje el día 20.", "w": "Pregunta calibrada que destapa un cisne negro: tiene prisa y valora cobrar ya. Eso vale dinero."}, {"t": "Mañana. Iré con un mecánico para revisarlo a fondo.", "k": [], "p": 7, "r": "Sin problema.", "w": "Muy sensato (y recomendable), pero no averiguas lo que él necesita."}, {"t": "Mañana, pero ya te aviso que 9.900 no lo pago.", "k": [], "p": 3, "r": "Pues entonces no vengas.", "w": "Chocar antes de ver el coche solo endurece su postura."}]}, {"o": "Bueno, ya lo has visto. ¿Qué me dices?", "a": [{"t": "Vas a pensar que es poco. He visto seis Ibiza parecidos entre 8.400 y 9.600, y este pide ruedas delanteras pronto. Te ofrezco 7.395 € por transferencia hoy mismo.", "k": [], "p": 10, "r": "Uf, 7.395… es bajo. Por menos de 9.000 no.", "w": "Primera cifra al 85 % de tu objetivo, exacta, con criterio objetivo y con lo que él valora (cobrar hoy). Con precio público, saltarse el 65 % evita insultar.", "m": "7.395 €"}, {"t": "Te ofrezco 5.655 €.", "k": [], "p": 3, "r": "Eso es una tomadura de pelo. Adiós.", "w": "El 65 % clásico de Ackerman funciona sin precio público. En Wallapop, con el precio a la vista y comparables cerca, insulta y te bloquean.", "m": "5.655 €"}, {"t": "¿Qué es lo mínimo que aceptarías?", "k": [], "p": 5, "r": "9.500 y ya te hago precio.", "w": "Le dejas anclar a él cuando tú sí conoces el mercado: pierdes el ancla.", "m": "9.500 €"}]}, {"o": "Por menos de 9.000 no lo vendo, que acaba de pasar la ITV.", "a": [{"t": "¿Cómo se supone que llego a 9.000 si los parecidos están por debajo?", "k": ["calibrada"], "p": 10, "r": "Ya… bueno, los otros igual no tienen la distribución hecha.", "w": "El «no» amable: le pasas el problema a él sin romper. Empieza a justificar, no a cerrar."}, {"t": "Pues nada, gracias, sigo buscando.", "k": [], "p": 3, "r": "Vale, suerte.", "w": "Usar tu MAAN tan pronto corta una negociación que tenía recorrido."}, {"t": "Partimos la diferencia: 8.200 y lo dejamos.", "k": [], "p": 4, "r": "8.800 y lo hablamos.", "w": "Partir la diferencia premia su ancla alta y te mueve tú solo.", "m": "8.800 €"}]}, {"o": "Los otros no tendrán la distribución nueva ni la ITV recién pasada.", "a": [{"t": "O sea, que este está listo para conducir sin gastar nada en meses, y te molesta que lo comparen con coches que van a dar guerra.", "k": ["etiqueta", "esoes"], "p": 10, "r": "Eso es. Justo eso.", "w": "Resumen + etiqueta = «eso es». Ahora se siente entendido y baja la guardia."}, {"t": "Ya, pero las ruedas son 300 €.", "k": [], "p": 6, "r": "Las ruedas aguantan todavía.", "w": "Criterio válido, pero suena a pelea por un detalle."}, {"t": "¿La ITV recién pasada?", "k": ["espejo"], "p": 7, "r": "Sí, en septiembre, te enseño el papel.", "w": "Espejo correcto, aunque aquí ya sabías la respuesta: rinde poco."}]}, {"o": "Mira, dime una cifra seria.", "a": [{"t": "Lo entiendo. Puedo subir a 8.265 €, transferencia en el momento y me lo llevo hoy.", "k": [], "p": 9, "r": "Te estás acercando. 8.900 y cerramos.", "w": "Segundo escalón (95 %): concesión más pequeña que la anterior, señal de que te queda poco.", "m": "8.265 €"}, {"t": "8.900 y cerramos.", "k": [], "p": 3, "r": "Trato.", "w": "Te pasas de tu objetivo de 8.700 € por prisa.", "m": "8.900 €"}, {"t": "Sube tú primero.", "k": [], "p": 5, "r": "Yo ya he dicho 9.000.", "w": "Puede servir, pero ya tenías el ancla tú y la regalas."}]}, {"o": "8.900 y cerramos. Es mi última.", "a": [{"t": "¿Cómo lo hacemos para que funcione a los dos? Yo te pago hoy y no tienes que enseñarlo a nadie más antes de tu viaje.", "k": ["calibrada"], "p": 10, "r": "Hmm… eso es verdad, me ahorro estar quedando. ¿Cuánto entonces?", "w": "Aversión a la pérdida: le recuerdas lo que pierde (tiempo y citas antes del día 20), no lo que tú ganas."}, {"t": "Vale, 8.900.", "k": [], "p": 4, "r": "Hecho.", "w": "Aceptas por encima de tu objetivo cuando él ya dudaba.", "m": "8.900 €"}, {"t": "Es injusto pedir 8.900.", "k": [], "p": 2, "r": "¿Injusto? Si te parece caro, no lo compres.", "w": "Usar la palabra «justo» para presionar enfada: es la más cargada de emoción."}]}, {"o": "¿Cuánto entonces?", "a": [{"t": "8.685 €. Es lo que tengo calculado. Y si quieres, el cambio de nombre en Tráfico lo gestiono yo.", "k": [], "p": 10, "r": "8.685… qué exacto. Venga, va.", "w": "Cifra final exacta y no redonda (parece calculada) más algo no monetario que a ti no te cuesta: señal clara de tope.", "m": "8.685 €"}, {"t": "8.700, redondo.", "k": [], "p": 6, "r": "8.800, ni para ti ni para mí.", "w": "El número redondo invita a otro número redondo.", "m": "8.800 €"}, {"t": "Bueno, 8.900.", "k": [], "p": 3, "r": "Perfecto.", "w": "Pierdes 215 € que tenías a mano.", "m": "8.900 €"}]}, {"o": "Vale, trato hecho.", "a": [{"t": "Genial. ¿Cómo lo hacemos: contrato de compraventa con los datos de los dos, transferencia al firmar y me das las llaves, la ficha técnica y la factura de la distribución?", "k": ["calibrada"], "p": 10, "r": "Sí, claro. Solo que tengo una llave, la otra se perdió.", "w": "Garantizar la ejecución: el «cómo» convierte un sí en un sí de compromiso y destapa la llave que falta."}, {"t": "Perfecto, te hago un Bizum ahora y mañana lo recojo.", "k": [], "p": 3, "r": "Vale.", "w": "Pagar antes de tener papeles y llaves es el riesgo número uno en compraventas entre particulares."}, {"t": "¡Bien! Hasta mañana.", "k": [], "p": 5, "r": "Hasta mañana.", "w": "Un sí sin «cómo» puede deshacerse esta misma noche."}]}, {"o": "Solo tengo una llave, la otra se perdió en una mudanza.", "a": [{"t": "¿Se perdió?", "k": ["espejo"], "p": 10, "r": "Sí… una copia en el concesionario cuesta unos 150. Mira, por eso te lo dejo en 8.550 y ya está.", "w": "El espejo deja que sea él quien ponga el ajuste. Lo propone él, así que lo cumplirá.", "m": "8.550 €"}, {"t": "Entonces 8.000.", "k": [], "p": 2, "r": "No, eso no. 8.685 como dijimos.", "w": "Aprovechar un detalle para rebajar fuerte rompe la confianza que habías ganado.", "m": "8.685 €"}, {"t": "No pasa nada.", "k": [], "p": 5, "r": "Pues perfecto.", "w": "Amable, pero una llave cuesta dinero real y no lo pides.", "m": "8.685 €"}]}]};
+const K=[["espejo","Espejos"],["etiqueta","Etiquetas"],["calibrada","Calibradas"],["esoes","«Eso es»"],["no","«No» buscados"]];
+let st={i:0,pts:[],c:{},log:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function save(){try{localStorage.setItem(SIM.key,JSON.stringify(st))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(SIM.key)||"null");if(v&&Array.isArray(v.log))st=v}catch(e){}}
+function bubble(cls,who,txt){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML='<span class="who">'+esc(who)+'</span>'+esc(txt);return d}
+function why(o){const d=document.createElement("div");d.className="why";const col=o.p>=8?"var(--acc)":o.p>=5?"var(--amb)":"var(--red)";d.innerHTML='<span class="pts" style="color:'+col+'">'+o.p+'/10</span> · '+esc(o.w);return d}
+function counters(){$("cnts").innerHTML=K.filter(k=>SIM.counters.includes(k[0])).map(k=>'<span class="cnt">'+k[1]+'<b>'+(st.c[k[0]]||0)+'</b></span>').join("");const n=st.pts.length;$("score").textContent=n?(st.pts.reduce((a,b)=>a+b,0)/n).toFixed(1):"–";$("prog").style.width=(st.i/SIM.turns.length*100)+"%";if(SIM.meter){const m=$("meterv");if(m)m.textContent=st.meter||SIM.meter}}
+function render(){const L=$("log");L.innerHTML="";st.log.forEach(e=>{L.appendChild(e.t==="why"?why(e.o):bubble(e.t,e.t==="me"?"Tú":SIM.other,e.x))});showTurn();counters();L.scrollTop=L.scrollHeight}
+function showTurn(){const O=$("opts");O.innerHTML="";if(st.i>=SIM.turns.length){finish();return}
+const T=SIM.turns[st.i];const L=$("log");
+if(!st.log.length||st.log[st.log.length-1].shown!==st.i){st.log.push({t:"them",x:T.o,shown:st.i});L.appendChild(bubble("them",SIM.other,T.o))}
+const order=T.a.map((_,k)=>k);const seed=(st.i*7+3)%3;for(let r=0;r<seed;r++)order.push(order.shift());
+order.forEach(k=>{const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=T.a[k].t;b.onclick=()=>pick(k);O.appendChild(b)});L.scrollTop=L.scrollHeight}
+function pick(k){const T=SIM.turns[st.i],o=T.a[k],L=$("log");
+st.log.push({t:"me",x:o.t});L.appendChild(bubble("me","Tú",o.t));
+st.log.push({t:"them",x:o.r});L.appendChild(bubble("them",SIM.other,o.r));
+st.log.push({t:"why",o:{p:o.p,w:o.w}});L.appendChild(why({p:o.p,w:o.w}));
+st.pts.push(o.p);(o.k||[]).forEach(t=>st.c[t]=(st.c[t]||0)+1);if(o.m)st.meter=o.m;st.i++;save();counters();$("opts").innerHTML="";setTimeout(showTurn,matchMedia("(prefers-reduced-motion: reduce)").matches?0:450)}
+function finish(){const n=st.pts.length,avg=n?st.pts.reduce((a,b)=>a+b,0)/n:0;const v=avg>=8.5?SIM.verdict[0]:avg>=6?SIM.verdict[1]:SIM.verdict[2];
+const d=document.createElement("div");d.className="final";d.innerHTML='<div class="big">'+avg.toFixed(1)+'</div><p><b>'+esc(v)+'</b></p><p class="small mut">'+K.filter(k=>SIM.counters.includes(k[0])).map(k=>k[1]+': '+(st.c[k[0]]||0)).join(' · ')+'</p><p class="small">'+esc(SIM.tip)+'</p>';
+const b=document.createElement("button");b.className="btn";b.type="button";b.textContent="Repetir el sparring";b.onclick=()=>{st={i:0,pts:[],c:{},log:[]};save();render()};d.appendChild(b);
+const O=$("opts");O.innerHTML="";O.appendChild(d)}
+load();render();
+const ob=document.getElementById("obj"),wp=document.getElementById("wp");
+const fmt=n=>n.toLocaleString("es-ES")+" €";
+function exact(t){let n=Math.round(t*0.998/5)*5;if(n%10===0)n-=5;return n}
+function ack(){const t=Math.max(100,+ob.value||0);const r=[["65 %",Math.round(t*.65/5)*5],["85 %",Math.round(t*.85/5)*5],["95 %",Math.round(t*.95/5)*5],["Final exacta",exact(t)]];
+const rows=wp.checked?r.slice(1):r;document.getElementById("ack").innerHTML=rows.map(x=>'<div class="row"><span>'+x[0]+'</span><b>'+fmt(x[1])+'</b></div>').join("");
+document.getElementById("acksay").textContent="Primera frase: «Vas a pensar que es poco. Por lo que he visto en anuncios parecidos, puedo ofrecerte "+fmt(rows[0][1])+" y pagarte hoy mismo.» Luego, una etiqueta o un «¿cómo…?» antes de cada subida, y en la final añade algo no monetario."}
+ob.addEventListener("input",ack);wp.addEventListener("change",ack);ack();
+requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"));
+}
+</script>

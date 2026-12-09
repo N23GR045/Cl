@@ -1,0 +1,186 @@
+<title>Negociación · Maratón 2026-12-09 · Bloque 2 — Rangos y anclas en la renovación del alquiler</title>
+<meta name="claude:search" content="Entrenamiento de negociación en español: anclas, rangos y auditoría de acusaciones para renovar un alquiler cuando el casero pide una subida. Tiene una barra de rango, un simulador de conversación de 12 turnos con nota, frases modelo y una calculadora de rango. Parecido a un gimnasio o sparring de negociación.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: gimnasio de negociación, cálido y serio
+   IDEA una sala de entrenamiento: la técnica dibujada como aparato y un sparring por turnos
+   PICTURE el aparato de la técnica (escalera de cifras o barra de rango) a todo el ancho
+   COLOUR fondo #0f1412, tinta #e9efe9, verde #3DDC97 manda, ámbar #f2b84b avisa, rojo #ff6b5e falla
+   TYPE Inter Tight 800 + Inter
+   LAYOUT título arriba, aparato debajo a todo el ancho, sparring en panel; en móvil todo en una columna */
+:root{color-scheme:dark;--bg:#0f1412;--bg2:#151c19;--panel:#1a2320;--line:#2a3631;--ink:#e9efe9;--mut:#a7b5ae;--acc:#3DDC97;--accd:#1f6b4b;--amb:#f2b84b;--red:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800;max-width:18ch}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(180deg,#123024,var(--bg) 85%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.kick{color:var(--acc);font-weight:600;margin-bottom:10px}
+.lead{font-size:18px;color:var(--ink);max-width:62ch;margin-top:14px}
+.alt{background:var(--bg2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:#22302a;color:var(--acc);margin:0 6px 6px 0}
+.bad{border-left:3px solid var(--red)}
+.good{border-left:3px solid var(--acc)}
+.bad h3{color:var(--red)}.good h3{color:var(--acc)}
+.quote{font-size:17px;padding:10px 0;border-top:1px solid var(--line)}
+.quote:first-child{border-top:0}
+.quote b{color:var(--acc);font-weight:600}
+/* aparato */
+.app{margin-top:26px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) max-content;gap:12px;align-items:center;margin:10px 0}
+.step .lab{font-weight:600;color:var(--mut);font-size:14px;white-space:nowrap;line-height:1.2}
+.bar{height:38px;border-radius:8px;background:#1d2925;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--accd),var(--acc));border-radius:8px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.step .val{font:700 20px/1 "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.step.dim .bar i{background:linear-gradient(90deg,#4a3b1a,var(--amb))}
+.rng{position:relative;height:120px;margin:28px 0 8px}
+.rng .track{position:absolute;left:0;right:0;top:56px;height:10px;border-radius:9px;background:#24322c}
+.rng .zone{position:absolute;top:50px;height:22px;border-radius:6px;background:var(--acc);opacity:.9}
+.rng .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap;line-height:1.2}
+.rng .mk b{display:block;font:700 18px/1.1 "Inter Tight",sans-serif}
+.rng .mk::after{content:"";display:block;width:2px;height:22px;background:currentColor;margin:4px auto 0}
+.rng .mk.low{top:78px}.rng .mk.low::after{display:none}.rng .mk.low::before{content:"";display:block;width:2px;height:12px;background:currentColor;margin:0 auto 2px}
+/* simulador */
+.simtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.counters{display:flex;flex-wrap:wrap;gap:8px}
+.cnt{background:#22302a;border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut)}
+.cnt b{color:var(--ink);font-size:16px;margin-left:4px;font-variant-numeric:tabular-nums}
+.score{font:800 28px/1 "Inter Tight",sans-serif;color:var(--acc);white-space:nowrap;line-height:1.2}
+.prog{height:6px;background:#24322c;border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.log{display:flex;flex-direction:column;gap:10px;max-height:min(62vh,560px);overflow-y:auto;padding:4px 2px 8px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;animation:in .35s ease both;overflow-wrap:anywhere}
+.them{background:#25312c;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--accd);align-self:flex-end;border-bottom-right-radius:4px}
+.who{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.me .who{color:#bdf3da}
+.why{align-self:stretch;border-radius:12px;padding:10px 14px;font-size:15px;background:#121a17;border:1px dashed var(--line);animation:in .35s ease both}
+.why .pts{font-weight:700}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{font:inherit;text-align:left;color:var(--ink);background:#1e2a25;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.opt:active{transform:scale(.99)}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:var(--acc);color:#06140e;cursor:pointer}
+.btn.sec{background:#24322c;color:var(--ink)}
+.final{background:#132a20;border:1px solid var(--accd);border-radius:14px;padding:16px;animation:in .4s ease both}
+.final .big{font:800 56px/1 "Inter Tight",sans-serif;color:var(--acc)}
+.meter{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.meter b{color:var(--amb);font-size:16px}
+/* herramienta */
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=number]{font:16px Inter,sans-serif;width:100%;max-width:240px;padding:10px 12px;border-radius:10px;border:1px solid #3a4a43;background:#101715;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.out .row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.say{margin-top:12px;padding:12px;border-radius:10px;background:#101715;border:1px solid var(--line);font-size:15px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
+.src a{color:var(--acc);overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.msg{max-width:94%}.step{gap:8px}.step .val{font-size:17px}.final .big{font-size:44px}}
+</style>
+
+<header class="band hero"><div class="wrap">
+<p class="kick">Negociación · Maratón 2026-12-09 · Bloque 2</p>
+<h1>Rangos y anclas: renovar el alquiler sin pagar su cifra</h1>
+<p class="lead">Cuando el otro abre con un ancla alta, no la discutas: entiende qué teme, suma lo que vale para él quedarse contigo y da un rango cuyo techo sea tu objetivo. Caso: piso a 780 €, el contrato de cinco años acaba y la casera pide 900 € (ejemplo).</p>
+<div class="app"><div class="panel"><p class="mut small" style="margin:0 0 4px">Dónde cae cada cifra (renta mensual, ejemplo)</p>
+<div class="rng" id="rngfig"><div class="track"></div></div>
+<p class="small mut" style="margin:0">Tu rango (810–830 €) va en verde: su techo es tu objetivo. Ella se queda con el 830 y tú cierras en 828 €, justo por debajo, a cambio de tres años de contrato y reparaciones pequeñas.</p></div></div>
+</div></header>
+
+<section class="band" id="sim"><div class="wrap">
+<h2>Sparring: renovar con Marisa</h2>
+<p class="mut">12 turnos. Elige una respuesta en cada uno: verás cómo reacciona, por qué funciona o falla y tu nota. El progreso se guarda en este navegador si se puede.</p>
+<div class="panel">
+<div class="simtop"><div class="counters" id="cnts"></div><div class="score"><span class="small mut" style="font:500 14px Inter,sans-serif">Nota </span><span id="score">–</span></div></div>
+<div class="prog"><i id="prog"></i></div>
+
+<div class="log" id="log" aria-live="polite"></div>
+<div class="opts" id="opts"></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>La misma situación, mal y bien</h2>
+<div class="grid2">
+<div class="panel bad"><h3>Así se pierde</h3><p>«¿900? Es abusivo.» → «Es lo que hay.» → «Pues 850.» → «880.» → «Bueno, 870 y ya.»</p><p class="mut small">Discutes su cifra, das un número suelto y concedes sin pedir nada. Pagas casi su ancla y la relación sale peor.</p></div>
+<div class="panel good"><h3>Así se gana</h3><p>Sacas la charla a persona con una pregunta que invita al «no», haces la auditoría, descubres su miedo (otro mal inquilino) y lo resumes hasta el «eso es». Ofreces tres años y reparaciones pequeñas, das el rango 810–830 € y cierras en 828 €.</p><p class="mut small">Pagas 72 € menos al mes que su ancla (864 € al año) y ella gana tranquilidad.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div><h2>Frases para llevar</h2><div><div class="quote"><b>Buscar el no:</b> «¿Te parecería mal que lo hablemos en persona con calma?»</div><div class="quote"><b>Auditoría:</b> «Seguramente pienses que solo miro mi bolsillo y que no entiendo tus gastos.»</div><div class="quote"><b>Etiqueta:</b> «Parece que te importa tener a alguien de confianza y no andar con cambios.»</div><div class="quote"><b>Eso es:</b> «O sea, que cambiar de inquilino te pesa más que unos euros al mes.»</div><div class="quote"><b>Calibrada:</b> «¿Qué es lo que más te importa de la renovación, además de la cifra?»</div><div class="quote"><b>Rango:</b> «Con todo eso, me cuadra algo entre 810 y 830 €.»</div><div class="quote"><b>Pérdida:</b> «¿Cómo hacemos para que lo que te ahorras en meses vacíos cuente en la cifra?»</div><div class="quote"><b>Quien decide:</b> «¿Qué crees que va a preguntar tu hijo cuando lo vea?»</div></div></div>
+<div><h2>Calculadora de rango</h2><div class="panel"><label for="ra">Renta actual (€)</label><input id="ra" type="number" inputmode="numeric" value="780">
+<label for="rp">Lo que te pide (€)</label><input id="rp" type="number" inputmode="numeric" value="900">
+<label for="ro">Tu objetivo (€)</label><input id="ro" type="number" inputmode="numeric" value="830">
+<div class="out" id="rout"></div><div class="say" id="rsay"></div></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap grid2">
+<div class="panel"><h3>Aprendizajes</h3><ul class="clean"><li>Un ancla alta no se discute: se rodea con preguntas y se sustituye por criterios y por variables.</li><li>Si eres quien paga, el techo de tu rango es tu objetivo; si cobras, el suelo.</li><li>Lo que no es dinero (duración, pequeñas reparaciones, puntualidad) puede valer más que la cifra para el otro.</li><li>El mercado ayuda a la casera: idealista sitúa la media en 15,2 €/m², un 6 % más en un año (noviembre de 2026). Tu fuerza está en lo que le ahorras, no en negar el mercado.</li><li>Ojo legal: en los contratos firmados desde el 26-05-2023, la actualización anual, si se pacta, tiene como tope el índice del INE (IRAV); en los anteriores manda lo que diga el contrato (normalmente el IPC).</li></ul></div>
+<div class="panel"><h3>Qué mejorar</h3><ul class="clean"><li>Antes de negociar, mira las fechas: aquí Marisa avisa con más de 4 meses. Si el casero no avisa con al menos 4 meses antes del fin de los 5 años, el contrato puede prorrogarse solo hasta 3 años más con la misma renta (art. 10 LAU), y esa es tu mejor MAAN. Si dudas, consúltalo con la skill de abogado o con la oficina de vivienda de tu ayuntamiento.</li><li>Si tu piso está en una zona declarada tensionada, puede haber límites a la renta nueva: compruébalo antes de hablar.</li><li>Ten preparada tu MAAN real (pisos parecidos que hayas visto, con su precio) y no la uses como amenaza.</li><li>Pide siempre el acuerdo por escrito con todas las cifras y la fórmula de actualización.</li><li>Reto: repite el sparring y consigue dos «eso es».</li></ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3>Fuentes</h3>
+<ul class="clean src"><li><a href="https://www.que.es/2026/12/02/precio-alquiler-noviembre-espana/">Qué! · el precio del alquiler sube un 6 % en noviembre y llega a 15,2 €/m², datos de idealista (02-12-2026)</a></li><li><a href="https://www.raisin.com/es-es/noticias/el-indice-del-alquiler-alcanza-el-2-32-en-diciembre/">Raisin · qué es el IRAV del INE y a qué contratos se aplica</a></li><li><a href="https://www.idealista.com/news/node/897607">idealista · la actualización anual depende del IPC o del IRAV según la fecha del contrato</a></li></ul>
+<p class="small" style="margin-top:14px">Caso, nombres y cifras de la renta son un ejemplo para entrenar. Esto no es asesoramiento legal: ante dudas con tu contrato, consulta a un profesional. Método explicado con palabras propias a partir de «Rompe la barrera del no» (Chris Voss) y del método Harvard. Firmeza sí, engaño no.</p>
+</div></footer>
+
+<script>
+{
+const SIM={"key": "neg-maraton-20261209-b2-alquiler", "other": "Marisa (casera)", "counters": ["espejo", "etiqueta", "calibrada", "esoes", "no"], "meter": "900 €", "verdict": ["Nivel negociador: renovaste cerca de tu objetivo y con la casera de tu lado.", "Vas por buen camino: repasa las respuestas en ámbar y rojo.", "Aún negocias en contra: repite usando etiquetas, preguntas que invitan al «no» y «¿cómo…?»."], "tip": "Objetivo del ejercicio: cerrar en 828 € o menos, conseguir un «eso es» y buscar al menos 2 «no».", "turns": [{"o": "Hola, como el contrato acaba en junio te aviso con tiempo: para renovar serían 900 € al mes. Ya sabes cómo está todo.", "a": [{"t": "Hola, Marisa, gracias por avisar con tiempo. ¿Te parecería mal que lo hablemos en persona con calma esta semana?", "k": ["no"], "p": 10, "r": "No, para nada. ¿El jueves por la tarde?", "w": "Pregunta que invita al «no»: decir «no, para nada» le da control y abre la puerta. Además sacas la cifra del WhatsApp, donde es fácil enrocarse."}, {"t": "¿900? Eso es un 15 % más. Me parece abusivo.", "k": [], "p": 2, "r": "Es lo que hay. Míralo y me dices.", "w": "Atacar la cifra por escrito antes de entender sus motivos la hace defender su ancla."}, {"t": "Vale, déjame pensarlo.", "k": [], "p": 5, "r": "Vale, dime algo antes de fin de mes.", "w": "No rompes nada, pero dejas su 900 como única referencia."}]}, {"o": "Mira, no es nada personal, pero la comunidad y el IBI han subido y por ahí se pide mucho más.", "a": [{"t": "Antes de nada: seguramente pienses que voy a pedirte que no subas nada, que no entiendo que tú también tienes gastos y que solo miro mi bolsillo.", "k": [], "p": 10, "r": "Hombre, no, no pienso eso. Sé que eres buen inquilino.", "w": "Auditoría de acusaciones: nombras tú las peores ideas y ella misma las desmiente. Además, sus expectativas bajan un punto."}, {"t": "Ya, pero yo no tengo la culpa del IBI.", "k": [], "p": 3, "r": "Ni yo. Pero lo pago.", "w": "Discutir el gasto la pone a la defensiva y no cambia nada."}, {"t": "¿Se pide mucho más?", "k": ["espejo"], "p": 8, "r": "Sí, en los portales he visto pisos como este a 950.", "w": "Buen espejo: te da su referencia. Cuidado: ahora ese 950 también ancla la conversación."}]}, {"o": "Sé que eres buen inquilino, por eso te aviso a ti la primera.", "a": [{"t": "Parece que te importa mucho tener a alguien de confianza y no andar con cambios.", "k": ["etiqueta"], "p": 10, "r": "Sí, la verdad. El de antes me dejó la cocina hecha polvo y tres meses sin pagar.", "w": "La etiqueta destapa un cisne negro: su miedo real no es cobrar poco, es volver a tener un mal inquilino."}, {"t": "Pues entonces no me lo subas.", "k": [], "p": 3, "r": "Una cosa no quita la otra.", "w": "Usas su cumplido como palanca y la cierras."}, {"t": "Gracias, Marisa.", "k": [], "p": 5, "r": "De nada. Bueno, ¿entonces?", "w": "Amable, pero no aprovechas la puerta que te abre."}]}, {"o": "El de antes me dejó la cocina hecha polvo y tres meses sin cobrar. Fue un disgusto.", "a": [{"t": "O sea, que para ti cambiar de inquilino es arriesgarte a obras, a meses vacío y a alguien que no paga, y eso te pesa más que unos euros al mes.", "k": ["etiqueta", "esoes"], "p": 10, "r": "Eso es. Exactamente eso.", "w": "Resumen con etiqueta = «eso es». A partir de aquí te ve de su lado y no como rival."}, {"t": "Yo nunca te he fallado un pago en cinco años.", "k": [], "p": 7, "r": "Ya lo sé, por eso hablamos.", "w": "Cierto y útil, pero habla de ti; el resumen habla de ella."}, {"t": "Vaya, qué mala suerte.", "k": [], "p": 5, "r": "Pues sí.", "w": "Empatía de cortesía: no profundiza."}]}, {"o": "Pero claro, 780 ya está por debajo de lo que se paga por aquí.", "a": [{"t": "¿Qué es lo que más te importa de la renovación, además de la cifra?", "k": ["calibrada"], "p": 10, "r": "Que me dure. Si me firmas tres años, estaré más tranquila.", "w": "Pregunta calibrada que saca una variable no monetaria. Más variables, más acuerdos posibles."}, {"t": "Según idealista, en el último año el alquiler ha subido un 6 % de media, no un 15 %.", "k": [], "p": 7, "r": "Ya, pero por esta zona ha subido más.", "w": "Criterio objetivo correcto y con fuente, pero dicho así suena a corregirla. Mejor después de preguntar."}, {"t": "Te ofrezco 800.", "k": [], "p": 4, "r": "Uy, 800 está muy lejos.", "w": "Das cifra demasiado pronto y sin saber qué valora."}]}, {"o": "Si me firmas tres años, estaré más tranquila.", "a": [{"t": "¿Tres años?", "k": ["espejo"], "p": 9, "r": "Sí, o lo más largo que puedas. No quiero estar cada año buscando.", "w": "Espejo: confirma que la duración vale mucho para ella. Ya tienes con qué pagar."}, {"t": "Firmo tres años si lo dejas en 780.", "k": [], "p": 6, "r": "780 no puede ser.", "w": "Intercambio correcto, pero pides el máximo sin contexto y ella lo rechaza en bloque."}, {"t": "No sé si estaré aquí tres años.", "k": [], "p": 5, "r": "Pues entonces lo veo difícil.", "w": "Honesto, y eso está bien; pero si sí puedes comprometerte, este es el momento de ofrecerlo."}]}, {"o": "Entonces, ¿qué me propones?", "a": [{"t": "Firmo tres años, mantengo la fianza y me encargo yo de las reparaciones pequeñas hasta 100 €. Con todo eso, me cuadra algo entre 810 y 830 €.", "k": [], "p": 10, "r": "Uf, 830 es poco frente a 900…", "w": "Rango cuyo techo es tu objetivo: ella se fija en el 830 sin que se lo pidas. Y lo das junto a lo que ganas para ella."}, {"t": "850 €.", "k": [], "p": 6, "r": "Mmm, me queda lejos de 900.", "w": "Cifra sola, sin lo que ofreces: pierde fuerza."}, {"t": "Lo que tú veas, pero que no sea 900.", "k": [], "p": 3, "r": "Pues 880.", "w": "Le cedes el ancla y apenas se mueve."}]}, {"o": "830 es poco. Lo que se pide por aquí son 900 o más.", "a": [{"t": "¿Cómo podemos hacer para que lo que te ahorras en no buscar inquilino, en meses vacíos y en obras cuente también en la cifra?", "k": ["calibrada"], "p": 10, "r": "Visto así… un mes vacío son 900 que pierdo, sí.", "w": "Aversión a la pérdida: le haces calcular lo que pierde ella si te vas. Lo concluye ella, así que se lo cree."}, {"t": "Es que no me parece justo.", "k": [], "p": 2, "r": "¿Injusto? Te estoy avisando la primera.", "w": "«Justo» es la palabra más cargada: usarla para presionar la ofende."}, {"t": "Venga, 860.", "k": [], "p": 4, "r": "Ves, ya nos acercamos. ¿880?", "w": "Concesión de 30 € sin pedir nada a cambio: le dices que hay más."}]}, {"o": "Visto así… ¿y si lo dejamos en 860 y tres años?", "a": [{"t": "Suena a que quieres cerrar algo que nos sirva a los dos. ¿Sería mala idea dejarlo en 828 €, tres años y la actualización anual por el índice del INE?", "k": ["etiqueta", "no"], "p": 10, "r": "No, mala idea no… Venga, 828. Pero lo de las reparaciones pequeñas va en serio, ¿eh?", "w": "Etiqueta + pregunta que invita al «no» + cifra exacta: 828 parece calculado y ella siente que decide."}, {"t": "Vale, 860.", "k": [], "p": 4, "r": "Perfecto.", "w": "Aceptas 30 € por encima de tu objetivo justo cuando ella cedía."}, {"t": "Partimos: 845.", "k": [], "p": 5, "r": "850 y cerramos.", "w": "Partir la diferencia premia su ancla."}]}, {"o": "Vale, 828 y tres años. Pero lo de las reparaciones va en serio.", "a": [{"t": "Claro. ¿Cómo lo ponemos por escrito para que los dos estemos tranquilas: renta 828, actualización anual por el índice del INE, tres años y reparaciones menores de hasta 100 € a mi cargo?", "k": ["calibrada"], "p": 10, "r": "Me parece bien. Mejor por escrito, sí.", "w": "Garantizar la ejecución: un acuerdo sin «cómo» se deshace. Pones cada término sobre la mesa."}, {"t": "Sí, sí, tranquila.", "k": [], "p": 4, "r": "Vale…", "w": "Sí falso por tu parte: no fija nada."}, {"t": "¡Perfecto, gracias!", "k": [], "p": 5, "r": "A ti.", "w": "Cierras con buen tono, pero sin detalles."}]}, {"o": "Lo hablo con mi hijo, que es quien me lleva los papeles, y te digo.", "a": [{"t": "¿Qué crees que va a preguntarte tu hijo cuando lo vea?", "k": ["calibrada"], "p": 10, "r": "Seguramente por qué no 900. Le contaré lo de los tres años y lo de no tener el piso vacío.", "w": "Hay alguien que decide y no está en la mesa. Preguntar por él te prepara para su objeción."}, {"t": "¿No lo puedes decidir tú?", "k": [], "p": 3, "r": "Es que él lo gestiona todo.", "w": "Suena a quitarle autoridad."}, {"t": "Vale, espero noticias.", "k": [], "p": 5, "r": "Te digo algo.", "w": "Dejas tu acuerdo en manos de alguien que no ha oído tus razones."}]}, {"o": "Seguramente me pregunte por qué no 900.", "a": [{"t": "Parece que te preocupa quedar mal con él. ¿Qué te ayudaría a explicárselo? Si quieres, te mando por escrito lo que ganas tú con este acuerdo.", "k": ["etiqueta", "calibrada"], "p": 10, "r": "Sí, eso me vendría genial. Mándamelo y se lo enseño.", "w": "Le das el argumento para defender el acuerdo ante quien decide. Tu propuesta viaja sin ti."}, {"t": "Dile que el mercado está así.", "k": [], "p": 5, "r": "Bueno, se lo diré.", "w": "Ella no se lo cree del todo, así que lo defenderá mal."}, {"t": "Si no le parece bien, me busco otro piso.", "k": [], "p": 3, "r": "Bueno, eso ya es cosa tuya.", "w": "Usar tu MAAN como amenaza rompe el clima. Si es real, se menciona con calma y solo si hace falta."}]}]};
+const K=[["espejo","Espejos"],["etiqueta","Etiquetas"],["calibrada","Calibradas"],["esoes","«Eso es»"],["no","«No» buscados"]];
+let st={i:0,pts:[],c:{},log:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function save(){try{localStorage.setItem(SIM.key,JSON.stringify(st))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(SIM.key)||"null");if(v&&Array.isArray(v.log))st=v}catch(e){}}
+function bubble(cls,who,txt){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML='<span class="who">'+esc(who)+'</span>'+esc(txt);return d}
+function why(o){const d=document.createElement("div");d.className="why";const col=o.p>=8?"var(--acc)":o.p>=5?"var(--amb)":"var(--red)";d.innerHTML='<span class="pts" style="color:'+col+'">'+o.p+'/10</span> · '+esc(o.w);return d}
+function counters(){$("cnts").innerHTML=K.filter(k=>SIM.counters.includes(k[0])).map(k=>'<span class="cnt">'+k[1]+'<b>'+(st.c[k[0]]||0)+'</b></span>').join("");const n=st.pts.length;$("score").textContent=n?(st.pts.reduce((a,b)=>a+b,0)/n).toFixed(1):"–";$("prog").style.width=(st.i/SIM.turns.length*100)+"%";if(SIM.meter){const m=$("meterv");if(m)m.textContent=st.meter||SIM.meter}}
+function render(){const L=$("log");L.innerHTML="";st.log.forEach(e=>{L.appendChild(e.t==="why"?why(e.o):bubble(e.t,e.t==="me"?"Tú":SIM.other,e.x))});showTurn();counters();L.scrollTop=L.scrollHeight}
+function showTurn(){const O=$("opts");O.innerHTML="";if(st.i>=SIM.turns.length){finish();return}
+const T=SIM.turns[st.i];const L=$("log");
+if(!st.log.length||st.log[st.log.length-1].shown!==st.i){st.log.push({t:"them",x:T.o,shown:st.i});L.appendChild(bubble("them",SIM.other,T.o))}
+const order=T.a.map((_,k)=>k);const seed=(st.i*7+3)%3;for(let r=0;r<seed;r++)order.push(order.shift());
+order.forEach(k=>{const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=T.a[k].t;b.onclick=()=>pick(k);O.appendChild(b)});L.scrollTop=L.scrollHeight}
+function pick(k){const T=SIM.turns[st.i],o=T.a[k],L=$("log");
+st.log.push({t:"me",x:o.t});L.appendChild(bubble("me","Tú",o.t));
+st.log.push({t:"them",x:o.r});L.appendChild(bubble("them",SIM.other,o.r));
+st.log.push({t:"why",o:{p:o.p,w:o.w}});L.appendChild(why({p:o.p,w:o.w}));
+st.pts.push(o.p);(o.k||[]).forEach(t=>st.c[t]=(st.c[t]||0)+1);if(o.m)st.meter=o.m;st.i++;save();counters();$("opts").innerHTML="";setTimeout(showTurn,matchMedia("(prefers-reduced-motion: reduce)").matches?0:450)}
+function finish(){const n=st.pts.length,avg=n?st.pts.reduce((a,b)=>a+b,0)/n:0;const v=avg>=8.5?SIM.verdict[0]:avg>=6?SIM.verdict[1]:SIM.verdict[2];
+const d=document.createElement("div");d.className="final";d.innerHTML='<div class="big">'+avg.toFixed(1)+'</div><p><b>'+esc(v)+'</b></p><p class="small mut">'+K.filter(k=>SIM.counters.includes(k[0])).map(k=>k[1]+': '+(st.c[k[0]]||0)).join(' · ')+'</p><p class="small">'+esc(SIM.tip)+'</p>';
+const b=document.createElement("button");b.className="btn";b.type="button";b.textContent="Repetir el sparring";b.onclick=()=>{st={i:0,pts:[],c:{},log:[]};save();render()};d.appendChild(b);
+const O=$("opts");O.innerHTML="";O.appendChild(d)}
+load();render();
+const fmt=n=>Math.round(n).toLocaleString("es-ES")+" €";
+const pct=(a,b)=>((b/a-1)*100).toFixed(1).replace(".",",")+" %";
+function fig(){const f=document.getElementById("rngfig");const lo=760,hi=920,X=v=>((v-lo)/(hi-lo)*100)+"%";
+const mk=(v,t,c,low)=>'<div class="mk'+(low?' low':'')+'" style="left:'+X(v)+';color:'+c+'"><b>'+v+' €</b>'+t+'</div>';
+f.innerHTML='<div class="track"></div><div class="zone" style="left:'+X(810)+';width:calc('+X(830)+' - '+X(810)+')"></div>'+mk(780,"ahora","var(--mut)")+mk(900,"su ancla","var(--red)")+mk(820,"tu rango","var(--acc)")+mk(828,"acuerdo","var(--ink)",true)}
+fig();
+function r(){const a=+document.getElementById("ra").value||0,p=+document.getElementById("rp").value||0,o=+document.getElementById("ro").value||0;
+const low=Math.round((o-(o-a)*0.4)/5)*5;const fin=o%10===0?o-2:o;
+document.getElementById("rout").innerHTML=[["Su propuesta sube",a?pct(a,p):"–"],["Tu objetivo sube",a?pct(a,o):"–"],["Rango que dices",fmt(low)+" – "+fmt(o)],["Cifra final exacta",fmt(fin)],["Diferencia al año frente a su ancla",fmt((p-fin)*12)]].map(x=>'<div class="row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");
+document.getElementById("rsay").textContent="«Firmo más tiempo y me encargo de las reparaciones pequeñas. Con todo eso, me cuadra algo entre "+fmt(low)+" y "+fmt(o)+".» Si tantea más arriba: «¿Cómo hacemos para que lo que te ahorras en meses vacíos cuente en la cifra?»"}
+["ra","rp","ro"].forEach(id=>document.getElementById(id).addEventListener("input",r));r();
+}
+</script>
