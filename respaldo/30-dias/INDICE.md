@@ -29,3 +29,4 @@ Copia de cada día del entrenamiento. Los Docs se guardan en .md, las Sheets en 
 | 2026-12-06 | 23 | Modelo a 12 meses (Reparto de Deudas) | https://claude.ai/artifact/RShznH6YXzabKYujQn6zU1 | 2026-12-06_dia-23.csv · _notas.md |
 | 2026-12-07 | 24 | Impacto de una brecha (Reparto de Deudas) | https://claude.ai/artifact/5MsSwriMYoPnETSd5jcezR | 2026-12-07_dia-24.csv · _notas.md |
 | 2026-12-08 | 25 | Business case de campaña (Reparto de Deudas) | https://claude.ai/artifact/NqGRTEdx1T3aboY2jwC2Gj | 2026-12-08_dia-25.md |
+| 2026-12-09 | 26 | Borrador de skill «modelo-financiero» (Reparto de Deudas) · consolidación | https://claude.ai/artifact/E4oNTSSMCdkW6DvyeyXqPD | 2026-12-09_dia-26.md · skill-modelo-financiero_dia-26.md |
