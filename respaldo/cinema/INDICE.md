@@ -22,3 +22,4 @@ Propuesta de mejora de skill del Screening S2: `skill-flujo-motion_S2.md` (regla
 
 Propuesta de mejora de skill del Screening S3: `skill-flujo-motion_S3.md` (reglas S1 + S2 + S3).
 | 2026-12-07 | S4 · Ejercicios | CINEMA · S4 · Ejercicios — Materiales imposibles | https://claude.ai/artifact/Fs8Lj7hhJQv8XPtkW3Svrb | 2026-12-07_S4-ejercicios.html |
+| 2026-12-09 | S4 · Laboratorio | CINEMA · S4 · Laboratorio — El objeto imposible | https://claude.ai/artifact/6QESmEF9BWsm6obSNwKNVT | 2026-12-09_S4-laboratorio.html (+ póster de Blender 2026-12-09_S4-laboratorio_poster-blender.webp y su script .py) |
