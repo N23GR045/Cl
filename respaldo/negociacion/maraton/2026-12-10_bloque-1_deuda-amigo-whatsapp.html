@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-10 · Bloque 1 — Deuda entre amigos por WhatsApp</title><meta name="description" content="Negociación · Maratón 2026-12-10 · Bloque 1 — Deuda entre amigos por WhatsApp"><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · auditoría de acusaciones + etiquetas</div><h1>Deuda entre amigos por WhatsApp</h1><p class="lead">Adelantaste 64 € de la casa rural y han pasado cinco semanas. Quieres cobrar con fecha y forma de pago, y que la amistad salga intacta.</p>
+<div class="chips"><span class="chip">Maratón 10-12-2026 · Bloque 1/4</span><span class="chip">Auditoría de acusaciones y etiquetas por WhatsApp</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Por escrito no hay tono de voz: el otro rellena el hueco con lo peor que imagina. La auditoría de acusaciones llena ese hueco tú primero: dices en voz alta lo que él teme que pienses («vas a pensar que soy un pesado…») y la tensión baja antes de que aparezca.</p><p>Después, etiquetas («parece que…», «suena a que…») para nombrar lo que él siente sin juzgarle. Etiquetar la vergüenza o el agobio los desactiva; etiquetar el alivio lo refuerza.</p><p>Y nada de emojis que contradigan el mensaje: un «jeje 😊» pegado a un tema serio hace que se lea peor, no mejor (un estudio de Tso y To, 2020, encontró que un emoji que no encaja con el texto hace que se lea en clave más negativa).</p></div><div class="stats"><div class="stat card"><b>37 %</b>es el peso de Bizum en el estudio de hábitos de pago 2025 del Banco de España (era el 33 %). Pagar «luego» es facilísimo, y por eso se olvida.</div><div class="stat card"><b>76 %</b>de la generación Z en EE. UU. que adelantó dinero en un gasto de grupo nunca lo recuperó del todo (encuesta de Zelle). No es un dato de España, pero el patrón te sonará.</div></div></section>
+<section class="rv"><h2><span>02</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Oye, que me debes 64 € desde hace más de un mes. ¿Me los pasas ya o qué?»</p><p class="why">Acusa, pone a Dani a la defensiva y le deja dos salidas: excusa o enfado. No sabes nada nuevo y la relación pierde.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Esto te va a sonar a cobrador pesado y odio sacar el tema del dinero contigo. ¿Es mal momento para hablar de lo de la casa rural?»</p><p class="why">Nombra tú la objeción (auditoría) y pide un «no» fácil. Dani se siente seguro y suele contestar con su situación real.</p></div></div></section>
+<section class="rv"><h2><span>03</span>Frases modelo</h2><ol class="fr"><li>«Esto te va a sonar a cobrador pesado, y odio sacarlo…»</li><li>«¿Es mal momento para hablar de lo de la casa rural?»</li><li>«Parece que este mes se te ha juntado todo.»</li><li>«Suena a que te incomoda más a ti que a mí.»</li><li>«¿Cómo lo hacemos para que enero no se convierta en febrero?»</li><li>«¿Qué te viene mejor: todo de golpe o en dos bizums?»</li><li>«A ver si lo he entendido: …» (resumen para buscar el «eso es»)</li><li>«Si algún mes se tuerce, me avisas antes y lo movemos. ¿Te parece mal?»</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>04</span>Simulador por WhatsApp</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">D</div><div><strong>Dani</strong><small>en línea</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>05</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Por WhatsApp la auditoría de acusaciones pesa el doble: sin voz, el otro imagina tu tono.</li><li>Un espejo y una etiqueta en los tres primeros mensajes te dan casi toda la información que necesitas.</li><li>Fecha exacta + forma de pago + qué pasa si se tuerce. Si falta una, el «sí» es frágil.</li><li>Deja que proponga él el cómo (dos bizums, el aviso de la app): lo cumple más porque es suyo.</li></ul></div></div>
+<div><h2><span>06</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Escribe la auditoría antes de abrir el chat: 2–3 frases con lo peor que puede pensar de ti.</li><li>Quita emojis que suavicen lo que te importa. Un tema serio va con tono tranquilo, no con «jeje».</li><li>No partas la diferencia por cifras pequeñas: gastas buena voluntad por casi nada.</li><li>Pide el resumen final por escrito siempre, aunque sea entre amigos.</li><li>Reto: repite el simulador y consigue el «eso es» sin usar ni un «vale».</li></ul></div></div></section>
+<section class="rv"><h2><span>07</span>Fuentes</h2><ul class="src"><li><a href="https://www.diariodeleon.es/economia/251229/2070805/generacion-bizum.html" target="_blank" rel="noopener">Diario de León · «La generación Bizum», con el Estudio de hábitos del efectivo 2025 del Banco de España (29-12-2025)</a></li><li><a href="https://www.xataka.com/empresas-y-economia/generacion-z-esta-desarrollando-nuevo-tipo-deuda-dice-mucho-que-no-sabemos-prestar-dinero-a-amigo" target="_blank" rel="noopener">Xataka · La «deuda en la sombra» de la generación Z, encuesta de Zelle en EE. UU. (06-08-2026, act. 01-10-2026)</a></li><li><a href="https://escholarship.org/uc/item/0md8b4wg" target="_blank" rel="noopener">Tso y To · Ambigüedad en mensajes de texto y emojis en WhatsApp, Cognitive Science Society (2020)</a></li><li><a href="https://www.ehu.eus/es/web/campusa/-/por-qu%C3%A9-whatsapp-es-una-fuente-de-malentendidos" target="_blank" rel="noopener">Idoia Camacho (UPV/EHU) · Por qué WhatsApp es una fuente de malentendidos (2021)</a></li></ul>
+<p class="note">Caso, nombres e importes son un ejemplo para entrenar. Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "deuda-amigo-whatsapp", "turnos": [{"otro": null, "pista": "Escribes tú primero. ¿Cómo abres?", "ops": [["Oye, ¿me pasas ya los 64 € de una vez?", "", 0, "Uff, vale, ya te lo paso… (no dice cuándo)", "Exigir de entrada provoca un «sí» para quitarte de encima. Sin fecha, sin información."], ["Esto te va a sonar a cobrador pesado, y odio sacar el tema del dinero contigo. ¿Es mal momento para hablar de lo de la casa rural?", "AN", 10, "", "Auditoría de acusaciones + pregunta que invita al «no». Le das el control y le quitas la vergüenza."], ["Holaa 😊 nada, una tontería, lo de la casa cuando puedas jeje", "", 2, "Jaja sí sí, tranqui 😅", "El emoji contradice un tema que sí te importa: minimizas tu petición y le enseñas que no hay prisa."]]}, {"otro": "Jaja tío, no, tranqui. Lo tengo apuntado, es que este mes voy fatal.", "pista": "Primer dato: va mal de dinero. Saca más.", "ops": [["¿Vas fatal?", "E", 8, "", "Espejo: repites sus palabras en pregunta y callas. Él amplía solo."], ["Parece que este mes se te ha juntado todo.", "L", 10, "", "Etiqueta: nombras lo que siente sin juzgar. Se siente entendido y te cuenta más."], ["Ya, todos vamos fatal, pero han pasado cinco semanas.", "", 1, "Ya, perdona, es que de verdad…", "Comparar y reprochar le obliga a defenderse. Pierdes la información que venía."]]}, {"otro": "Ya… el coche me ha pedido ITV y ruedas, y con la Navidad encima. Me da hasta vergüenza.", "pista": "Ha nombrado una emoción. Úsala bien.", "ops": [["Suena a que te da vergüenza sacarlo, y no hace falta: para mí lo importante es que esto no quede raro entre nosotros.", "L", 10, "", "Etiqueta la vergüenza y deja claro tu interés real: la amistad y cerrar el tema."], ["No pasa nada, olvídalo.", "", 1, "¿Seguro? Bueno, pues gracias…", "Regalas la deuda por incomodidad. Si querías perdonarla, bien; si no, te tragas un enfado que saldrá luego."], ["Bueno, la vergüenza no me paga.", "", 0, "Vale, pues ya te lo pagaré, tranquilo. 🙄", "Humillar cierra la conversación y dañas la relación."]]}, {"otro": "Ya, si yo tampoco quiero que quede raro. ¿Te lo paso en enero?", "pista": "Cuidado: «en enero» sin día es un sí falso en potencia.", "ops": [["¿Cómo lo hacemos para que enero no se convierta en febrero?", "C", 10, "", "Pregunta calibrada: le pides que resuelva él el problema del olvido, sin acusarle."], ["Vale, en enero.", "", 3, "Genial 👍", "Aceptas un compromiso sin «cómo». Es el clásico sí que se va moviendo."], ["No, lo necesito ya.", "", 3, "Ya, pero es que ahora no puedo…", "Firmeza honesta si es verdad, pero choca con un dato que ya conoces y no abre opciones."]]}, {"otro": "Hombre… cobro el día 1, pero luego tengo el alquiler.", "pista": "Dale opciones y que elija él.", "ops": [["¿El alquiler?", "E", 6, "Sí, 550 pavos que se van el día 3…", "Espejo correcto, aunque aquí ya sabes bastante: toca avanzar."], ["¿Qué te viene mejor: todo de golpe o en dos bizums?", "C", 10, "", "Ilusión de control: le das dos caminos que a ti te valen. Elegir le compromete más."], ["Pues pásamelo el 1, antes del alquiler.", "", 2, "Hmm, no sé si me llega…", "Imponer fecha sin preguntar genera resistencia y un sí de compromiso débil."]]}, {"otro": "Dos bizums mejor: 32 el 2 de enero y 32 el 2 de febrero, en cuanto cobro.", "pista": "Momento de buscar el «eso es».", "ops": [["A ver si lo he entendido: diciembre vas justo por el coche y la Navidad, no quieres que esto quede raro, y te va mejor partirlo: 32 € el 2 de enero y 32 € el 2 de febrero.", "LS", 10, "Eso es. Justo eso.", "Resumen con sus razones y sus emociones. Cuando dice «eso es», se siente entendido de verdad."], ["Perfecto 👍", "", 4, "👍", "Cierras rápido, pero sin fechas exactas ni confirmación: frágil."], ["Vale, pero el primero de 40.", "", 3, "Bueno… vale, si quieres. 😕", "Regatear 8 € después de que él proponga te cuesta buena voluntad por poco."]]}, {"otro": "Sí, perfecto, así me organizo.", "pista": "Garantiza la ejecución: ¿cómo se va a acordar?", "ops": [["¿Cómo te lo recuerdo sin que parezca que te persigo?", "C", 10, "", "Calibrada sobre la ejecución: él diseña el recordatorio y no lo vive como control."], ["Genial, me fío de ti.", "", 3, "Claro 😄", "Confianza bonita, pero no hay sistema: el olvido no es mala fe, es lo normal."], ["Te escribo cada día hasta el 2.", "", 0, "Tío, tampoco te pases…", "Vigilar ofende y quema la relación."]]}, {"otro": "Apúntalo en esa app de cuentas que usas y me llega el aviso, así no tienes que escribirme tú.", "pista": "Él propone el cómo. Asegúralo.", "ops": [["¿En Reparto de Deudas? Vale, lo apunto con las dos fechas y lo ves tú también.", "", 10, "", "Concretas y cierras el cómo: queda un registro neutral que recuerda por ti."], ["Mejor me lo apunto yo en una nota.", "", 5, "Como quieras.", "Funciona, pero desaprovechas que él mismo pidió el aviso."], ["¿Seguro que no se te va a olvidar?", "", 2, "Que sí, hombre…", "Dudar en voz alta suena a desconfianza y estropea el buen clima."]]}, {"otro": "Hecho. Oye, y perdona de verdad.", "pista": "Refuerza lo positivo.", "ops": [["Gracias por decirlo. Parece que te quitas un peso de encima; a mí también.", "L", 10, "", "Etiqueta positiva: refuerza el alivio y la amistad sale ganando."], ["Tranquilo, pero que no vuelva a pasar.", "", 3, "Ya… vale.", "Sermón al final: lo último que se lee es lo que más se recuerda."], ["Ya era hora.", "", 0, "…", "Castigas una disculpa sincera. La próxima vez no la habrá."]]}, {"otro": "😂 Bueno, ¿algo más?", "pista": "Cierra por escrito, con plan B y un «no» fácil.", "ops": [["Resumen para los dos: 32 € el 2 de enero y 32 € el 2 de febrero por Bizum, apuntado en Reparto de Deudas. Si algún mes se tuerce, me avisas antes y lo movemos. ¿Te parece mal?", "N", 10, "No me parece mal 😂 Trato hecho.", "Acuerdo escrito, con qué pasa si se tuerce y una pregunta que invita al «no»: él confirma sin sentir presión."], ["Ok, hablamos.", "", 1, "Venga 👋", "Sin resumen escrito, en dos semanas cada uno recordará una cosa distinta."], ["Y si el 2 no está, me enfado.", "", 0, "Vale, vale… 🙄", "Amenaza: cambia un acuerdo entre amigos por una relación de cobro."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st;
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0},hist:[]};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&(st.t>0||st.again))f.focus({preventScroll:true});}
+function pick(i){const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');
+   setTimeout(()=>{ty.className='b o';ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: empieza por la auditoría de acusaciones y no exijas, pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ document.getElementById('again').focus({preventScroll:true});}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script></body></html>

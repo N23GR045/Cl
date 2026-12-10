@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-10 · Bloque 1 — Colaboración para Natural Life RP</title><meta name="description" content="Negociación · Maratón 2026-12-10 · Bloque 1 — Colaboración para Natural Life RP"><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · auditoría de acusaciones + etiquetas</div><h1>Colaboración para Natural Life RP</h1><p class="lead">Quieres que Laura, una creadora de rol (personaje inventado para practicar), haga directos en Natural Life RP, tu servidor FiveM gratuito. No hay dinero en juego: lo que ofreces son normas claras, trama y un staff que responde.</p>
+<div class="chips"><span class="chip">Maratón 10-12-2026 · Bloque 1/4</span><span class="chip">Auditoría de acusaciones y etiquetas por WhatsApp</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>A los creadores les llueven mensajes de servidores. Su objeción ya está escrita antes de leerte: «otro que quiere que streamee gratis». La auditoría de acusaciones la dice tú primero, y de golpe eres el único que la entiende.</p><p>Las etiquetas sirven para descubrir el cisne negro: muchas veces el miedo de verdad no es «no tengo tiempo», sino algo concreto que le pasó antes. Cuando lo nombras, la negociación cambia de tema.</p><p>Sin cifras inventadas: no prometas audiencia ni números. Ofrece lo que puedes enseñar (normas publicadas, staff, una trama) y una prueba corta sin compromiso.</p></div><div class="stats"><div class="stat card"><b>0 €</b>No hay pago en esta colaboración: cada variable que no es dinero (trama, prueba sin compromiso, presentar al staff) es tu moneda.</div><div class="stat card"><b>2 semanas</b>de prueba sin compromiso: cuando salir es fácil, decir que sí cuesta menos.</div></div></section>
+<section class="rv"><h2><span>02</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Hola! Tenemos el mejor servidor de rol de España, ¿te vienes a hacer directos? Vas a petarlo 🔥»</p><p class="why">Promesa que no puedes demostrar, se parece a todos los mensajes que ya ignora y habla de ti, no de ella.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Te va a llegar como el enésimo mensaje de un servidor que quiere que streamees gratis, y entiendo que estés harta. ¿Sería una locura que te contara en dos líneas por qué este es distinto?»</p><p class="why">Desactiva su objeción antes de que la piense y le da un «no» fácil. Si sigue leyendo, ya ha elegido ella.</p></div></div></section>
+<section class="rv"><h2><span>03</span>Frases modelo</h2><ol class="fr"><li>«Te va a llegar como el enésimo mensaje de un servidor…»</li><li>«¿Sería una locura que te contara en dos líneas…?»</li><li>«Suena a que te has quemado con servidores que prometían mucho.»</li><li>«¿Qué tendría que tener un servidor para que no te diera miedo invertir en un personaje?»</li><li>«No te voy a prometer audiencia. Lo que sí puedo enseñarte es…»</li><li>«¿Qué ritmo sería realista para ti sin que se convierta en una obligación?»</li><li>«¿Hay alguien más que tenga que dar el visto bueno?»</li><li>«Si a la segunda semana no te convence, lo dejas sin dramas. ¿Te parece mala idea?»</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>04</span>Simulador por WhatsApp</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">L</div><div><strong>Laura</strong><small>en línea</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>05</span>Aprendizajes</h2><div class="card"><ul class="li"><li>En mensajes en frío, la auditoría de acusaciones es lo que te separa del resto de mensajes que ignora.</li><li>El «no» habitual escondía un miedo concreto (perder su personaje). Ese era el cisne negro.</li><li>Sin dinero, tus variables son otras: normas que se pueden leer, staff, trama y una prueba sin compromiso.</li><li>Pregunta siempre quién más decide antes de dar algo por cerrado.</li></ul></div></div>
+<div><h2><span>06</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Antes de escribir a alguien, mira cómo trabaja y qué dice en sus redes: llegarás con mejores etiquetas.</li><li>Ofrece solo lo que ya exista: si las normas no están por escrito o no hay quien prepare tramas, hazlo antes de escribir a nadie.</li><li>Nunca prometas visitas, seguidores ni dinero. Si te sale, bórralo antes de enviar.</li><li>Prepara una ficha corta de personaje para ofrecer: lo concreto convence más que «lo que quieras».</li><li>Reto: repite el simulador y encuentra el cisne negro en el segundo mensaje.</li></ul></div></div></section>
+<section class="rv"><h2><span>07</span>Fuentes</h2><ul class="src"><li><a href="https://escholarship.org/uc/item/0md8b4wg" target="_blank" rel="noopener">Tso y To · Ambigüedad en mensajes de texto y emojis en WhatsApp, Cognitive Science Society (2020)</a></li><li><a href="https://www.ehu.eus/es/web/campusa/-/por-qu%C3%A9-whatsapp-es-una-fuente-de-malentendidos" target="_blank" rel="noopener">Idoia Camacho (UPV/EHU) · Por qué WhatsApp es una fuente de malentendidos (2021)</a></li></ul>
+<p class="note">Laura y su mod son personajes inventados para entrenar. No hay cifras de audiencia porque no se deben inventar. Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "colaboracion-natural-life-rp", "turnos": [{"otro": null, "pista": "Primer mensaje en frío. ¿Cómo abres?", "ops": [["¡Hola! Tenemos un servidor top, ¿te vienes a hacer directos?", "", 2, "Gracias, pero ahora mismo no 🙏", "Suena igual que los demás: lo descarta en dos segundos."], ["Te va a llegar como el enésimo mensaje de un servidor que quiere que streamees gratis, y entiendo que estés harta. ¿Sería una locura que te contara en dos líneas por qué este es distinto?", "AN", 10, "", "Auditoría de acusaciones + pregunta que invita al «no». Le das el control desde la primera línea."], ["¿Cuántos seguidores tienes? Buscamos streamers con audiencia.", "", 0, "(visto y sin responder)", "La conviertes en un número. Mensaje de usar y tirar."]]}, {"otro": "Jaja sí, me llegan muchos. Normalmente digo que no, la mayoría están muertos a la semana.", "pista": "Hay algo debajo de «muertos». Sácalo.", "ops": [["¿Muertos a la semana?", "E", 8, "", "Espejo: le invitas a ampliar sin dirigir."], ["Suena a que te has quemado con servidores que prometían mucho y luego desaparecían.", "L", 10, "", "Etiqueta: nombras la emoción probable. Si aciertas, abre la historia entera."], ["El nuestro no, te lo prometo.", "", 2, "Ya, todos dicen eso 😅", "Defenderte confirma el patrón que ella ya teme."]]}, {"otro": "Total. Monté un personaje entero en uno y cerraron sin avisar. Perdí semanas de historia.", "pista": "Cisne negro a la vista: su miedo es perder lo que invierte.", "ops": [["¿Qué tendría que tener un servidor para que no te diera miedo invertir en un personaje?", "C", 10, "", "Calibrada: le pides que defina ella las condiciones. Ahora sabes qué ofrecer."], ["Nosotros llevamos tiempo y vamos en serio.", "", 3, "Ok…", "Argumentas antes de entender. No sabes qué necesita."], ["Bueno, eso pasa en todos lados.", "", 0, "Ya. Por eso paso.", "Quitas importancia a su pérdida: se cierra."]]}, {"otro": "Pues… normas claras, un staff que conteste, y que mi personaje tenga algo que hacer, no solo pasearme.", "pista": "Resume para conseguir el «eso es».", "ops": [["O sea, necesitas estabilidad, un staff que responda y que tu personaje tenga una historia propia. Y que no te hagan perder lo que construyes.", "LS", 10, "Eso es. Y que no me prometan cosas que luego no pasan.", "Resumen con su interés y su miedo: ella confirma que la has entendido."], ["Eso lo tenemos todo.", "", 3, "Ya, claro.", "Afirmar no convence a alguien que ya se quemó."], ["¿Y qué nos das tú a cambio?", "", 1, "Pues mira, nada, déjalo.", "Pasas a cobrar antes de crear confianza."]]}, {"otro": "Y lo de no prometer, en serio. Me han vendido mucho humo.", "pista": "Firmeza honesta: nada de promesas que no puedes enseñar.", "ops": [["Justo por eso no te voy a prometer audiencia. Lo que sí puedo es pasarte las normas por escrito y presentarte a quien lleva el staff antes de que entres. ¿Cómo lo prefieres: llamada corta o te paso el documento?", "C", 10, "", "Criterios objetivos (lo que puede comprobar) + elección para ella. Cero humo."], ["Con nosotros vas a tener muchísimas visitas.", "", 0, "Eso es justo lo que me dicen todos.", "Promesa que no puedes cumplir: rompe la ética y la confianza a la vez."], ["Somos el mejor servidor de España.", "", 0, "Vale 🙃", "Afirmación vacía, imposible de comprobar."]]}, {"otro": "Documento primero. ¿Y lo de la trama cómo iría?", "pista": "Que diseñe ella.", "ops": [["¿Qué tipo de historia te apetecería contar? Y la preparamos juntos.", "C", 10, "", "Ilusión de control: la trama es suya y por eso la cuidará."], ["Te damos un trabajo de taxista para empezar.", "", 2, "Mmm, eso es pasearse, justo lo que no quería…", "Ignoras lo que acaba de decirte."], ["Lo que quieras, todo vale.", "", 3, "Ya, pero ¿quién me lo prepara?", "Promesa vaga: no responde a «algo que hacer»."]]}, {"otro": "Me molaría algo de investigación, tipo periodista.", "pista": "Construye sobre su idea.", "ops": [["¿Tipo periodista?", "E", 7, "Sí, alguien que destape cosas de la ciudad.", "Espejo útil, aunque podrías ya aportar."], ["Una periodista que destapa algo de la ciudad: buena idea. ¿Cómo lo hacemos para que encaje con la ciudad y con otros jugadores?", "C", 10, "", "Validas su idea y la invitas a co-diseñar con una calibrada."], ["Eso no lo tenemos.", "", 1, "Pues nada.", "Cierras sin buscar otra forma de darle lo que busca."]]}, {"otro": "Vale, me gusta. Pero te aviso: no puedo streamear todos los días, como me pedía el último servidor.", "pista": "No impongas: pregunta.", "ops": [["Nadie te pide eso. ¿Qué ritmo sería realista para ti sin que se convierta en una obligación?", "C", 10, "", "Calibrada sobre la ejecución: lo que proponga ella es lo que cumplirá."], ["Mínimo tres días por semana.", "", 1, "Entonces no.", "Exigencia que ella ya dijo que no puede cumplir."], ["Bueno, lo que puedas.", "", 4, "Vale…", "Amable pero vago: no hay compromiso concreto."]]}, {"otro": "Una o dos noches por semana. ¿Os vale?", "pista": "Antes de cerrar: ¿quién más decide?", "ops": [["Nos vale. Antes de cerrar: ¿qué necesitaría ver tu mod o tu equipo para darle el visto bueno?", "C", 10, "", "Buscas al que no está en la mesa pero puede bloquear el acuerdo."], ["Perfecto, cerrado.", "", 4, "Genial.", "Puede salir bien… o puede aparecer mañana alguien que no lo veía claro."], ["Con dos noches poco podemos hacer.", "", 1, "Pues entonces no somos compatibles.", "Desprecias lo que ofrece justo después de que ceda."]]}, {"otro": "Mi mod lleva mi Discord, le preguntaré. Si las normas están claras, dirá que sí.", "pista": "Cierra con una prueba sin riesgo y un «no» fácil.", "ops": [["Te paso las normas y una ficha de tu periodista para que se la enseñes. Probamos dos semanas, una o dos noches; si a la segunda no te convence, lo dejas sin dramas. ¿Te parece mala idea?", "N", 10, "No me parece mala idea. Pásamelo y lo vemos 🙌", "Prueba corta y reversible + material para quien decide + un «no» fácil. Muy difícil decir que no."], ["¡Genial, te espero mañana en el servidor!", "", 3, "Bueno, primero lo hablo…", "Te adelantas a un sí que aún no existe."], ["Si no vienes, lo hablamos con otra.", "", 0, "Pues adelante.", "Presión vacía: rompes la confianza que has construido."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st;
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0},hist:[]};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&(st.t>0||st.again))f.focus({preventScroll:true});}
+function pick(i){const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');
+   setTimeout(()=>{ty.className='b o';ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: empieza por la auditoría de acusaciones y no exijas, pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ document.getElementById('again').focus({preventScroll:true});}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script></body></html>
