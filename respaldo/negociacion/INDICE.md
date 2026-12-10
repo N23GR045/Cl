@@ -12,6 +12,7 @@
 | 2026-12-03 | 08 | Negociación · Sesión 8 — Señales: tono, palabras y quién decide | https://claude.ai/artifact/5tFvwv2hHELAq21Tqr4Zqh |
 | 2026-12-05 | 09 | Negociación · Sesión 9 — Estilos: analítico, complaciente y asertivo | https://claude.ai/artifact/JjRSX8eqyY8LnKq4rvFYFG |
 | 2026-12-08 | 10 | Negociación · Sesión 10 — Aversión a la pérdida, plazos y «justo» | https://claude.ai/artifact/EpCfiEFcPYhFrYnB58EsFc |
+| 2026-12-10 | 11 | Negociación · Sesión 11 — Anclas, rangos y no partir la diferencia | https://claude.ai/artifact/VZFbKKcQ8qe1XRTi13ZKVp |
 
 ## Extras (maratón)
 

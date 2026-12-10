@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 11 — Anclas, rangos y no partir la diferencia</title>
+<meta name="description" content="Sesión 11 del entrenamiento de negociación: anclas, rangos cuyo suelo es tu objetivo y por qué no partir la diferencia. Calculadora de rango, simulador con Marta (sueldo con la nueva ley de transparencia salarial) y reto del coche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#7A8A81;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+.nobig{position:absolute;right:-10px;top:18px;z-index:-1;font-family:"Instrument Serif",serif;font-size:min(60vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(61,220,151,.22);user-select:none;pointer-events:none}
+.nobig span{display:inline-block;animation:breathe 6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:10.5px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<style>
+.nobig{font-size:min(54vw,330px);top:0;right:-4px;letter-spacing:-.04em}
+.nobig span:nth-child(2){animation-delay:.5s}
+.av.m{background:linear-gradient(135deg,#C9A2FF,#6B43B8);color:#12071F}
+.msg .nm{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#D6BCFF;margin-bottom:2px}
+.msg.them{border-color:rgba(201,162,255,.35)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.sum b{display:block;font-family:"Instrument Serif",serif;font-size:28px;line-height:1;color:var(--ac);font-weight:400}
+.sum span{font-size:12px;color:var(--tx3)}
+.trio{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:660px){.trio{grid-template-columns:repeat(3,1fr)}}
+.st{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.st .lt{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--c)}
+.st h3{color:var(--tx);margin:6px 0 8px;font-size:17px}
+.st p{font-size:14.5px}
+.st p b{color:var(--tx);font-weight:600}
+/* calculadora */
+.calc{padding:18px}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--tx2)}
+.calc label output{font-family:"Instrument Serif",serif;font-size:34px;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1}
+.calc input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--ac);height:28px}
+.track{position:relative;height:84px;margin:18px 4px 6px}
+.track .ln{position:absolute;left:0;right:0;top:40px;height:4px;border-radius:4px;background:var(--line2)}
+.track .rg{position:absolute;top:36px;height:12px;border-radius:6px;background:var(--acs);border:1px solid rgba(61,220,151,.55);transition:left .35s var(--ease),width .35s var(--ease)}
+.mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;transition:left .35s var(--ease);white-space:nowrap}
+.mk i{display:block;width:2px;height:22px;margin:4px auto 0;background:currentColor}
+.mk span{font-size:11px;font-weight:600;letter-spacing:.03em}
+.mk.ad{color:#8FB8FF}.mk.ob{color:var(--ac)}.mk.mi{color:var(--bad);top:auto;bottom:0}
+.mk.mi i{margin:0 auto 4px}
+.res{display:grid;gap:8px;margin-top:10px}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:14.5px}
+.res div b{font-variant-numeric:tabular-nums;color:var(--tx);white-space:nowrap;align-self:center}
+.res .neg b{color:var(--bad)}
+.res .pos b{color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="nobig" aria-hidden="true"><span>½</span><span>€</span></div>
+  <div class="eyebrow">Entrenamiento Negociación · Semana 4 · Cifras</div>
+  <h1>Sesión 11<br>La primera cifra <em>manda</em></h1>
+  <p>Te llaman para un puesto de analista de datos. El anuncio ya pone la cifra, porque desde el 19 de noviembre es obligatorio. Ahora la entrevistadora te pregunta cuánto pides y, si te descuidas, te propondrá «dejarlo a medias». Hoy aprendes a dar un rango que te protege y a no partir la diferencia.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> sueldo con la ley de transparencia</span>
+    <span class="pill"><b>Reto:</b> «ni para ti ni para mí»</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section class="rv" aria-labelledby="k">
+  <div class="eyebrow">Idea clave</div>
+  <h2 id="k">En tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>La primera cifra que suena tira de todo lo que viene después. Si sabes cuánto vale lo tuyo, ponla tú; si no lo sabes, pregunta antes.</p></li>
+    <li><span class="n">2</span><p>Si das un rango, el número más bajo tiene que ser tu objetivo, no tu mínimo. El otro siempre escucha solo el de abajo.</p></li>
+    <li><span class="n">3</span><p>Partir la diferencia parece justo, pero el punto medio entre una buena cifra y una mala sigue siendo malo. Cambia de variable en vez de partir.</p></li>
+  </ul>
+</section>
+
+<section class="rv" aria-labelledby="tr">
+  <div class="eyebrow">Las tres herramientas</div>
+  <h2 id="tr">Ancla, rango y «a medias no»</h2>
+  <div class="trio">
+    <div class="st" style="--c:#3DDC97">
+      <div class="lt">€</div>
+      <h3>Ancla</h3>
+      <p>Abrir con una cifra <b>alta y justificada</b> mueve la negociación hacia ti. Abrir con una absurda la rompe. Y una auditoría de acusaciones antes («vas a pensar que apunto alto») prepara al otro para escucharla.</p>
+    </div>
+    <div class="st" style="--c:#8FB8FF">
+      <div class="lt">↔</div>
+      <h3>Rango</h3>
+      <p>Un rango suena menos agresivo que una cifra suelta y deja ver que te has informado. Pero colócalo <b>por encima</b> de tu objetivo: «entre 31.000 y 34.000» si lo que buscas es 31.000.</p>
+    </div>
+    <div class="st" style="--c:#FF7A6B">
+      <div class="lt">½</div>
+      <h3>No partir</h3>
+      <p>Cuando te digan «ni para ti ni para mí», responde con una <b>pregunta calibrada</b> y ofrece otras variables: revisión, teletrabajo, formación, fecha. Cambias el «cuánto» por el «cómo».</p>
+    </div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="cl">
+  <div class="eyebrow">Interactivo</div>
+  <h2 id="cl">Calcula tu rango</h2>
+  <p style="margin-bottom:12px">El anuncio del caso pone 27.500 € brutos al año (cifra de práctica). Mueve tu objetivo y mira qué rango decir y cuánto perderías si lo partes a medias.</p>
+  <div class="card calc">
+    <label for="obj">Tu objetivo <output id="objv">31.000 €</output></label>
+    <input id="obj" type="range" min="28000" max="40000" step="250" value="31000" aria-describedby="objd">
+    <p id="objd" class="note" style="margin-top:0">Objetivo = lo que buscas de verdad, con datos que lo justifiquen. No es tu mínimo.</p>
+    <div class="track" aria-hidden="true">
+      <div class="ln"></div><div class="rg" id="rg"></div>
+      <div class="mk ad" id="mad"><span>anuncio</span><i></i></div>
+      <div class="mk ob" id="mob"><span>objetivo</span><i></i></div>
+      <div class="mk mi" id="mmi"><i></i><span>a medias</span></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="pos"><span>Rango que dices</span><b id="rrange">31.000 – 34.000 €</b></div>
+      <div class="neg"><span>Si partes entre anuncio y tu suelo</span><b id="rmid">29.250 €</b></div>
+      <div class="neg"><span>Lo que pierdes frente a tu objetivo</span><b id="rloss">−1.750 € al año</b></div>
+    </div>
+    <p class="note">Por eso, cuando oigas «a medias», no calcules el punto medio: pregunta cómo llegar a tu cifra o cambia de variable.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="t">
+  <div class="eyebrow">La técnica</div>
+  <h2 id="t">Mal rango, buen rango</h2>
+  <p style="margin-bottom:14px">Te encargan la web de un bar. Para ti el trabajo vale 900 € y lo mínimo que aceptarías son 750 €. El dueño te pregunta cuánto cobras. (Cifras de práctica.)</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">Pues entre 750 y 900 €, más o menos.</div>
+      <div class="bubble">Perfecto, 750 entonces. ¿Y si lo dejamos en 700 y te pago ya?</div>
+      <small>Tu suelo era tu mínimo, así que él se queda con el número de abajo y además lo usa como punto de partida para pedir más rebaja.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">Vas a pensar que es caro para una web pequeña. Trabajos así, con reservas y carta editable, suelen ir entre 900 y 1.100 €.</div>
+      <div class="bubble">Uf… 900 me cuadra si me lo tienes antes de Navidad.</div>
+      <small>Auditoría de acusaciones, rango justificado y el suelo es tu objetivo. Él acepta tu cifra y te pide un plazo a cambio: buena señal.</small>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Si la otra parte ancla primero (y fuerte)</h3>
+    <ul class="list" style="margin-top:10px">
+      <li>No contraofertes enseguida: espejo y silencio («¿27.500?»).</li>
+      <li>Pregunta de dónde sale: «¿cómo se ha fijado esa cifra?».</li>
+      <li>Vuelve a tus criterios objetivos y da tu rango con calma, voz grave y lenta.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="f">
+  <div class="eyebrow">Frases modelo</div>
+  <h2 id="f">Para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla al portapapeles.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="rv" aria-labelledby="s">
+  <div class="eyebrow">Simulador</div>
+  <h2 id="s">Marta y la cifra del anuncio</h2>
+  <p style="margin-bottom:14px">Caso ficticio. Te entrevista Marta, de selección, para un puesto de analista de datos con 27.500 € de retribución inicial en el anuncio. Tu objetivo es 31.000 €, y tienes una certificación y experiencia con SQL que lo justifican. Marta es asertiva: va al grano y quiere cerrar rápido.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av m" aria-hidden="true">M</div>
+      <div class="who"><b>Marta</b><span>Selección · asertiva</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="counters" aria-live="polite">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibradas</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-pal"><b>0/3</b><span>anclas</span></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+  <p class="note">«Anclas» cuenta las veces que fijas bien tu cifra o evitas partir la diferencia. Las cifras del caso son de práctica; la norma sobre ofertas de empleo tiene fuente abajo.</p>
+</section>
+
+<section class="rv" aria-labelledby="r">
+  <div class="eyebrow">Reto del día</div>
+  <h2 id="r">Te toca a ti</h2>
+  <div class="card reto">
+    <h3>«Ni para ti ni para mí»</h3>
+    <p class="q">Quieres comprar un coche de segunda mano a un particular. Lo anuncia en 9.900 €. Le ofreciste 8.600 € con tres anuncios parecidos como referencia. Te contesta: «Ni para ti ni para mí: 9.250 € y lo cerramos hoy».</p>
+    <p>Escribe aquí, en la conversación, <b>un único mensaje</b> que no parta la diferencia, use una pregunta calibrada y ponga sobre la mesa algo que no sea dinero. Yo haré de vendedor 2–3 rondas y te pondré nota.</p>
+    <div class="sum">
+      <div><b>9.900</b><span>anuncio</span></div>
+      <div><b>8.600</b><span>tu oferta</span></div>
+      <div><b>9.250</b><span>su «a medias»</span></div>
+    </div>
+    <p class="note">Cifras de práctica. Recuerda la ética: puedes usar los anuncios reales que hayas visto, pero no te inventes otro coche ni otro comprador.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow">Aprendizajes</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Quien conoce el mercado gana abriendo primero; quien no lo conoce, gana preguntando primero.</li>
+        <li>En un rango solo cuenta el número de abajo: ese número tiene que ser tu objetivo.</li>
+        <li>Ante el «a medias», cambia el «cuánto» por el «cómo» y por otras variables (revisión, teletrabajo, formación).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Qué mejorar</div>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 10: el rango y el «no partir» están en el centro del simulador, y la pérdida se calcula en euros en la calculadora.</li>
+        <li>Sigue valiendo: después de decir tu rango, calla. El primero que rellena el silencio suele ser el que cede.</li>
+        <li>Para la sesión 12 (Ackerman): elige una compra real que tengas pendiente y piensa tu objetivo. Haremos los pasos del 65, 85, 95 y 100 % con números de verdad.</li>
+        <li>Los retos de las sesiones 5 a 10 siguen abiertos: puedes responder cualquiera aquí.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (las tres herramientas, el mal y buen rango y el simulador con Marta) con Crecimiento (el gancho de la nueva norma de ofertas de empleo, la calculadora y el reto del coche); Calidad auditó la página a 390 px, el contraste, el reduced-motion, la ética (nada de ofertas inventadas), las fechas de las fuentes y que no haya citas literales del libro.</p>
+</section>
+
+<section class="rv src" aria-labelledby="fu">
+  <div class="eyebrow">Fuentes</div>
+  <h2 id="fu" style="font-size:28px">Para el caso del día</h2>
+  <ul class="list">
+    <li><a href="https://www.garrigues.com/es_ES/noticia/empresas-espana-deberan-publicar-salario-ofertas-empleo-e-informar-brecha-retributiva.md" rel="noopener" target="_blank">Garrigues (18-11-2026) · RD-ley 39/2026: las ofertas de empleo deben incluir la retribución inicial</a></li>
+    <li><a href="https://www.que.es/2026/12/01/salario-ofertas-empleo-obligatorio/" rel="noopener" target="_blank">Qué! (01-12-2026) · Salario en la oferta desde el primer anuncio y prohibido preguntar el historial salarial</a></li>
+    <li><a href="https://ecosistemastartup.com/transparencia-salarial-que-cambia-con-el-rd-ley-39-2026/" rel="noopener" target="_blank">Ecosistema Startup (05-12-2026) · En vigor desde el 19-11-2026, convalidado el 26-11; tampoco en formularios</a></li>
+    <li><a href="https://www.merca2.es/2026/12/06/salario-ofertas-empleo-pyme-2567378/" rel="noopener" target="_blank">Merca2 (06-12-2026) · Debate sobre si basta una banda o hace falta cifra concreta; también obliga a headhunters</a></li>
+    <li><a href="https://www.weforum.org/stories/business/who-should-make-the-first-offer-when-negotiating/" rel="noopener" target="_blank">Foro Económico Mundial / The Conversation (2015) · Quién debe hacer la primera oferta y el efecto ancla</a></li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz (explicado con palabras propias), y el método Harvard. Si la oferta llega con contrato, revísalo con la skill abogado-espana antes de firmar.</li>
+  </ul>
+  <p class="note">Hay fuentes que discrepan en si basta con una banda salarial o hace falta una cifra. Para negociar da igual: lo que publique la empresa es su ancla.</p>
+</section>
+
+</div>
+<div class="toast" id="toast">Copiada</div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frases=[
+    ["Por lo que he visto para este puesto, estoy entre 31.000 y 34.000 €.","rango"],
+    ["Vas a pensar que apunto alto, y lo entiendo.","auditoría"],
+    ["Mi sueldo anterior prefiero dejarlo fuera. ¿Cómo se ha fijado la cifra del anuncio?","calibrada"],
+    ["¿27.500?","espejo"],
+    ["Partir a medias me deja por debajo de lo que necesito para que esto funcione.","no partir"],
+    ["¿Cómo se supone que llego a mi cifra con eso?","calibrada"],
+    ["Te propongo tres opciones que para mí valen igual. ¿Cuál te encaja mejor?","paquetes"],
+    ["¿Es una locura pensar en una revisión a los seis meses con objetivos por escrito?","buscar el no"]
+  ];
+  var ph=document.getElementById('phr'), toast=document.getElementById('toast'), tt;
+  frases.forEach(function(f){
+    var b=document.createElement('button'); b.type='button';
+    b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.addEventListener('click',function(){
+      var done=function(){b.classList.add('ok');b.querySelector('.u').textContent='copiada';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1400)};
+      try{navigator.clipboard.writeText(f[0]).then(done,done)}catch(e){done()}
+    });
+    ph.appendChild(b);
+  });
+
+  /* Calculadora */
+  var AD=27500, MIN=26000, MAX=46000;
+  var obj=document.getElementById('obj');
+  function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  function pc(v){return ((v-MIN)/(MAX-MIN)*100)+'%'}
+  function upd(){
+    var o=+obj.value, top=Math.round(o*1.1/250)*250, mid=(AD+o)/2;
+    document.getElementById('objv').textContent=fmt(o)+' €';
+    document.getElementById('rrange').textContent=fmt(o)+' – '+fmt(top)+' €';
+    document.getElementById('rmid').textContent=fmt(mid)+' €';
+    document.getElementById('rloss').textContent='−'+fmt(o-mid)+' € al año';
+    var rg=document.getElementById('rg');rg.style.left=pc(o);rg.style.width=((top-o)/(MAX-MIN)*100)+'%';
+    document.getElementById('mad').style.left=pc(AD);
+    document.getElementById('mob').style.left=pc(o);
+    document.getElementById('mmi').style.left=pc(mid);
+  }
+  obj.addEventListener('input',upd);upd();
+
+  /* Simulador */
+  var T=[
+    {them:"Hola. Ya has visto que la oferta pone 27.500. Antes de nada: ¿cuánto cobras ahora?",
+     o:[
+      {t:"Entiendo que quieres saber si encajamos. Mi sueldo anterior prefiero dejarlo fuera, que además ya no se pregunta. ¿Cómo se ha fijado la cifra del anuncio?",p:2,k:["eti","cal"],r:"Ah, sí, perdona, es la costumbre. Se fijó con el convenio y con lo que cobran los júnior del equipo.",w:"g",x:"<b>Etiqueta, límite con calma y pregunta calibrada.</b> Desde noviembre no te pueden pedir tu historial salarial. Dejarlo fuera evita que tu sueldo viejo se convierta en el ancla."},
+      {t:"Ahora cobro 24.000 €.",p:0.5,k:[],r:"Vale, pues 27.500 ya es una buena subida para ti.",w:"m",x:"<b>Le das un ancla baja.</b> No mientes, pero desde ahora todo se compara con 24.000 y no con lo que vale el puesto."},
+      {t:"Eso es ilegal, que lo sepas.",p:0,k:[],r:"Vale, vale… sigamos.",w:"b",x:"<b>Tienes razón en el fondo, pero el tono choca.</b> Marta se pone a la defensiva justo cuando necesitas que colabore."}
+     ]},
+    {them:"Bueno, ¿y tú cuánto pides?",
+     o:[
+      {t:"Vas a pensar que apunto alto. Con la certificación y lo que he visto para puestos con SQL y Power BI, estoy entre 31.000 y 34.000 €.",p:2,k:["pal"],r:"…Vale. Está por encima de lo que tenemos.",w:"g",x:"<b>Auditoría de acusaciones y rango con el suelo en tu objetivo.</b> Lo has dicho con datos y has callado. El silencio de Marta es bueno: está recolocando su cifra."},
+      {t:"Lo que me ofrezcáis, me adapto.",p:0.5,k:[],r:"Perfecto, entonces 27.500.",w:"m",x:"<b>Le das el ancla a ella.</b> Ser flexible está bien, pero aquí has renunciado a negociar."},
+      {t:"Con 28.000 me apaño.",p:0,k:[],r:"Hecho, 28.000.",w:"b",x:"<b>Ancla contra ti.</b> Has abierto por debajo de tu objetivo y Marta acepta enseguida, señal de que había margen."}
+     ]},
+    {them:"¿34.000? Eso está muy por encima de la banda.",
+     o:[
+      {t:"¿Muy por encima?",p:2,k:["esp"],r:"Bueno… para un júnior sí. Para alguien que ya sepa SQL hay algo de margen; el responsable lo puede pelear.",w:"g",x:"<b>Espejo y silencio.</b> Sale información nueva: hay margen y quien decide es el responsable, no Marta."},
+      {t:"Ya, bueno, es que mi alquiler ha subido mucho y necesito…",p:0.5,k:[],r:"Lo entiendo, pero eso no lo puedo tener en cuenta.",w:"m",x:"<b>Justificas de más con algo que a ella no le importa.</b> Mejor criterios del puesto que necesidades tuyas."},
+      {t:"Vale, pues 29.000.",p:0,k:[],r:"Eso ya se acerca más.",w:"b",x:"<b>Te bajas tú solo.</b> Has negociado contra ti mismo sin que ella haya hecho ninguna oferta."}
+     ]},
+    {them:"Te propongo algo: tú dices 31 y yo 27.500. ¿Lo dejamos en 29.250, a medias, y todos contentos?",
+     o:[
+      {t:"Partir a medias me deja por debajo de lo que necesito para que esto funcione. ¿Cómo se supone que llego a 31.000 con 29.250?",p:2,k:["cal","pal"],r:"Ya… la verdad es que el sueldo base lo tengo bastante atado.",w:"g",x:"<b>No partes y devuelves el problema.</b> La pregunta calibrada hace que ella busque la solución, y te revela dónde está su límite real."},
+      {t:"Déjame pensarlo y te digo.",p:0.5,k:[],r:"Vale, pero necesito saberlo esta semana.",w:"m",x:"<b>Ganas tiempo, pero el 29.250 queda sobre la mesa como nueva ancla.</b>"},
+      {t:"Vale, a medias es lo justo.",p:0,k:[],r:"¡Genial!",w:"b",x:"<b>El punto medio entre bueno y malo es malo.</b> Pierdes 1.750 € al año por una frase que suena razonable."}
+     ]},
+    {them:"El sueldo base lo tengo bastante atado, de verdad.",
+     o:[
+      {t:"Parece que la cifra base no depende solo de ti y que el responsable no quiere romper la tabla del equipo.",p:2,k:["eti"],r:"Exacto. Lo que sí podemos mover son otras cosas.",w:"g",x:"<b>Etiqueta al límite oculto.</b> Ahora sabes el porqué y Marta te abre otra puerta."},
+      {t:"Seguro que algo podrás hacer.",p:0.5,k:[],r:"Lo dudo.",w:"m",x:"<b>Presión sin información.</b> No cambia nada."},
+      {t:"¿Por qué no puedes subirlo?",p:0,k:[],r:"Porque no. Son las normas.",w:"b",x:"<b>«¿Por qué?» suena a reproche.</b> Se cierra en vez de explicarte la tabla."}
+     ]},
+    {them:"¿Qué otras cosas te importarían?",
+     o:[
+      {t:"Tres opciones que para mí valen igual: 31.000 de entrada; o 30.000 con revisión a los seis meses por objetivos escritos; o 29.750 con dos días de teletrabajo y la certificación avanzada pagada. ¿Cuál te encaja mejor?",p:2,k:["cal","pal"],r:"La segunda la puedo defender. La revisión no rompe la tabla de entrada.",w:"g",x:"<b>Paquetes equivalentes.</b> Al elegir, Marta te dice qué le cuesta menos. Y ninguna opción baja de lo que habría salido partiendo a medias."},
+      {t:"Teletrabajo o lo que sea, me da igual.",p:0.5,k:[],r:"Vale, un día de teletrabajo.",w:"m",x:"<b>Pides sin concretar.</b> Te dan lo mínimo."},
+      {t:"Nada, a mí solo me importa el dinero.",p:0,k:[],r:"Entonces 29.250 es lo que hay.",w:"b",x:"<b>Cierras todas las variables.</b> Sin otras cosas que mover, solo queda partir."}
+     ]},
+    {them:"Vale: 30.000 y revisión a los seis meses.",
+     o:[
+      {t:"Para que lo tengamos igual: 30.000 € brutos de entrada, revisión a los seis meses con objetivos por escrito y, si se cumplen, 31.500. A ti te preocupa no romper la tabla y no perder al candidato. ¿Es así?",p:2,k:["eti","eso"],r:"Eso es. Así lo puedo vender arriba.",w:"g",x:"<b>Resumen con etiqueta y llega el «eso es».</b> Ha sentido que entiendes su problema, y el acuerdo ahora es de los dos."},
+      {t:"Hecho, gracias.",p:0.5,k:[],r:"Perfecto.",w:"m",x:"<b>Bien, pero falta la cifra de la revisión.</b> Sin ella, a los seis meses empezáis de cero."},
+      {t:"¿Y si lo dejamos en 30.500?",p:0,k:[],r:"Uf… ahora tengo que volver a preguntar.",w:"b",x:"<b>Mordisco final.</b> Reabres lo cerrado y pones en riesgo la revisión."}
+     ]},
+    {them:"Te lo mando por escrito mañana.",
+     o:[
+      {t:"Genial. ¿Cómo lo hacemos para que los objetivos de la revisión vayan en la carta de oferta, y quién los valida?",p:2,k:["cal"],r:"Los pongo en la carta y los firma el responsable. Te la mando mañana antes de las 14.",w:"g",x:"<b>Sí de compromiso.</b> Hay documento, responsable y hora. Ahora sí es un acuerdo."},
+      {t:"Perfecto, quedo atento.",p:0.5,k:[],r:"Hasta mañana.",w:"m",x:"<b>Correcto, pero sin el «cómo».</b> Los objetivos pueden llegar vagos o no llegar."},
+      {t:"No hace falta por escrito, me fío.",p:0,k:[],r:"Como quieras.",w:"b",x:"<b>Sin papel, la revisión es una promesa.</b> Y quien te la hizo quizá no esté dentro de seis meses."}
+     ]}
+  ];
+  var i=0, pts=0, c={esp:0,eti:0,cal:0,eso:0,pal:0}, PAL=3;
+  var chat=document.getElementById('chat'), dock=document.getElementById('dock'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  function el(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);return d}
+  var user=false;
+  function scroll(){if(!user)return;var s=document.getElementById('sim').getBoundingClientRect();if(s.bottom>innerHeight){window.scrollBy({top:Math.min(s.bottom-innerHeight+16,260),behavior:rm?'auto':'smooth'})}}
+  function lab(k){return k==='pal'?c[k]+'/'+PAL:c[k]}
+  function bump(k){c[k]++;var n=document.getElementById('c-'+k);n.querySelector('b').textContent=lab(k);n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+  function them(txt,cb){
+    var ty=el('typing','<i></i><i></i><i></i>');
+    setTimeout(function(){ty.remove();el('msg them','<span class="nm">Marta</span>'+txt);scroll();cb&&cb()},rm?0:650);
+  }
+  function showOpts(){
+    var t=T[i]; dock.innerHTML='';
+    var box=document.createElement('div');box.className='opts';
+    box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    t.o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;
+      b.addEventListener('click',function(){pick(o)});box.appendChild(b);
+    });
+    dock.appendChild(box);
+  }
+  function pick(o){
+    user=true; dock.innerHTML='';
+    el('msg me',o.t); pts+=o.p; o.k.forEach(bump);
+    them(o.r,function(){
+      el('why '+o.w,o.x); scroll();
+      i++; bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;setTimeout(function(){them(T[i].them,showOpts)},rm?0:700)}
+      else setTimeout(end,rm?0:600);
+    });
+  }
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10;
+    var best=NaN;try{best=parseFloat(localStorage.getItem('neg-s11-best'));if(!(best>=nota)){localStorage.setItem('neg-s11-best',nota)}}catch(e){}
+    var msg=nota>=9?'Nivel negociador: tu sueldo anterior se quedó fuera, anclaste con un rango bien puesto, no partiste la diferencia y sales con 30.000 € más una revisión por escrito.':nota>=6?'Buen camino. Repite y fíjate en dos momentos: cuando te piden la cifra y cuando te proponen «a medias».':'Toca repetir. Pista: di un rango cuyo suelo sea tu objetivo y, ante el «a medias», pregunta «¿cómo?» en vez de calcular.';
+    dock.innerHTML='<div class="end"><div class="eyebrow">Nota final</div><div class="score">'+nota.toString().replace('.',',')+'<small>/10</small></div><p>'+msg+'</p><p style="font-size:13.5px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · «eso es» '+c.eso+' · anclas '+c.pal+'/'+PAL+'</p><button class="btn" id="again" type="button">Repetir</button>'+(best>=0?'<div class="best">Tu mejor nota: '+Math.max(best,nota).toString().replace('.',',')+'</div>':'')+'</div>';
+    document.getElementById('again').addEventListener('click',start);
+    scroll();
+  }
+  function start(){
+    i=0;pts=0;for(var k in c){c[k]=0;document.getElementById('c-'+k).querySelector('b').textContent=lab(k)}
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;
+    them(T[0].them,showOpts);
+  }
+  start();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(r){io.observe(r)});
+  } else rv.forEach(function(r){r.classList.add('on')});
+})();
+</script>
+</body>
+</html>
