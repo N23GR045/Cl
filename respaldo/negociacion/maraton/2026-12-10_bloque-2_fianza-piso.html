@@ -1,0 +1,153 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-10 · Bloque 2 — Recuperar la fianza cuando el casero «no la tiene»</title><meta name="description" content="Gimnasio de cisnes negros y MAAN: recuperar la fianza al dejar el piso, con la ley como alternativa y sin romper la relación."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.zopa{position:relative;height:46px;margin:18px 0 8px;border-radius:10px;background:var(--s2);border:1px solid var(--ln);overflow:hidden}
+.zopa .z{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#1f6e4c,#3DDC97);opacity:.85;transform-origin:left;animation:grow 1s var(--e) .3s both}
+.zopa .m{position:absolute;top:0;bottom:0;width:2px;background:var(--tx)}
+.zl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;color:var(--mu)}
+.zl b{color:var(--tx)}
+.cis{display:grid;gap:8px}
+.cis div{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px}
+.cis b{color:var(--warn)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · cisnes negros + MAAN y ZOPA</div><h1>Recuperar la fianza cuando el casero «no la tiene»</h1><p class="lead">Entregaste las llaves hace cinco semanas. Andrés, tu casero de los últimos cuatro años, quiere quedarse 250 € de los 800 € de fianza «para pintar». Algo más le frena, y tienes que averiguar qué.</p>
+<div class="chips"><span class="chip">Maratón 10-12-2026 · Bloque 2/4</span><span class="chip">WhatsApp con el casero</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Cuando el otro parece irracional («no puedo devolvértela ahora»), casi nunca es maldad: le falta información, tiene un límite que no ves o un interés que no te ha contado. Eso es un <strong>cisne negro</strong>, y solo aparece si preguntas y escuchas en vez de discutir.</p><p>Tu <strong>MAAN</strong> aquí es fuerte: la ley de alquileres dice que, pasado un mes desde la entrega de llaves, el saldo de la fianza genera el interés legal del dinero (art. 36.4 LAU), y el desgaste normal no se descuenta. Saberlo te da calma para no amenazar con ello.</p><p>La MAAN se usa como suelo, no como arma: la tienes en el bolsillo mientras buscas un acuerdo mejor y más rápido que un juzgado.</p></div>
+<div class="stats"><div class="stat card"><b>1 mes</b>desde la entrega de llaves para devolver la fianza; después genera interés legal (3,25 % anual en 2026, según Diario de León, 15-09-2026).</div><div class="stat card"><b>13 %</b>de los inquilinos que consultaron a la OCU dijeron que el casero les negaba la fianza alegando daños (OCU, 1.er semestre de 2025).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu mapa: MAAN y ZOPA</h2><div class="card"><p>Tu <strong>objetivo</strong> son los 800 €. Si algo es daño de verdad (el agujero de un taco en el baño), puedes arreglarlo tú. Tu <strong>MAAN</strong> es burofax, intereses y un juicio verbal (sin abogado ni procurador hasta 2.000 €): lo recuperas, pero tarda meses. Su oferta inicial, 550 €, está fuera de lo que debes aceptar: pintar tras cuatro años es desgaste normal.</p>
+<div class="zopa" role="img" aria-label="Escala de 500 a 800 euros: ZOPA entre 780 y 800 euros"><div class="z" style="left:93.3%;width:6.7%"></div><div class="m" style="left:16.7%" title="Su oferta 550 €"></div><div class="m" style="left:93.3%" title="Tu mínimo 780 €"></div><div class="m" style="left:99.5%" title="Objetivo 800 €"></div></div>
+<div class="zl"><div><b>550 €</b> su primera oferta</div><div><b>780 €</b> tu mínimo si el taco fuera cosa tuya</div><div><b>800 €</b> tu objetivo</div><div><b>MAAN</b> burofax + juicio verbal, meses de espera</div><div><b>Verde</b> la ZOPA: 780–800 €</div><div><b>+4 €</b> intereses por 2 meses de retraso (aprox.)</div></div></div></section>
+<section class="rv"><h2><span>03</span>Detector de cisnes negros</h2><div class="cis"><div><b>«Ahora no tengo los 800 a mano».</b> Si el dinero es tuyo, ¿por qué no lo tiene? Ahí hay algo: espejo y etiqueta.</div><div><b>La fianza está depositada en un organismo autonómico.</b> Recuperarla lleva papeleo y semanas. No es tacañería, es liquidez.</div><div><b>«Al siguiente se lo tengo que dar pintado».</b> Su interés real es entregar bien el piso, no quedarse tu dinero.</div><div><b>Calcula «a ojo».</b> Sin presupuesto no hay descuento justificado: pide que lo miréis juntos.</div></div></section>
+<section class="rv"><h2><span>04</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Han pasado cinco semanas. Devuélveme la fianza entera o te denuncio.»</p><p class="why">Usas la MAAN como amenaza en la primera frase. Andrés se defiende, se agarra a los 250 € y nunca te cuenta que el dinero está depositado.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Esto te va a sonar a inquilino quisquilloso que llega con la ley en la mano, y no quiero eso: han sido cuatro años buenos. ¿Es mal momento para cerrar lo de la fianza?»</p><p class="why">Auditoría de acusaciones y pregunta que invita al «no»: él se relaja y empieza a contar lo que de verdad le frena.</p></div></div></section>
+<section class="rv"><h2><span>05</span>Frases modelo</h2><ol class="fr"><li>«Esto te va a sonar a inquilino quisquilloso…»</li><li>«¿Para pintar?» (espejo)</li><li>«Parece que te preocupa entregarlo bien al siguiente.»</li><li>«Después de cuatro años, ¿cómo distingues uso normal de daño?»</li><li>«Suena a que hay algo que te complica devolverla ya, más allá de la pintura.»</li><li>«¿Qué necesitas de mí para pedirla cuanto antes?»</li><li>«¿Cómo lo hacemos para que yo no espere sin fecha y tú no adelantes todo de tu bolsillo?»</li><li>«Te lo dejo por escrito aquí: … ¿Te parece mal?»</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>06</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">A</div><div><strong>Andrés · casero</strong><small>en línea</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>07</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Cuando algo no encaja («no tengo tu dinero»), pregunta antes de juzgar: suele haber un límite oculto.</li><li>La MAAN legal da calma; nombrarla al principio la convierte en amenaza y lo atasca todo.</li><li>Concede lo que es verdad (el taco) y no lo que no lo es (pintar por desgaste normal).</li><li>Renunciar a unos 4 € de intereses a cambio de fecha cierta y buena relación es un buen intercambio; tu MAAN sigue ahí si no cumple.</li></ul></div></div>
+<div><h2><span>08</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Firma un acta de entrega de llaves con fecha y fotos: es la base de todo lo demás.</li><li>Pide siempre presupuesto o factura de cualquier descuento.</li><li>No uses «por qué»: suena a acusación. Cambia a «¿cómo…?» o «¿qué…?».</li><li>Si el 31 de enero no llega, el siguiente paso es un burofax tranquilo; pásalo antes por abogado-espana.</li><li>Reto: llega al «eso es» sin mencionar ni una vez la ley.</li></ul></div></div></section>
+<section class="rv"><h2><span>09</span>Fuentes</h2><ul class="src"><li><a href="https://www.diariodeleon.es/leon/260915/2097301/oficial-plazo-casero-devolver-fianza-alquiler-reclamar-paso-paso.html" target="_blank" rel="noopener">Diario de León · Plazo para devolver la fianza y cómo reclamar paso a paso (15-09-2026)</a></li><li><a href="https://www.hola.com/al-dia/20260325891701/plazo-legal-devolucion-fianza-alquiler-casero-inquilino/" target="_blank" rel="noopener">¡Hola! · El plazo legal para devolver la fianza (25-03-2026)</a></li><li><a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2025/fincontratoalquiler031025" target="_blank" rel="noopener">OCU · 4.773 consultas y reclamaciones de alquiler en el primer semestre (03-10-2025)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003" target="_blank" rel="noopener">BOE · Ley 29/1994 de Arrendamientos Urbanos, art. 36</a></li></ul>
+<p class="note">Caso, nombres e importes son un ejemplo para entrenar. Información general, no asesoramiento jurídico: con un caso real, revisa plazos y pasos con un abogado (o con abogado-espana). Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "fianza-piso", "turnos": [{"otro": null, "pista": "Escribes tú primero. ¿Cómo abres?", "ops": [["Andrés, han pasado cinco semanas. Devuélveme la fianza entera o te denuncio.", "", 0, "Pues denuncia. Te devuelvo 550 y los 250 son para pintar.", "Amenazar de entrada le atrinchera y no te cuenta nada."], ["Andrés, esto te va a sonar a inquilino quisquilloso que llega con la ley en la mano, y no quiero eso: han sido cuatro años buenos. ¿Es mal momento para cerrar lo de la fianza?", "AN", 10, "", "Auditoría de acusaciones y pregunta que invita al «no»: le das seguridad para hablar."], ["Holaa 😊 ¿qué tal? Oye, cuando puedas lo de la fianza, jeje", "", 2, "Sí, sí, ya te digo algo 👍", "Minimizas algo que te importa: sin fecha ni cifra, puede pasar otro mes."]]}, {"otro": "No, no es mal momento. Te devuelvo 550; los otros 250 son para pintar.", "pista": "Primera cifra. Que se explique él.", "ops": [["¿Para pintar?", "E", 10, "", "Espejo: le haces explicar su razón sin discutirla todavía."], ["Eso es ilegal: el desgaste normal no se cobra.", "", 4, "Hombre, ilegal… las paredes están fatal.", "Es verdad, pero tan pronto suena a ataque y le hace defender la cifra."], ["Vale, si es lo justo…", "", 1, "Perfecto, te hago el Bizum.", "Regalas 250 € por incomodidad."]]}, {"otro": "Sí, la pintura está amarillenta y hay marcas de cuadros. Al siguiente inquilino se lo tengo que dar pintado.", "pista": "Hay un interés detrás. Nómbralo y pon un criterio.", "ops": [["Parece que te preocupa entregarlo bien al siguiente, y lo entiendo. Después de cuatro años, ¿cómo distingues lo que es uso normal de lo que es daño?", "LC", 10, "", "Etiqueta su interés y una calibrada que le lleva a tu criterio objetivo sin decirle que se equivoca."], ["Las marcas de cuadros son normales. No pago.", "", 3, "Pues yo creo que sí.", "Choque de posiciones: nadie aprende nada nuevo."], ["Bueno, pues pinto yo el fin de semana.", "", 4, "Ah, pues si quieres…", "Ya entregaste las llaves: te cargas con un trabajo que no te toca."]]}, {"otro": "Hombre… uso normal es, sí. Pero es que tampoco tengo ahora los 800 a mano.", "pista": "Algo no encaja: ¿por qué no tiene un dinero que es tuyo? Busca el cisne negro.", "ops": [["Suena a que hay algo que te complica devolverla ya, más allá de la pintura.", "L", 10, "", "Etiqueta: le das permiso para contar el problema real."], ["¿No los tienes a mano?", "E", 9, "", "Espejo: también funciona, le hace ampliar."], ["Eso no es mi problema.", "", 2, "Ya, pues es lo que hay.", "Cierto, pero te quedas sin saber qué le frena y sin solución."]]}, {"otro": "Es que la fianza la deposité en la Comunidad cuando firmamos, como manda la ley. Pedirla de vuelta tarda semanas y no quiero adelantarla de mi bolsillo.", "pista": "Cisne negro: no es tacañería, es papeleo y liquidez.", "ops": [["¿Qué necesitas de mí para pedirla cuanto antes?", "C", 10, "", "Calibrada: conviertes su problema en un problema común y aceleras el trámite."], ["Pues adelántala: el plazo legal es un mes.", "", 3, "Ya, pero ahora no puedo.", "Correcto legalmente, pero no resuelve su límite real."], ["Entonces me quedo sin nada hasta quién sabe cuándo.", "", 2, "Hombre, tampoco es eso…", "Te quejas pero no propones: el reloj sigue corriendo."]]}, {"otro": "Pues el acta de entrega de llaves firmada y tu número de cuenta. Con eso lo pido mañana.", "pista": "Facilita lo suyo y vuelve al descuento.", "ops": [["Te lo mando hoy. Y sobre la pintura, ¿cómo lo ves si me pasas el presupuesto y miramos juntos qué es daño de verdad?", "C", 10, "", "Le das lo que necesita y llevas el descuento a un criterio objetivo."], ["Te lo mando. Pero los 250 no los descuentes.", "", 5, "Ya veremos…", "Firme, pero sin criterio: queda en el aire."], ["Pues ya me pagarás el día que te dé la gana, ¿no?", "", 0, "Oye, tampoco me hables así.", "El sarcasmo rompe la confianza que acabas de ganar."]]}, {"otro": "Presupuesto no tengo, lo calculé a ojo. Aunque lo del agujero del taco del baño igual sí es cosa tuya.", "pista": "Ha cedido. Concede tú lo que es verdad.", "ops": [["Tienes razón con lo del taco: lo puse yo. ¿Te parece mal que lo arregle yo y te mande una foto antes del viernes?", "N", 10, "", "Concedes algo real y pequeño, y lo resuelves tú sin coste para él."], ["Ni el taco.", "", 3, "Pues entonces algo tendré que descontar…", "Negar lo evidente te resta credibilidad para lo demás."], ["Vale, quítame 250 y ya está.", "", 1, "Hecho.", "Pagas 250 € por un agujero de taco."]]}, {"otro": "No me parece mal. Pero lo de la Comunidad puede tardar dos meses.", "pista": "Que diseñe él el calendario.", "ops": [["¿Cómo lo hacemos para que yo no espere sin fecha y tú no tengas que adelantar todo de tu bolsillo?", "C", 10, "", "Calibrada que junta su interés y el tuyo: le toca a él proponer."], ["La ley dice un mes y después hay intereses. Si no, iré al juzgado.", "", 4, "Pues nada, si quieres juzgado…", "Información cierta, pero lanzada como amenaza: la MAAN se usa como suelo, no como arma."], ["Pues espero lo que haga falta.", "", 3, "Gracias, de verdad.", "Generoso, pero sin fecha el acuerdo se puede alargar sin límite."]]}, {"otro": "Te puedo hacer un Bizum de 400 ahora y el resto en cuanto me lo devuelva la Comunidad, como mucho el 31 de enero.", "pista": "Busca el «eso es».", "ops": [["A ver si lo he entendido: lo de pintar no toca descontarlo porque es uso normal, la fianza está depositada y no quieres adelantarla entera, así que 400 € hoy y 400 € como tarde el 31 de enero, y yo arreglo el taco antes del viernes.", "LS", 10, "Eso es.", "Resumen con sus razones y sus límites: su «eso es» demuestra que el acuerdo es de los dos."], ["Vale.", "", 4, "👍", "Sin repetir cifras y fechas, cada uno recordará algo distinto."], ["¿Por qué no 600 ahora?", "", 3, "Porque no me viene bien, ya te lo he dicho.", "El «¿por qué?» suena a acusación y reabre lo que ya estaba cerrado."]]}, {"otro": "Hecho. Te lo confirmo.", "pista": "Cierra por escrito, con plan B y un «no» fácil.", "ops": [["Genial. Te lo dejo por escrito: 400 € hoy por Bizum, 400 € como tarde el 31-01-2027 por transferencia, sin descuentos por pintura, y foto del taco arreglado antes del viernes. Si la Comunidad se retrasa, me avisas antes y lo hablamos. ¿Te parece mal?", "N", 10, "No me parece mal. Gracias por tomártelo así.", "Acuerdo escrito con quién, cuánto, cuándo y qué pasa si se tuerce."], ["¡Gracias!", "", 2, "A ti.", "Sin resumen escrito no tienes prueba si el 31 de enero no llega."], ["Y si el 31 no está, burofax.", "", 2, "Vale, vale…", "Una amenaza al final estropea un acuerdo que ya era bueno."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st;
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0},hist:[]};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&(st.t>0||st.again))f.focus({preventScroll:true});}
+function pick(i){const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');
+   setTimeout(()=>{ty.className='b o';ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: empieza por la auditoría de acusaciones y no exijas, pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ document.getElementById('again').focus({preventScroll:true});}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script></body></html>

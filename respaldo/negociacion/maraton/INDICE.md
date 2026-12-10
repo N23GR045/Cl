@@ -4,3 +4,5 @@
 - 2026-12-09 · Bloque 2 — Rangos y anclas en la renovación del alquiler: https://claude.ai/artifact/4JFuwdapPAD1njrQ7y5s6n · `2026-12-09_bloque-2_rangos-alquiler.html`
 - 2026-12-10 · Bloque 1 — Deuda entre amigos por WhatsApp (auditoría de acusaciones y etiquetas): https://claude.ai/artifact/9jG6aJWsi8ZamCmATmPQfV · `2026-12-10_bloque-1_deuda-amigo-whatsapp.html`
 - 2026-12-10 · Bloque 1 — Colaboración para Natural Life RP (auditoría de acusaciones y etiquetas): https://claude.ai/artifact/Usjzt7eqimAfuKTFaDraKK · `2026-12-10_bloque-1_colaboracion-natural-life-rp.html`
+- 2026-12-10 · Bloque 2 — Bajar la tarifa de fibra y móvil sin farolear (cisnes negros + MAAN y ZOPA): https://claude.ai/artifact/ST99v1cLD6Xc5XwUZxXacv · `2026-12-10_bloque-2_tarifa-fibra-movil.html`
+- 2026-12-10 · Bloque 2 — Recuperar la fianza cuando el casero «no la tiene» (cisnes negros + MAAN y ZOPA): https://claude.ai/artifact/K35b1QiHBVvxVpc8Zcb1Zf · `2026-12-10_bloque-2_fianza-piso.html`

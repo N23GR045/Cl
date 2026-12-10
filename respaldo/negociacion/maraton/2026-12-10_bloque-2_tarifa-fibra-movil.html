@@ -1,0 +1,153 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-10 · Bloque 2 — Bajar la tarifa de fibra y móvil sin farolear</title><meta name="description" content="Gimnasio de cisnes negros y MAAN: renegociar con el departamento de bajas de tu operadora con una alternativa real y sin inventar ofertas."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.zopa{position:relative;height:46px;margin:18px 0 8px;border-radius:10px;background:var(--s2);border:1px solid var(--ln);overflow:hidden}
+.zopa .z{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#1f6e4c,#3DDC97);opacity:.85;transform-origin:left;animation:grow 1s var(--e) .3s both}
+.zopa .m{position:absolute;top:0;bottom:0;width:2px;background:var(--tx)}
+.zl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;color:var(--mu)}
+.zl b{color:var(--tx)}
+.cis{display:grid;gap:8px}
+.cis div{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px}
+.cis b{color:var(--warn)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · cisnes negros + MAAN y ZOPA</div><h1>Bajar la tarifa de fibra y móvil sin farolear</h1><p class="lead">Pagas 62 € al mes por fibra y dos líneas, la permanencia acabó en noviembre y llamas al departamento de bajas. Objetivo: bajar de verdad sin mentir sobre ninguna oferta.</p>
+<div class="chips"><span class="chip">Maratón 10-12-2026 · Bloque 2/4</span><span class="chip">Llamada con retención</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Tu poder no sale de lo que digas, sale de tu <strong>MAAN</strong>: lo que harás si no hay acuerdo. Si de verdad puedes cambiarte de compañía, se nota en la voz y no necesitas amenazar ni inflar ninguna oferta.</p><p>El <strong>cisne negro</strong> es lo que no sabes que no sabes. Aquí suele esconderse en frases raras del agente: «es lo que me deja el sistema», «para tu tarifa actual». Cuando algo suena ilógico, el otro no es irracional: tiene un límite o una opción que tú no ves. Espejo y etiqueta lo sacan a la luz.</p><p>Y nunca farolear: decir «en Digi me lo dejan a 15 € con dos líneas» si no es verdad es mentir. Si te piden detalle, pierdes la credibilidad y el descuento.</p></div>
+<div class="stats"><div class="stat card"><b>13 €</b>al mes cuesta el pack más barato de fibra 500 Mb + 25 GB de la comparativa de Xataka Móvil (Digi, act. 26-08-2026). Otros rondan los 24–25 €.</div><div class="stat card"><b>204 €</b>al año te ahorras si pasas de 62 € a 45 € al mes. Una llamada de 15 minutos bien preparada.</div></div></section>
+<section class="rv"><h2><span>02</span>Tu mapa: MAAN y ZOPA</h2><div class="card"><p>Antes de llamar, pon los números en una línea. Tu <strong>MAAN</strong> es cambiarte a una compañía de bajo coste (cálculo propio: unos 30 € con dos líneas, pero con cambio de router, revisar cobertura y algo de lío). Por eso tu <strong>límite</strong> para quedarte es 48 €: por encima, te vas. El suelo de la operadora para retener suele estar en su «tarifa de cliente». Donde se solapan está la ZOPA.</p>
+<div class="zopa" role="img" aria-label="Escala de 30 a 62 euros: ZOPA entre 45 y 48 euros"><div class="z" style="left:46.9%;width:9.4%"></div><div class="m" style="left:0%" title="MAAN 30 €"></div><div class="m" style="left:31.3%" title="Objetivo 40 €"></div><div class="m" style="left:46.9%" title="Suelo de ellos 45 €"></div><div class="m" style="left:56.3%" title="Tu límite 48 €"></div><div class="m" style="left:99.5%" title="Pagas 62 €"></div></div>
+<div class="zl"><div><b>30 €</b> tu MAAN (portabilidad, estimación)</div><div><b>40 €</b> tu objetivo</div><div><b>45 €</b> suelo probable de retención</div><div><b>48 €</b> tu límite para quedarte</div><div><b>Verde</b> la ZOPA: 45–48 €</div><div><b>62 €</b> lo que pagas hoy</div></div></div></section>
+<section class="rv"><h2><span>03</span>Detector de cisnes negros</h2><div class="cis"><div><b>«Es lo que me deja el sistema».</b> No es su opinión, es una regla. Pregunta qué regla y qué la cambiaría.</div><div><b>«Para tu tarifa actual».</b> Hay otras tarifas con otro margen. Etiqueta: «parece que depende más de la tarifa que de mí».</div><div><b>Te ofrece poco y rápido.</b> Es el primer escalón de un guion. Un espejo («¿5 € durante 6 meses?») le hace enseñar el siguiente.</div><div><b>Insiste en la permanencia.</b> A ella le importa más que el precio: es una variable para intercambiar, no un muro.</div></div></section>
+<section class="rv"><h2><span>04</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«O me bajáis la factura o me voy a Digi, que me lo dejan a 15 € con dos líneas.»</p><p class="why">Amenaza más farol. Si el agente te pide la oferta, te pilla; y aunque no lo haga, le pones a la defensiva y solo te da el descuento mínimo.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Vas a pensar que soy el típico que llama amenazando con irse. Llevo seis años con vosotros y me gustaría quedarme, pero los números ya no me cuadran.»</p><p class="why">Auditoría de acusaciones y verdad: muestras tu interés en seguir y tu límite sin inventar nada.</p></div></div></section>
+<section class="rv"><h2><span>05</span>Frases modelo</h2><ol class="fr"><li>«Vas a pensar que llamo solo para sacar un descuento…»</li><li>«Pago 62 € y he visto packs parecidos por bastante menos. Si me quedo es por el servicio, no por el precio.»</li><li>«¿5 € durante 6 meses?» (espejo y silencio)</li><li>«Parece que el descuento depende más de la tarifa que de mí.»</li><li>«¿Qué cambia exactamente respecto a lo que tengo?»</li><li>«¿Qué tendría que pasar para que bajara de 45?»</li><li>«¿Es una locura pedir 6 meses de permanencia en vez de 12?»</li><li>«¿Cómo me llega por escrito, con precio final y permanencia?»</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>06</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">L</div><div><strong>Laura · Bajas</strong><small>llamada en curso</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>07</span>Aprendizajes</h2><div class="card"><ul class="li"><li>La MAAN se prepara antes de llamar: mira dos ofertas reales y apunta precio, permanencia y cobertura.</li><li>Las frases raras del agente («el sistema», «tu tarifa actual») son la puerta del cisne negro.</li><li>Cuando el precio toca suelo, cambia de variable: permanencia, meses gratis, gigas, router.</li><li>Revisa la letra pequeña con preguntas «¿qué cambia?»: bajar de ilimitados a 50 GB solo vale si gastas menos.</li></ul></div></div>
+<div><h2><span>08</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Mira tu consumo real de datos en la app antes de llamar: es tu criterio objetivo.</li><li>Nunca menciones una oferta que no puedas enseñar.</li><li>No partas la diferencia: pide otra variable a cambio.</li><li>Exige el resumen escrito (SMS, correo o app) antes de colgar y guarda el número de gestión.</li><li>Reto: repite el simulador y saca la «tarifa de cliente» antes del turno 4.</li></ul></div></div></section>
+<section class="rv"><h2><span>09</span>Fuentes</h2><ul class="src"><li><a href="https://www.xatakamovil.com/comparativa-de-tarifas/mejores-tarifas-baratas-fibra-movil" target="_blank" rel="noopener">Xataka Móvil · Las mejores tarifas baratas de fibra y móvil en 2026 (act. 26-08-2026)</a></li><li><a href="https://www.xatakamovil.com/comparativa-de-tarifas/movistar-orange-vodafone-subiran-fibra-movil-2026-que-hacer-diciembre-para-evitar-pagar" target="_blank" rel="noopener">Xataka Móvil · Movistar, Orange y Vodafone subirán la fibra y el móvil en 2026 (15-12-2025)</a></li><li><a href="https://bandaancha.eu/foros/ayuda-melona-ofertas-retenciones-paso-1760588" target="_blank" rel="noopener">BandaAncha · Foro de ofertas de retención contadas por usuarios</a></li></ul>
+<p class="note">Caso, nombres e importes de la operadora son un ejemplo para entrenar; los 30 € de la MAAN son una estimación propia y los precios de mercado cambian: compruébalos antes de llamar. Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "tarifa-fibra-movil", "turnos": [{"otro": "Hola, soy Laura, del departamento de bajas. Me dice el sistema que quieres darte de baja. ¿Qué ha pasado?", "pista": "Primera frase: ¿cómo abres?", "ops": [["Que sois unos ladrones: 62 € al mes es un robo.", "", 0, "Entiendo… ¿Quieres que tramite la baja directamente?", "Insultar a quien puede ayudarte la empuja a seguir el guion mínimo o a darte la baja."], ["Vas a pensar que soy el típico que llama amenazando con irse. Llevo seis años con vosotros y me gustaría quedarme, pero los números ya no me cuadran.", "A", 10, "", "Auditoría de acusaciones y verdad: dices tú lo que ella piensa y muestras que quieres un acuerdo."], ["Nada, quiero la baja y punto.", "", 3, "De acuerdo, ¿te confirmo los datos de la línea?", "Si de verdad quieres irte, vale; pero cierras la puerta a una oferta sin saber cuál era."]]}, {"otro": "Te entiendo, nos pasa mucho. ¿Qué es lo que no te cuadra?", "pista": "Enseña tu MAAN sin farolear.", "ops": [["Pues que en Digi me dejan fibra y dos líneas a 15 €.", "", 0, "¿Me puedes decir qué tarifa exactamente? Porque con dos líneas no me sale…", "Es un farol: te pide el detalle y te quedas sin credibilidad. Firmeza sí, engaño no."], ["Pago 62 € y he visto packs parecidos por bastante menos. Si me quedo es por el servicio, no por el precio.", "", 10, "", "MAAN honesta: un dato real y verificable, y tu interés claro. No hace falta amenazar."], ["Todo. El precio, la atención, todo.", "", 2, "Vaya… ¿algo en concreto que podamos mirar?", "Queja genérica: no le das ningún criterio sobre el que trabajar."]]}, {"otro": "Vale. Mira, lo que puedo hacer es quitarte 5 € durante 6 meses.", "pista": "Primera oferta rápida. Haz que enseñe la siguiente.", "ops": [["¿5 € durante 6 meses?", "E", 10, "", "Espejo y silencio: ella siente que tiene que explicar y aparece información nueva."], ["Vale, lo acepto.", "", 3, "Perfecto, te lo aplico.", "Te quedas con el primer escalón del guion: 30 € en total y vuelta a 62 € en junio."], ["Eso es una miseria.", "", 1, "Es lo que hay ahora mismo, lo siento.", "Despreciar la oferta le hace defenderla en vez de mejorarla."]]}, {"otro": "Sí… es lo que me deja el sistema para tu tarifa actual. Si cambiases de tarifa sería otra cosa.", "pista": "Frase rara: «para tu tarifa actual». Ahí hay un cisne negro.", "ops": [["Parece que el descuento depende más de la tarifa que de mí.", "L", 10, "", "Etiqueta: nombras la regla oculta y ella te la explica sin sentirse acorralada."], ["Pues ponme la tarifa más barata que tengáis.", "", 4, "La más barata es de 300 Mb y una sola línea…", "Saltas a una solución sin saber qué hay: te puede caer algo peor que lo que tienes."], ["No quiero cambiar de tarifa, quiero pagar menos.", "", 1, "Pues con tu tarifa no puedo hacer más.", "Cierras justo la puerta por la que estaba el ahorro."]]}, {"otro": "Exacto. Hay una tarifa para clientes con la misma fibra y las dos líneas por 45 €, pero lleva 12 meses de permanencia.", "pista": "Cifra buena. Antes de decir sí, mira qué cambia.", "ops": [["¿Qué cambia exactamente respecto a lo que tengo?", "C", 10, "", "Pregunta calibrada: ella misma te enseña la letra pequeña."], ["¡Hecho!", "", 3, "Genial, te lo dejo tramitado.", "Aceptar sin preguntar puede costarte gigas, velocidad o un router que pagas aparte."], ["¿12 meses? Ni de broma.", "", 3, "Sin permanencia no puedo darte ese precio.", "Rechazas una variable que podías negociar en vez de intercambiar."]]}, {"otro": "Lo mismo, salvo los datos: pasas de ilimitados a 50 GB por línea. El router es el mismo.", "pista": "Usa un criterio objetivo: tu consumo real.", "ops": [["Gasto unos 15 GB al mes, así que me sobra. ¿Qué tendría que pasar para que bajara de 45?", "C", 10, "", "Compruebas con tus datos y abres otra vuelta sin exigir."], ["Vale, acepto ya.", "", 6, "Perfecto.", "Buen acuerdo, pero no exploras si había algo más."], ["O sea, que me quitáis cosas.", "", 2, "Bueno, es otra tarifa…", "Si no usas los gigas, no pierdes nada: discutir eso te cuesta buena voluntad."]]}, {"otro": "Uf, 45 ya es precio de retención. Por debajo no me deja.", "pista": "El precio está en su suelo. Cambia de variable.", "ops": [["¿Es una locura pedir que la permanencia sea de 6 meses en vez de 12?", "N", 10, "", "Buscas el «no» y cambias a una variable que a ella le importa: es fácil que ceda en algo."], ["Pues entonces me voy.", "", 3, "Lo siento, si es tu decisión…", "Amenazar justo cuando tocaba explorar otras variables cierra puertas."], ["Venga, ni para ti ni para mí: 40.", "", 3, "De verdad que no puedo.", "Partir la diferencia contra un suelo del sistema no funciona y te gasta credibilidad."]]}, {"otro": "No es una locura… Seis no puedo, pero te dejo los dos primeros meses a mitad de precio.", "pista": "Momento de buscar el «eso es».", "ops": [["A ver si lo he entendido: el sistema no te deja bajar de 45, pero sí puedes compensarlo con dos meses a mitad de precio, y a cambio yo me quedo 12 meses.", "LS", 10, "Eso es, justo eso.", "Resumen con su límite y su interés. Su «eso es» confirma que no queda nada escondido."], ["Vale.", "", 4, "Genial.", "Cierras sin comprobar que los dos entendéis lo mismo."], ["¿Solo dos meses?", "", 3, "Es lo máximo, de verdad.", "Apretar más tras una concesión real hace que se cierre."]]}, {"otro": "Perfecto. ¿Te lo dejo tramitado?", "pista": "Garantiza la ejecución: ¿cómo queda por escrito?", "ops": [["¿Cómo me llega por escrito, con el precio final y la permanencia?", "C", 10, "", "Pregunta calibrada sobre el «cómo»: sin papel, el acuerdo es solo una charla."], ["Sí, venga.", "", 4, "Listo.", "Te fías de una llamada: si la factura llega distinta, no tendrás nada que enseñar."], ["¿Y si luego me cobráis otra cosa?", "", 3, "No, no, tranquilo.", "Desconfiar en voz alta no te da ninguna garantía."]]}, {"otro": "Te llega un SMS con el resumen y lo verás en la app en 24 horas.", "pista": "Cierra con resumen y un «no» fácil.", "ops": [["Perfecto. Resumen: 45 € con dos líneas y 50 GB cada una, dos meses al 50 %, 12 meses de permanencia y mismo router. Si el SMS no dice eso, ¿te parece mal que llame con este número de gestión y lo revisemos?", "N", 10, "No me parece mal, te lo apunto en la ficha.", "Acuerdo completo en voz alta, plan B y una pregunta que invita al «no»."], ["Gracias, adiós.", "", 2, "A ti.", "Sin resumen ni número de gestión, cualquier error de factura es tu palabra contra la suya."], ["Como me cobréis más, os denuncio.", "", 0, "De acuerdo…", "Amenazar al final empaña un buen acuerdo y no añade nada."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st;
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0},hist:[]};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&(st.t>0||st.again))f.focus({preventScroll:true});}
+function pick(i){const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');
+   setTimeout(()=>{ty.className='b o';ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: empieza por la auditoría de acusaciones y no exijas, pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ document.getElementById('again').focus({preventScroll:true});}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script></body></html>
