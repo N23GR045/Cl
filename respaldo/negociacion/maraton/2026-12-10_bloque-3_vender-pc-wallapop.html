@@ -1,0 +1,164 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-10 · Bloque 3 — Vender tu PC en Wallapop sin malvenderlo</title><meta name="description" content="Gimnasio de espejos y preguntas que invitan al «no» desde el lado del vendedor: responder a «¿400 y voy hoy?» sin partir la diferencia."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · espejos + buscar el «no»</div><h1>Vender tu PC en Wallapop sin malvenderlo</h1><p class="lead">Has publicado tu PC de juegos (Ryzen 5, gráfica de 12 GB, 16 GB de RAM) a 550 €, después de mirar anuncios parecidos. A los diez minutos escribe «Dani»: «¿400 y voy hoy?». Guardas la factura de la gráfica (2024) y la caja original. Esta vez el que vende eres tú.</p>
+<div class="chips"><span class="chip">Maratón 10-12-2026 · Bloque 3/4</span><span class="chip">Chat de Wallapop</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Quien ofrece muy bajo a toda prisa casi siempre está probando hasta dónde cedes. Si contraofertas enseguida («¿500?») acabas partiendo la diferencia: 475. Con un <strong>espejo</strong> («¿Hoy?») le haces contar qué necesita de verdad, y a menudo no es el precio.</p><p>Desde el lado del vendedor, las preguntas que invitan al <strong>«no»</strong> funcionan igual: «¿Es una locura pensar que vale lo que pido si lo pruebas antes?». Le das el control para decir que no, y ese «no» le abre a seguir hablando.</p><p>Tu <strong>MAAN</strong> es no vender hoy: el anuncio sigue ahí. Con Wallapop Envíos, los costes del envío y de la protección los paga el comprador, y tú cobras cuando él confirma que todo está bien. Saberlo te da calma para no regalar 150 € por prisa.</p></div><div class="stats"><div class="stat card"><b>67 %</b>de acuerdos cuando el comprador imitaba con sutileza gestos y postura del vendedor, frente al 12,5 % sin imitar (Maddux, Mullen y Galinsky, 2008). Era imitación no verbal; el espejo de palabras sigue la misma lógica de confianza.</div><div class="stat card"><b>0 €</b>paga el vendedor por Wallapop Envíos, salvo la recogida a domicilio: los costes van a cargo del comprador (Wallapop, página de Envíos).</div></div></section>
+<section class="rv"><h2><span>02</span>Laboratorio del espejo</h2><div class="card lab2"><label for="mirin">Pega lo que te dice la otra parte. El espejo son sus últimas 1–3 palabras (o las que llevan el peso), en tono de pregunta suave, y luego callas.</label><input id="mirin" autocomplete="off" value="400 y voy hoy mismo"><div class="mir" id="mirout" aria-live="polite"></div><div class="quick"><button type="button" data-q="400 y voy hoy mismo">400 y voy hoy mismo…</button><button type="button" data-q="Es que por ahí los veo más baratos">Es que por ahí los veo más baratos…</button><button type="button" data-q="Te pago en efectivo, sin líos">Te pago en efectivo, sin líos…</button></div><p class="note">Truco: si las últimas palabras son de relleno («¿vale?», «¿sabes?»), elige las 2–3 que llevan el peso.</p></div></section>
+<section class="rv"><h2><span>03</span>Del «sí» que presiona al «no» que tranquiliza</h2><div class="card nos"><div><p class="h">Pregunta que pide un sí</p><p class="h">Pregunta que invita al no</p></div><div><p class="y">¿Te viene bien 500?</p><p class="n">¿Es una locura pensar en un precio cerca de lo que pido?</p></div><div><p class="y">¿Te lo quedas?</p><p class="n">¿Te parece mal probarlo antes de hablar de precio?</p></div><div><p class="y">¿Cerramos ya?</p><p class="n">¿Hay algo que te frene para cerrarlo hoy?</p></div></div></section>
+<section class="rv"><h2><span>04</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«400 ni de broma. 500 y es lo último.»</p><p class="why">Contraoferta inmediata: has fijado tu nuevo techo en 500 y él ya sabe que hay 50 € de aire. Acabaréis en 450–475.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«¿Hoy?»</p><p class="why">Espejo y silencio. Dani cuenta que su sobrino empieza un curso de diseño el lunes: el precio deja de ser lo único que importa.</p></div></div></section>
+<section class="rv"><h2><span>05</span>Frases modelo</h2><ol class="fr"><li>«¿Hoy?»</li><li>«¿Más baratos?»</li><li>«Parece que te corre prisa tenerlo antes del lunes.»</li><li>«¿Es una locura pensar que vale lo que pido si lo pruebas antes?»</li><li>«¿Qué haría falta para que te sintieras seguro pagando cerca de 550?»</li><li>«¿Cómo lo hacemos para que te lo lleves hoy y yo no lo malvenda?»</li><li>«¿Te parece mal que lo probemos encendido delante de ti?»</li><li>«Te lo dejo por escrito aquí en el chat: … ¿Te parece mal?»</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>06</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">D</div><div><strong>Dani · comprador</strong><small>en línea · responde rápido</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>07</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Una oferta baja con prisa es un tanteo: el espejo («¿Hoy?») descubre el interés real antes de hablar de precio.</li><li>Contraofertar enseguida te lleva a partir la diferencia; preguntar te deja subir el valor sin bajar el precio.</li><li>La prueba en directo, la factura y la caja valen mucho para quien teme un fallo y no te cuestan dinero.</li><li>No vender hoy es tu MAAN: saberlo te deja decir que no sin enfadarte.</li></ul></div></div>
+<div><h2><span>08</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Antes de publicar, mira anuncios parecidos y apunta tu precio mínimo de verdad.</li><li>Ten a mano la factura y fotos del PC funcionando: responden a la objeción más común.</li><li>No cedas en el primer mensaje: primero un espejo o una etiqueta.</li><li>Para quedar en mano: sitio público y pago confirmado antes de entregar.</li><li>Reto: cierra la venta por encima de 500 € sin hacer ni una contraoferta numérica antes del turno 7.</li></ul></div></div></section>
+<section class="rv"><h2><span>09</span>Fuentes</h2><ul class="src"><li><a href="https://willmaddux.web.unc.edu/wp-content/uploads/sites/15846/2018/04/JESP-Mimicking-and-Negotiations.pdf" target="_blank" rel="noopener">Maddux, Mullen y Galinsky · Chameleons bake bigger pies… (Journal of Experimental Social Psychology, 2008)</a></li><li><a href="https://es.wallapop.com/envios-wallapop" target="_blank" rel="noopener">Wallapop · Compra y vende con Wallapop Envíos (página oficial, consultada el 10-12-2026)</a></li><li><a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/mirror-mirror/" target="_blank" rel="noopener">PON Harvard · Mirror, Mirror: la imitación en la negociación</a></li></ul>
+<p class="note">Caso, nombres e importes son un ejemplo para entrenar; para tu PC real, mira anuncios parecidos antes de fijar el precio. Las condiciones de Wallapop pueden cambiar: revisa su página antes de vender. Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "vender-pc-wallapop", "turnos": [{"otro": "¡Hola! ¿400 y voy hoy?", "pista": "Oferta muy baja con prisa. No contraofertes todavía.", "ops": [["400 ni de broma. 500 y es lo último.", "", 2, "Vale, 450 y cerramos.", "Contraofertas al momento: le enseñas tu margen y acabáis partiendo la diferencia."], ["¿Hoy?", "E", 10, "", "Espejo: le haces explicar su prisa sin hablar aún de precio."], ["Venga, vale.", "", 0, "Genial, voy a las 7.", "Regalas 150 € en el primer mensaje."]]}, {"otro": "Sí, es para mi sobrino, empieza el lunes un curso de diseño y no tiene ordenador. Lo necesito ya.", "pista": "Hay un interés real. Ponle nombre.", "ops": [["Parece que te corre prisa tenerlo montado antes del lunes, y que funcione a la primera.", "L", 10, "", "Etiqueta su interés real: rapidez y fiabilidad valen más que 150 €."], ["Pues entonces paga lo que pido.", "", 2, "Hombre, por tener prisa no voy a pagar más.", "Usas su necesidad contra él: se siente explotado."], ["Qué bien, ¿qué curso es?", "", 5, "De diseño gráfico. Entonces, ¿400?", "Amable, pero no aprovechas para entender qué le preocupa."]]}, {"otro": "Eso. Que no quiero comprarle algo que luego falle. Pero 550 se me va un poco.", "pista": "Espejo de su miedo, no del precio.", "ops": [["¿Que falle?", "E", 10, "", "Espejo de su temor principal: sale el criterio que de verdad decide."], ["550 es lo que vale.", "", 4, "Ya, ya… pero por ahí los veo más baratos.", "Firme, pero no sabes aún qué le haría pagarlo."], ["Te lo dejo en 500 por ser para un estudiante.", "", 3, "¿Y 450?", "Concesión sin que te la pida: le enseñas que bajas solo."]]}, {"otro": "Sí, a un amigo le vendieron uno por aquí y la gráfica petaba a la semana. Además por ahí los veo más baratos.", "pista": "Dos temas. Primero el precio, con espejo.", "ops": [["¿Más baratos?", "E", 10, "", "Espejo: le pides los datos sin discutirlos."], ["Eso es imposible.", "", 2, "Pues los he visto, ¿eh?", "Negar sin ver lo que vio te hace parecer cerrado."], ["Pues cómpralo de otro.", "", 1, "Vale, pues nada.", "Pierdes al comprador más motivado que tenías."]]}, {"otro": "Bueno, alguno a 450, pero con gráfica de 8 GB y sin probarlo.", "pista": "Él mismo ha visto la diferencia. Ofrécele lo que le preocupa con una pregunta que invite al «no».", "ops": [["¿Es una locura pensar que vale lo que pido si lo pruebas encendido delante de mí, con un juego exigente, antes de pagar?", "N", 10, "", "Pregunta orientada al «no»: le das control y respondes a su miedo con una prueba, no con una rebaja."], ["Los de 8 GB son peores, por eso el mío vale más.", "", 5, "Ya, pero aun así…", "Cierto, pero es un argumento: no responde a su miedo."], ["Esos son una estafa seguro.", "", 2, "No sé, tampoco digas eso.", "Hablar mal de otros vendedores sin pruebas resta confianza."]]}, {"otro": "No, locura no. Si lo veo funcionar bien me quedo más tranquilo. Pero 550 no me llega, la verdad.", "pista": "Ya no es «400 y voy». Que proponga él cómo llegar.", "ops": [["¿Qué haría falta para que te sintieras seguro pagando cerca de 550?", "C", 10, "", "Calibrada: le pides la fórmula, no un número."], ["¿No te llega?", "E", 9, "", "Espejo: también funciona, le hace concretar su límite."], ["Venga, 450 y ya.", "", 2, "¡Hecho!", "Bajas 100 € justo cuando él había empezado a ceder."]]}, {"otro": "Pues no sé… que tenga algo de garantía, o factura. Y ahora mismo pensaba en 480.", "pista": "Tienes algo que vale para él y no te cuesta dinero.", "ops": [["Tengo la factura de la gráfica, comprada en 2024, y la caja original. ¿Te parece mal si con eso lo dejamos en 530?", "N", 10, "", "Das valor real que no te cuesta nada y propones con pregunta que invita al «no»."], ["Factura no tengo, pero confía en mí.", "", 3, "Ya… entonces 450.", "Negar que tienes factura es mentir y además pierdes tu mejor carta; «confía en mí» no da seguridad."], ["Partimos la diferencia: 515.", "", 5, "Vale.", "Cierras, pero partir la diferencia premia su ancla baja."]]}, {"otro": "Hmm. ¿Y 500 si me lo llevo hoy en mano?", "pista": "Último pulso. Nombra lo que estáis haciendo los dos.", "ops": [["Parece que los dos queremos lo mismo: que te lo lleves hoy y que funcione. ¿Cómo lo hacemos para que tú te vayas tranquilo y yo no lo malvenda?", "LC", 10, "", "Etiqueta lo común y calibrada: le invitas a resolver el último hueco contigo."], ["500 no. 530.", "", 5, "Uff… vale, 520 y no se hable más.", "Firme, pero vuelve a ser un tira y afloja de números."], ["Bueno, 500.", "", 4, "Perfecto.", "Aceptable, pero cedes 30 € sin pedir nada a cambio."]]}, {"otro": "Va: 520, lo pruebo ahí con el juego que diga mi sobrino, y si va bien me llevo la factura y la caja. Hoy a las 7.", "pista": "Resume para conseguir el «eso es».", "ops": [["A ver si lo he entendido: vienes hoy a las 7, lo probáis con el juego que elija tu sobrino, y si va bien son 520 € con factura de la gráfica y caja original.", "S", 10, "Eso es.", "Resumen claro: su «eso es» cierra el acuerdo y evita sorpresas en la puerta."], ["Ok.", "", 4, "👍", "Sin repetir lo acordado, puede llegar diciendo «quedamos en 500»."], ["¿Y no podrían ser 530?", "", 2, "Tío, ya habíamos quedado…", "Reabres lo cerrado y pones en riesgo la venta."]]}, {"otro": "Perfecto. ¿Dónde quedamos?", "pista": "Cierra con seguridad para los dos.", "ops": [["Genial. Lo dejo aquí por escrito: hoy 19:00, prueba con un juego, 520 € en mano o Bizum confirmado antes de entregar, factura y caja incluidas. Quedamos en un sitio público cerca de casa. ¿Te parece mal?", "N", 10, "No me parece mal. Nos vemos a las 7.", "Acuerdo escrito, pago claro y punto de encuentro seguro: firmeza sin desconfianza."], ["Te mando la dirección de casa y ya.", "", 4, "Ok.", "Funciona, pero sin dejar escrito el acuerdo ni cuidar tu seguridad."], ["Y si no apareces, te bloqueo.", "", 2, "Vale, vale…", "Amenaza innecesaria que estropea el buen ambiente."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st;
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&(st.t>0||st.again))f.focus({preventScroll:true});}
+function pick(i){const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');
+   setTimeout(()=>{ty.className='b o';ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: antes de proponer cifras, un espejo o una pregunta que invite al «no». No exijas: pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ document.getElementById('again').focus({preventScroll:true});}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const i=document.getElementById('mirin'),o=document.getElementById('mirout'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mk(t){const w=t.replace(/[¿?¡!.,;:«»"]/g,' ').trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const n=w.length>=3?3:w.length;let s=w.slice(-n).join(' ');s=s[0].toUpperCase()+s.slice(1);return '¿'+s+'?';}
+function show(){const m=mk(i.value);o.innerHTML=m?'<span class="mi'+(RM?'':' pop')+'">'+m.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span> <small>…y silencio 3 s</small>':'<small>Escribe lo que te dice la otra parte.</small>';}
+i.addEventListener('input',show);document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{i.value=b.dataset.q;show();});show();})();
+</script></body></html>

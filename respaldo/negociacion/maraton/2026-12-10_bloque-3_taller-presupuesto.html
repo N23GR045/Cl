@@ -1,0 +1,164 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-10 · Bloque 3 — Presupuesto del taller con extras de «ya que estamos»</title><meta name="description" content="Gimnasio de espejos y preguntas que invitan al «no»: recortar un presupuesto de taller sin pelearte con el mecánico."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · espejos + buscar el «no»</div><h1>Presupuesto del taller con extras de «ya que estamos»</h1><p class="lead">Tu coche tiene 120.000 km y toca la correa de distribución. Paco, el jefe del taller del barrio, te pasa un presupuesto de 880 €: kit con bomba de agua (640 €), limpieza de inyectores (180 €) y cambio de líquido de frenos (60 €). Lo primero es necesario. Lo demás… hay que averiguarlo. Ayer un amigo te consiguió por teléfono un precio orientativo de 690 € por kit, bomba y líquido en un taller multimarca.</p>
+<div class="chips"><span class="chip">Maratón 10-12-2026 · Bloque 3/4</span><span class="chip">En el mostrador del taller</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Un <strong>espejo</strong> es repetir, con tono de duda amable, las últimas 1–3 palabras del otro (o las 1–3 que llevan el peso) y callar. No discute nada: le obliga a explicarse. En un taller, el espejo separa lo que es necesario de lo que es «ya que estamos», sin que tú tengas que decir «me estás colando cosas».</p><p>Las preguntas que invitan al <strong>«no»</strong> («¿Sería una locura dejar los inyectores para la próxima revisión?») le dejan decir que no sin sentirse acorralado. El «sí» que se arranca a la fuerza es frágil; el «no» le da control y le relaja.</p><p>Tu red de seguridad son tus derechos: presupuesto escrito y detallado, nada se hace sin tu firma, te devuelven las piezas viejas y la reparación tiene garantía. No hace falta citarlos como amenaza: basta con pedir que todo quede por escrito.</p></div><div class="stats"><div class="stat card"><b>755 €</b>gasto medio anual por hogar en mantenimiento y reparación en taller en 2025, un 34 % más que en 2021 (CONEPA con datos del INE, 19-10-2026).</div><div class="stat card"><b>12 días</b>hábiles de validez mínima del presupuesto escrito, y sin tu firma no pueden empezar (Ayuntamiento de Madrid, guía de talleres, mayo de 2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Laboratorio del espejo</h2><div class="card lab2"><label for="mirin">Pega lo que te dice la otra parte. El espejo son sus últimas 1–3 palabras (o las que llevan el peso), en tono de pregunta suave, y luego callas.</label><input id="mirin" autocomplete="off" value="Lo de los inyectores es por si acaso, ya que estamos"><div class="mir" id="mirout" aria-live="polite"></div><div class="quick"><button type="button" data-q="Lo de los inyectores es por si acaso, ya que estamos">Lo de los inyectores es por si aca…</button><button type="button" data-q="Eso lleva su tiempo de mano de obra">Eso lleva su tiempo de mano de obr…</button><button type="button" data-q="El líquido de frenos lo veo muy oscuro">El líquido de frenos lo veo muy os…</button></div><p class="note">Truco: si las últimas palabras son de relleno («¿vale?», «¿sabes?»), elige las 2–3 que llevan el peso.</p></div></section>
+<section class="rv"><h2><span>03</span>Del «sí» que presiona al «no» que tranquiliza</h2><div class="card nos"><div><p class="h">Pregunta que pide un sí</p><p class="h">Pregunta que invita al no</p></div><div><p class="y">¿Me puedes hacer un descuento?</p><p class="n">¿Sería una locura ajustar algo el total?</p></div><div><p class="y">¿Los inyectores son necesarios, no?</p><p class="n">¿Es mala idea dejar los inyectores para más adelante?</p></div><div><p class="y">¿Lo tendrás el jueves?</p><p class="n">¿Te parece mal que lo recoja el jueves por la tarde?</p></div></div></section>
+<section class="rv"><h2><span>04</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«880 € es un robo. Hazme solo la correa o me voy a otro taller.»</p><p class="why">Ataque y amenaza en la misma frase. Paco defiende su presupuesto entero y no te cuenta qué extras son de verdad necesarios.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«¿Ya que estamos?»</p><p class="why">Espejo de su propia frase y silencio. Paco se explica solo: el inyector «es por si acaso», el líquido de frenos sí lo ha medido.</p></div></div></section>
+<section class="rv"><h2><span>05</span>Frases modelo</h2><ol class="fr"><li>«¿Ya que estamos?»</li><li>«¿Por si acaso?»</li><li>«Parece que prefieres dejarlo todo hecho para que no vuelva en meses.»</li><li>«¿Sería una locura dejar los inyectores para la próxima revisión?»</li><li>«¿Cómo sabes que el líquido de frenos toca ya?»</li><li>«¿Es mala idea que me des las piezas viejas al recogerlo?»</li><li>«¿Cómo podemos acercarnos a 690 sin que pierdas dinero?»</li><li>«Me lo pones por escrito con la garantía y lo firmo. ¿Te parece mal?»</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>06</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">P</div><div><strong>Paco · jefe de taller</strong><small>mostrador</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>07</span>Aprendizajes</h2><div class="card"><ul class="li"><li>El espejo convierte una muletilla («ya que estamos», «por si acaso») en información: él mismo separa lo necesario de lo opcional.</li><li>Una pregunta que invita al «no» deja al otro decir que no sin perder la cara, y así cede de verdad.</li><li>Concede lo que está medido (el líquido de frenos): te da credibilidad para recortar lo que no lo está.</li><li>Las ofertas de otros talleres solo valen si son reales. Mentir es engañar y además te puede pillar.</li></ul></div></div>
+<div><h2><span>08</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Pide siempre el presupuesto por escrito y detallado antes de dejar las llaves.</li><li>Tras cada espejo, cuenta tres segundos en silencio: el silencio hace la mitad del trabajo.</li><li>Cambia los «¿por qué…?» por «¿cómo…?» o «¿qué…?».</li><li>Pregunta antes si te cobran por hacer el presupuesto (pueden hacerlo si luego no lo aceptas).</li><li>Reto: llega al acuerdo usando al menos 3 espejos y ninguna afirmación del tipo «eso sobra».</li></ul></div></div></section>
+<section class="rv"><h2><span>09</span>Fuentes</h2><ul class="src"><li><a href="https://www.madrid.es/UnidadesDescentralizadas/Consumo/Publicaciones/TemasInter%C3%A9s/Veh%C3%ADculosYEstacionesDeServicio/Talleres.pdf" target="_blank" rel="noopener">Ayuntamiento de Madrid · Talleres de reparación de vehículos: tus derechos (mayo de 2026)</a></li><li><a href="https://www.hibridosyelectricos.com/coches/factura-taller-mecanico-no-deja-crecer-espanoles-gastan-34-mas-en-mantener-su-coche-hace-cinco-anos_89978_102.html" target="_blank" rel="noopener">Híbridos y Eléctricos · Los españoles gastan un 34 % más en mantener su coche que hace cinco años (19-10-2026)</a></li><li><a href="https://willmaddux.web.unc.edu/wp-content/uploads/sites/15846/2018/04/JESP-Mimicking-and-Negotiations.pdf" target="_blank" rel="noopener">Maddux, Mullen y Galinsky · Chameleons bake bigger pies… (Journal of Experimental Social Psychology, 2008)</a></li></ul>
+<p class="note">Caso, nombres e importes son un ejemplo para entrenar. Información general, no asesoramiento jurídico: las normas de talleres pueden variar por comunidad autónoma. Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "taller-presupuesto", "turnos": [{"otro": "Aquí tienes: 880 € con todo. Si me dices que sí, te lo tengo el jueves.", "pista": "Primer contacto con la cifra. No contraofertes todavía.", "ops": [["880 € es un robo. Hazme solo la correa o me voy a otro taller.", "", 0, "Pues tú verás. Yo no trabajo a medias.", "Amenaza de entrada: se atrinchera y no separa lo necesario de lo opcional."], ["¿Con todo?", "E", 10, "", "Espejo: le invitas a desglosar sin que parezca un regateo."], ["Vale, adelante.", "", 1, "Perfecto, déjame las llaves.", "Aceptas 240 € de extras sin saber si hacen falta."]]}, {"otro": "Sí: el kit con la bomba, que eso es lo importante, y ya que estamos le limpio los inyectores y le cambio el líquido de frenos.", "pista": "Ha dicho una frase clave. Devuélvesela.", "ops": [["¿Ya que estamos?", "E", 10, "", "Espejo de su muletilla: le haces justificar los extras él solo."], ["Los inyectores no los necesito.", "", 4, "Hombre, con 120.000 km nunca viene mal.", "Puede ser verdad, pero afirmarlo te mete en un pulso de opiniones."], ["¿Por qué me metes extras?", "", 2, "Yo no te meto nada, te aconsejo.", "El «¿por qué?» suena a acusación: se pone a la defensiva."]]}, {"otro": "Bueno, lo de los inyectores es más bien por si acaso; no he visto nada raro. El líquido sí lo he medido y está pasado.", "pista": "Ya distingue él mismo. Pon nombre a su intención.", "ops": [["Parece que prefieres dejarlo todo hecho para que no vuelva en meses con otra cosa.", "L", 10, "", "Etiqueta de su buena intención: se siente comprendido y no acusado."], ["O sea, que los inyectores sobran.", "", 5, "Sobrar, sobrar… no.", "Correcto, pero suena a pillarle: le obliga a defender su consejo."], ["Pues quita los inyectores y ya.", "", 4, "Como quieras. Serían 700.", "Ahorras algo, pero cierras demasiado pronto y sin criterio sobre el resto."]]}, {"otro": "Eso es lo que intento, que luego la gente vuelve y me echa la culpa.", "pista": "Haz la propuesta con una pregunta que invite al «no».", "ops": [["¿Sería una locura dejar los inyectores para la próxima revisión, si de momento no dan síntomas?", "N", 10, "", "Pregunta orientada al «no»: decir «no, no es locura» le resulta cómodo y no pierde la cara."], ["Los inyectores fuera, ¿sí o sí?", "", 3, "Si te empeñas…", "Le arrancas un sí forzado: lo vivirá como una derrota."], ["Haz lo que creas, tú sabes más.", "", 2, "Pues lo dejamos todo entonces.", "Delegas la decisión y vuelves a los 880 €."]]}, {"otro": "No, locura no es. Si no tira raro ni gasta de más, puede esperar.", "pista": "Comprueba el otro extra sin poner en duda su palabra.", "ops": [["¿Cómo sabes que el líquido de frenos toca ya?", "C", 10, "", "Calibrada con «cómo»: le pides el criterio, no que se justifique."], ["¿Puede esperar?", "E", 9, "", "Espejo: le haces confirmar que lo de los inyectores puede esperar y que te cuente el resto."], ["El líquido de frenos tampoco.", "", 2, "Eso sí que no lo quito: es seguridad.", "Negar algo medido y de seguridad te quita credibilidad."]]}, {"otro": "Lo he medido con el comprobador: tiene más agua de la cuenta. Y lleva cinco años sin cambiar, mira la pegatina.", "pista": "Concede lo que es verdad y busca el siguiente punto.", "ops": [["Tiene sentido: el líquido lo hacemos. Entonces quedaría el kit con la bomba y el líquido, 700. ¿Es mal momento para hablar de esa cifra?", "N", 10, "", "Concedes lo justificado y abres el precio con una pregunta que invita al «no»."], ["Vale, pero el total me sigue pareciendo caro.", "", 5, "Es lo que cuesta.", "Queja sin dato ni pregunta: nada que hacer con ella."], ["En otro taller me lo dejan por 500.", "", 0, "Pues ve allí.", "Inventar una oferta es engañar, y si te pide el papel te quedas sin nada."]]}, {"otro": "No, no es mal momento. Pero 700 ya es ajustado; la distribución lleva sus horas.", "pista": "Espejo y silencio. Deja que él ponga el siguiente dato.", "ops": [["¿Sus horas?", "E", 10, "", "Espejo: aprendes de dónde sale el precio antes de pedir nada."], ["Pues haz menos horas.", "", 1, "¿Y te lo dejo a medio montar?", "No tiene sentido y le ofende como profesional."], ["Entiendo. Pues 700.", "", 5, "Hecho.", "Razonable, pero no exploras si hay margen en las piezas."]]}, {"otro": "Unas cuatro horas. Las piezas, el kit y la bomba, son de primera marca. Te podría poner una equivalente algo más barata, pero yo con esa no doy la cara igual.", "pista": "Tienes un dato de verdad para tu propuesta. Que la diseñe él.", "ops": [["Un amigo me consiguió por teléfono 690 por kit, bomba y líquido en un multimarca, sin ver el coche, y prefiero que lo hagas tú porque te conozco. ¿Cómo podemos acercarnos a 690 sin que pierdas dinero?", "C", 10, "", "Dato real (solo vale si es verdad: nunca un farol), razón para quedarte y calibrada: le toca a él encontrar la fórmula."], ["Pon la barata y ya está.", "", 4, "Tú sabrás. Garantía la misma, pero yo no te lo recomiendo.", "Ahorras poco en una pieza crítica para el motor."], ["690 o me voy.", "", 3, "Pues nada.", "Ultimátum: la MAAN usada como arma rompe la relación."]]}, {"otro": "Mira, 690 con las piezas buenas y el líquido. Pero lo recoges el viernes, que el jueves lo tengo lleno.", "pista": "Resume para conseguir el «eso es».", "ops": [["A ver si lo he entendido: los inyectores esperan porque no hay síntomas, el líquido sí porque está pasado, kit y bomba de primera marca, 690 en total y lo recojo el viernes.", "S", 10, "Eso es.", "Resumen con sus razones: su «eso es» confirma que el acuerdo es de los dos."], ["Vale, perfecto.", "", 4, "Venga.", "Sin repetir cifras y piezas, cada uno recordará algo distinto."], ["¿Y no puede ser el jueves?", "", 3, "Ya te he dicho que no.", "Reabres lo que acababa de ceder y cansas."]]}, {"otro": "Hecho. Te preparo el papel.", "pista": "Cierra por escrito con un «no» fácil.", "ops": [["Genial. Ponme en el presupuesto el detalle de piezas y horas, 690 € con IVA, entrega el viernes y la garantía, y lo firmo. ¿Te parece mal que me des las piezas viejas al recogerlo?", "N", 10, "No me parece mal, te las meto en una caja.", "Acuerdo escrito y detallado, con piezas viejas y garantía: así funciona un taller serio."], ["Con un apretón de manos me vale.", "", 2, "Como quieras.", "Sin papel no hay garantía clara ni prueba si algo falla."], ["Y como falle algo, a consumo.", "", 2, "Hombre, tampoco empieces así…", "Amenaza al final: estropeas un acuerdo que ya era bueno."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st;
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&(st.t>0||st.again))f.focus({preventScroll:true});}
+function pick(i){const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');
+   setTimeout(()=>{ty.className='b o';ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: antes de proponer cifras, un espejo o una pregunta que invite al «no». No exijas: pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ document.getElementById('again').focus({preventScroll:true});}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const i=document.getElementById('mirin'),o=document.getElementById('mirout'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mk(t){const w=t.replace(/[¿?¡!.,;:«»"]/g,' ').trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const n=w.length>=3?3:w.length;let s=w.slice(-n).join(' ');s=s[0].toUpperCase()+s.slice(1);return '¿'+s+'?';}
+function show(){const m=mk(i.value);o.innerHTML=m?'<span class="mi'+(RM?'':' pop')+'">'+m.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span> <small>…y silencio 3 s</small>':'<small>Escribe lo que te dice la otra parte.</small>';}
+i.addEventListener('input',show);document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{i.value=b.dataset.q;show();});show();})();
+</script></body></html>
