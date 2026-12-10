@@ -8,3 +8,5 @@ Copia del HTML de cada pieza de la maratón (artifacts privados en claude.ai). S
 | 2026-12-10 | 1 | Bucle de dominó (reel 9:16 de 8 s, animatic, Seedance y Kling) | https://claude.ai/artifact/8aqr1dz2qhAyLz1uyBNiEH |
 | 2026-12-10 | 2 | El chillido que avisa (explicativo 15 s de frenos, animatic Blender, Kling 3.0 y Veo 3.1) | https://claude.ai/artifact/J94f2jhfE2xTWLbszRq6Wy |
 | 2026-12-10 | 2 | Tuerca, presentador constante (hoja de giro, entrada con rebote, biblia de continuidad, 3 clips) | https://claude.ai/artifact/KxKYbeqBGuXYreidHn2WVb |
+| 2026-12-10 | 3 | La 18 es tuya (tráiler 15 s de Natural Life RP, previs Blender, Veo 3.1 y Seedance 2.5) | https://claude.ai/artifact/8NWWz6w2sEFcVvauVZ3dWR |
+| 2026-12-10 | 3 | Teaser vertical de la 18 (reel 9:16 de 8 s, gancho en 1 s, Kling 3.0 y Veo 3.1, plan de publicación sin publicar) | https://claude.ai/artifact/P7Aut6dxC2QcULxVHGHueH |
