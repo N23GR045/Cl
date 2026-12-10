@@ -1,0 +1,126 @@
+<title>IA Visual · Maratón 2026-12-10 · Bloque 3 — Editar sin re-generar</title>
+<meta name="claude:search" content="Sesión práctica de IA visual sobre editar una imagen sin volver a generarla: contrato Change, Preserve y Constraints, comparador antes y después de un disco de freno con el buje pintado, mapa de calor de lo que cambia fuera de la zona pedida y medida de deriva de color. Prompts de director para GPT Image, Nano Banana y FLUX, ejercicio y aprendizajes. Retoque localizado, inpainting, máscara.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: hoja de trabajo de un retocador
+   IDEA la orden de cambio de taller: qué se toca, qué no se toca y qué está prohibido
+   PICTURE comparador deslizante base / edición con selector local, re-generada y mapa de calor
+   COLOUR fondo #111214, tinta #ECEAE4, acento #FFC83D, rojo #ff8f7a para la deriva
+   TYPE Archivo 800 + Inter
+   LAYOUT portátil: comparador 2/3 + dos cifras de deriva 1/3; móvil: título, comparador, botones, cifras */
+/*CSS*/
+</style>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">IA Visual · Maratón 2026-12-10 · Bloque 3 de 4 · Edición sin re-generar</p>
+  <h1>Cambia una cosa. Lo demás, intacto.</h1>
+  <p class="lead">El cliente quiere el buje del disco en antracita satinada. Hay dos caminos: pedir la foto otra vez con el cambio, o editar solo el buje. Los dos consiguen el buje oscuro; solo uno deja el resto de la foto como estaba. Aquí lo medimos píxel a píxel.</p>
+
+  <div class="lab">
+    <div>
+      <div class="comp" id="comp">
+        <img src="IMG(base.jpg)" alt="Foto original del disco de freno con el buje gris">
+        <img class="arriba" data-v="local" src="IMG(edicion-local.jpg)" alt="Edición local: solo el buje cambia a antracita">
+        <img class="arriba" data-v="regen" src="IMG(regenerada.jpg)" alt="Re-generada: buje antracita pero luz y encuadre distintos" hidden>
+        <img class="arriba" data-v="calor" src="IMG(calor-regen.jpg)" alt="Mapa de calor: en amarillo lo que cambió al re-generar" hidden>
+        <span class="raya"></span>
+        <span class="et i">Después</span><span class="et d">Original</span>
+        <input type="range" min="0" max="100" value="55" aria-label="Mover la cortina entre original y después">
+      </div>
+      <div class="sel" data-grupo="comp" role="group" aria-label="Qué comparar con el original">
+        <button type="button" data-v="local" aria-pressed="true">Edición local</button>
+        <button type="button" data-v="regen" aria-pressed="false">Re-generada</button>
+        <button type="button" data-v="calor" aria-pressed="false">Mapa de lo que cambió</button>
+      </div>
+      <p class="nota" style="margin-top:10px">Arrastra la imagen. Render propio en Blender 5.3 (Cycles en CPU) del laboratorio de luz del bloque 1; la «re-generada» reproduce lo que hace un modelo al volver a tirar: otra semilla, la luz un poco desplazada y el encuadre 6 % más abierto.</p>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Fuera del buje · edición local</h3>
+        <div class="big">ΔE {{local.dE_fuera}}</div>
+        <p class="nota">{{local.pct_fuera_cambiado}} % de píxeles cambiados fuera de la máscara. Idéntica al original.</p>
+      </div>
+      <div class="panel">
+        <h3>Fuera del buje · re-generada</h3>
+        <div class="big mal">ΔE {{regen.dE_fuera}}</div>
+        <p class="nota">{{regen.pct_fuera_cambiado}} % de los píxeles de fuera cambian de forma visible (ΔE &gt; 2,3). El reflejo del disco, el suelo y el canto se mueven aunque nadie los pidió.</p>
+      </div>
+      <div class="panel">
+        <h3>Dentro del buje</h3>
+        <p style="margin:0">Cambio conseguido en los dos casos: ΔE {{local.dE_dentro}} (local) y {{regen.dE_dentro}} (re-generada). El cambio pedido no es el problema; lo es todo lo demás.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>La orden de cambio</h2>
+  <p class="lead" style="margin-top:0">Cada edición se escribe como una orden de taller de tres columnas. Si no cabe en una línea, son dos ediciones.</p>
+  <div class="orden" style="margin-top:18px">
+    <div><h3>Change · una sola cosa</h3><ul><li>El buje (sombrerete) pasa a antracita satinada, casi negro con un brillo suave.</li></ul></div>
+    <div><h3>Preserve · lo que se repite en cada vuelta</h3><ul><li>Pista de frenado con sus marcas de torno.</li><li>Las cinco tuercas, sus agujeros y sombras.</li><li>Luz: franja izquierda, contraluz derecho, fondo casi negro.</li><li>Encuadre, ángulo y tamaño del disco.</li></ul></div>
+    <div><h3>Constraints · lo prohibido</h3><ul><li>Ningún objeto nuevo, ni texto ni logo.</li><li>Sin cambiar exposición ni color del resto.</li><li>Sin pulir de más la pista (no debe parecer cromada).</li></ul></div>
+  </div>
+  <div class="grid3" style="margin-top:26px">
+    <div><h3>1 · Prompt con cláusula Keep</h3><p>Lo primero y lo más barato. Funciona bien en cambios de color o material sobre un objeto claro. «Keep … identical. Change nothing else.» al final, siempre.</p></div>
+    <div><h3>2 · Marca visual o máscara blanda</h3><p>Si el modelo toca de más, dibuja un círculo sobre la zona en una copia y pasa original y copia marcada como dos entradas. La tinta no se cuela en el resultado.</p></div>
+    <div><h3>3 · Máscara binaria</h3><p>PNG blanco donde se edita y negro donde no. Es lo único que garantiza píxeles intactos fuera; aquí la máscara salió del propio render (8,1 % de la imagen).</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Tres prompts de director</h2>
+  <p class="lead" style="margin-top:0">Para cuando la foto base sea una imagen generada o una foto real del producto. En inglés porque los modelos rinden mejor.</p>
+  <div style="margin-top:18px"><!--PROMPTS--></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Ejercicio (20 min)</h2>
+    <ol class="lista">
+      <li>Elige una imagen tuya de Natural Life RP o Averías Comunes y escribe su orden de cambio en tres líneas: Change, Preserve, Constraints.</li>
+      <li>Haz el cambio con el prompt 1 (cláusula Keep). Guarda el resultado.</li>
+      <li>Pide el mismo cambio escribiendo la escena entera desde cero (re-generar).</li>
+      <li>Pon las dos junto al original con este comparador mental: ¿qué se movió que no pediste? Apunta tres cosas.</li>
+      <li>Haz una segunda edición desde el original aprobado, no desde la primera edición: ramas de uno o dos saltos, nunca cadenas de siete.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Lo que dicen las pruebas</h2>
+    <p>Photoroom midió en julio de 2026 cuántas ediciones de producto conservan todos los detalles: el mejor modelo base lo logra en el <b>29,0 %</b> de los casos (Nano Banana 2), Nano Banana Pro un 28,2 % y GPT Image 2 Medium un 27,2 %. El fallo más común: logos y letras deformados, en el 20,1 % de las generaciones. Es un estudio del propio fabricante.</p>
+    <p>Dreamina (CapCut) lo resume así: el prompt de edición «names the details that must remain recognizable, and describes the change separately», y avisa de que no convierte una generación en una garantía de píxeles. Para eso está la máscara.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Aprendizajes</h2>
+    <ul>
+      <li>Re-generar consigue el cambio pero mueve la mitad de la foto: {{regen.pct_fuera_cambiado}} % de los píxeles de fuera, y casi no se nota a simple vista hasta que miras el mapa de calor.</li>
+      <li>El mapa de calor es la herramienta de revisión: amarillo donde no pediste nada es deriva.</li>
+      <li>La máscara no es un lujo: es la única forma de prometer «lo demás intacto» a un cliente.</li>
+      <li>Preserve se repite literal en cada vuelta; si lo quitas en la tercera, la tercera deriva.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Qué mejorar</h2>
+    <ul>
+      <li>Probar la orden de cambio con IA real: Canva generate-image volvió a fallar hoy (respuesta sin jobId) y las herramientas de Adobe no pudieron recibir la imagen porque el servidor de subida de Adobe no está permitido en esta red.</li>
+      <li>Probar una máscara blanda dibujada a mano frente a la binaria y medir cuánto se cuela.</li>
+      <li>La edición local deja el borde del buje un pelo duro (difuminado de 1,2 px): probar 2 px.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fuentes</h2>
+  <ul class="fuentes">
+    <li><a href="https://photoroom.com/blog/top-editing-image-models-maintain-product-details-only-28-of-the-time">Photoroom — How often do top editing image models maintain product details? Only 29% of the time</a> (6-7-2026, prueba del propio fabricante)</li>
+    <li><a href="https://dreamina.capcut.com/ai-image/reference-image-prompt-keep-change-rules">Dreamina — AI Reference-Image Prompts: Define What to Keep and What to Change</a> (15-10-2026)</li>
+    <li><a href="https://github.com/smixs/visual-skills">Serge Shima — visual-skills, editing.md</a> (CC BY 4.0): escalera cláusula Keep → marca visual → máscara binaria; contrato Change / Preserve / Constraints</li>
+  </ul>
+  <p class="nota">Pieza y escena modeladas desde cero, sin marcas ni personas. Script en el respaldo: respaldo/ia-visual/maraton/img/m5-edicion.py y m5-proceso.py.</p>
+</div></section>
+<!--JS-->

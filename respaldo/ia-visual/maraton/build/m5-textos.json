@@ -1,0 +1,42 @@
+{
+ "a": {
+  "archivo": "2026-12-10_bloque-3_editar-sin-regenerar.html",
+  "prompts": [
+   [
+    "GPT Image 2",
+    "Edición con máscara · calidad media · 4:3",
+    "Edit the provided product photo using the attached mask (white = editable area).\n\nChange: repaint only the brake disc hat (the raised centre with five stud holes) in satin anthracite, near-black #1C1D20, with a soft low-gloss sheen.\n\nPreserve: the friction ring with its concentric lathe marks, the five stud holes and their shadows, the hard strip light from the left, the cool rim light from the right, the near-black seamless background #0E0E10, camera angle, framing and scale.\n\nConstraints: no new objects, text or logos; do not change exposure or colour outside the mask; do not polish the friction ring; keep the existing grain."
+   ],
+   [
+    "Nano Banana 2",
+    "Cláusula Keep · imagen original + copia marcada",
+    "Using the first image as the original and the second as a marked copy, repaint the raised centre of the brake disc, the area circled in yellow, in a satin anthracite finish that is almost black with a soft sheen, catching the same left strip light as before. Keep the friction ring, its lathe marks, the stud holes, the lighting, the dark background and the framing identical. Change nothing else, and leave the yellow circle out of the result."
+   ],
+   [
+    "FLUX.2",
+    "Edición por instrucción · una sola vuelta",
+    "Change the brake disc's centre hat from matte grey to satin anthracite. Keep the disc's position, the steel friction surface with its machining rings, every shadow and highlight, and the black studio background exactly as they are."
+   ]
+  ]
+ },
+ "b": {
+  "archivo": "2026-12-10_bloque-3_de-slop.html",
+  "prompts": [
+   [
+    "GPT Image 2",
+    "Cinco bloques · calidad media · 4:3",
+    "Scene: a used ventilated brake disc standing on its edge on a matte charcoal workshop table, near-black seamless backdrop #0E0E10.\n\nSubject: a cast-iron disc removed from a car that sat outside for a week.\n\nImportant Details: a 1 cm band of orange-brown surface rust along the outer edge of the friction ring and on the outer rim, never in the centre of the track; fine concentric lathe marks visible across the swept area; a light grey veil of brake dust dulling the highlights; one hard strip light from the left, a cool rim light from the right. A real workshop photo taken on a mirrorless camera, natural light falloff, fine sensor noise in the shadows, no retouching.\n\nUse Case: product photo for a car repair guide.\n\nConstraints: MEDIUM: no added sharpening, low micro-contrast. GRADE: neutral greys, moderate saturation, no HDR, no bloom, no glow. SURFACE: no chrome look, no perfectly smooth metal. ABSENT: logos, text, tools, hands."
+   ],
+   [
+    "Nano Banana Pro",
+    "Prosa de director de foto · 4:3",
+    "Photograph a used brake disc standing on its edge on a dark workshop table, the way a mechanic would shoot it for a repair guide. A narrow light from the left draws one hard stripe across the friction ring, and a cooler light from behind outlines the rim. The swept track keeps its fine lathe circles, while the outer edge and rim carry a band of orange-brown rust from a week outdoors, and a faint grey dust of brake pads dulls every shine. The background falls off to near-black. It is a plain mirrorless camera capture with a little sensor grain in the shadows, no added sharpening, neutral colour, and no logos or lettering anywhere."
+   ],
+   [
+    "FLUX.2",
+    "Imagen a imagen sobre un render limpio · fuerza baja",
+    "Make this brake disc look like a real used part photographed in a workshop: add surface rust only along the outer edge of the friction ring and on the rim, a thin matte layer of brake dust over the metal, and fine grain in the shadows. Keep the shape, the lathe marks, the lighting direction and the framing unchanged. Neutral colour, no glow, no extra sharpness."
+   ]
+  ]
+ }
+}

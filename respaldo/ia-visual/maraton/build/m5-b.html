@@ -1,0 +1,138 @@
+<title>IA Visual · Maratón 2026-12-10 · Bloque 3 — De-slop de producto</title>
+<meta name="claude:search" content="Sesión práctica de IA visual para quitar el aspecto hecho con IA a una foto de producto: comparador entre una versión pulida y plástica y otra con óxido, polvo, grano y halación, medidas de saturación, textura fina y zonas quemadas, lista de señales de imagen falsa y prompts de director. Anti-slop, foto realista, humanizar imagen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: hoja de control de calidad de un estudio de producto
+   IDEA la inspección con lupa: lo que delata a una foto falsa, marcado y medido
+   PICTURE comparador slop / de-slop del mismo disco, con tres barras de medida al lado
+   COLOUR fondo #111214, tinta #ECEAE4, acento #FFC83D, rojo #ff8f7a para el slop
+   TYPE Archivo 800 + Inter
+   LAYOUT portátil: comparador 2/3 + medidas 1/3; móvil: título, comparador, medidas */
+/*CSS*/
+</style>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">IA Visual · Maratón 2026-12-10 · Bloque 3 de 4 · De-slop</p>
+  <h1>Una foto de recambio que parezca foto</h1>
+  <p class="lead">El «aspecto IA» casi nunca es un fallo de forma: es exceso de perfección. Color subido, superficies de plástico, brillo que se derrama y un fondo impecable. Aquí el mismo disco de freno sale dos veces: con el pulido que aplican los «mejoradores» y con las huellas de un disco real que ha pasado una semana en la calle.</p>
+
+  <div class="lab">
+    <div>
+      <div class="comp">
+        <img src="IMG(slop.jpg)" alt="Versión slop: disco lila brillante, liso como plástico, con halo">
+        <img class="arriba" src="IMG(deslop.jpg)" alt="Versión de-slop: borde de la pista oxidado, polvo, grano fino">
+        <span class="raya"></span>
+        <span class="et i">De-slop</span><span class="et d">Slop</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Mover la cortina entre slop y de-slop">
+      </div>
+      <p class="nota" style="margin-top:10px">Arrastra la imagen. Las dos parten del mismo render en Blender. La versión slop se hizo con los filtros típicos (suavizado, claridad, brillo difuso, saturación ×1,9, dominante fría y viñeta); la de-slop añade óxido y polvo en el material y una captura honesta: grano según la luz, halación leve en las altas luces y 1 px de aberración.</p>
+    </div>
+    <div class="side">
+      <div class="panel barras">
+        <h3>Saturación media</h3>
+        <div class="fila"><span>Slop</span><span class="pista"><i class="m" style="width:calc({{r:slop.saturacion}}% * 5)"></i></span><span class="v">{{slop.saturacion}} %</span></div>
+        <div class="fila"><span>Render limpio</span><span class="pista"><i class="n" style="width:calc({{r:base_m.saturacion}}% * 5)"></i></span><span class="v">{{base_m.saturacion}} %</span></div>
+        <div class="fila"><span>De-slop</span><span class="pista"><i style="width:calc({{r:deslop.saturacion}}% * 5)"></i></span><span class="v">{{deslop.saturacion}} %</span></div>
+        <p class="nota" style="margin:0">El de-slop sube algo por el óxido, que es color real del objeto, no un filtro.</p>
+      </div>
+      <div class="panel barras">
+        <h3>Textura fina</h3>
+        <div class="fila"><span>Slop</span><span class="pista"><i class="m" style="width:calc({{r:slop.textura_fina}}% * 8)"></i></span><span class="v">{{slop.textura_fina}}</span></div>
+        <div class="fila"><span>Render limpio</span><span class="pista"><i class="n" style="width:calc({{r:base_m.textura_fina}}% * 8)"></i></span><span class="v">{{base_m.textura_fina}}</span></div>
+        <div class="fila"><span>De-slop</span><span class="pista"><i style="width:calc({{r:deslop.textura_fina}}% * 8)"></i></span><span class="v">{{deslop.textura_fina}}</span></div>
+        <p class="nota" style="margin:0">Detalle de menos de 2 px. El slop pierde dos tercios: eso es la «piel de plástico».</p>
+      </div>
+      <div class="panel">
+        <h3>Zonas quemadas</h3>
+        <p style="margin:0"><b style="color:var(--rojo)">{{slop.quemado_pct}} %</b> de píxeles blancos sin detalle en la versión slop, frente a {{deslop.quemado_pct}} % en la de-slop.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mira con lupa</h2>
+  <div class="grid2">
+    <div class="zoom">
+      <figure><img src="IMG(slop.jpg|560,40,880,360)" alt="Detalle de la versión slop: canto liso y brillante"><figcaption>Slop: el canto es un degradado liso, el torno ha desaparecido.</figcaption></figure>
+      <figure><img src="IMG(deslop.jpg|560,40,880,360)" alt="Detalle de la versión de-slop: óxido en el borde y marcas de torno"><figcaption>De-slop: óxido donde no roza la pastilla, marcas de torno y grano.</figcaption></figure>
+    </div>
+    <div>
+      <h3>Las imperfecciones tienen dirección</h3>
+      <p>Una imperfección sin sitio se ignora o se reparte por todas partes. En un disco real el óxido aparece en el anillo exterior y en el canto, donde la pastilla no barre, nunca en el centro de la pista. El polvo de freno vela todo un poco y apaga los brillos. Escribirlo así en el prompt es lo que lo hace creíble.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Señal de IA</th><th>Arreglo con sitio</th></tr></thead>
+        <tbody>
+          <tr><td>Metal como cromo líquido</td><td>marcas de torno concéntricas en la pista, polvo gris mate encima</td></tr>
+          <tr><td>Objeto nuevo y perfecto</td><td>anillo de óxido de 1 cm en el borde exterior, canto oxidado</td></tr>
+          <tr><td>Brillo que se derrama</td><td>una sola franja de luz dura, sin halo; altas luces con detalle</td></tr>
+          <tr><td>Color «cinemático»</td><td>gris neutro, fondo casi negro con un hex concreto (#0E0E10)</td></tr>
+          <tr><td>Nitidez de anuncio</td><td>sin enfoque añadido, grano fino de sensor en las sombras</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Tres prompts de director</h2>
+  <p class="lead" style="margin-top:0">Fuera las palabras que empujan al pulido (8K, ultra-detailed, flawless, stunning, sharp focus). Dentro, lo que una cámara y una pieza real hicieron.</p>
+  <div style="margin-top:18px"><!--PROMPTS--></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Ejercicio (20 min)</h2>
+    <ol class="lista">
+      <li>Coge una imagen de producto de Averías Comunes que «huela a IA». Señala con flechas tres sitios donde se nota.</li>
+      <li>Para cada sitio escribe la imperfección real y dónde va: «óxido en el borde exterior», no «más realista».</li>
+      <li>Escribe la línea de captura como un hecho: «foto de taller con luz de ventana, sin retoque».</li>
+      <li>Repasa el prompt y borra cualquier palabra de la lista prohibida.</li>
+      <li>Genera y compara con la lupa: ¿se ven las marcas de torno? ¿Hay alguna zona blanca sin detalle?</li>
+    </ol>
+  </div>
+  <div>
+    <h2>De-slop en una ficha</h2>
+    <ul>
+      <li>Medio de captura nombrado como hecho, no como estilo.</li>
+      <li>Al menos tres imperfecciones, cada una con su sitio.</li>
+      <li>Sin enfoque añadido; contraste bajo o medio; saturación contenida.</li>
+      <li>Prohibido en Constraints: HDR, bloom, claridad alta, fondo perfectamente liso.</li>
+      <li>Todo lo que el modelo suele añadir y no se pidió, escrito como ausente.</li>
+      <li>Escalar al final: ampliar antes de quitar el plástico «solo agranda el plástico» (Imagera).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Aprendizajes</h2>
+    <ul>
+      <li>El slop se puede medir: sube la saturación ×3 y la textura fina cae a un tercio. Sirve como prueba rápida antes de publicar.</li>
+      <li>El óxido es color «de verdad»: el de-slop no es quitar color, es que cada color tenga una causa.</li>
+      <li>Grano proporcional a la sombra (más en lo oscuro) se lee como sensor; grano igual en todo se lee como filtro.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Qué mejorar</h2>
+    <ul>
+      <li>El anillo de óxido salió algo ancho y uniforme para un disco con una semana: bajar la fuerza a la mitad y romperlo más con ruido.</li>
+      <li>Probar los tres prompts con un generador real cuando Canva vuelva a responder.</li>
+      <li>Añadir una huella de dedo en el canto del buje: es la imperfección que más vende «foto de taller».</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fuentes</h2>
+  <ul class="fuentes">
+    <li><a href="https://imagera.ai/blog/how-to-make-ai-images-look-real-2026">Imagera — Make AI Images Look Real: Fix 6 Camera Tells</a> (actualizado 1-12-2026, blog de un vendedor): «every word in your prompt should describe something a camera or a scene physically did»</li>
+    <li><a href="https://www.imagine.art/blogs/ai-slop-in-images-and-videos">ImagineArt — AI Slop in Images and Videos: How to Fix It</a> (23-6-2026, blog de un vendedor): colores saturados, simetría perfecta, falta de detalle del entorno</li>
+    <li><a href="https://photoroom.com/blog/top-editing-image-models-maintain-product-details-only-28-of-the-time">Photoroom — product fidelity benchmark</a> (6-7-2026): letras y logos deformados en el 20,1 % de las generaciones</li>
+    <li><a href="https://github.com/smixs/visual-skills">Serge Shima — visual-skills, de-slop.md</a> (CC BY 4.0): imperfecciones con sitio, medio de captura, palabras prohibidas</li>
+  </ul>
+  <p class="nota">Pieza modelada desde cero, sin marcas ni personas. Script en el respaldo: respaldo/ia-visual/maraton/img/m5-edicion.py y m5-proceso.py.</p>
+</div></section>
+<!--JS-->

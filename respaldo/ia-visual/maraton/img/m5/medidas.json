@@ -1,0 +1,27 @@
+{
+ "local": {
+  "dE_fuera": 0.0,
+  "pct_fuera_cambiado": 0.0,
+  "dE_dentro": 21.79
+ },
+ "regen": {
+  "dE_fuera": 6.64,
+  "pct_fuera_cambiado": 51.0,
+  "dE_dentro": 23.89
+ },
+ "slop": {
+  "saturacion": 15.4,
+  "textura_fina": 3.38,
+  "quemado_pct": 2.24
+ },
+ "base_m": {
+  "saturacion": 4.6,
+  "textura_fina": 9.37,
+  "quemado_pct": 0.02
+ },
+ "deslop": {
+  "saturacion": 10.5,
+  "textura_fina": 10.73,
+  "quemado_pct": 0.07
+ }
+}
