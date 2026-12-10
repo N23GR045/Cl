@@ -1,0 +1,33 @@
+{
+ "dE_crudo": 10.4,
+ "dE_neutro": 5.1,
+ "dE_grade": 4.6,
+ "dE_final": 4.4,
+ "dE_verano": 3.4,
+ "paleta": [
+  {
+   "hex": "#191C1F",
+   "peso": 20
+  },
+  {
+   "hex": "#603F2F",
+   "peso": 18
+  },
+  {
+   "hex": "#494C4B",
+   "peso": 21
+  },
+  {
+   "hex": "#345479",
+   "peso": 18
+  },
+  {
+   "hex": "#B39683",
+   "peso": 14
+  },
+  {
+   "hex": "#F0EBDD",
+   "peso": 9
+  }
+ ]
+}
