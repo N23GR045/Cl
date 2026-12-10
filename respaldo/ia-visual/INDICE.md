@@ -13,9 +13,11 @@
 | 2026-12-03 | IA Visual · Sesión 8 — De-slop | https://claude.ai/artifact/Vvc35x2YcGmk9iJ91Mgzgz |
 | 2026-12-05 | IA Visual · Sesión 9 — Foto de producto | https://claude.ai/artifact/S2KAns8NHrax5VLZ1g6E2M |
 | 2026-12-08 | IA Visual · Sesión 10 — Hoja de personaje | https://claude.ai/artifact/XKBjbv3zK7rq5nhZGdDUTy |
+| 2026-12-10 | IA Visual · Sesión 11 — Carrusel coherente para Natural Life RP | https://claude.ai/artifact/YB9SdKjXFchT2v4Vy392z8 |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
 Sesión 7: foto base y edición de luz (Canva), versión retocada con máscara y mapa de deriva en `img/s07-*`.
 Sesión 8: paciente revelada (de-slop), script de revelado y vistas previas de Canva (prompt flojo y de director) en `img/s08-*`.
 Sesión 9: renders de Blender del disco y pinza genéricos con tres luces (flash, catálogo, héroe), catálogo revelado con aspecto de cámara y sus dos scripts en `img/s09-*`. Canva sin cuota de IA: sin imágenes generadas.
 Sesión 10: hoja de personaje de Vera (maqueta de Blender), las cuatro vistas, plano héroe y los scripts de escena y montaje en `img/s10-*`. Canva generate-image falló (error del conector): sin imágenes generadas.
+Sesión 11: las cinco láminas del carrusel de Vera (4:5, con texto), tira de control, medidas (ΔE y costura) y los scripts de escena en Blender y de etalonaje y rotulado en `img/s11-*`. Canva generate-image falló otra vez; Orshot sin usar (subida bloqueada por la red).
