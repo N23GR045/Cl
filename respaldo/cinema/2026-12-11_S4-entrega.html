@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CINEMA · S4 · Entrega — Ocho segundos de vidrio</title>
+<meta name="description" content="Entrega de la semana 4 de CINEMA//MOTION LAB: el monolito de vidrio de Natural Life RP cae hacia arriba en 8 segundos, con versión estática y corte vertical.">
+<meta name="theme-color" content="#07050c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#07050c; --night:#0e0918; --panel:#130d20; --line:#2a2140;
+  --text:#efe9fb; --muted:#b2a5cb; --v200:#d9c9ff; --v300:#b99cff; --v500:#8b5cf6; --v700:#5b2fc9;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --dur-press:140ms; --dur-ui:200ms; --dur-panel:320ms;
+  --display:"Special Gothic Condensed One","Arial Narrow",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --body:"Hanken Grotesk",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="light"]){ --void:#07050c; } }
+:root[data-theme="dark"]{ --void:#07050c; }
+*{box-sizing:border-box}
+html{background:var(--void)}
+body{margin:0;background:var(--void);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.88;margin:0;text-transform:uppercase;letter-spacing:.01em}
+em.s{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--v300)}
+code{font-family:var(--mono);font-size:.85em;color:var(--v200)}
+a{color:var(--v200)}
+.kick{font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--v300)}
+header.top{padding:28px 16px 18px}
+header.top h1{font-size:clamp(54px,14vw,150px);margin-top:10px}
+header.top h1 em.s{display:block;font-size:.34em;line-height:1.05;margin-top:.25em}
+.lede{max-width:62ch;color:var(--muted);margin:16px 0 0}
+.lede b{color:var(--text);font-weight:500}
+
+/* Escenario */
+.stage-wrap{position:relative;margin:10px auto 0;width:min(1120px,100%);padding:0 16px}
+.stage{position:relative;width:100%;aspect-ratio:4/5;max-height:80vh;border-radius:18px;overflow:hidden;background:#05030a;outline:none;touch-action:none;cursor:pointer;border:1px solid var(--line)}
+@media (min-width:760px){.stage{aspect-ratio:16/9}}
+.stage:focus-visible{box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--v300)}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage [hidden]{display:none}
+.hud{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font:500 11px/1.3 var(--mono);color:var(--v200)}
+.hud .pill{background:rgba(10,6,20,.62);border:1px solid rgba(185,156,255,.22);padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:500 12px/1 var(--mono);color:var(--v200);letter-spacing:.06em;pointer-events:none;transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out);white-space:nowrap}
+.hint.off{opacity:0;transform:translate(-50%,6px)}
+.note{position:absolute;left:12px;right:12px;bottom:12px;font:500 12px/1.4 var(--body);color:var(--muted);background:rgba(10,6,20,.84);border:1px solid var(--line);padding:8px 10px;border-radius:10px}
+
+/* Transporte */
+.transport{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;margin-top:14px}
+.tbtn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--v200);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:transform var(--dur-press) var(--ease-out),background var(--dur-ui) var(--ease-out)}
+.tbtn svg{width:18px;height:18px}
+.tbtn[hidden]{display:none}
+.tbtn[aria-pressed="true"]{background:var(--v700);border-color:var(--v500);color:#fff}
+.tbtn:active{transform:scale(.97)}
+.tbtn:focus-visible,.beat:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--v300);outline-offset:2px}
+.time{font:600 12px/1 var(--mono);color:var(--v200);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrub{position:relative;height:44px;display:flex;align-items:center}
+.scrub input{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;position:relative;z-index:2}
+.scrub input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:transparent}
+.scrub input::-moz-range-track{height:4px;border-radius:4px;background:transparent}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--v200);margin-top:-7px;border:3px solid var(--void);box-shadow:0 0 0 1px var(--v300)}
+.scrub input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--v200);border:3px solid var(--void)}
+.scrub input:focus-visible{outline:2px solid var(--v300);outline-offset:2px;border-radius:8px}
+.rail{position:absolute;left:9px;right:9px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--line);overflow:hidden;z-index:1}
+.rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--v700),var(--v300));transform-origin:0 50%;transform:scaleX(0)}
+.ticks{position:absolute;left:9px;right:9px;top:50%;height:12px;margin-top:-6px;z-index:1;pointer-events:none}
+.ticks b{position:absolute;top:0;width:1px;height:12px;background:rgba(217,201,255,.35)}
+.beats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.beat{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 11px;border-radius:999px;min-height:40px;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+.beat[aria-current="step"]{background:var(--v700);border-color:var(--v500);color:#fff}
+.beat:active{transform:scale(.97)}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 12px/1 var(--mono);padding:0 12px;min-height:44px;cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out)}
+.seg button[aria-pressed="true"]{background:var(--v700);color:#fff}
+.keys{font:500 12px/1.4 var(--body);color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.beat:hover{color:var(--text)}.tbtn:hover{background:#1c1430}.seg button:hover{color:var(--text)}}
+
+section.blk{padding:56px 0 0}
+section.blk h2{font-size:clamp(40px,9vw,84px)}
+section.blk h2 em.s{font-size:.5em;display:block;margin-top:.15em}
+.grid{display:grid;gap:14px;margin-top:22px}
+@media (min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font-size:30px;margin-bottom:8px}
+.card p{margin:.4em 0;color:var(--muted)}
+.card p b{color:var(--text);font-weight:500}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--v300);margin-bottom:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.tbl th,.tbl td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--v300)}
+.tbl td{color:var(--muted)}
+.tbl td:first-child{color:var(--text);white-space:nowrap}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Versión estática */
+.still{display:grid;gap:16px;margin-top:22px}
+@media (min-width:860px){.still{grid-template-columns:minmax(0,430px) 1fr;align-items:start}}
+.poster{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#05030a;container-type:inline-size}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.poster .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:6cqw;background:linear-gradient(180deg,rgba(5,3,10,.72) 0%,rgba(5,3,10,0) 26%,rgba(5,3,10,0) 70%,rgba(5,3,10,.86) 100%)}
+.poster .ov .k{font:600 2.6cqw/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--v200)}
+.poster .ov h3{font-size:15cqw;line-height:.84;color:#fff}
+.poster .ov h3{font-size:12.5cqw}
+.poster .ov h3 em.s{display:block;font-size:.5em;line-height:1.05;margin-bottom:.08em;color:var(--v200)}
+.poster .ov .f{display:flex;justify-content:space-between;gap:3cqw;font:600 2.5cqw/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--v200)}
+.btn{display:inline-flex;align-items:center;gap:8px;appearance:none;border:0;background:var(--v200);color:#1a0f33;font:700 14px/1 var(--body);padding:13px 18px;border-radius:12px;min-height:44px;cursor:pointer;text-decoration:none;transition:transform var(--dur-press) var(--ease-out),background var(--dur-ui) var(--ease-out)}
+.btn.ghost{background:transparent;color:var(--v200);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.btn[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#fff}.btn.ghost:hover{background:rgba(185,156,255,.08)}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vid{display:grid;gap:16px;margin-top:22px}
+@media (min-width:860px){.vid{grid-template-columns:minmax(0,300px) 1fr;align-items:start}}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#05030a;display:block}
+
+ul.learn{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+ul.learn li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--v500);border-radius:12px;padding:14px 16px;color:var(--muted)}
+ul.learn li b{color:var(--text);font-weight:500;display:block;margin-bottom:4px}
+.studio{font:500 13px/1.5 var(--mono);color:var(--v200);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:22px}
+footer{padding:56px 0 40px;color:var(--muted);font-size:14px}
+footer ul{padding-left:18px}
+.reveal{opacity:1}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  }
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Modo rodaje (corte vertical): solo el escenario */
+body.rodaje{overflow:hidden}
+body.rodaje > *:not(.stage-wrap){display:none!important}
+body.rodaje .stage-wrap{position:fixed;inset:0;padding:0;margin:0;width:100%}
+body.rodaje .stage{aspect-ratio:auto;height:100vh;max-height:none;border:0;border-radius:0}
+body.rodaje .hud,body.rodaje .hint,body.rodaje .transport,body.rodaje .beats,body.rodaje .row2{display:none!important}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <p class="kick">CINEMA//MOTION LAB · S4 · Entrega · viernes 11 de diciembre</p>
+  <h1>Ocho segundos <em class="s">de vidrio que cae hacia arriba</em></h1>
+  <p class="lede">Una frase: <b>tocas el monolito de Natural Life, el calor de tu dedo le da la vuelta a la gravedad y el vidrio llueve hacia el cielo; cuando las gotas vuelven a ser una, pesan, caen y, en el golpe, el bloque deja leer lo que escondía.</b> Película de 8 s en tiempo real, versión estática y corte vertical para redes.</p>
+</header>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage" tabindex="0" role="img" aria-roledescription="película interactiva" aria-label="Monolito de vidrio violeta delante de las letras NATURAL LIFE. Al tocarlo suelta gotas que suben, se funden en una esfera y caen; tras el golpe, dentro del vidrio se lee: Beta abierta, 18 plazas." aria-describedby="keys">
+    <canvas id="gl"></canvas>
+    <canvas id="c2" hidden></canvas>
+    <svg id="svg2d" hidden aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></defs><g id="gooG" filter="url(#goo)" opacity=".78"></g><g id="claim2d"></g></svg>
+    <div class="hud"><span class="pill" id="beatLabel">Reposo</span><span class="pill" id="fps">— fps</span></div>
+    <div class="hint" id="hint">toca el vidrio · arrastra las gotas</div>
+    <div class="note" id="note" hidden></div>
+  </div>
+  <div class="transport">
+    <button class="tbtn" id="play" aria-pressed="false" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIco" fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+    <button class="tbtn" id="again" aria-label="Volver a empezar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2"/></svg></button>
+    <div class="scrub"><div class="rail"><i id="railFill"></i></div><div class="ticks" id="ticks"></div><input id="scrub" type="range" min="0" max="800" step="1" value="0" aria-label="Tiempo de la película"></div>
+    <span class="time" id="time">0,00 / 8,00 s</span>
+  </div>
+  <div class="beats" id="beats" role="group" aria-label="Saltar a un momento"></div>
+  <div class="row2">
+    <div class="seg" role="group" aria-label="Versión"><button data-v="film" aria-pressed="true">Película</button><button data-v="still" aria-pressed="false">Estática</button></div>
+    <p class="keys" id="keys">Teclado: Intro o Espacio calientan el vidrio; flechas para avanzar o retroceder en la barra; del 1 al 6 saltan a cada momento.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="blk reveal" aria-labelledby="h-guion">
+    <h2 id="h-guion">Guion <em class="s">seis momentos, una causa visible</em></h2>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>Momento</th><th>Tiempo</th><th>Qué pasa y por qué</th><th>Física</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Reposo</td><td class="num">0,00–0,90</td><td>El bloque refracta «NATURAL LIFE»; la luz deriva para que el plano no esté muerto.</td><td class="num">sin simulación</td></tr>
+        <tr><td>2 · Contacto</td><td class="num">0,90–1,60</td><td>Aparece la huella de calor donde toca el dedo (en el corte vertical, un dedo fantasma). Todo lo que viene después nace de ese punto.</td><td class="num">anillo 6 → 52 px</td></tr>
+        <tr><td>3 · Ascenso</td><td class="num">1,00–3,40</td><td>El techo se hunde y suelta 7 gotas a intervalos irregulares desde la huella; las grandes suben más despacio.</td><td class="num">g = −900 px/s² · arrastre ∝ 1/r</td></tr>
+        <tr><td>4 · Órbita</td><td class="num">3,40–6,10</td><td>Cohesión: se buscan y se funden en una esfera que respira. Su sombra sobre el techo es ancha y pálida: está lejos.</td><td class="num">muelle 26 / 5,5</td></tr>
+        <tr><td>5 · Caída</td><td class="num">6,10–≈6,5</td><td>Completa, pesa: cae cuatro veces más rápido de lo que subió; la sombra del techo se encoge y oscurece hasta tocarla.</td><td class="num">g = +2600 px/s²</td></tr>
+        <tr><td>6 · Lectura</td><td class="num">≈6,5–8,00</td><td>Impacto: sacudida de 3 px y 220 ms, la cáustica del suelo se enciende y, en ese mismo fotograma, el fondo cambia. Dentro del vidrio se lee «Beta abierta · 18 plazas». El plano final se queda.</td><td class="num">muelle 180 / 14</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="blk reveal" aria-labelledby="h-cambios">
+    <h2 id="h-cambios">Del laboratorio <em class="s">a la entrega: cuatro decisiones</em></h2>
+    <div class="grid c2">
+      <article class="card"><span class="tag">Remezcla imposible</span><h3>El vidrio es la tipografía</h3><p>El mensaje está impreso <b>girado 180° y comprimido</b> detrás del bloque: a simple vista sería ilegible. El vidrio grueso invierte lo que tiene detrás (lo enseñó el render de Blender del miércoles), así que solo a través del bloque se lee derecho. El material no decora el texto: lo descifra.</p></article>
+      <article class="card"><span class="tag">Todo tiene causa</span><h3>La huella de calor</h3><p>El laboratorio arrancaba solo. Ahora el deshielo empieza en un punto concreto: donde tocas. Las gotas brotan alrededor de la huella y el anillo se apaga cuando el calor ya está dentro del vidrio.</p></article>
+      <article class="card"><span class="tag">Qué mejorar del miércoles</span><h3>Sombra de contacto</h3><p>Cada gota proyecta una elipse sobre el techo del bloque, que es donde aterriza, y el bloque la proyecta en un charco de luz del suelo: <b>ancha y pálida cuando la esfera está lejos, pequeña y oscura al llegar</b>. Es lo que hace creíble el regreso sin tocar la esfera. Va en el mismo shader: cero coste de DOM.</p></article>
+      <article class="card"><span class="tag">El corte va donde no hay nada que ver</span><h3>Cambio en el golpe</h3><p>El fondo (y con él el mensaje) cambia en el fotograma del impacto, el de máxima velocidad y destello. Nadie ve el cambio; solo ve que, tras el golpe, el vidrio dice algo.</p></article>
+    </div>
+  </section>
+
+  <section class="blk reveal" aria-labelledby="h-still">
+    <h2 id="h-still">Versión estática <em class="s">el mismo instante, en un póster</em></h2>
+    <div class="still">
+      <figure class="poster" id="posterFig" style="margin:0">
+        <img src="poster-blender.webp" width="1080" height="1350" alt="Render de Blender: monolito de vidrio violeta con el techo hundido, un hilo de gotas que sube hacia una esfera de vidrio flotante y su sombra de contacto en el suelo; detrás, las letras NATURAL LIFE.">
+        <figcaption class="ov">
+          <span class="k">Natural Life RP · servidor de rol en FiveM</span>
+          <div><h3><em class="s">el vidrio que</em>cae hacia arriba</h3>
+          <div class="f" style="margin-top:4cqw"><span>Beta abierta<br>18 plazas</span><span style="text-align:right">Gratis · sin pay to win<br>Entra por el Discord</span></div></div>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="lede" style="margin-top:0">Para quien tenga el movimiento reducido, para una portada o para un sitio sin WebGL. No es un fotograma cualquiera: es <b>la Órbita</b>, el único momento en el que se entiende toda la historia a la vez (bloque deshecho, hilo de gotas, esfera, sombra lejana).</p>
+        <p class="lede">Render en Cycles por CPU (metabolas nativas, vidrio IOR 1,45, luz cenital dura para que la sombra de contacto salga sola). La tipografía va en HTML encima, así que se lee, se traduce y se puede seleccionar.</p>
+        <div class="actions"><button class="btn dl" type="button" hidden data-file="poster-natural-life.png" data-name="Natural Life RP - poster vidrio.png">Descargar póster (PNG)</button><button class="btn ghost dl" type="button" hidden data-file="poster-blender.webp" data-name="Natural Life RP - render limpio.webp">Render limpio</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk reveal" aria-labelledby="h-vid">
+    <h2 id="h-vid">Corte vertical <em class="s">9:16 para TikTok, Reels y Shorts</em></h2>
+    <div class="vid">
+      <video src="corte-vertical.mp4" controls muted playsinline preload="metadata" poster="corte-vertical-cartel.jpg" aria-label="Corte vertical de 8 segundos de la película del vidrio"></video>
+      <div>
+        <p class="lede" style="margin-top:0">Los mismos 8 s, renderizados fotograma a fotograma con la simulación determinista (240 fotogramas a 30 fps, 1080 × 1920) y montados con ffmpeg en local: <b>sin gastar créditos</b> de Orshot ni de Picsart. No se reproduce solo ni en bucle: lo arrancas tú.</p>
+        <p class="lede">El primer segundo ya enseña el vidrio deformando las letras; el gancho está en el contacto (0,9 s) y el mensaje llega en el golpe. No se ha publicado en ninguna red.</p>
+        <div class="actions"><button class="btn ghost dl" type="button" hidden data-file="corte-vertical.mp4" data-name="Natural Life RP - vidrio 9x16.mp4">Descargar el MP4</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk reveal" aria-labelledby="h-rend">
+    <h2 id="h-rend">Rendimiento <em class="s">medido, no supuesto</em></h2>
+    <p class="lede">Un único shader a pantalla completa (1 draw call), resolución que se ajusta sola si la media pasa de 19 ms, bucle parado fuera de pantalla y en reposo. Abajo, lo medido en la nube con Chromium sin GPU y, en vivo, tus pasadas en este dispositivo.</p>
+    <div class="tbl-scroll"><table class="tbl" id="bench">
+      <thead><tr><th>Prueba</th><th>Motor</th><th>Media</th><th>Percentil 5</th><th>Render</th></tr></thead>
+      <tbody id="benchRows"></tbody>
+    </table></div>
+    <div class="tbl-scroll"><table class="tbl" id="runs">
+      <thead><tr><th>Tu pasada</th><th>Motor</th><th>Media</th><th>Percentil 5</th><th>Render</th></tr></thead>
+      <tbody><tr><td colspan="5">Reproduce la película para medir tu dispositivo.</td></tr></tbody>
+    </table></div>
+    <p class="lede" id="degradeLog"></p>
+  </section>
+
+  <section class="blk reveal" aria-labelledby="h-learn">
+    <h2 id="h-learn">Aprendizajes <em class="s">y qué mejorar</em></h2>
+    <ul class="learn">
+      <li><b>Un material puede ser el lector del mensaje.</b> Si el vidrio invierte lo que tiene detrás, el texto se escribe al revés y el vidrio lo endereza. La «remezcla imposible» funciona cuando el efecto tiene un trabajo, no cuando se añade encima.</li>
+      <li><b>La sombra vende la distancia mejor que el tamaño.</b> La esfera mide lo mismo arriba y abajo; lo que cuenta la caída es la elipse del suelo encogiéndose y oscureciendo. Es la pista de profundidad más barata que hay: una distancia y un smoothstep.</li>
+      <li><b>Determinista primero, interactivo después.</b> Con paso fijo de 1/120 s, la barra de tiempo, los saltos, la versión estática y el vídeo vertical salen de la misma simulación. El dedo puede desviarla, pero la película siempre se puede volver a rodar igual.</li>
+    </ul>
+    <h3 style="font-size:34px;margin-top:30px">Qué mejorar</h3>
+    <ul class="learn">
+      <li><b>Móvil Android de verdad.</b> Quinta semana midiendo solo en Chromium sin GPU. La tabla de «Tu pasada» ya lo registra: falta abrir esta página en el móvil antes del screening y anotar media y percentil 5.</li>
+      <li><b>El mensaje solo existe en WebGL.</b> En la alternativa 2D el texto se muestra derecho encima del bloque: funciona, pero pierde la idea. El domingo, valorar un SVG con <code>feDisplacementMap</code> solo para el bloque.</li>
+    </ul>
+    <p class="studio">Estudio: lidera Motion y 3D (línea de tiempo determinista, sombra de contacto, cáustica, texto invertido por el vidrio, póster de Blender); Diseño UI acompaña (transporte, póster con tipografía de la serie, confirmada de nuevo por Adobe Fonts); Calidad audita (capturas a 390 y 1440 px en 5 momentos, movimiento reducido, teclado y fps con la CPU frenada).</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="kick">Herramientas y fuentes</p>
+  <ul>
+    <li>Blender por script (Cycles en CPU) para el póster; ffmpeg local para el corte vertical; Adobe Fonts (<code>font_recommend</code>) para revalidar Instrument Serif en carteles; recetas 14 (vidrio), 15 (grano y viñeta), 17 (partículas) y 24 (medidor de fps) del recetario de la serie. WebGL 1 sin librerías.</li>
+    <li>Búsqueda de esta sesión: <a href="https://dev.to/_carson_ye_/where-webgl-meets-liquid-glass-401l">Where WebGL meets liquid glass (DEV)</a> · <a href="https://github.com/naughtyduk/liquidGL">liquidGL</a> · <a href="https://tympanus.net/codrops/2025/06/09/how-to-create-interactive-droplet-like-metaballs-with-three-js-and-glsl/">Codrops · metabolas tipo gota con GLSL</a> · <a href="https://blog.maximeheckel.com/posts/caustics-in-webgl">Maxime Heckel · cáusticas en WebGL</a> · <a href="https://iquilezles.org/articles/raymarchingdf">Inigo Quilez · campos de distancia</a> · <a href="https://www.awwwards.com/websites/%237E4FFF/?page=2">Awwwards · webs en violeta</a></li>
+    <li>Natural Life RP: servidor de rol en FiveM, beta abierta de 18 plazas, gratuito y sin pay to win. Sin cifras inventadas.</li>
+  </ul>
+</footer>
+
+<script>window.__BENCH=[["Móvil 390 px · CPU ×1","WebGL por software (SwiftShader)","58 fps","60 fps","100 → 80 %"],["Móvil 390 px · CPU ×4","WebGL por software (SwiftShader)","44 fps","30 fps","100 → 64 %"],["Escritorio 1440 px · CPU ×1","WebGL por software (SwiftShader)","56 fps","30 fps","100 → 80 %"]];</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const RODAJE = params.has('rodaje');
+  if (RODAJE) document.body.classList.add('rodaje');
+  const stage = $('#stage'), glc = $('#gl'), c2 = $('#c2'), svg = $('#svg2d'), gooG = $('#gooG'), claim2d = $('#claim2d');
+  const fpsEl = $('#fps'), beatLabel = $('#beatLabel'), hint = $('#hint'), note = $('#note');
+  const scrub = $('#scrub'), timeEl = $('#time'), railFill = $('#railFill'), playBtn = $('#play'), playIco = $('#playIco');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const DUR = 8, STEP = 1 / 120;
+  const T_TOUCH = .9, T_MELT = 1.0, T_ASC = 1.6, T_ORB = 3.4, T_FALL = 6.1;
+  const BEATS = [['Reposo', .45], ['Contacto', 1.15], ['Ascenso', 2.5], ['Órbita', 4.8], ['Caída', 6.4], ['Lectura', 8]];
+  const N = 7;
+  const SPAWN = [0, .12, .27, .38, .55, .70, .82];
+  const RADF = [.105, .075, .09, .06, .085, .055, .07];
+  const OX = [-.35, .4, -.1, .55, -.5, .2, .05];
+
+  let W = 0, H = 0, DPR = 1, scale = 1, engine = 'gl', view = 'film';
+  const S = { t: 0, melt: 0, meltV: 0, drops: [], shake: 0, flash: 0, impacted: false, falling: false, useB: false, tx: 0, playing: false, phase: 0 };
+  const geo = () => {
+    const hw = Math.min(W * .21, H * .24), hh = H * .19;
+    return { cx: W / 2, cy: H * .66, hw, hh, r: Math.min(hw, hh) * .28, ax: W / 2, ay: H * .2, floor: H * .66 + hh };
+  };
+  function seed(s) { return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  let rng;
+  function reset(tx) {
+    rng = seed(11); S.t = 0; S.melt = 0; S.meltV = 0; S.shake = 0; S.flash = 0; S.impacted = false; S.falling = false; S.useB = false; S.phase = 0;
+    const g = geo(); S.tx = tx != null ? tx : g.cx + g.hw * .22;
+    S.drops = Array.from({ length: N }, (_, i) => ({ x: g.cx, y: g.cy, vx: 0, vy: 0, r: 0, R: RADF[i] * Math.min(W, H) * .9, born: false, absorb: 1 }));
+  }
+  const topY = g => g.cy - g.hh * (1 - .3 * S.melt);
+  const pointer = { on: false, x: 0, y: 0 };
+  function phaseOf(t) { if (S.impacted) return 5; if (S.falling) return 4; if (t >= T_ORB) return 3; if (t >= T_ASC) return 2; if (t >= T_TOUCH) return 1; return 0; }
+  function step(dt) {
+    const g = geo(); S.t += dt; const t = S.t;
+    if (!S.falling && t >= T_FALL) startFall();
+    const ph = phaseOf(t); S.phase = ph;
+    if (t >= T_MELT && !S.falling) { const m = Math.min(1, (t - T_MELT) / .9); S.melt = 1 - Math.pow(1 - m, 3); S.meltV = 0; }
+    else if (S.impacted) { const a = -180 * S.melt - 14 * S.meltV; S.meltV += a * dt; S.melt += S.meltV * dt; S.melt = Math.max(-.15, Math.min(1, S.melt)); }
+    const ty = topY(g);
+    S.drops.forEach((d, i) => {
+      if (!d.born) {
+        if (!S.falling && t >= T_MELT + SPAWN[i]) {
+          d.born = true; d.x = Math.max(g.cx - g.hw * .85, Math.min(g.cx + g.hw * .85, S.tx + OX[i] * g.hw * .7)); d.y = ty + 2;
+          d.vy = -40 - 60 * rng(); d.vx = (rng() - .5) * 40; d.r = 0;
+        }
+        return;
+      }
+      d.r += (d.R * d.absorb - d.r) * Math.min(1, dt * 14);
+      let ax = 0, ay = 0;
+      if (ph <= 2) { ay = -900 * (0.55 + 0.45 * (RADF[1] / RADF[i] * .8)); ax = -d.vx * 1.2; ay -= d.vy * (0.9 * 40 / Math.max(10, d.R)); if (d.y < g.ay + 10) ay += (g.ay + 10 - d.y) * 40 - d.vy * 4; }
+      if (ph === 3) { const wob = Math.sin(t * 1.7 + i) * g.hw * .12; ax = (g.ax + wob - d.x) * 26 - d.vx * 5.5; ay = (g.ay + Math.cos(t * 1.3 + i * 2) * 6 - d.y) * 26 - d.vy * 5.5; }
+      if (ph === 4) { ay = 2600; ax = (g.cx - d.x) * 8 - d.vx * 2; }
+      if (ph === 5) { ax = (g.cx - d.x) * 40 - d.vx * 8; ay = (ty - d.y) * 40 - d.vy * 8; }
+      if (pointer.on && ph >= 1 && ph <= 3) { ax += (pointer.x - d.x) * 60 - d.vx * 6; ay += (pointer.y - d.y) * 60 - d.vy * 6; }
+      d.vx += ax * dt; d.vy += ay * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+      if (d.y - d.r < 4 && d.vy < 0) { d.y = 4 + d.r; d.vy *= -.2; }
+      d.x = Math.max(d.r, Math.min(W - d.r, d.x));
+      if (ph === 4 && !S.impacted && d.y + d.r * .4 >= ty && Math.abs(d.x - g.cx) < g.hw + d.r) {
+        S.impacted = true; S.impactT = t; S.shake = 1; S.flash = 1; S.meltV = -2.2; S.useB = true; S.drops.forEach(o => o.absorb = 0);
+      }
+    });
+    S.shake = Math.max(0, S.shake - dt / .22);
+    S.flash = Math.max(0, S.flash - dt / .35);
+  }
+  function startFall() { S.falling = true; S.impacted = false; const g = geo(); S.drops.forEach(d => { if (!d.born) { d.born = true; d.x = g.ax; d.y = g.ay; d.r = 0; } d.absorb = 1; }); }
+  function simTo(T, tx) { reset(tx); while (S.t + STEP / 2 < T) step(STEP); }
+  function ring() {
+    const u = (S.t - T_TOUCH) / .7; if (u < 0 || u > 1) return [0, 0, 0, 0];
+    const e = 1 - Math.pow(1 - u, 3); const g = geo();
+    return [S.tx, topY(g), 6 + 46 * e, Math.pow(1 - u, 1.4)];
+  }
+
+  // ---------- Fondos: A (antes del golpe) y B (con el mensaje para el vidrio) ----------
+  const bgA = document.createElement('canvas'), bgB = document.createElement('canvas');
+  function paintBg(cv, withClaim, upright) {
+    const w = Math.round(W * DPR * scale), h = Math.round(H * DPR * scale); cv.width = w; cv.height = h;
+    const x = cv.getContext('2d'); const u = w / W;
+    const gr = x.createRadialGradient(w / 2, h * .62, 0, w / 2, h * .62, Math.max(w, h) * .75);
+    gr.addColorStop(0, '#1d1036'); gr.addColorStop(.55, '#0c0718'); gr.addColorStop(1, '#040208'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    const hz = h * .82; x.strokeStyle = 'rgba(139,92,246,.26)'; x.lineWidth = 1 * u;
+    for (let i = -14; i <= 14; i++) { x.beginPath(); x.moveTo(w / 2 + i * 14 * u, hz); x.lineTo(w / 2 + i * 120 * u, h); x.stroke(); }
+    for (let j = 0; j < 8; j++) { const yy = hz + (h - hz) * Math.pow(j / 8, 1.8); x.beginPath(); x.moveTo(0, yy); x.lineTo(w, yy); x.stroke(); }
+    let cx = 0; const r = seed(3);
+    while (cx < w) { const bw = (22 + r() * 46) * u, bh = (40 + r() * 140) * u; x.fillStyle = '#0a0614'; x.fillRect(cx, hz - bh, bw, bh);
+      x.fillStyle = 'rgba(217,201,255,.55)'; for (let yy = hz - bh + 6 * u; yy < hz - 6 * u; yy += 9 * u) for (let xx = cx + 4 * u; xx < cx + bw - 6 * u; xx += 8 * u) if (r() < .22) x.fillRect(xx, yy, 3 * u, 4 * u);
+      cx += bw + 3 * u; }
+    const fs = Math.min(w * .26, h * .3);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${fs}px "Special Gothic Condensed One", "Arial Narrow", sans-serif`;
+    const mw = x.measureText('NATURAL').width; let fs2 = fs; if (mw > w * .94) { fs2 = fs * w * .94 / mw; x.font = `${fs2}px "Special Gothic Condensed One", "Arial Narrow", sans-serif`; }
+    x.lineWidth = 2.2 * u; x.strokeStyle = 'rgba(185,156,255,.9)'; x.strokeText('NATURAL', w / 2, h * .34);
+    x.fillStyle = 'rgba(139,92,246,.9)'; x.fillText('LIFE', w / 2, h * .34 + fs2 * .92);
+    if (withClaim) {
+      const g = geo();
+      x.font = `600 ${Math.max(9, 10.5 * u)}px "JetBrains Mono", monospace`; x.fillStyle = 'rgba(217,201,255,.8)';
+      x.fillText('GRATIS · SIN PAY TO WIN · ENTRA POR EL DISCORD', w / 2, h * .955);
+      if (!upright) {
+        // El mensaje se imprime girado 180° y comprimido (0,72 × 0,62) alrededor del centro del bloque:
+        // el vidrio grueso lo invierte y lo amplía, y solo a través de él se lee derecho.
+        x.save(); x.translate(g.cx * u, g.cy * u); x.rotate(Math.PI); x.scale(.72, .62);
+        claimText(x, g, u); x.restore();
+      }
+    }
+  }
+  function claimText(x, g, u) {
+    const bw = g.hw * 1.5 * u;
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    // placa oscura: tapa las letras de detrás solo donde el vidrio va a leer
+    const pg = x.createRadialGradient(0, 0, 0, 0, 0, g.hw * 1.3 * u);
+    pg.addColorStop(0, 'rgba(9,5,18,.96)'); pg.addColorStop(.75, 'rgba(9,5,18,.9)'); pg.addColorStop(1, 'rgba(9,5,18,0)');
+    x.fillStyle = pg; x.fillRect(-g.hw * 1.35 * u, -g.hh * 1.1 * u, g.hw * 2.7 * u, g.hh * 2.2 * u);
+    let f1 = g.hh * .62 * u; x.font = `${f1}px "Special Gothic Condensed One", "Arial Narrow", sans-serif`;
+    const m1 = x.measureText('BETA').width; if (m1 > bw) { f1 *= bw / m1; x.font = `${f1}px "Special Gothic Condensed One", "Arial Narrow", sans-serif`; }
+    x.fillStyle = '#ffffff'; x.fillText('BETA', 0, -g.hh * .22 * u);
+    let f2 = g.hh * .3 * u; x.font = `italic ${f2}px "Instrument Serif", Georgia, serif`; x.fillStyle = '#e6dcff';
+    x.fillText('abierta', 0, g.hh * .2 * u);
+    let f3 = Math.max(9, g.hh * .2 * u); x.font = `${f3}px "Special Gothic Condensed One", "Arial Narrow", sans-serif`;
+    const m3 = x.measureText('18 PLAZAS').width; if (m3 > bw) { f3 *= bw / m3; x.font = `${f3}px "Special Gothic Condensed One", "Arial Narrow", sans-serif`; }
+    x.fillStyle = '#d9c9ff'; x.fillText('18 PLAZAS', 0, g.hh * .5 * u);
+  }
+  function drawBgs() { paintBg(bgA, false); paintBg(bgB, true, engine === '2d'); texState = -1; }
+
+  // ---------- WebGL ----------
+  let gl = null, prog, uni = {}, tex, texState = -1;
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;
+uniform vec2 uRes;uniform vec4 uBox;uniform float uR,uMelt,uTime,uFlash,uPx,uFloor;uniform vec3 uD[${N}];uniform sampler2D uTex;uniform vec2 uShake;uniform vec4 uRing;
+float sBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float field(vec2 p){float hh=uBox.w*(1.-.3*uMelt);vec2 c=vec2(uBox.x,uBox.y-(uBox.w-hh));float d=sBox(p-c,vec2(uBox.z,hh),uR);
+for(int i=0;i<${N};i++){vec3 q=uD[i];if(q.z>.5)d=smin(d,length(p-q.xy)-q.z,22.*uPx);}return d;}
+float thick(float d){return sqrt(clamp(-d/(46.*uPx),0.,1.));}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 tx(vec2 p){return texture2D(uTex,vec2(p.x/uRes.x,1.-p.y/uRes.y)).rgb;}
+float shade(vec2 p){
+  if(p.y>uFloor+40.*uPx)return 0.;
+  vec2 q=(p-vec2(uBox.x,uFloor))/vec2(uBox.z*1.25,13.*uPx);float s=.72*(1.-smoothstep(.15,1.,length(q)));
+  for(int i=0;i<${N};i++){vec3 d=uD[i];if(d.z>.5){float h=max(0.,d.y-uFloor);
+    float w=d.z*(1.1+h/(200.*uPx));float a=.9/(1.+h/(110.*uPx));
+    vec2 e=(p-vec2(d.x,uFloor-2.*uPx))/vec2(w,w*.16+5.*uPx);s=max(s,a*(1.-smoothstep(.1,1.,length(e))));}}
+  return s;}
+// sombra de contacto sobre el techo del bloque: donde de verdad aterriza la esfera
+float shadeTop(vec2 p,float top){
+  if(p.y>top+2.*uPx||p.y<top-34.*uPx)return 0.;float s=0.;
+  for(int i=0;i<${N};i++){vec3 d=uD[i];if(d.z>.5){float h=max(0.,d.y-d.z-top);
+    float w=d.z*(.9+h/(160.*uPx));float a=.95/(1.+h/(45.*uPx));
+    vec2 e=(p-vec2(d.x,top-9.*uPx))/vec2(w,w*.2+7.*uPx);s=max(s,a*(1.-smoothstep(.05,1.,length(e))));}}
+  return s;}
+void main(){vec2 p=gl_FragCoord.xy+uShake;vec2 uv=p/uRes;
+float d=field(p);float e=1.5*uPx;
+vec3 base=tx(p);
+// charco de luz cenital en el suelo: sin luz no hay sombra que leer
+vec2 pq=(p-vec2(uBox.x,uFloor-10.*uPx))/vec2(uBox.z*2.6,uBox.w*.42);
+if(p.y<uFloor+3.*uPx)base+=vec3(.34,.24,.6)*.62*exp(-dot(pq,pq));
+base*=1.-shade(p);
+vec2 ce=(p-vec2(uBox.x+uBox.z*.12,uFloor-16.*uPx))/vec2(uBox.z*.95,15.*uPx);
+float cau=(.09+.6*uFlash)*exp(-dot(ce,ce)*2.4)*(.8+.2*sin(uTime*1.3));
+base+=vec3(.62,.42,1.)*cau;
+vec3 col;
+if(d<e){float t=thick(d);float txx=thick(field(p+vec2(e,0.)));float tyy=thick(field(p+vec2(0.,e)));
+vec3 n=normalize(vec3(-(txx-t)/e*40.*uPx,-(tyy-t)/e*40.*uPx,1.));
+vec2 off=n.xy*(26.*uPx+60.*uPx*(1.-t));
+vec3 r=vec3(tx(p+off).r,tx(p+off*1.08).g,tx(p+off*1.16).b);
+float hh2=uBox.w*(1.-.3*uMelt);vec2 bc=vec2(uBox.x,uBox.y-(uBox.w-hh2));float db=sBox(p-bc,vec2(uBox.z,hh2),uR);
+float inv=smoothstep(-6.*uPx,-38.*uPx,db)*step(db,d+4.*uPx);
+if(inv>0.){vec2 q=bc-(p-bc)*vec2(.72,.62);vec3 ri=vec3(tx(q-vec2(2.*uPx,0.)).r,tx(q).g,tx(q+vec2(2.*uPx,0.)).b);r=mix(r,ri,inv);}
+r*=vec3(.86,.76,1.)*1.08;
+r*=1.-shadeTop(p,bc.y+hh2)*(1.-uFlash);
+float fr=pow(1.-n.z,2.2);vec3 L=normalize(vec3(-.45,.6,.7));float sp=pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),70.);
+float L2=pow(max(dot(reflect(-normalize(vec3(.7,-.2,.6)),n),vec3(0,0,1)),0.),30.);
+col=r+fr*vec3(.62,.42,1.)*.9+sp*vec3(1.)*.95+L2*vec3(.55,.35,1.)*.35+uFlash*vec3(.55,.4,1.)*.5*t;
+float a=smoothstep(e,-e,d);col=mix(base,col,a);
+}else{col=base+vec3(.55,.35,1.)*.07*exp(-d/(70.*uPx))+uFlash*vec3(.3,.2,.6)*.18*exp(-d/(160.*uPx));}
+if(uRing.w>0.){float rd=abs(length(p-uRing.xy)-uRing.z);col+=vec3(.9,.78,1.)*uRing.w*(smoothstep(2.2*uPx,0.,rd)*.9+exp(-rd/(9.*uPx))*.35);
+  col+=vec3(.7,.5,1.)*uRing.w*.5*exp(-length(p-uRing.xy)/(14.*uPx));}
+vec2 vq=uv-.5;col*=1.-.55*dot(vq,vq)*1.6;
+col+=(hash(floor(gl_FragCoord.xy)+fract(uTime)*91.)-.5)*.035;
+gl_FragColor=vec4(col,1.);}`;
+  function initGL() {
+    try { gl = glc.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: RODAJE, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link'); }
+    catch (e) { console.warn(e); gl = null; return false; }
+    gl.useProgram(prog);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uRes', 'uBox', 'uR', 'uMelt', 'uTime', 'uFlash', 'uPx', 'uFloor', 'uD', 'uTex', 'uShake', 'uRing'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    glc.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; setEngine('2d', 'Se perdió el contexto WebGL: sigue en 2D.'); });
+    return true;
+  }
+  const dArr = new Float32Array(N * 3);
+  function renderGL() {
+    const k = DPR * scale, g = geo(), pw = glc.width, ph = glc.height;
+    const want = S.useB ? 1 : 0;
+    if (texState !== want) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, want ? bgB : bgA); texState = want; }
+    gl.viewport(0, 0, pw, ph);
+    gl.uniform2f(uni.uRes, pw, ph);
+    gl.uniform4f(uni.uBox, g.cx * k, (H - g.cy) * k, g.hw * k, g.hh * k);
+    gl.uniform1f(uni.uR, g.r * k); gl.uniform1f(uni.uMelt, S.melt); gl.uniform1f(uni.uTime, S.t); gl.uniform1f(uni.uFlash, S.flash); gl.uniform1f(uni.uPx, k);
+    gl.uniform1f(uni.uFloor, (H - g.floor) * k);
+    const sh = S.shake * S.shake * 3 * k, sx = Math.sin(S.t * 90) * sh, sy = Math.cos(S.t * 77) * sh;
+    gl.uniform2f(uni.uShake, sx + Math.sin(S.t * .7) * 1.2 * k, sy);
+    const rg = ring(); gl.uniform4f(uni.uRing, rg[0] * k, (H - rg[1]) * k, rg[2] * k, rg[3]);
+    S.drops.forEach((d, i) => { dArr[i * 3] = d.x * k; dArr[i * 3 + 1] = (H - d.y) * k; dArr[i * 3 + 2] = d.born && d.r > .5 ? d.r * k : 0; });
+    gl.uniform3fv(uni.uD, dArr); gl.uniform1i(uni.uTex, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // ---------- 2D (alternativa sin WebGL) ----------
+  let gooEls = null, tex2 = -1;
+  function render2D() {
+    const x = c2.getContext('2d'); const want = S.useB ? 1 : 0;
+    if (tex2 !== want) { x.drawImage(want ? bgB : bgA, 0, 0, c2.width, c2.height); tex2 = want; }
+    const g = geo(); if (!gooEls) { gooG.innerHTML = ''; gooEls = { box: el('rect', gooG), d: S.drops.map(() => el('circle', gooG)) }; }
+    const hh = g.hh * (1 - .3 * S.melt), cy = g.cy - (g.hh - hh), sx = Math.sin(S.t * 90) * S.shake * S.shake * 3;
+    at(gooEls.box, { x: g.cx - g.hw + sx, y: cy - hh, width: g.hw * 2, height: hh * 2, rx: g.r });
+    S.drops.forEach((d, i) => at(gooEls.d[i], { cx: d.x + sx, cy: d.y, r: d.born ? Math.max(0, d.r) : 0 }));
+    claim2d.innerHTML = S.useB ? `<text x="${g.cx}" y="${g.cy + 6}" text-anchor="middle" font-family="Special Gothic Condensed One, Arial Narrow, sans-serif" font-size="${(g.hh * .5).toFixed(1)}" fill="#1a0f33">BETA · 18</text>` : '';
+  }
+  function el(n, p) { const e = document.createElementNS('http://www.w3.org/2000/svg', n); e.setAttribute('fill', '#b99cff'); p.appendChild(e); return e; }
+  function at(e, o) { for (const k in o) e.setAttribute(k, o[k].toFixed ? o[k].toFixed(1) : o[k]); }
+
+  // ---------- Tamaño ----------
+  function resize() {
+    const r = stage.getBoundingClientRect(); if (!r.width) return;
+    const T = S.t, tx = S.tx ? (S.tx - W / 2) / (geo().hw || 1) : null;
+    W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
+    glc.width = Math.round(W * DPR * scale); glc.height = Math.round(H * DPR * scale);
+    c2.width = Math.round(W * DPR); c2.height = Math.round(H * DPR); tex2 = -1;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    drawBgs();
+    const g = geo(); simTo(T, tx != null ? g.cx + tx * g.hw : null);
+    renderOnce();
+  }
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 120); }).observe(stage);
+
+  // ---------- Bucle con paso fijo ----------
+  let raf = 0, last = 0, acc = 0, visible = true, frames = [], run = null, idleLeft = 0;
+  const runs = [];
+  function render() { if (view === 'still') return; if (engine === 'gl' && gl) renderGL(); else render2D(); }
+  function renderOnce() { render(); ui(); }
+  function wake() { if (!raf && visible && !document.hidden && !RM.matches && !RODAJE) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  function loop(now) {
+    raf = 0;
+    const ms = Math.min(50, Math.max(0, now - last)); last = now;
+    if (S.playing) {
+      acc += ms / 1000;
+      while (acc >= STEP) { step(STEP); acc -= STEP; if (S.t >= DUR) { S.t = DUR; acc = 0; finish(); break; } }
+    } else idleLeft -= ms / 1000;
+    render(); ui(); meter(ms);
+    if (visible && !document.hidden && (S.playing || idleLeft > 0)) raf = requestAnimationFrame(loop);
+    else if (!S.playing) fpsEl.textContent = 'en reposo · 0 fps';
+  }
+  function meter(ms) {
+    if (ms <= 0) return; frames.push(ms); if (frames.length > 90) frames.shift();
+    if (run && S.playing) run.push(ms);
+    const avg = frames.reduce((a, b) => a + b, 0) / frames.length;
+    fpsEl.textContent = `${Math.round(1000 / avg)} fps · render ${Math.round(scale * 100)} %`;
+    if (engine === 'gl' && frames.length === 90 && avg > 19 && scale > .5) {
+      scale = Math.max(.5, +(scale * .8).toFixed(2)); frames = [];
+      glc.width = Math.round(W * DPR * scale); glc.height = Math.round(H * DPR * scale); drawBgs();
+      $('#degradeLog').textContent = `Ajuste automático en este dispositivo: media de ${avg.toFixed(1)} ms por fotograma, el render baja al ${Math.round(scale * 100)} %.`;
+    }
+  }
+  function finish() {
+    setPlaying(false); idleLeft = 1.5; hint.classList.add('off');
+    if (!run || run.length < 30) { run = null; return; }
+    const s = [...run].sort((a, b) => a - b), avg = s.reduce((a, b) => a + b, 0) / s.length, p95 = s[Math.floor(s.length * .95)];
+    runs.unshift({ n: runs.length + 1, eng: engine === 'gl' ? 'WebGL' : '2D', fps: 1000 / avg, low: 1000 / p95, sc: scale }); run = null;
+    $('#runs tbody').innerHTML = runs.slice(0, 6).map(r => `<tr><td>${r.n}</td><td>${r.eng}</td><td class="num">${r.fps.toFixed(0)} fps</td><td class="num">${r.low.toFixed(0)} fps</td><td class="num">${Math.round(r.sc * 100)} %</td></tr>`).join('');
+  }
+  function setPlaying(v) {
+    S.playing = v; playBtn.setAttribute('aria-pressed', v); playBtn.setAttribute('aria-label', v ? 'Pausa' : 'Reproducir');
+    playIco.setAttribute('d', v ? 'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z' : 'M7 4.5v15l12.5-7.5z');
+  }
+
+  // ---------- Interfaz ----------
+  const fmt = t => t.toFixed(2).replace('.', ',');
+  let shownBeat = -1;
+  function beatIndex() { const ph = S.phase; return S.t >= DUR - .01 ? 5 : ph; }
+  function ui() {
+    const b = beatIndex();
+    if (b !== shownBeat) { shownBeat = b; beatLabel.textContent = BEATS[b][0]; $$('.beat').forEach((x, i) => i === b ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current')); }
+    if (!scrubbing) scrub.value = Math.round(S.t * 100);
+    scrub.setAttribute('aria-valuetext', `${fmt(S.t)} segundos · ${BEATS[b][0]}`);
+    timeEl.textContent = `${fmt(S.t)} / 8,00 s`;
+    railFill.style.transform = `scaleX(${(S.t / DUR).toFixed(4)})`;
+  }
+  const beatsEl = $('#beats'), ticks = $('#ticks');
+  BEATS.forEach(([n, t], i) => {
+    const b = document.createElement('button'); b.className = 'beat'; b.type = 'button'; b.textContent = `${i + 1} ${n}`; b.addEventListener('click', () => jump(t)); beatsEl.appendChild(b);
+    if (i < 5) { const k = document.createElement('b'); k.style.left = `${(t / DUR) * 100}%`; ticks.appendChild(k); }
+  });
+  function jump(T) { hint.classList.add('off'); setPlaying(false); run = null; simTo(T); renderOnce(); idleLeft = .2; wake(); }
+  function play(fromStart) {
+    if (RM.matches) return;
+    if (fromStart || S.t >= DUR - .001) { simTo(0); }
+    hint.classList.add('off'); run = S.t < .05 ? [] : null; acc = 0; setPlaying(true); wake();
+  }
+  // Tocar el vidrio: la causa. Durante el ascenso o la órbita, suelta las gotas (caen ya).
+  function heat(px) {
+    hint.classList.add('off');
+    const g = geo(); const tx = px != null ? Math.max(g.cx - g.hw * .8, Math.min(g.cx + g.hw * .8, px)) : null;
+    if (RM.matches) { jump(BEATS[2][1]); return; }
+    const ph = S.phase;
+    if (S.playing && (ph === 2 || ph === 3) && !S.falling) { startFall(); return; }
+    simTo(T_TOUCH, tx); run = null; acc = 0; setPlaying(true); wake();
+  }
+  playBtn.addEventListener('click', () => { if (S.playing) { setPlaying(false); idleLeft = .2; } else play(false); });
+  $('#again').addEventListener('click', () => play(true));
+  let scrubbing = false;
+  scrub.addEventListener('input', () => { scrubbing = true; setPlaying(false); run = null; simTo(+scrub.value / 100); renderOnce(); scrubbing = false; hint.classList.add('off'); });
+  let downAt = null;
+  const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  stage.addEventListener('pointerdown', e => { if (view === 'still') return; stage.setPointerCapture(e.pointerId); const [x, y] = local(e); downAt = { x: e.clientX, y: e.clientY }; pointer.x = x; pointer.y = y; });
+  stage.addEventListener('pointermove', e => { if (!downAt) return; const [x, y] = local(e); pointer.x = x; pointer.y = y; if (!pointer.on && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6 && S.playing && S.phase >= 1 && S.phase <= 3 && !RM.matches) { pointer.on = true; hint.classList.add('off'); } });
+  stage.addEventListener('pointerup', e => { if (!downAt) return; const wasDrag = pointer.on; pointer.on = false; downAt = null; if (!wasDrag) heat(local(e)[0]); });
+  stage.addEventListener('pointercancel', () => { pointer.on = false; downAt = null; });
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); heat(null); }
+    const n = +e.key; if (n >= 1 && n <= 6) jump(BEATS[n - 1][1]);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); jump(Math.max(0, Math.min(DUR, S.t + (e.key === 'ArrowRight' ? .25 : -.25)))); }
+  });
+  // ---------- Versión y motor ----------
+  function setView(v) {
+    view = v; $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    if (v === 'still') { setPlaying(false); simTo(DUR); view = 'film'; renderOnce(); view = 'still'; note.hidden = false; note.textContent = 'Versión estática: el plano final, sin simulación. El póster de Blender está más abajo.'; }
+    else { note.hidden = true; renderOnce(); }
+  }
+  $$('.seg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+  function setEngine(name, msg) {
+    if (name === 'gl' && !gl) { name = '2d'; msg = msg || 'Este navegador no tiene WebGL: se muestra la alternativa 2D.'; }
+    engine = name; glc.hidden = name !== 'gl'; c2.hidden = name !== '2d'; svg.toggleAttribute('hidden', name !== '2d');
+    if (msg) { note.hidden = false; note.textContent = msg; }
+    gooEls = null; tex2 = -1; drawBgs(); renderOnce();
+  }
+  // ---------- Visibilidad ----------
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }, { threshold: .05 }).observe(stage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); wake(); } });
+  RM.addEventListener?.('change', () => { setPlaying(false); simTo(DUR); renderOnce(); });
+
+  // ---------- Banco de pruebas medido en la nube (rellenado al entregar) ----------
+  const BENCH = window.__BENCH || [];
+  $('#benchRows').innerHTML = BENCH.length ? BENCH.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join('') : '<tr><td colspan="5">—</td></tr>';
+
+  // ---------- Arranque ----------
+  const hasGL = initGL();
+  const start = () => {
+    const r = stage.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
+    glc.width = Math.round(W * DPR * scale); glc.height = Math.round(H * DPR * scale); c2.width = Math.round(W * DPR); c2.height = Math.round(H * DPR); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    reset(); setEngine(hasGL ? 'gl' : '2d');
+    if (RODAJE) return;
+    if (RM.matches) {
+      // Movimiento reducido diseñado: no hay «reproducir»; se ve el plano final y los momentos se eligen a mano.
+      playBtn.hidden = true; simTo(DUR); renderOnce(); fpsEl.textContent = 'movimiento reducido'; hint.classList.add('off'); return;
+    }
+    let played = false;
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !played) { played = true; o.disconnect(); setTimeout(() => { if (!S.playing && S.t === 0) play(true); }, 600); } }, { threshold: .5 }).observe(stage);
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+  // Descargas: solo si el visor las permite; si no, los botones no aparecen.
+  (async () => {
+    try {
+      const dl = await window.claude?.use?.('downloads'); if (!dl) return;
+      $$('.dl').forEach(b => { b.hidden = false; b.addEventListener('click', async () => {
+        const label = b.textContent;
+        try { const blob = await (await fetch(b.dataset.file)).blob(); await dl.save({ filename: b.dataset.name, data: blob }); }
+        catch (e) { if (e && (e.code === 'unavailable' || e.code === 'host_unavailable' || e.code === 'not_granted')) b.hidden = true; else if (e && e.code !== 'declined') { b.textContent = 'No se pudo descargar'; setTimeout(() => b.textContent = label, 2400); } }
+      }); });
+    } catch (e) {}
+  })();
+  window.__ent = { S, simTo, renderAt(t) { simTo(t); render(); if (gl) gl.finish(); return S.impactT || null; }, heat, jump, get engine() { return engine; } };
+})();
+</script>
+</body>
+</html>
