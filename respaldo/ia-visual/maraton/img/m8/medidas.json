@@ -1,0 +1,180 @@
+{
+ "cartas": {
+  "calida": [
+   178.0,
+   144.0,
+   96.0
+  ],
+  "fria": [
+   118.0,
+   119.0,
+   139.0
+  ],
+  "objetivo": [
+   121.0,
+   121.0,
+   121.0
+  ]
+ },
+ "referencia": {
+  "mono": {
+   "lab": [
+    47.6,
+    -8.2,
+    16.3
+   ],
+   "tono": 116.8
+  },
+  "panuelo": {
+   "lab": [
+    73.6,
+    -1.1,
+    60.1
+   ],
+   "tono": 91.0
+  }
+ },
+ "metodos": {
+  "bruto": {
+   "mono": {
+    "lab": [
+     52.0,
+     -1.6,
+     26.5
+    ],
+    "de": 10.1,
+    "tono": 93.5,
+    "dtono": -23.3
+   },
+   "panuelo": {
+    "lab": [
+     85.6,
+     -10.9,
+     68.1
+    ],
+    "de": 10.3,
+    "tono": 99.1,
+    "dtono": 8.1
+   },
+   "mono_izq_der": 8.4
+  },
+  "A · global, 1 carta": {
+   "mono": {
+    "lab": [
+     42.7,
+     -5.3,
+     0.9
+    ],
+    "de": 11.8,
+    "tono": 170.0,
+    "dtono": 53.2
+   },
+   "panuelo": {
+    "lab": [
+     70.9,
+     -22.4,
+     41.0
+    ],
+    "de": 16.1,
+    "tono": 118.6,
+    "dtono": 27.6
+   },
+   "mono_izq_der": 14.6
+  },
+  "B · 2 cartas + degradado": {
+   "mono": {
+    "lab": [
+     45.7,
+     -8.1,
+     16.7
+    ],
+    "de": 1.8,
+    "tono": 115.8,
+    "dtono": -1.0
+   },
+   "panuelo": {
+    "lab": [
+     76.2,
+     -21.6,
+     56.3
+    ],
+    "de": 12.7,
+    "tono": 111.0,
+    "dtono": 20.0
+   },
+   "mono_izq_der": 5.2
+  },
+  "C · 2 cartas + rango de color": {
+   "mono": {
+    "lab": [
+     43.4,
+     -7.0,
+     6.9
+    ],
+    "de": 7.3,
+    "tono": 135.6,
+    "dtono": 18.8
+   },
+   "panuelo": {
+    "lab": [
+     71.6,
+     -22.7,
+     44.0
+    ],
+    "de": 15.5,
+    "tono": 117.2,
+    "dtono": 26.2
+   },
+   "mono_izq_der": 7.0
+  },
+  "D · degradado + radial en la cabeza": {
+   "mono": {
+    "lab": [
+     45.6,
+     -8.1,
+     16.2
+    ],
+    "de": 1.9,
+    "tono": 116.4,
+    "dtono": -0.4
+   },
+   "panuelo": {
+    "lab": [
+     71.3,
+     -22.5,
+     42.5
+    ],
+    "de": 15.8,
+    "tono": 117.9,
+    "dtono": 26.9
+   },
+   "mono_izq_der": 5.4
+  }
+ },
+ "pila": {
+  "0 · render limpio (plástico)": {
+   "sombras": 3.09,
+   "luces": 16.85,
+   "mono": 8.62
+  },
+  "1 · suavizado al 100 %": {
+   "sombras": 0.76,
+   "luces": 3.38,
+   "mono": 2.03
+  },
+  "2 · grano según tono": {
+   "sombras": 4.36,
+   "luces": 16.9,
+   "mono": 8.96
+  },
+  "3 · textura + luces y sombras al 65 % + grano": {
+   "sombras": 4.96,
+   "luces": 19.33,
+   "mono": 11.37
+  }
+ },
+ "umbral": {
+  "de": 5.0,
+  "tono": 10.0
+ }
+}
