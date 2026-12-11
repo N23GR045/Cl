@@ -1,0 +1,241 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 4 — Examen: la renovación del seguro del coche</title><meta name="description" content="Examen del día: negociar la renovación del seguro del coche con todas las técnicas, con ficha de una página, simulador de 12 turnos y nota."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style><style>
+.ficha{display:grid;gap:10px}
+.fr2{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.fr2:last-child{border-bottom:0}.fr2 b{color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.zopa{position:relative;height:64px;margin:14px 4px 6px}
+.zopa .ax{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--ln);border-radius:4px}
+.zopa .z{position:absolute;top:24px;height:16px;background:linear-gradient(90deg,var(--acd),var(--ac));border-radius:8px;transform-origin:left;animation:grow .9s var(--e) .2s both}
+.zopa .m{position:absolute;top:0;font-size:11px;color:var(--mu);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.zopa .m.b{top:44px}.zopa .m i{display:block;width:1px;height:8px;background:var(--mu);margin:2px auto 0}
+.zopa .m.b i{margin:0 auto 2px}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.fr2.full{grid-template-columns:1fr}
+.lad{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:58px 1fr;gap:2px 10px;align-items:center;font-size:13px;color:var(--mu)}
+.lr .lv{font-variant-numeric:tabular-nums;color:var(--tx);font-weight:600}
+.lr .lb{height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.lr .lb i{display:block;height:100%;width:var(--w);background:#3a4a42;border-radius:4px;transform-origin:left;animation:grow .8s var(--e) both}
+.lr.in .lb i{background:var(--ac)}.lr.in .lt{color:var(--ac)}
+.lr .lt{grid-column:2}
+.final{margin-top:12px;text-align:center}.final .n{font-size:48px;font-weight:800;color:var(--ac);line-height:1}
+.final p{color:var(--mu);font-size:14px;margin-top:6px}
+@media print{body{background:#fff;color:#000}.sim,.qz,header .chips{display:none}}
+@media(prefers-reduced-motion:reduce){.lr .lb i{animation:none}}
+</style></head><body><div class="w"><header class="rv"><p class="k">Maratón 11-12-2026 · Bloque 4/4 · Examen del día</p>
+<h1>La renovación del seguro del coche sube un 31 %</h1>
+<p class="lead">Te llega la carta: tu seguro a terceros ampliado pasa de 560 € a 735 € al renovar el 15 de enero. No has tenido ningún parte. Llamas a la compañía y te atiende Lucía, de atención al cliente. Objetivo: quedarte por 620 € o menos, sin perder coberturas. Si pasa de 640 €, te cambias.</p>
+<div class="chips"><span class="chip t">Examen completo</span><span class="chip">Por teléfono</span><span class="chip">12 turnos</span><span class="chip">Todas las técnicas del día</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave del examen</h2><div class="card idea"><p>Hoy has entrenado las piezas por separado: preguntas calibradas, sí falso y regla de tres, y «eso es». El examen las junta en una llamada real, en el orden en que suelen hacer falta: <strong>primero la relación, luego la información, después los números y, al final, el compromiso por escrito</strong>.</p><p>Con una teleoperadora no ganas a base de presión: ella tiene un margen que decide el sistema. Ganas si consigues que <em>quiera</em> usarlo contigo. Y ganas si encuentras el dato escondido que explica la subida. En este caso, que la mitad de la subida es un descuento de bienvenida que se acabó.</p>
+<div class="stats"><div class="stat"><b>1.566 €</b>prima media del seguro de coche en el tercer trimestre de 2026 (+19,5 % en un año)</div><div class="stat"><b>+12,5 %</b>subida interanual del terceros ampliado; la tuya es del 31 %</div></div><p class="note">Datos del índice de Kelisto (26-11-2026). Prima media de terceros ampliado: 669,6 €.</p></div></section>
+<section class="rv"><h2><span>02</span>Ficha de una página</h2><div class="card ficha">
+<div class="fr2"><b>Objetivo</b><span>620 € con las mismas coberturas (asistencia desde casa, lunas, robo, defensa jurídica).</span></div>
+<div class="fr2"><b>Mi límite</b><span>640 €. Por encima, me cambio.</span></div>
+<div class="fr2"><b>MAAN</b><span>Presupuesto real de 612 € con coberturas parecidas, pero la asistencia empieza a 25 km de casa. Lo cuento tal cual, sin inflarlo.</span></div>
+<div class="fr2"><b>ZOPA</b><span>Entre su suelo (desconocido, quizá unos 600 €) y mis 640 €.</span></div><div class="fr2 full"><div class="lad"><div class="lr"><span class="lv">735 €</span><span class="lb"><i style="--w:98%"></i></span><span class="lt">Carta de renovación</span></div><div class="lr in"><span class="lv">640 €</span><span class="lb"><i style="--w:58%"></i></span><span class="lt">Mi límite</span></div><div class="lr in"><span class="lv">628 €</span><span class="lb"><i style="--w:53%"></i></span><span class="lt">Acuerdo del simulador</span></div><div class="lr in"><span class="lv">612 €</span><span class="lb"><i style="--w:47%"></i></span><span class="lt">MAAN (otra compañía)</span></div><div class="lr in"><span class="lv">600 €</span><span class="lb"><i style="--w:42%"></i></span><span class="lt">Su suelo probable</span></div><div class="lr"><span class="lv">560 €</span><span class="lb"><i style="--w:25%"></i></span><span class="lt">Lo que pagaba</span></div></div><p class="note">En verde, la zona de acuerdo posible (ZOPA).</p></div>
+<div class="fr2"><b>Auditoría</b><span>«Pensarás que llamo amenazando con irme para sacar un descuento.»</span></div>
+<div class="fr2"><b>Calibradas</b><span>«¿Cómo podríamos dejarlo en algo razonable para alguien sin partes?» · «¿Cómo hago para que vuestra oferta tenga sentido frente a 612?» · «¿Qué coberturas quedan exactamente?»</span></div>
+<div class="fr2"><b>Cisnes negros</b><span>¿Había promoción el primer año? ¿Hay descuento por pago anual o por juntar pólizas? ¿Hay descuento por antigüedad?</span></div>
+<div class="fr2"><b>Plazos</b><span>La compañía debe avisar de la subida al menos dos meses antes del vencimiento. Tú, para no renovar, al menos un mes antes y por escrito: antes del 15 de diciembre.</span></div>
+<div class="fr2"><b>Nunca</b><span>Farolear con presupuestos falsos, dejar de pagar el recibo para presionar ni cerrar sin tenerlo por escrito.</span></div>
+</div><p class="note">Plazos según el artículo 22 de la Ley 50/1980 de Contrato de Seguro, tal como lo explican el RACE y El Español. No soy abogado: ante una subida sin aviso, primero reclama por escrito al servicio de atención al cliente de la aseguradora y, si no contesta o no te da la razón, a la Dirección General de Seguros (DGSFP).</p></section>
+<section class="rv"><h2><span>03</span>Malo y bueno</h2><div class="vs"><div class="card"><p class="lab">Mal</p><p class="msg">«O me dejáis lo del año pasado o me voy, que en otra me lo hacen por 450.»</p><p class="why">Ultimátum imposible y farol. Ella te pide el presupuesto, no lo tienes y te aplica la tarifa de la carta.</p></div><div class="card ok"><p class="lab">Bien</p><p class="msg">«Tengo un presupuesto de 612 € con la asistencia a 25 km. ¿Cómo hago para que 690 tenga sentido frente a eso?»</p><p class="why">Plan B real con su defecto incluido (eso te da credibilidad) y la pelota en su campo.</p></div></div></section>
+<section class="rv"><h2><span>04</span>Frases modelo</h2><ol class="fr">
+<li>«Seguramente pensarás que llamo solo para amenazar con irme. Quiero quedarme, pero la renovación me ha descolocado.»</li>
+<li>«¿Ha subido todo el sector?» (espejo)</li>
+<li>«Parece que buena parte de la subida no tiene que ver conmigo.»</li>
+<li>«¿Cómo podríamos dejarlo en algo razonable para alguien sin partes?»</li>
+<li>«Para mí, quedarme con la asistencia desde casa valdría 618 €.»</li>
+<li>«¿Sería una locura dejarlo en 625 si pago el año entero?»</li>
+<li>«¿Qué coberturas quedan exactamente con ese precio?»</li>
+<li>«Resumo para tenerlo igual los dos… ¿Es así?»</li></ol></section>
+<section class="rv"><h2><span>05</span>Examen práctico · simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">L</div><div><strong>Lucía · atención al cliente</strong><small>amable · tiene margen, pero un suelo que pone el sistema</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div>
+<p class="note">Si eliges una respuesta floja, verás cómo reacciona Lucía y luego rebobinamos para seguir por el buen camino. Resultado ideal: 628 € (107 € menos que la carta) con las mismas coberturas.</p></section>
+<section class="rv"><h2><span>06</span>Examen teórico</h2><div class="card qz" id="qz"><div class="q" data-a="n"><p>La compañía te avisa de la subida 66 días antes del vencimiento. ¿Puedes decir que no te avisaron a tiempo?</p><div class="bt"><button type="button" data-v="s">Sí</button><button type="button" data-v="n">No</button></div><p class="ex" hidden>No: la ley pide al menos dos meses de aviso y los ha dado. Usarlo sería un farol.</p></div><div class="q" data-a="s"><p>Para no renovar, ¿cuándo tienes que avisar tú, si vence el 15 de enero?</p><div class="bt"><button type="button" data-v="s">Antes del 15 de diciembre</button><button type="button" data-v="n">Antes del 14 de enero</button></div><p class="ex" hidden>Al menos un mes antes del vencimiento, por escrito y guardando el justificante.</p></div><div class="q" data-a="s"><p>Lucía dice «este año ha subido todo el sector». ¿Mejor respuesta?</p><div class="bt"><button type="button" data-v="s">«¿Ha subido todo el sector?»</button><button type="button" data-v="n">«Eso no es mi problema.»</button></div><p class="ex" hidden>Espejo: sin discutir, haces que te cuente más. Así salió el descuento de bienvenida.</p></div><div class="q" data-a="s"><p>¿Qué número transmite más que lo has calculado?</p><div class="bt"><button type="button" data-v="s">618 €</button><button type="button" data-v="n">600 €</button></div><p class="ex" hidden>Una cifra precisa parece fruto de un cálculo; una redonda invita a regatear.</p></div><div class="q" data-a="s"><p>Tienes un presupuesto real de 612 € con menos asistencia. ¿Cómo lo usas?</p><div class="bt"><button type="button" data-v="s">Lo cuento tal cual, con su punto débil</button><button type="button" data-v="n">Digo que es de 450 €</button></div><p class="ex" hidden>Firmeza sí, engaño no. Contar su punto débil te hace más creíble.</p></div><div class="q" data-a="n"><p>Ella dice «tienes razón». ¿Ya hay acuerdo?</p><div class="bt"><button type="button" data-v="s">Sí</button><button type="button" data-v="n">No todavía</button></div><p class="ex" hidden>«Tienes razón» suele cerrar la charla. Busca el «eso es» con un resumen y que lo confirme por escrito.</p></div><p class="qs" id="qsc" aria-live="polite">Responde las seis preguntas.</p></div></section>
+<section class="rv"><h2><span>07</span>Nota del examen</h2><div class="card final" id="fin"><div class="n" id="finn">–</div><p id="fint" aria-live="polite"></p></div></section>
+<section class="rv two"><div class="card"><h2>Aprendizajes</h2><ul class="li"><li>El espejo destapó el cisne negro: la mitad de la subida era una promoción que se acababa, no tu perfil.</li><li>Un plan B contado con su defecto convence más que uno inflado.</li><li>Las cifras exactas (618) se discuten menos que las redondas.</li><li>Pedir más «buscando el no» funciona incluso con alguien que tiene un tope del sistema.</li><li>El «eso es» llegó dos veces: al resumir su postura y al resumir el acuerdo.</li></ul></div>
+<div class="card"><h2>Qué mejorar</h2><ul class="li"><li>Llama en noviembre, nada más llegar la carta: más margen y sin agobio de plazo.</li><li>Antes de llamar, pide dos o tres presupuestos reales con las mismas coberturas.</li><li>Ten tu límite escrito delante (640 €) para no ceder por cansancio.</li><li>Cuando diga «de ahí no bajo», no tenses más la cuerda: pasa a cerrar y comprobar.</li><li>Reto: haz la llamada real sin decir ni un número antes del turno 5.</li></ul></div></section>
+<section class="rv"><h2><span>08</span>Fuentes</h2><ul class="src"><li><a href="https://www.kelisto.es/seguros-coche/actualidad/indice-seguros-coche-kelisto" target="_blank" rel="noopener">Kelisto · Índice de precios de seguros de coche, tercer trimestre de 2026 (26-11-2026)</a></li><li><a href="https://www.race.es/me-han-subido-el-seguro-del-coche-sin-avisar" target="_blank" rel="noopener">RACE · Me han subido el seguro del coche sin avisar</a></li><li><a href="https://www.race.es/que-plazo-hay-para-dar-de-baja-seguro-coche" target="_blank" rel="noopener">RACE · Qué plazo hay para dar de baja el seguro del coche</a></li><li><a href="https://www.elespanol.com/motor/20260224/oficial-prohiben-subir-poliza-coche-sin-avisar-meses-antelacion-ley-contrato-seguros/1003744143781_0.html" target="_blank" rel="noopener">El Español · Aviso de subidas con dos meses de antelación (25-02-2026)</a></li></ul><p class="note">Caso y personaje inventados para practicar; las cifras de mercado son reales. Método explicado con mis palabras a partir de Chris Voss (Rompe la barrera del no) y el método Harvard.</p></section></div>
+<script>window.__D={"slug": "m1211-examen-seguro", "turnos": [{"otro": "Atención al cliente, le atiende Lucía. ¿En qué puedo ayudarle?", "pista": "Abre con una auditoría de acusaciones: di tú lo peor que ella podría pensar de ti.", "ops": [["Hola, Lucía. Seguramente pensarás que soy otro cliente que llama amenazando con irse para sacar un descuento. Te lo digo claro: quiero quedarme, pero la renovación me ha descolocado.", "A", 10, "", "Auditoría de acusaciones: desactivas su prejuicio antes de que aparezca y dejas claro que vienes a colaborar."], ["Quiero darme de baja. 735 € es un robo.", "", 3, "Lamento que lo vea así. Si quiere la baja, necesito que me la pida por escrito.", "Empiezas atacando: ella pasa a modo trámite y se protege."], ["Hola, llamo por la renovación del seguro del coche.", "", 6, "Claro, dígame la matrícula.", "Correcto, pero neutro: no cambias el clima de la llamada."]]}, {"otro": "Se lo agradezco. A ver… terceros ampliado, renueva el 15 de enero por 735 €. El año pasado pagó 560. Es que este año ha subido todo el sector.", "pista": "Un espejo: repite sus últimas palabras para que explique la subida.", "ops": [["¿Ha subido todo el sector?", "E", 10, "", "Espejo: le invitas a contar más sin discutir. Ahí suele salir información que no esperabas."], ["A mí lo que haga el sector me da igual.", "", 3, "Ya, pero eso no depende de mí.", "Le cierras la puerta: se desentiende."], ["Ya, entiendo.", "", 5, "Sí, es lo que hay.", "Aceptas el argumento y te quedas sin información."]]}, {"otro": "Sí: las reparaciones están mucho más caras. Y además, su primer año llevaba un descuento de bienvenida del 15 % que ya no se aplica.", "pista": "Acabas de destapar un cisne negro (dato oculto que lo cambia todo). Etiqueta para que siga.", "ops": [["Parece que una buena parte de la subida no tiene que ver conmigo, sino con que se acabó una promoción.", "L", 10, "", "Etiqueta: nombras lo que acaba de reconocer y ella te sigue explicando dónde tiene margen."], ["¡Eso es publicidad engañosa!", "", 2, "No, venía en las condiciones particulares.", "Acusas sin base: el descuento estaba escrito. Pierdes credibilidad."], ["¿Y no me lo podéis volver a poner?", "", 6, "Ese descuento es solo para clientes nuevos.", "Pregunta de sí o no: te contesta con la norma y se acabó."]]}, {"otro": "Exacto. Usted no tiene partes, no ha hecho nada mal. Con clientes así sí tengo algo de margen.", "pista": "Pregunta calibrada (empieza por «cómo» o «qué»): que sea ella quien proponga.", "ops": [["¿Cómo podríamos dejar la renovación en algo razonable para alguien sin partes?", "C", 10, "", "Calibrada: le das el problema a ella. La primera propuesta sale de su lado."], ["Déjamela en 560 o me voy.", "", 3, "La tarifa de bienvenida no se la puedo volver a poner.", "Ultimátum con un número imposible: te lo rechaza sin esfuerzo."], ["¿Tienes margen, sí o no?", "", 5, "Algo hay, sí.", "Pregunta cerrada: obtienes un «sí» vacío y ninguna cifra."]]}, {"otro": "Le puedo aplicar un descuento de fidelidad y dejarla en 690 €.", "pista": "No aceptes la primera. Pon tu MAAN (tu plan B real) sobre la mesa, sin farol, y vuelve a preguntar «cómo».", "ops": [["Te agradezco el gesto. Te soy sincero: tengo un presupuesto de 612 € con coberturas parecidas, aunque la asistencia empieza a 25 km de casa. ¿Cómo hago para que 690 tenga sentido frente a eso?", "C", 10, "", "Plan B verdadero, con su punto débil incluido (eso te da credibilidad), y calibrada para que ella mueva ficha."], ["Me han ofrecido 450 € en otra compañía.", "", 1, "¿Me lo puede enviar? Si es así, no podemos igualarlo.", "Farol: te pide la prueba y te quedas sin argumento. Firmeza sí, engaño no."], ["Vale, 690 me sirve.", "", 3, "Perfecto, se lo aplico.", "Aceptas la primera oferta: casi siempre había más."]]}, {"otro": "612 es un precio muy ajustado… Pero allí no tendrá asistencia desde casa, y eso vale dinero.", "pista": "Tiene parte de razón: etiquétalo y lanza un número exacto (no redondo), apoyado en un criterio.", "ops": [["Parece que te importa comparar lo mismo con lo mismo, y es justo. Por eso, para mí, quedarme con vosotros y con la asistencia desde casa valdría 618 €.", "L", 10, "", "Etiqueta + cifra precisa: 618 suena calculado, no inventado. Reconoces su argumento y lo conviertes en tu criterio."], ["Pues iguálame los 612.", "", 6, "Igualar no puedo, no es el mismo producto.", "Razonable, pero le das una salida fácil: «no es lo mismo»."], ["Bueno, pues 650 y lo dejamos.", "", 3, "Hecho, 650.", "Negocias contra ti mismo: subes tu oferta sin que ella haya bajado nada."]]}, {"otro": "618 no me lo acepta el sistema. Lo más que puedo bajar es a 640, y ya es mucho.", "pista": "Pide un poco más con una pregunta que invite al «no».", "ops": [["¿Sería una locura dejarlo en 625 si pago el año entero domiciliado, sin fraccionar?", "N", 10, "", "Busca el «no»: decir «no es una locura» le da control. Y ofreces algo que a ti no te cuesta nada."], ["640 es una tomadura de pelo.", "", 2, "Pues es mi última oferta.", "Insulto: se planta."], ["¿No puedes preguntar a tu supervisor?", "", 6, "Puedo intentarlo, pero tardará unos días.", "Válido, pero pierdes tiempo y tu plazo para avisar acaba el 15 de diciembre."]]}, {"otro": "Locura no es… Vale: 628 €, pero de ahí no bajo.", "pista": "Antes de cerrar, resume su postura para conseguir un «eso es».", "ops": [["A ver si lo entiendo: quieres conservar a un cliente sin partes, pero no puedes volver a la promoción de bienvenida y el sistema te pone un suelo. Así que has buscado el mejor precio posible sin quitarme nada.", "S", 10, "", "Resumen de su mundo: cuando se siente entendida, confirma y el acuerdo se vuelve suyo."], ["Venga, 620 y cerramos.", "", 5, "Que no, de verdad, no puedo.", "Tensas la cuerda cuando ya ha dicho que es su límite: arriesgas el clima por 8 €."], ["Tienes razón, vale.", "", 6, "Bien.", "«Tienes razón» cierra rápido, pero no confirma que estéis de acuerdo en lo mismo."]]}, {"otro": "Eso es. Justo eso. Le he aplicado el máximo descuento que me permiten.", "pista": "Regla de tres: que te confirme las condiciones con sus propias palabras, no con un simple «sí».", "ops": [["¿Qué coberturas quedan exactamente con los 628: asistencia desde casa, lunas y robo, igual que ahora?", "C", 10, "", "Calibrada de comprobación: si las enumera ella, el compromiso es mucho más firme que un «sí»."], ["¿Seguro que es el mismo seguro?", "", 5, "Sí, sí.", "Pregunta cerrada: un «sí» de cortesía no te protege de sorpresas."], ["Perfecto, gracias.", "", 4, "De nada.", "Cierras sin comprobar qué incluye el precio."]]}, {"otro": "Asistencia desde el kilómetro cero, lunas, robo e incendio y defensa jurídica. Todo igual; solo cambia el precio.", "pista": "Pide el acuerdo por escrito con una fecha real, sin sonar desconfiado.", "ops": [["Genial. ¿Cómo me lo podéis mandar por escrito antes del 15 de diciembre? Es mi fecha para avisar si cambio y quiero dejarlo cerrado contigo.", "C", 10, "", "Plazo verdadero (un mes antes del vencimiento) y tono cooperativo: lo pides por ti, no contra ella."], ["Mándamelo cuando puedas.", "", 4, "Le llegará en unos días.", "Sin fecha: si llega tarde, ya no podrás cambiarte."], ["Si no lo veo por escrito, me voy.", "", 3, "Como quiera.", "Amenaza innecesaria al final: enfría lo ganado."]]}, {"otro": "Se lo envío ahora por correo y le queda en el área de cliente. ¿Algo más?", "pista": "Último resumen del acuerdo para el «eso es» final.", "ops": [["Resumo para tenerlo igual los dos: 628 € en vez de 735, pago anual domiciliado, mismas coberturas, y me llega hoy por correo. ¿Es así?", "S", 10, "", "Resumen del acuerdo: tercera confirmación y nada queda en el aire."], ["No, nada más.", "", 5, "Que tenga buen día.", "Correcto, pero sin resumen cada uno recordará algo distinto."], ["Sí: que el año que viene no me hagáis lo mismo.", "", 3, "Eso dependerá de la tarifa del año que viene.", "Reproche final que no puede cumplir nadie."]]}, {"otro": "Eso es. Y gracias por llamar con tan buen tono, de verdad.", "pista": "Cierra dejando preparada la próxima renovación.", "ops": [["Gracias a ti, Lucía. Parece que hoy te ha tocado lidiar con muchas renovaciones. ¿Qué me recomiendas hacer el año que viene para no llevarme otro susto?", "LC", 10, "Llame en noviembre, antes de que le llegue la carta. Así hay más margen.", "Etiqueta de su día + calibrada: te llevas un consejo de dentro y una aliada para la próxima vez."], ["Ya era hora.", "", 2, "…Buenas tardes.", "Remate amargo: ella recordará eso."], ["Adiós, gracias.", "", 6, "Adiós.", "Educado, pero desaprovechas la última pregunta."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Examen superado con nota alta: usaste el método completo, de la auditoría al cierre por escrito.':nota>=7?'Aprobado alto. Repasa los turnos «Regular» y repite.':nota>=5?'Aprobado justo. Menos prisa por cerrar y más preguntas calibradas.':'Suspenso: repite. Nada de faroles ni ultimátums; escucha, etiqueta y pregunta «cómo».';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;window.__sim=nota;window.__fin&&window.__fin();
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));window.__qz=[ok,done,box.querySelectorAll('.q').length];window.__fin&&window.__fin();if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>(function(){const el=document.getElementById('fin'),n=document.getElementById('finn'),t=document.getElementById('fint');
+window.__fin=function(){const s=window.__sim,q=window.__qz;if(s==null||!q||q[1]<q[2]){t.textContent=(s==null?'Termina el simulador':'Simulador: '+String(s).replace('.',','))+' · '+(q&&q[1]>=q[2]?'teórico hecho':'completa el teórico')+' para ver la nota final.';return;}
+const f=Math.round((s*0.7+q[0]/q[2]*10*0.3)*10)/10;n.textContent=f.toFixed(1).replace('.',',');
+t.textContent='70 % simulador ('+String(s).replace('.',',')+') + 30 % teórico ('+q[0]+'/'+q[2]+'). '+(f>=9?'Sobresaliente.':f>=7?'Notable.':f>=5?'Aprobado.':'Suspenso: repite mañana.');
+try{const k='neg-maraton-examen-1211';const p=JSON.parse(localStorage.getItem(k)||'null');if(!p||f>p)localStorage.setItem(k,JSON.stringify(f));}catch(e){}};window.__fin();})();</script></body></html>
