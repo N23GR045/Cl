@@ -1,0 +1,113 @@
+{
+ "b1-urbano": {
+  "nombre": "Cartel urbano · Bebas Neue + Archivo",
+  "bloques": [
+   {
+    "id": "antetitulo",
+    "contraste": 4.78,
+    "cap_px_120": 1.9,
+    "fs": 24
+   },
+   {
+    "id": "titular",
+    "contraste": 5.89,
+    "cap_px_120": 19.0,
+    "fs": 237
+   },
+   {
+    "id": "fecha",
+    "contraste": 11.07,
+    "cap_px_120": 4.5,
+    "fs": 56
+   },
+   {
+    "id": "lugar",
+    "contraste": 14.26,
+    "cap_px_120": 2.6,
+    "fs": 32
+   },
+   {
+    "id": "pie",
+    "contraste": 12.16,
+    "cap_px_120": 1.9,
+    "fs": 24
+   }
+  ]
+ },
+ "b2-noir": {
+  "nombre": "Noir editorial · Fraunces + IBM Plex Mono",
+  "bloques": [
+   {
+    "id": "antetitulo",
+    "contraste": 4.77,
+    "cap_px_120": 1.9,
+    "fs": 24
+   },
+   {
+    "id": "titular",
+    "contraste": 5.98,
+    "cap_px_120": 14.2,
+    "fs": 178
+   },
+   {
+    "id": "fecha",
+    "contraste": 15.83,
+    "cap_px_120": 2.6,
+    "fs": 32
+   },
+   {
+    "id": "pie",
+    "contraste": 11.87,
+    "cap_px_120": 1.9,
+    "fs": 24
+   }
+  ]
+ },
+ "b3-senal": {
+  "nombre": "Señalética · Archivo + IBM Plex Mono en retícula",
+  "bloques": [
+   {
+    "id": "antetitulo",
+    "contraste": 6.52,
+    "cap_px_120": 1.9,
+    "fs": 24
+   },
+   {
+    "id": "numero",
+    "contraste": 5.09,
+    "cap_px_120": 1.9,
+    "fs": 24
+   },
+   {
+    "id": "titular",
+    "contraste": 5.98,
+    "cap_px_120": 10.6,
+    "fs": 133
+   },
+   {
+    "id": "col-cuando",
+    "contraste": 15.65,
+    "cap_px_120": 2.6,
+    "fs": 32
+   },
+   {
+    "id": "col-hora",
+    "contraste": 11.33,
+    "cap_px_120": 2.6,
+    "fs": 32
+   },
+   {
+    "id": "col-donde",
+    "contraste": 14.33,
+    "cap_px_120": 2.6,
+    "fs": 32
+   },
+   {
+    "id": "pie",
+    "contraste": 12.1,
+    "cap_px_120": 1.9,
+    "fs": 24
+   }
+  ]
+ }
+}

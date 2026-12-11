@@ -1,0 +1,21 @@
+[
+{
+"id": "a1-vacio",
+"nombre": "Titular en el espacio negativo",
+"css": ".k{left:72px;top:92px;font:700 26px 'IBM Plex Mono';letter-spacing:.18em;color:#FFC83D}.h{left:68px;top:140px;width:900px;font:900 132px/0.92 'Archivo';letter-spacing:-.035em;color:#F4F1EA}.s{left:72px;top:430px;font:400 42px/1.2 'Archivo';color:#D9D5CC}.f{left:72px;bottom:64px;font:400 24px 'IBM Plex Mono';letter-spacing:.12em;color:#B9B4AA}",
+"html": "<div class='t k' data-id='antetitulo'>AVERÍAS COMUNES · GUÍA 07</div><div class='t h' data-id='titular'>FRENOS QUE<br>CHILLAN</div><div class='t s' data-id='subtitulo'>5 causas y cuándo es urgente</div><div class='t f' data-id='pie'>DISCO · PASTILLA · PINZA</div>"
+},
+{
+"id": "a2-detras",
+"nombre": "Titular detrás de la pieza",
+"detras": true,
+"css": ".k{left:72px;top:92px;font:700 26px 'IBM Plex Mono';letter-spacing:.18em;color:#FFC83D}.p{left:62px;top:300px;font:700 74px 'Archivo';letter-spacing:-.02em;color:#F4F1EA}.h{left:48px;top:372px;font:400 330px/1 'Anton';letter-spacing:.005em;color:#FFC83D}.s{left:72px;bottom:70px;font:400 40px/1.2 'Archivo';color:#E6E2D8}",
+"html": "<div class='t k' data-id='antetitulo'>AVERÍAS COMUNES · GUÍA 07</div><div class='t p' data-id='titular-1'>Frenos que</div><div class='t h' data-id='titular-2'>CHILLAN</div><div class='t s sobre' data-id='subtitulo'>5 causas y cuándo es urgente</div>"
+},
+{
+"id": "a3-anti",
+"nombre": "Antiejemplo: todo encima y centrado",
+"css": ".h{left:0;width:1080px;top:760px;text-align:center;font:400 66px 'Fraunces';color:#FFFFFF}.s{left:0;width:1080px;top:850px;text-align:center;font:400 30px 'Archivo';color:#E0E0E0}.x{left:0;width:1080px;top:905px;text-align:center;font:400 22px 'Archivo';color:#C8C8C8}.k{left:0;width:1080px;top:700px;text-align:center;font:400 24px 'Archivo';color:#BBBBBB}",
+"html": "<div class='t k' data-id='antetitulo'>Averías Comunes presenta la guía número siete</div><div class='t h' data-id='titular'>Frenos que chillan</div><div class='t s' data-id='subtitulo'>Las 5 causas más habituales y cuándo es urgente ir al taller</div><div class='t x' data-id='texto-extra'>Disco · Pastilla · Pinza · Líquido · Latiguillos · Sensores</div>"
+}
+]

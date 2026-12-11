@@ -1,0 +1,5 @@
+<string>:36: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:20: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:88: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+01:04.119  render           | Saved: 'm6-calle-vertical.png'
+OK

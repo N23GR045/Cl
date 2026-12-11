@@ -1,0 +1,5 @@
+<string>:14: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:19: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+02:09.345  render           | Saved: 'm6-foto.png'
+02:18.082  render           | Saved: 'm6-mascara.png'
+OK

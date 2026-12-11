@@ -1,0 +1,20 @@
+[
+{
+"id": "b1-urbano",
+"nombre": "Cartel urbano · Bebas Neue + Archivo",
+"css": ".k{left:72px;top:84px;font:700 24px 'Archivo';letter-spacing:.22em;color:#FFC83D}.h{left:66px;top:118px;font:400 237px/0.86 'Bebas Neue';color:#F6F1E7}.d{left:72px;bottom:150px;font:700 56px 'Archivo';color:#FFC83D}.l{left:72px;bottom:108px;font:400 32px 'Archivo';color:#E9E4DA}.f{left:72px;bottom:62px;font:400 24px 'Archivo';letter-spacing:.1em;color:#D8D2C6}",
+"html": "<div class='t k' data-id='antetitulo'>NATURAL LIFE RP PRESENTA</div><div class='t h' data-id='titular'>NOCHE DE<br>CARRERAS</div><div class='t d' data-id='fecha'>SÁB 19 DIC · 23:00</div><div class='t l' data-id='lugar'>Salida en el Muelle Viejo</div><div class='t f' data-id='pie'>EVENTO DE EJEMPLO · INSCRIPCIÓN EN EL SERVIDOR</div>"
+},
+{
+"id": "b2-noir",
+"nombre": "Noir editorial · Fraunces + IBM Plex Mono",
+"css": ".k{left:0;width:1080px;text-align:center;top:92px;font:400 24px 'IBM Plex Mono';letter-spacing:.3em;color:#FFC83D}.h{left:0;width:1080px;text-align:center;top:140px;font:900 178px/0.95 'Fraunces';letter-spacing:-.03em;color:#F6F1E7}.d{left:0;width:1080px;text-align:center;bottom:120px;font:700 32px 'IBM Plex Mono';letter-spacing:.12em;color:#F6F1E7}.f{left:0;width:1080px;text-align:center;bottom:62px;font:400 24px 'IBM Plex Mono';letter-spacing:.14em;color:#D8D2C6}",
+"html": "<div class='t k' data-id='antetitulo'>NATURAL LIFE RP</div><div class='t h' data-id='titular'>Noche de<br>carreras</div><div class='t d' data-id='fecha'>SÁB 19 DIC — 23:00 — MUELLE VIEJO</div><div class='t f' data-id='pie'>EVENTO DE EJEMPLO</div>"
+},
+{
+"id": "b3-senal",
+"nombre": "Señalética · Archivo + IBM Plex Mono en retícula",
+"css": ".r{position:absolute;z-index:2;left:72px;right:72px;height:2px;background:#F6F1E7}.k{left:72px;top:96px;font:700 24px 'IBM Plex Mono';letter-spacing:.16em;color:#F6F1E7}.n{right:72px;top:96px;font:700 24px 'IBM Plex Mono';color:#FFC83D}.h{left:66px;top:150px;font:900 133px/0.9 'Archivo';letter-spacing:-.04em;color:#F6F1E7}.c1{left:72px;bottom:120px;width:300px;font:700 32px/1.25 'Archivo';color:#F6F1E7}.c2{left:396px;bottom:120px;width:300px;font:700 32px/1.25 'Archivo';color:#FFC83D}.c3{left:720px;bottom:120px;width:300px;font:700 32px/1.25 'Archivo';color:#F6F1E7}.f{left:72px;bottom:62px;font:400 24px 'IBM Plex Mono';letter-spacing:.1em;color:#D8D2C6}",
+"html": "<div class='r' style='top:136px'></div><div class='t k' data-id='antetitulo'>NATURAL LIFE RP / EVENTOS</div><div class='t n' data-id='numero'>N.º 03</div><div class='t h' data-id='titular'>Noche de<br>carreras</div><div class='r' style='bottom:250px'></div><div class='t c1' data-id='col-cuando'>Sábado<br>19 dic</div><div class='t c2' data-id='col-hora'>23:00<br>en punto</div><div class='t c3' data-id='col-donde'>Muelle<br>Viejo</div><div class='t f' data-id='pie'>EVENTO DE EJEMPLO</div>"
+}
+]

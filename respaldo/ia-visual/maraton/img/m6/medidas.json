@@ -1,0 +1,89 @@
+{
+ "a1-vacio": {
+  "nombre": "Titular en el espacio negativo",
+  "bloques": [
+   {
+    "id": "antetitulo",
+    "contraste": 12.37,
+    "cap_px_120": 2.1,
+    "fs": 26
+   },
+   {
+    "id": "titular",
+    "contraste": 16.73,
+    "cap_px_120": 10.6,
+    "fs": 132
+   },
+   {
+    "id": "subtitulo",
+    "contraste": 13.91,
+    "cap_px_120": 3.4,
+    "fs": 42
+   },
+   {
+    "id": "pie",
+    "contraste": 5.5,
+    "cap_px_120": 1.9,
+    "fs": 24
+   }
+  ]
+ },
+ "a2-detras": {
+  "nombre": "Titular detrás de la pieza",
+  "bloques": [
+   {
+    "id": "antetitulo",
+    "contraste": 12.37,
+    "cap_px_120": 2.1,
+    "fs": 26
+   },
+   {
+    "id": "titular-1",
+    "contraste": 17.75,
+    "cap_px_120": 5.9,
+    "fs": 74
+   },
+   {
+    "id": "titular-2",
+    "contraste": 12.64,
+    "cap_px_120": 26.4,
+    "fs": 330
+   },
+   {
+    "id": "subtitulo",
+    "contraste": 8.51,
+    "cap_px_120": 3.2,
+    "fs": 40
+   }
+  ]
+ },
+ "a3-anti": {
+  "nombre": "Antiejemplo: todo encima y centrado",
+  "bloques": [
+   {
+    "id": "antetitulo",
+    "contraste": 1.27,
+    "cap_px_120": 1.9,
+    "fs": 24
+   },
+   {
+    "id": "titular",
+    "contraste": 4.19,
+    "cap_px_120": 5.3,
+    "fs": 66
+   },
+   {
+    "id": "subtitulo",
+    "contraste": 3.92,
+    "cap_px_120": 2.4,
+    "fs": 30
+   },
+   {
+    "id": "texto-extra",
+    "contraste": 3.45,
+    "cap_px_120": 1.8,
+    "fs": 22
+   }
+  ]
+ }
+}
