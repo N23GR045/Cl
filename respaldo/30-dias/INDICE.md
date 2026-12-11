@@ -31,3 +31,4 @@ Copia de cada día del entrenamiento. Los Docs se guardan en .md, las Sheets en 
 | 2026-12-08 | 25 | Business case de campaña (Reparto de Deudas) | https://claude.ai/artifact/NqGRTEdx1T3aboY2jwC2Gj | 2026-12-08_dia-25.md |
 | 2026-12-09 | 26 | Borrador de skill «modelo-financiero» (Reparto de Deudas) · consolidación | https://claude.ai/artifact/E4oNTSSMCdkW6DvyeyXqPD | 2026-12-09_dia-26.md · skill-modelo-financiero_dia-26.md |
 | 2026-12-10 | 27 | Política ética de datos (Reparto de Deudas) | https://claude.ai/artifact/Vd2VV4nXGMoDX5nMr5rSKL | 2026-12-10_dia-27.md |
+| 2026-12-11 | 28 | Dashboard de negocio (Reparto de Deudas) · entregable S4 · consolidación | https://claude.ai/artifact/UbZUu9UynSzqCPUaorJesL | 2026-12-11_dia-28.md · .html · _datos.json · _modelo.py · skill-estudio-agentes_dia-28.md |

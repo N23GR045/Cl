@@ -1,0 +1,316 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.rd{--acc:#6d28d9;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.rd h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.rd h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.rd .lead{font-size:17px;max-width:70ch;margin:var(--cds-gap-sm) 0 0}
+.rd .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rd .bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;justify-content:space-between}
+.rd .seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.rd .seg button{font:inherit;padding:8px 14px;min-height:40px;border:0;background:transparent;color:var(--color-fg);cursor:pointer}
+.rd .seg button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.rd .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--cds-gap-md)}
+.rd .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.rd .big{font-family:var(--font-anthropic-serif);font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd .k-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rd .k-n{font-size:var(--cds-font-size-caption);margin-top:4px}
+.rd .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--cds-gap-md)}
+@media(max-width:820px){.rd .two{grid-template-columns:minmax(0,1fr)}}
+.rd .fig{position:relative;min-height:320px}
+.rd .fig svg{display:block;width:100%;height:320px}
+.rd .fig text{font-size:12px;fill:var(--cds-text-secondary)}
+.rd .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:13px;white-space:nowrap}
+.rd .rows{display:grid;gap:var(--cds-gap-md);min-height:180px}
+.rd .row-l{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rd .track{height:14px;background:color-mix(in srgb,var(--color-fg) 8%,transparent);border-radius:3px;position:relative;margin-top:4px}
+.rd .fill{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.rd .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:6px;min-height:120px}
+.rd .tile{border-radius:6px;padding:8px 10px;font-size:13px;border:1px solid var(--color-border-line)}
+.rd .tile b{display:block;font-variant-numeric:tabular-nums}
+.rd .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:8px}
+.rd .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rd .scroll{overflow-x:auto}
+.rd table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.rd th,.rd td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.rd th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:13px}
+.rd td.n,.rd th.n{text-align:right}
+.rd .tag{font-size:12px;padding:1px 6px;border-radius:4px;border:1px solid var(--color-border-line)}
+.rd details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.rd ul{margin:6px 0 0;padding-left:20px}
+</style>
+
+<div class="rd">
+  <header id="cabecera">
+    <h1>Reparto de Deudas: gratis hasta que crezca, y el riesgo crece antes que el coste</h1>
+    <p class="lead" data-read lang="es">En el escenario <b data-draw="esc-nombre">—</b>, la app acaba 2027 con <b data-draw="t-activos" data-source="resumen" data-field="activos_dic">—</b> usuarios activos, usa el <b data-draw="t-uso" data-source="resumen" data-field="uso_dic">—</b> del plan gratis de Supabase y cuesta <b data-draw="t-coste" data-source="resumen" data-field="coste_2027">—</b> en el año. Una brecha de la sync expondría a <b data-draw="t-expuestas" data-source="resumen" data-field="expuestas_i1">—</b> personas, casi todas sin la app instalada.</p>
+    <p class="muted">Día 28 del Entrenamiento 30 días · Entregable de la semana 4 · Ingresos: 0 € por diseño. Las cifras de usuarios son hipótesis de los días 22–24; los precios y límites son datos consultados el 10-12-2026.</p>
+  </header>
+
+  <div class="bar" id="escenario">
+    <div class="seg" role="group" aria-label="Escenario">
+      <button type="button" data-esc="Conservador" aria-pressed="false">Conservador</button>
+      <button type="button" data-esc="Base" aria-pressed="true">Base</button>
+      <button type="button" data-esc="Optimista" aria-pressed="false">Optimista</button>
+    </div>
+    <span class="muted">Conservador: sin campaña · Base: la campaña del día 25 cumple · Optimista: se dispara</span>
+  </div>
+
+  <section class="kpis" id="cifras">
+    <div class="card" id="k-activos" data-embeddable><div class="k-l">Activos en diciembre de 2027</div><div class="big" data-draw="k-activos" data-source="resumen" data-field="activos_dic">—</div><div class="k-n">de <span data-draw="k-inst" data-source="resumen" data-field="instaladas_dic">—</span> instalaciones acumuladas</div></div>
+    <div class="card" id="k-coste" data-embeddable><div class="k-l">Coste de infraestructura en 2027</div><div class="big" data-draw="k-coste" data-source="resumen" data-field="coste_2027">—</div><div class="k-n" data-draw="k-cruce">—</div></div>
+    <div class="card" id="k-expuestas" data-embeddable><div class="k-l">Personas expuestas si falla la RLS (I1)</div><div class="big" data-draw="k-exp" data-source="resumen" data-field="expuestas_i1">—</div><div class="k-n">Notificar a la AEPD en 72 h</div></div>
+    <div class="card" id="k-etica" data-embeddable><div class="k-l">Reglas éticas E01–E12 ya demostradas</div><div class="big"><span data-draw="k-etica" data-source="etica_estado" data-field="n" data-where="estado=Cumple por diseño">—</span> de 12</div><div class="k-n"><span data-draw="k-etica-pc" data-source="etica_estado" data-field="n" data-where="estado=Por comprobar en código">—</span> esperan al repo</div></div>
+    <div class="card" id="k-campana" data-embeddable><div class="k-l">Campaña recomendada (día 25)</div><div class="big"><span data-draw="k-horas" data-source="campana" data-field="horas" data-row="0">—</span> h</div><div class="k-n"><span data-draw="k-euros" data-source="campana" data-field="euros" data-row="0">—</span> € · 12 semanas</div></div>
+  </section>
+
+  <section class="two">
+    <div class="card" id="techo" data-embeddable>
+      <h2>Solo el Optimista rompe el techo gratis, en octubre de 2027</h2>
+      <p class="muted">Uso del límite más estrecho de Supabase Free cada mes (egress, MAU o base de datos), escala logarítmica. Manda el egress de 5 GB.</p>
+      <div class="fig" data-draw="techo" data-source="modelo limites"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--acc)"></i>Escenario elegido</span><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Otros</span><span><i class="sw" style="background:var(--cds-chart-status-critical)"></i>Límite gratis (100 %)</span></div>
+    </div>
+    <div class="card" id="riesgo" data-embeddable>
+      <h2>Borrar inactivos baja la exposición entre un 56 % y un 77 %</h2>
+      <p class="muted">Personas expuestas en una brecha de la sync (I1, día 24): cada usuario nombra a unas 3,5 personas netas. Barra clara: con la regla E09 de borrar cuentas inactivas.</p>
+      <div class="rows" data-draw="riesgo" data-source="riesgo"></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card" id="etica" data-embeddable>
+      <h2>La política ética del día 27, regla a regla</h2>
+      <p class="muted">Una regla cuenta como demostrada solo si tiene prueba. Sin acceso al repo, las de código siguen abiertas.</p>
+      <div class="tiles" data-draw="etica" data-source="etica"></div>
+    </div>
+    <div class="card" id="campana-card" data-embeddable>
+      <h2>La campaña orgánica gana por poco a no hacer nada</h2>
+      <p class="muted">Nota de la matriz del día 25 (0–10). Se para en la semana 8 si no llega a 45 instalaciones al mes.</p>
+      <div class="rows" data-draw="campana" data-source="campana"></div>
+    </div>
+  </section>
+
+  <section class="card" id="mes-a-mes">
+    <h2>Mes a mes en el escenario elegido</h2>
+    <p class="muted">Umbral de privacidad: cualquier recuento de personas por debajo de 10 se muestra como «&lt;10» (regla del día 27 aplicada a todo el panel).</p>
+    <div class="scroll">
+      <table data-source="modelo" data-row-key="mes,escenario">
+        <thead><tr><th data-field="mes">Mes</th><th class="n" data-field="nuevas">Nuevas</th><th class="n" data-field="instaladas">Instaladas</th><th class="n" data-field="activos">Activos</th><th class="n">Con sync</th><th class="n" data-field="egress_gb">Egress (GB)</th><th class="n" data-field="uso_techo">Uso del techo</th><th data-field="plan">Plan</th><th class="n" data-field="coste_usd">Coste ($)</th></tr></thead>
+        <tbody data-draw="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="limites-card">
+    <h2>Cada cifra lleva fuente o etiqueta de hipótesis</h2>
+    <div class="scroll">
+      <table data-source="limites" data-row-key="servicio,limite">
+        <thead><tr><th data-field="servicio">Servicio</th><th data-field="limite">Límite o supuesto</th><th class="n" data-field="valor">Valor</th><th data-field="unidad">Unidad</th><th data-field="tipo">Tipo</th><th data-field="fuente">Fuente</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="limites"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="card" id="notas">
+    <summary>Estudio, aprendizajes y qué mejorar mañana</summary>
+    <p data-read lang="es"><b>Estudio:</b> lidera Datos (analyze, data-visualization, dataviz); Finanzas aporta la skill modelo-financiero del día 26 (el modelo se recalcula en Python y reproduce 21 / 342 / 11.222 activos del día 23); Seguridad, el impacto del día 24; Ética y Legal, las reglas del día 27; Calidad audita. Gana «panel de techo gratis + riesgo por escenario» (8,6/10) frente a «cuenta de resultados con MRR» (3/10, no hay ingresos) y «embudo de PostHog» (5/10, aún no hay datos reales).</p>
+    <p data-read lang="es"><b>Novedad de hoy:</b> la cuenta limitada de Android permite hasta 50 dispositivos sin cuota ni DNI; la de distribución completa cuesta 25 $. La verificación rige en Indonesia, Singapur y Tailandia desde el 30-9-2026 y se extiende al resto del mundo en 2027.</p>
+    <p><b>Aprendizajes</b></p>
+    <ul data-read lang="es">
+      <li>En una app sin ingresos, el panel de negocio mide techo gratis, riesgo y horas, no MRR.</li>
+      <li>El riesgo escala antes que el coste: en Base no se paga nada, pero una brecha ya expone a más de mil personas.</li>
+      <li>Un panel honesto separa en la misma vista lo que es dato y lo que es hipótesis, y oculta recuentos por debajo de 10.</li>
+    </ul>
+    <p><b>Qué mejorar mañana</b></p>
+    <ul data-read lang="es">
+      <li>Día 29 (portafolio): enlazar los 28 días con este panel como portada de la semana 4.</li>
+      <li>Cuando haya instalaciones reales, sustituir las hipótesis por una consulta en vivo (PostHog o descargas de GitHub) con el mismo umbral de 10.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+const FILE = (key, cols) => ({description: 'Toma la tabla «' + key + '» del archivo generado por modelo_dia28.py', fn: ({answer}) => ({data: answer[key], columns: cols, meta: answer.meta})});
+dash.loader('modelo', FILE('modelo', ['mes','escenario','nuevas','instaladas','activos','con_sync','egress_gb','uso_techo','plan','coste_usd']));
+dash.loader('riesgo', FILE('riesgo', ['escenario','expuestas_i1','expuestas_con_retencion','afectados_i2']));
+dash.loader('limites', FILE('limites', ['servicio','limite','valor','unidad','tipo','fuente','fecha']));
+dash.loader('etica', FILE('etica', ['regla','texto','estado']));
+dash.loader('campana', FILE('campana', ['opcion','nota','horas','euros']));
+
+dash.calc('resumen', {
+  title: 'Resumen por escenario',
+  description: 'Diciembre de 2027, coste del año, primer mes por encima del límite gratis y personas expuestas en I1.',
+  inputs: ['modelo', 'riesgo'],
+  fn: (modelo, riesgo) => ['Conservador', 'Base', 'Optimista'].map((escenario) => {
+    const filas = modelo.filter((r) => r.escenario === escenario);
+    const dic = filas.find((r) => r.mes === '2027-12-01') || {};
+    const cruce = filas.find((r) => r.uso_techo > 1);
+    const rg = riesgo.find((r) => r.escenario === escenario) || {};
+    return {escenario, activos_dic: dic.activos, instaladas_dic: dic.instaladas, uso_dic: dic.uso_techo,
+      coste_2027: filas.reduce((s, r) => s + r.coste_usd, 0), mes_cruce: cruce ? cruce.mes : null, expuestas_i1: rg.expuestas_i1};
+  })
+});
+dash.calc('etica_estado', {
+  title: 'Reglas éticas por estado',
+  description: 'Cuántas de las 12 reglas del día 27 hay en cada estado.',
+  inputs: ['etica'],
+  fn: (etica) => Array.from(d3.rollup(etica, (v) => v.length, (r) => r.estado), ([estado, n]) => ({estado, n}))
+});
+
+window.rdEsc = 'Base';
+const NUM = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $']});
+const fInt = NUM.format(',.0f'), fUsd = NUM.format('$,.0f'), fPct = NUM.format('.1%');
+const people = (n) => n == null ? '—' : (n < 10 ? '<10' : fInt(n));
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mesTxt = (iso) => MESES[+iso.slice(5, 7) - 1] + ' de ' + iso.slice(0, 4);
+const fila = () => { const r = dash.data('resumen'); return r.status === 'ok' ? r.data.find((x) => x.escenario === window.rdEsc) : null; };
+const NAMES = ['esc-nombre','t-activos','t-uso','t-coste','t-expuestas','k-activos','k-inst','k-coste','k-cruce','k-exp','techo','tabla'];
+
+document.querySelectorAll('.rd .seg button').forEach((b) => b.addEventListener('click', () => {
+  window.rdEsc = b.dataset.esc;
+  document.querySelectorAll('.rd .seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  NAMES.forEach((n) => dash.draw(n));
+}));
+
+const kpi = (name, field, fmt) => dash.draw(name, (el) => {
+  const r = fila();
+  el.dataset.where = 'escenario=' + window.rdEsc;
+  el.textContent = r && r[field] != null ? fmt(r[field]) : '—';
+});
+dash.draw('esc-nombre', (el) => { el.textContent = window.rdEsc; });
+kpi('t-activos', 'activos_dic', people); kpi('k-activos', 'activos_dic', people);
+kpi('k-inst', 'instaladas_dic', fInt); kpi('t-uso', 'uso_dic', fPct);
+kpi('t-coste', 'coste_2027', fUsd); kpi('k-coste', 'coste_2027', fUsd);
+kpi('t-expuestas', 'expuestas_i1', people); kpi('k-exp', 'expuestas_i1', people);
+dash.draw('k-cruce', (el) => { const r = fila(); el.textContent = !r ? '—' : (r.mes_cruce ? 'Pasa a Supabase Pro en ' + mesTxt(r.mes_cruce) : 'No sale del plan gratis en 2027'); });
+
+const etq = (name, estado) => dash.draw(name, (el) => {
+  const e = dash.data('etica_estado');
+  if (e.status !== 'ok') { el.textContent = '—'; return; }
+  const r = e.data.find((x) => x.estado === estado); el.textContent = r ? r.n : 0;
+});
+etq('k-etica', 'Cumple por diseño'); etq('k-etica-pc', 'Por comprobar en código');
+const camp0 = (name, field) => dash.draw(name, (el) => { const c = dash.data('campana'); el.textContent = c.status === 'ok' ? NUM.format(',~r')(c.data[0][field]) : '—'; });
+camp0('k-horas', 'horas'); camp0('k-euros', 'euros');
+
+dash.draw('techo', (el) => {
+  const d = dash.data('modelo');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudo cargar el modelo.' : '—'; return; }
+  const W = el.clientWidth || 600, H = 320, m = {t: 16, r: 92, b: 30, l: 52};
+  const rows = d.data.map((r) => ({...r, x: new Date(r.mes + 'T00:00:00Z'), y: Math.max(r.uso_techo, 0.0005)}));
+  const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.x)).range([m.l, W - m.r]);
+  const y = d3.scaleLog().domain([0.0005, 5]).range([H - m.b, m.t]).clamp(true);
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Uso del límite gratis de Supabase por mes en 2027 para los tres escenarios; el escenario ' + window.rdEsc + ' está resaltado');
+  const ticks = [0.001, 0.01, 0.1, 1];
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text((t) => NUM.format('~%')(t));
+  const xt = W < 520 ? [0, 3, 6, 9, 11] : d3.range(12);
+  svg.append('g').selectAll('text').data(xt).join('text').attr('x', (i) => x(new Date(Date.UTC(2027, i, 1)))).attr('y', H - 8).attr('text-anchor', 'middle').text((i) => MESES[i].slice(0, 3));
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1)).style('stroke', 'var(--cds-chart-status-critical)').style('stroke-dasharray', '4 3');
+  const series = d3.groups(rows, (r) => r.escenario).sort((a) => (a[0] === window.rdEsc ? 1 : -1));
+  const line = d3.line().x((r) => x(r.x)).y((r) => y(r.y));
+  series.forEach(([e, rs]) => {
+    const on = e === window.rdEsc;
+    svg.append('path').attr('d', line(rs)).attr('fill', 'none').style('stroke', on ? 'var(--acc)' : 'var(--cds-chart-muted)').style('stroke-width', on ? 3 : 1.5);
+    const last = rs[rs.length - 1];
+    svg.append('text').attr('x', x(last.x) + 6).attr('y', y(last.y) + 4).style('fill', on ? 'var(--color-fg)' : 'var(--cds-text-secondary)').style('font-weight', on ? 600 : 400).text(e);
+  });
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const dot = svg.append('circle').attr('r', 5).style('fill', 'var(--acc)').style('display', 'none');
+  const sel = rows.filter((r) => r.escenario === window.rdEsc);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev); const t = x.invert(px);
+      const r = sel.reduce((a, b) => (Math.abs(b.x - t) < Math.abs(a.x - t) ? b : a));
+      dot.style('display', null).attr('cx', x(r.x)).attr('cy', y(r.y));
+      tip.style('display', null).style('left', Math.min(x(r.x) + 10, W - 190) + 'px').style('top', Math.max(y(r.y) - 52, 0) + 'px');
+      tip.selectAll('*').remove();
+      tip.append('div').text(mesTxt(r.mes) + ' · ' + r.escenario);
+      tip.append('div').text('Uso: ' + fPct(r.uso_techo) + ' · ' + r.plan + ' · ' + fUsd(r.coste_usd));
+    })
+    .on('pointerleave', () => { tip.style('display', 'none'); dot.style('display', 'none'); });
+});
+
+dash.draw('riesgo', (el) => {
+  const d = dash.data('riesgo');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudo cargar el riesgo.' : '—'; return; }
+  el.replaceChildren();
+  d.data.forEach((r) => {
+    const box = document.createElement('div');
+    const l = document.createElement('div'); l.className = 'row-l';
+    const a = document.createElement('span'); a.textContent = r.escenario; if (r.escenario === window.rdEsc) a.style.fontWeight = 600;
+    const b = document.createElement('span'); b.textContent = people(r.expuestas_i1) + ' → ' + people(r.expuestas_con_retencion) + ' (−' + Math.round((1 - r.expuestas_con_retencion / r.expuestas_i1) * 100) + ' %)';
+    l.append(a, b);
+    const tr = document.createElement('div'); tr.className = 'track';
+    const f1 = document.createElement('div'); f1.className = 'fill'; f1.style.width = '100%'; f1.style.background = 'var(--cds-chart-status-critical)'; f1.style.opacity = '.85';
+    const f2 = document.createElement('div'); f2.className = 'fill'; f2.style.width = (r.expuestas_con_retencion / r.expuestas_i1 * 100) + '%'; f2.style.background = 'var(--color-bg)'; f2.style.opacity = '.7';
+    tr.append(f1, f2);
+    box.append(l, tr); el.append(box);
+  });
+  const n = document.createElement('p'); n.className = 'muted'; n.textContent = 'Cada barra es su propio 100 %: compara la bajada, no el tamaño entre escenarios.'; el.append(n);
+});
+
+const COL = {'Cumple por diseño': 'var(--color-ok)', 'Pendiente': 'var(--color-bad)', 'Por comprobar en código': 'var(--color-warn)'};
+dash.draw('etica', (el) => {
+  const d = dash.data('etica');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudieron cargar las reglas.' : '—'; return; }
+  el.replaceChildren();
+  d.data.forEach((r) => {
+    const t = document.createElement('div'); t.className = 'tile';
+    const c = COL[r.estado] || 'var(--cds-chart-muted)';
+    t.style.background = `color-mix(in srgb, ${c} 16%, transparent)`; t.style.borderColor = c;
+    const b = document.createElement('b'); b.textContent = r.regla + ' · ' + r.estado;
+    const s = document.createElement('span'); s.textContent = r.texto;
+    t.append(b, s); el.append(t);
+  });
+});
+
+dash.draw('campana', (el) => {
+  const d = dash.data('campana');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'No se pudo cargar la campaña.' : '—'; return; }
+  el.replaceChildren();
+  d.data.forEach((r, i) => {
+    const box = document.createElement('div');
+    const l = document.createElement('div'); l.className = 'row-l';
+    const a = document.createElement('span'); a.textContent = r.opcion;
+    const b = document.createElement('span'); b.textContent = NUM.format(',.1f')(r.nota); b.style.fontWeight = 600;
+    l.append(a, b);
+    const tr = document.createElement('div'); tr.className = 'track';
+    const f = document.createElement('div'); f.className = 'fill'; f.style.width = (r.nota * 10) + '%'; f.style.background = i === 0 ? 'var(--acc)' : 'var(--cds-chart-muted)';
+    tr.append(f); box.append(l, tr); el.append(box);
+  });
+});
+
+dash.draw('tabla', (el) => {
+  const d = dash.data('modelo');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  d.data.filter((r) => r.escenario === window.rdEsc).forEach((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.mes + ',' + r.escenario;
+    const cells = [[mesTxt(r.mes), ''], [NUM.format(',.1f')(r.nuevas), 'n'], [fInt(r.instaladas), 'n'], [people(r.activos), 'n'], [r.con_sync === 0 ? '0' : people(r.con_sync), 'n'], [NUM.format(',.3f')(r.egress_gb), 'n'], [fPct(r.uso_techo), 'n'], [r.plan, ''], [fUsd(r.coste_usd), 'n']];
+    cells.forEach(([v, c]) => { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.append(td); });
+    el.append(tr);
+  });
+});
+
+dash.draw('limites', (el) => {
+  const d = dash.data('limites');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.servicio) + ',' + encodeURIComponent(r.limite);
+    [r.servicio, r.limite, NUM.format(',~r')(r.valor), r.unidad, null, r.fuente, r.fecha].forEach((v, i) => {
+      const td = document.createElement('td');
+      if (i === 2) td.className = 'n';
+      if (v === null) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = r.tipo; td.append(s); } else td.textContent = v;
+      tr.append(td);
+    });
+    el.append(tr);
+  });
+});
+}
+</script>
