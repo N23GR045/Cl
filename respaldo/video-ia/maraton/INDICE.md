@@ -14,3 +14,5 @@ Copia del HTML de cada pieza de la maratón (artifacts privados en claude.ai). S
 | 2026-12-11 | 1 | La cometa del plátano (auditoría de prompts con rúbrica, vertical 15 s, Seedance 2.5 y Kling 3.0) | https://claude.ai/artifact/RQngoCwyMWWudGR5UHCBwh |
 | 2026-12-11 | 2 | El clic del frío (explicativo 15 s de batería con helada para Averías Comunes, animatic Blender con sonido guía, Veo 3.1 y Kling 3.0) | https://claude.ai/artifact/YLhi45Dm5tdyuvt8F8JTt8 |
 | 2026-12-11 | 2 | La escarcha que cruje (análisis de virales ASMR con IA, reel 9:16 de 8 s en bucle, Veo 3.1 y Seedance 2.5, plan de publicación sin publicar) | https://claude.ai/artifact/NwWUZyZSi5CTM8V1SNackx |
+| 2026-12-11 | 3 | La última carta (personaje constante y continuidad en 3 clips de 8 s, biblia, mapa del eje de 180°, animatic Blender, Veo 3.1 JSON y Seedance 2.5) | https://claude.ai/artifact/F5E8zfgAqUKW98vF64pC3F |
+| 2026-12-11 | 3 | Se busca mecánica (anuncio 9:16 de 15 s para reclutar mecánicos en Natural Life RP, animatic Blender, Veo 3.1 y Kling 3.0, textos sin publicar) | https://claude.ai/artifact/6Lg34g1sW5m6xQvY7XFbKD |
