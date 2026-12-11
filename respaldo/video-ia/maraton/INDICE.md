@@ -12,3 +12,5 @@ Copia del HTML de cada pieza de la maratón (artifacts privados en claude.ai). S
 | 2026-12-10 | 3 | Teaser vertical de la 18 (reel 9:16 de 8 s, gancho en 1 s, Kling 3.0 y Veo 3.1, plan de publicación sin publicar) | https://claude.ai/artifact/P7Aut6dxC2QcULxVHGHueH |
 | 2026-12-11 | 1 | El barquito y la alcantarilla (dramaturgia de 8 s, animatic Blender, Veo 3.1 y Kling 3.0) | https://claude.ai/artifact/QPfe7CUwRndSv5UrLDCAbp |
 | 2026-12-11 | 1 | La cometa del plátano (auditoría de prompts con rúbrica, vertical 15 s, Seedance 2.5 y Kling 3.0) | https://claude.ai/artifact/RQngoCwyMWWudGR5UHCBwh |
+| 2026-12-11 | 2 | El clic del frío (explicativo 15 s de batería con helada para Averías Comunes, animatic Blender con sonido guía, Veo 3.1 y Kling 3.0) | https://claude.ai/artifact/YLhi45Dm5tdyuvt8F8JTt8 |
+| 2026-12-11 | 2 | La escarcha que cruje (análisis de virales ASMR con IA, reel 9:16 de 8 s en bucle, Veo 3.1 y Seedance 2.5, plan de publicación sin publicar) | https://claude.ai/artifact/NwWUZyZSi5CTM8V1SNackx |
