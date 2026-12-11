@@ -1,0 +1,196 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 2 — El compañero de piso del «mañana te hago Bizum»</title><meta name="description" content="Gimnasio de sí falso y regla de tres: cobrar la mitad de la factura de la luz y pactar cómo repartirla en invierno con un compañero de piso que siempre dice que sí."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · sí falso y regla de tres</div><h1>El compañero de piso del «mañana te hago Bizum»</h1><p class="lead">Compartes piso con Álex. La factura de la luz de noviembre fue de 142 € y la pagaste tú entera. Él te debe 71 € y lleva dos semanas diciéndote «sí, mañana te hago Bizum». Además, enciende un radiador eléctrico en su cuarto todas las noches. Es complaciente: no quiere discutir y por eso promete. Tu objetivo es cobrar con fecha y pactar cómo repartir la luz este invierno, sin romper la convivencia.</p>
+<div class="chips"><span class="chip">Maratón 11-12-2026 · Bloque 2/4</span><span class="chip">En la cocina, cara a cara</span><span class="chip">10 turnos</span><span class="chip t">Garantizar la ejecución</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Hay tres clases de «sí». El <strong>sí falso</strong> sirve para quitarte de encima («sí, sí, mañana»). El <strong>sí de confirmación</strong> es un reflejo educado que no compromete a nada. El <strong>sí de compromiso</strong> va unido a un «cómo», a una fecha y a algo que se puede comprobar. Solo el tercero te sirve.</p><p>La <strong>regla de tres</strong> consiste en que la otra parte confirme lo mismo tres veces y de tres formas distintas: primero respondiendo a una etiqueta o a un resumen, después contestando a una pregunta calibrada sobre el «cómo» y, por último, dándote el «eso es» ante un resumen completo. Fingir una vez es fácil, pero fingir tres veces seguidas cuesta mucho. Si en alguna de las tres duda o cambia algo, has encontrado el punto débil a tiempo.</p><p>Con personas <strong>complacientes</strong>, que dicen que sí a todo para no quedar mal, es imprescindible. No les tiendas trampas: ayúdales a prometer solo lo que de verdad pueden cumplir.</p></div><div class="stats"><div class="stat card"><b>91,09 €</b>factura media de la luz en noviembre de 2026 con la tarifa regulada (PVPC), un 42,7 % más que en noviembre de 2025. Calculada para un hogar tipo que gasta 3.240 kWh al año (Merca2, 06-12-2026).</div><div class="stat card"><b>+16,4 %</b>subió el precio de la energía de la tarifa regulada el 9 de diciembre, tras el puente. La hora más cara fue de 21:00 a 22:00 (Artículo 14, 09-12-2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Cobrar los 71 € con fechas concretas y pactar un reparto de la luz para el invierno que tenga en cuenta el radiador.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Un plan de pago en dos partes con fecha, apuntado en la app de gastos.</td></tr><tr><td><strong>MAAN</strong></td><td>Seguir pagando a medias y reclamar cada mes (desgasta la convivencia); en último caso, dejar por escrito que cada factura se paga a medias la semana en que llega.</td></tr><tr><td><strong>La otra parte</strong></td><td>Va justo de dinero, le da vergüenza deber y sabe que gasta más. Evita los conflictos prometiendo.</td></tr><tr><td><strong>Variables</strong></td><td>Fechas y número de pagos, cómo repartir la parte fija y la variable, qué mes se toma como referencia, recordatorios y uso del radiador.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Los kWh de las facturas de octubre y noviembre, la subida del precio de la luz de este invierno (Merca2 y Artículo 14) y lo que marca la app de gastos.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>03</span>Del «sí» blando al «sí» que se cumple</h2><div class="card nos"><div><p class="h">Te quedas con esto</p><p class="h">Lo conviertes en esto</p></div><div><p class="y">«Sí, mañana te hago Bizum.»</p><p class="n">«¿Cómo lo hacemos para que te cuadre este mes?»</p></div><div><p class="y">«Lo que pase de lo normal lo pongo yo.»</p><p class="n">«¿Te parecería mala idea tomar los kWh de octubre como lo normal?»</p></div><div><p class="y">«Confía en mí.»</p><p class="n">«¿Qué hacemos si el viernes se te pasa?»</p></div><div><p class="y">«Vale, hecho.»</p><p class="n">«A ver si lo he entendido… ¿Es así?»</p></div></div></section>
+<section class="rv"><h2><span>04</span>Test rápido: ¿qué «sí» es?</h2><div class="card qz" id="qz"><div class="q" data-a="x"><p>«Sí, sí, mañana sin falta.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Sí falso: es el mismo «mañana» de las dos últimas semanas.</p></div><div class="q" data-a="c"><p>«36 € el viernes antes de comer y 35 € el día 5.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Compromiso: cifras y fechas concretas.</p></div><div class="q" data-a="x"><p>«Ya lo vamos viendo.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Vago: no dice ni cuándo ni cuánto.</p></div><div class="q" data-a="c"><p>«Si a las 15:00 no está, me escribes y lo hago en ese momento.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Compromiso con plan B.</p></div><div class="q" data-a="x"><p>«Tú tranquilo, que yo te lo pago.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Sí de cortesía: te tranquiliza, pero sin un «cómo».</p></div><div class="q" data-a="c"><p>«Lo que pase de 250 kWh al mes lo pago yo.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Compromiso con un criterio que se puede comprobar.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section>
+<section class="rv"><h2><span>05</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Eso me dijiste la semana pasada. Siempre igual.»</p><p class="why">Reproche: Álex se defiende, te da otro «mañana» y la convivencia se enfría.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«¿Qué hacemos si el viernes se te pasa? No quiero tener que estar detrás de ti, que eso nos sienta mal a los dos.»</p><p class="why">Es él quien diseña el plan B: un recordatorio en la app y un mensaje a las 15:00. Lo cumplirá porque la idea es suya.</p></div></div></section>
+<section class="rv"><h2><span>06</span>Frases modelo</h2><ol class="fr"><li>Igual vas a pensar que soy un pesado con el dinero. No es eso: no quiero que la luz nos amargue el piso.</li><li>¿Vas justo?</li><li>Parece que te agobia que la factura se haya disparado justo ahora.</li><li>¿Cómo lo repartirías tú en invierno para que a los dos nos parezca bien?</li><li>¿Te parecería mala idea tomar los kWh de octubre como referencia?</li><li>¿Cómo lo hacemos para que te cuadre este mes?</li><li>¿Qué hacemos si el viernes se te pasa?</li><li>A ver si lo he entendido… ¿Es así?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>07</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">Á</div><div><strong>Álex · compañero de piso</strong><small>complaciente · promete para no discutir</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>08</span>Aprendizajes</h2><div class="card"><ul class="li"><li>El «mañana te hago Bizum» era un sí falso: le servía para cortar una conversación incómoda.</li><li>La auditoría de acusaciones («igual piensas que soy un pesado…») quitó tensión antes de hablar de dinero.</li><li>Al etiquetar su agobio, fue él quien sacó el tema del radiador y propuso un reparto.</li><li>El espejo sobre «el viernes, que cobro» fue la segunda confirmación, y el resumen final con el plan B, la tercera («eso es»).</li></ul></div></div>
+<div><h2><span>09</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Lleva las facturas de octubre y noviembre impresas o en el móvil: son tu criterio objetivo.</li><li>Habla en persona y en un momento tranquilo, no por WhatsApp a las 23:00.</li><li>Apunta el plan en la app de gastos (por ejemplo, tu Reparto de Deudas) con recordatorios.</li><li>Si después de todo no paga, pide los 71 € por escrito con fecha. Si sigue sin pagar, consulta las opciones legales (skill abogado-espana).</li><li>Reto: consigue que la otra parte confirme tres veces el mismo plan sin que suene a interrogatorio.</li></ul></div></div></section>
+<section class="rv"><h2><span>10</span>Fuentes</h2><ul class="src"><li><a href="https://www.merca2.es/2026/12/06/pvpc-2026-recibo-luz-47-euros-2567411/" target="_blank" rel="noopener">Merca2 · PVPC 2026: los hogares pagan 47 euros más por la luz hasta noviembre (06-12-2026)</a></li><li><a href="https://www.articulo14.es/economia/la-luz-sube-un-164-tras-el-puente-de-diciembre-pero-baja-de-020-e-kwh-entre-las-1400-y-las-1600-20261209.html" target="_blank" rel="noopener">Artículo 14 · La luz sube un 16,4 % tras el puente de diciembre (09-12-2026)</a></li></ul>
+<p class="note">El caso, los nombres y las cifras del piso (142 € y 250 kWh) son un ejemplo para entrenar. Los datos de mercado tienen fuente y fecha. Esto no es asesoramiento legal. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1211-b2-luz-piso", "turnos": [{"otro": "Sí, sí, tío, lo de la luz. Mañana te hago el Bizum, de verdad.", "pista": "Es la tercera vez que oyes ese «mañana». Haz una auditoría de acusaciones antes de pedir nada.", "ops": [["Igual vas a pensar que soy un pesado con el dinero y que desconfío de ti. No es eso: no quiero que la luz nos amargue el piso.", "A", 10, "", "Auditoría de acusaciones: dices tú lo peor antes que él y baja la guardia."], ["Eso me dijiste la semana pasada.", "", 3, "Ya, ya, se me pasó…", "Reproche: te devuelve otra excusa en lugar de un plan."], ["Vale, mañana entonces.", "", 2, "Eso.", "Aceptas el mismo sí falso por tercera vez."]]}, {"otro": "Hombre, no eres un pesado… Es que este mes voy justo.", "pista": "Un espejo para que te cuente más.", "ops": [["¿Vas justo?", "E", 10, "", "Espejo: amplía y descubres qué le pasa de verdad."], ["Todos vamos justos.", "", 2, "Ya, pero yo más.", "Compites con su problema en lugar de escucharlo."], ["Pues págalo en dos veces.", "", 5, "Vale, vale.", "Das una solución antes de entender y consigues otro sí blando."]]}, {"otro": "Sí… me han subido el abono de transporte y encima la factura de noviembre ha sido una barbaridad.", "pista": "Ponle nombre a lo que siente.", "ops": [["Parece que te agobia que la factura se haya disparado justo cuando vas más apretado.", "L", 10, "", "Etiqueta: se siente entendido y deja de defenderse."], ["Es que gastas mucho con el radiador.", "", 3, "¿Ahora la culpa es mía?", "Acusas: se defiende y deja de escuchar."], ["La luz está cara para todos.", "", 5, "Ya…", "Es verdad, pero no conectas con lo que siente."]]}, {"otro": "Total. Y me da corte, porque sé que el radiador lo enciendo yo todas las noches.", "pista": "Ha sacado él solo el tema delicado. Una calibrada para que proponga él.", "ops": [["¿Cómo lo repartirías tú en invierno para que a los dos nos parezca bien?", "C", 10, "", "Calibrada: el reparto que proponga él será el que defienda."], ["Pues paga tú el 70 %.", "", 3, "¿El 70? Tampoco es para tanto…", "Impones una cifra y él pasa a regatear en vez de colaborar."], ["No pasa nada, seguimos a medias.", "", 4, "Bueno… pero me sabe mal.", "Generoso, pero el problema volverá cada mes de invierno."]]}, {"otro": "No sé… ¿a medias hasta lo normal y lo que pase lo pongo yo?", "pista": "«Lo normal» es vago. Busca el «no» para concretarlo sin presionar.", "ops": [["¿Te parecería mala idea tomar como «normal» los kWh que gastamos en octubre? Así cuenta lo que gastamos, no lo que ha subido la luz.", "N", 10, "", "Pregunta que invita al «no»: se siente libre y acepta un criterio objetivo. Contar kWh y no euros evita que pague él la subida del precio."], ["Perfecto, hecho.", "", 4, "Hecho.", "Sí falso a la vista: «lo normal» no está definido y lo discutiréis cada mes."], ["Eso es un lío. Mejor 60 y 40.", "", 5, "Bueno, vale…", "Lo simplificas, pero le quitas una idea que era suya."]]}, {"otro": "No, me parece bien. En octubre gastamos unos 250 kWh, ¿no? Pues lo que pase de 250 lo pago yo.", "pista": "Primera confirmación del reparto. Ahora lo pendiente: calibrada sobre el cómo.", "ops": [["Genial. Y con los 71 € de noviembre, ¿cómo lo hacemos para que te cuadre este mes?", "C", 10, "", "Calibrada: él adapta el pago a lo que de verdad puede cumplir."], ["¿Y lo de noviembre me lo pagas mañana?", "", 3, "Sí, sí, mañana.", "Pregunta cerrada: le pones en bandeja otro sí falso."], ["Y lo de noviembre me lo debes desde hace semanas.", "", 3, "Que sí, que ya lo sé…", "Reproche: vergüenza en lugar de plan."]]}, {"otro": "¿Te parece bien 36 este viernes, que cobro, y 35 el día 5?", "pista": "Regla de tres: comprueba si lo dice de verdad. Un espejo.", "ops": [["¿El viernes, que cobras?", "E", 10, "", "Espejo: lo repite, lo concreta y lo hace suyo."], ["Vale.", "", 4, "Vale.", "Lo aceptas sin comprobar si de verdad puede."], ["Mejor todo el viernes.", "", 4, "Es que no llego, de verdad…", "Aprietas donde no hay margen y provocas otro incumplimiento."]]}, {"otro": "Sí, el viernes me entra la nómina y te lo mando antes de comer.", "pista": "Garantiza la ejecución: ¿qué pasa si se tuerce?", "ops": [["¿Qué hacemos si el viernes se te pasa? No quiero tener que estar detrás de ti, que eso nos sienta mal a los dos.", "C", 10, "", "Calibrada sobre el plan B: el sí pasa a ser un compromiso."], ["Si no me pagas, se lo digo al casero.", "", 1, "¿En serio me estás amenazando?", "Amenaza: rompes la confianza y la convivencia."], ["Confío en ti.", "", 4, "Gracias, tío.", "Bonito, pero no hay plan si se le olvida."]]}, {"otro": "Pues… apúntalo en la app de gastos con recordatorio y, si a las 15:00 no está, me escribes y lo hago en el momento.", "pista": "Tercera confirmación: resumen completo para el «eso es».", "ops": [["A ver si lo he entendido: desde diciembre, a medias hasta 250 kWh al mes y los kWh que pasen de ahí los pagas tú. Los 71 € de noviembre: 36 € el viernes antes de comer y 35 € el día 5. Lo apunto en la app y, si a las 15:00 no está, te escribo. ¿Es así?", "S", 10, "", "Resumen completo: es la tercera confirmación y no deja nada en el aire."], ["Hecho, pues.", "", 4, "Hecho.", "Sin resumen, cada uno recordará un acuerdo distinto."], ["Vale, pero que sea la última vez.", "", 3, "Ya empezamos…", "Un reproche final estropea un buen acuerdo."]]}, {"otro": "Eso es. Y gracias por no montarme un drama.", "pista": "Cierre: el acuerdo por escrito, sin que parezca un acta.", "ops": [["A ti. Te lo paso ahora por WhatsApp tal cual, para que no se nos olvide a ninguno. ¿Cómo lo ves?", "C", 10, "Perfecto, pásamelo y le doy al pulgar.", "Lo dejáis por escrito con buen tono: el acuerdo se puede comprobar."], ["De nada, pero que conste que me lo debías desde noviembre.", "", 2, "Vale, vale…", "Rematas con un reproche y estropeas el clima."], ["Nada, nada.", "", 6, "", "Buen tono, pero sin nada escrito el acuerdo se diluye."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent+=' '+T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: convertiste un «sí» blando en un compromiso con fecha, cifra y plan B.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: no te quedes con el primer «sí». Confírmalo tres veces de formas distintas y pide el «cómo».';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+nota+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script></body></html>

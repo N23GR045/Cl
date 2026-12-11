@@ -1,0 +1,196 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 2 — El servicio técnico que dice «sí, para el martes»</title><meta name="description" content="Gimnasio de sí falso y regla de tres: convertir el «sí, para el martes, unos 130» de un servicio técnico en un presupuesto escrito, con fecha, garantía y plan B."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · sí falso y regla de tres</div><h1>El servicio técnico que dice «sí, para el martes»</h1><p class="lead">Se te ha caído el móvil, un Samsung Galaxy A36, y la pantalla está hecha añicos. Lo llevas a una tienda de reparaciones de tu barrio. Rubén, el técnico, es amable y complaciente: a todo te dice que sí. «Para el martes, unos 130 más o menos.» Ese «sí» tan rápido no garantiza nada. Tu objetivo es convertirlo en precio cerrado, pieza conocida, fecha con plan B y todo por escrito.</p>
+<div class="chips"><span class="chip">Maratón 11-12-2026 · Bloque 2/4</span><span class="chip">En el mostrador</span><span class="chip">10 turnos</span><span class="chip t">Garantizar la ejecución</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Hay tres clases de «sí». El <strong>sí falso</strong> sirve para quitarte de encima («sí, sí, mañana»). El <strong>sí de confirmación</strong> es un reflejo educado que no compromete a nada. El <strong>sí de compromiso</strong> va unido a un «cómo», a una fecha y a algo que se puede comprobar. Solo el tercero te sirve.</p><p>La <strong>regla de tres</strong> consiste en que la otra parte confirme lo mismo tres veces y de tres formas distintas: primero respondiendo a una etiqueta o a un resumen, después contestando a una pregunta calibrada sobre el «cómo» y, por último, dándote el «eso es» ante un resumen completo. Fingir una vez es fácil, pero fingir tres veces seguidas cuesta mucho. Si en alguna de las tres duda o cambia algo, has encontrado el punto débil a tiempo.</p><p>Con personas <strong>complacientes</strong>, que dicen que sí a todo para no quedar mal, es imprescindible. No les tiendas trampas: ayúdales a prometer solo lo que de verdad pueden cumplir.</p></div><div class="stats"><div class="stat card"><b>60–148 €</b>precio medio por cambiar la pantalla de un Samsung A36, según el tipo de comercio y de pantalla. Estudio de OCU en 135 tiendas de cinco ciudades (18-02-2026).</div><div class="stat card"><b>La mitad</b>de las tiendas daba presupuesto por escrito en ese mismo estudio. La mano de obra rondaba los 38 € cuando se detallaba (OCU, 2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Pantalla original por 135 € o menos, cerrado y por escrito, lista el martes, con aviso antes de cualquier extra.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Presupuesto escrito y desglosado, aunque llegue a unos 138 € (lo que cobra de media el servicio oficial) o se retrase uno o dos días.</td></tr><tr><td><strong>MAAN</strong></td><td>El servicio oficial de Samsung (de media 138 € con pieza original y unos cuatro días de espera) o un reparador independiente con pantalla compatible (desde unos 60 €). Medias del estudio de OCU.</td></tr><tr><td><strong>La otra parte</strong></td><td>Rubén quiere el trabajo y no quiere quedar mal. Le preocupa encontrarse otra avería al abrir el móvil y depende de lo que tarde su proveedor.</td></tr><tr><td><strong>Variables</strong></td><td>Pieza original o compatible, fecha, móvil de préstamo, aviso antes de cualquier extra y garantía que figure en el resguardo.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Precios medios de OCU, precios oficiales de los fabricantes (Xataka, 2026) y la garantía de la propia reparación, como mínimo tres meses (OCU).</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>03</span>Del «sí» blando al «sí» que se cumple</h2><div class="card nos"><div><p class="h">Te quedas con esto</p><p class="h">Lo conviertes en esto</p></div><div><p class="y">«Sí, para el martes.»</p><p class="n">«¿Qué tendría que pasar para que no llegara el martes?»</p></div><div><p class="y">«Unos 130 más o menos.»</p><p class="n">«¿Unos 130 más o menos?» (espejo y silencio)</p></div><div><p class="y">«Si sale algo, ya te digo.»</p><p class="n">«¿Cómo lo apuntamos para que me llames antes de hacer cualquier extra?»</p></div><div><p class="y">«Tranquilo, la garantía es la normal.»</p><p class="n">«¿Qué garantía queda escrita en el resguardo?»</p></div></div></section>
+<section class="rv"><h2><span>04</span>Test rápido: ¿qué «sí» es?</h2><div class="card qz" id="qz"><div class="q" data-a="x"><p>«Sí, sí, para el martes seguro.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Sí falso: «seguro» sin un «cómo» no compromete a nada.</p></div><div class="q" data-a="c"><p>«Te lo dejo en el resguardo: 135 €, el martes, y si sale algo más te llamo antes.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Compromiso: cifra, fecha y condición escritas.</p></div><div class="q" data-a="x"><p>«Más o menos 130, ya te digo.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Vago: «más o menos» deja la cifra abierta hasta que recojas el móvil.</p></div><div class="q" data-a="c"><p>«Si el lunes no ha llegado la pieza, te escribo a las 12 con la fecha nueva.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Compromiso con plan B: dice qué hará si algo se tuerce.</p></div><div class="q" data-a="x"><p>«Tranquilo, aquí nunca hay problemas.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Sí de cortesía: te tranquiliza, pero no explica cómo.</p></div><div class="q" data-a="c"><p>«Firmado: pantalla original y tres meses de garantía de la reparación.»</p><div class="bt"><button type="button" data-v="c">Compromiso</button><button type="button" data-v="x">Falso o vago</button></div><p class="ex" hidden>Compromiso: se puede comprobar.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section>
+<section class="rv"><h2><span>05</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«¡Genial, gracias! Pues el martes vengo.»</p><p class="why">Te quedas con un «unos 130» y un «martes seguro» de palabra. El martes la pieza no ha llegado y el precio sube a 160 € «porque el marco también estaba tocado».</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«A ver si lo he entendido: pantalla original, 135 € con IVA, el martes; y si el lunes no ha llegado la pieza me escribes y me dejas un móvil. ¿Es así?»</p><p class="why">Rubén lo confirma por tercera vez y lo escribe en el resguardo. Si algo falla, los dos sabéis ya qué hacer.</p></div></div></section>
+<section class="rv"><h2><span>06</span>Frases modelo</h2><ol class="fr"><li>Igual piensas que soy de los que regatean todo. Solo quiero saber qué me llevo.</li><li>¿Unos 130 más o menos?</li><li>Parece que no te gusta dar una cifra cerrada sin haberlo abierto.</li><li>¿Cómo lo hacemos para que tú tengas margen y yo no me lleve una sorpresa?</li><li>¿Sería una locura preguntarte cuánto saldría con una pantalla compatible buena?</li><li>¿Qué tendría que pasar para que no llegara el martes?</li><li>A ver si lo he entendido… ¿Es así?</li><li>¿Cómo lo apuntamos para que me llames antes de hacer cualquier extra?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>07</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">R</div><div><strong>Rubén · técnico de la tienda</strong><small>complaciente · dice que sí a todo</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>08</span>Aprendizajes</h2><div class="card"><ul class="li"><li>El primer «sin problema» de Rubén no incluía cifra, pieza ni fecha: era un sí de cortesía.</li><li>El espejo «¿unos 130 más o menos?» le obligó a contarte de qué dependía el precio.</li><li>Preguntar «¿qué tendría que pasar para que no llegara el martes?» sacó a la luz el retraso del proveedor antes de que te afectara.</li><li>Tres confirmaciones (resumen corto, calibrada y resumen completo) convirtieron el sí blando en un resguardo con condiciones.</li></ul></div></div>
+<div><h2><span>09</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Antes de ir, compara dos precios: el del servicio oficial y el de otra tienda.</li><li>Pide siempre que en el resguardo figuren si la pieza es original o compatible, el precio con IVA, la fecha y la garantía.</li><li>La garantía legal no cubre los golpes: si tienes seguro del móvil o del hogar, mira antes si lo cubre.</li><li>Haz una foto del resguardo antes de irte.</li><li>Reto: consigue tres confirmaciones distintas del mismo acuerdo sin sonar desconfiado.</li></ul></div></div></section>
+<section class="rv"><h2><span>10</span>Fuentes</h2><ul class="src"><li><a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/repara180226" target="_blank" rel="noopener">OCU · Cambiar la pantalla del móvil cuesta entre 60 y 148 euros (18-02-2026)</a></li><li><a href="https://www.xatakamovil.com/movil-y-sociedad/reparar-pantalla-movil-precio" target="_blank" rel="noopener">Xataka Móvil · Cuánto cuesta reparar la pantalla de un móvil en 2026 (18-02-2026)</a></li><li><a href="https://www.ocu.org/consumo-familia/derechos-consumidor/informe/derechos-servicios-reparacion" target="_blank" rel="noopener">OCU · Tus derechos en los servicios de reparación</a></li></ul>
+<p class="note">El caso y los nombres son un ejemplo para entrenar. Los precios son medias de estudios de febrero de 2026; en tu barrio pueden ser distintos. Si una reparación sale mal o te cobran algo que no aceptaste, pide la hoja de reclamaciones y consulta con consumo (skill abogado-espana). Esto no es asesoramiento legal. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1211-b2-servicio-tecnico", "turnos": [{"otro": "Uy, la pantalla está bien rota. Sin problema, te la cambio. Para el martes lo tienes, unos 130 más o menos.", "pista": "Un «sin problema» tan rápido suena a sí blando. Haz un espejo de lo más vago.", "ops": [["¿Unos 130 más o menos?", "E", 10, "", "Espejo justo sobre lo vago: le obligas a concretar sin atacarle."], ["¡Genial, gracias!", "", 3, "De nada, el martes te llamo.", "Te quedas con un sí de cortesía: ni cifra cerrada ni papel."], ["¿130? En internet lo hacen por 60.", "", 4, "Ya, pero esos ponen pantallas malas…", "Atacas el precio antes de saber qué incluye."]]}, {"otro": "Bueno, depende de si pongo original o compatible, y de si el marco está tocado. Ya te digo cuando lo abra.", "pista": "Ponle nombre a lo que le incomoda: comprometerse a ciegas.", "ops": [["Parece que no te gusta dar una cifra cerrada sin haberlo abierto.", "L", 10, "", "Etiqueta: reconoces su riesgo y se relaja."], ["Pues dámelo cerrado ya.", "", 3, "Así no puedo, hombre.", "Presión: le empujas a otro sí falso o a un no."], ["Vale, ya me dirás.", "", 2, "Perfecto.", "Le firmas un cheque en blanco."]]}, {"otro": "Claro, a veces abres y aparece otra avería, y luego el cliente se enfada conmigo.", "pista": "Que sea él quien piense cómo darte seguridad. Calibrada.", "ops": [["¿Cómo lo hacemos para que tú tengas margen y yo no me lleve una sorpresa al recogerlo?", "C", 10, "", "Calibrada: el problema es de los dos y la solución la propone él."], ["¿Me lo pones por escrito?", "", 6, "Sí, sí, ahora te hago un papel.", "Pregunta cerrada: te da un sí fácil, sin desglose."], ["Yo no me voy a enfadar, tranquilo.", "", 3, "Eso dicen todos…", "Prometes algo que no depende de ti y no resuelves su miedo."]]}, {"otro": "Mira, te hago un presupuesto con la pantalla original y, si al abrir veo algo más, te llamo antes de tocarlo.", "pista": "Primera confirmación. Regla de tres: compruébala con un resumen.", "ops": [["A ver si lo he entendido: presupuesto escrito con pantalla original y, si aparece algo más, me llamas antes de hacer nada. ¿Es así?", "S", 10, "", "Resumen: buscas el «eso es» y fijas lo que ha prometido."], ["Vale, perfecto.", "", 4, "Venga.", "Aceptas sin comprobar: es fácil que cada uno recuerde algo distinto."], ["¿Y si luego no me llamas?", "", 3, "Que sí, hombre, que te llamo.", "Suena a desconfianza y te devuelve otro sí vago."]]}, {"otro": "Eso es. Con la original serían 120 la pieza y 15 de mano de obra: 135 con IVA.", "pista": "Busca el «no» para comparar con una pantalla compatible sin acusarle.", "ops": [["¿Sería una locura preguntarte cuánto saldría con una compatible buena y qué diferencia notaría?", "N", 10, "", "Pregunta que invita al «no»: él se siente con el control y te da la información."], ["135 es carísimo.", "", 3, "Es lo que cuesta lo original.", "Te quejas sin criterio: solo consigues que se defienda."], ["Vale, 135.", "", 6, "Vale, pues te hago el papel.", "Puede ser un buen precio, pero pierdes la opción de comparar."]]}, {"otro": "Una compatible buena saldría por unos 75. Se ve un pelín menos brillante y el lector de huella a veces falla más. La garantía es la misma.", "pista": "Decide con criterio y pregunta qué queda escrito.", "ops": [["Me quedo con la original, porque la huella la uso mucho. ¿Qué garantía queda escrita en el resguardo?", "C", 10, "", "Decides por lo que usas y fijas la garantía por escrito con una calibrada."], ["Pues la compatible, que es lo más barato.", "", 5, "Vale, compatible entonces.", "Decides solo por el precio y no por lo que de verdad usas."], ["¿Y por qué no me lo has dicho antes?", "", 2, "Te lo estoy diciendo ahora…", "«¿Por qué?» suena a acusación."]]}, {"otro": "Tres meses en la reparación, viene en el resguardo. Y para el martes, seguro.", "pista": "«Seguro» es la palabra típica de un sí blando. Pregunta por el cómo.", "ops": [["¿Qué tendría que pasar para que no llegara el martes?", "C", 10, "", "Calibrada: sacas a la luz de qué depende de verdad la fecha."], ["Genial, el martes vengo.", "", 4, "Vale.", "Sin preguntar el cómo, el martes puede acabar siendo el jueves."], ["Si no está el martes, os pongo una mala reseña.", "", 1, "Uf, tampoco hace falta…", "Amenaza: tensa la relación y no garantiza nada."]]}, {"otro": "Bueno… si el proveedor me manda la pieza el lunes. Normalmente sí, pero en diciembre van con retraso.", "pista": "Etiqueta y pide un plan por si se tuerce.", "ops": [["Suena a que el martes depende más del proveedor que de ti. ¿Cómo lo hacemos si la pieza llega tarde?", "LC", 10, "", "Etiqueta y calibrada: él admite el riesgo y pensáis juntos un plan B."], ["Entonces no me prometas el martes.", "", 5, "Vale, vale, pongamos el miércoles.", "Bien visto, pero sin plan: solo cambias la fecha."], ["Pues búscate otro proveedor.", "", 2, "No es tan fácil…", "Le exiges algo que no controla."]]}, {"otro": "Si el lunes no ha llegado, te escribo por WhatsApp y te digo la fecha nueva. Y si necesitas móvil, te dejo uno de préstamo.", "pista": "Tercera confirmación: haz un resumen completo para conseguir el «eso es».", "ops": [["Entonces: pantalla original, 135 € con IVA, presupuesto y resguardo por escrito, tres meses de garantía y para el martes. Si el lunes no hay pieza, me escribes y me dejas un móvil. ¿Es así?", "S", 10, "", "Resumen completo: es la tercera confirmación de la regla de tres."], ["Perfecto, gracias por todo.", "", 4, "A ti.", "Buen tono, pero sin resumen lo prometido se queda en el aire."], ["Vale, pero me lo firmas todo.", "", 5, "Bueno, el resguardo ya lleva mi firma…", "Tienes razón en el fondo, pero el tono es seco y no compruebas nada."]]}, {"otro": "Eso es. Te lo pongo así en el resguardo.", "pista": "Cierra con lo que más se suele olvidar: los extras.", "ops": [["Genial. ¿Cómo lo apuntamos en el resguardo para que, si aparece cualquier extra, me llames antes de hacerlo?", "C", 10, "Pongo «cualquier extra, consultar antes». Hecho.", "Garantizas la ejecución: lo que más suele fallar queda escrito."], ["Vale, hasta el martes.", "", 6, "Hasta el martes.", "Bien, pero lo de avisar antes de cualquier extra queda solo de palabra."], ["¿Y no me haces un descuento por esperar?", "", 3, "Ya te he ajustado todo lo que puedo…", "Pedir más cuando ya está cerrado da la sensación de que el acuerdo nunca se acaba."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent+=' '+T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: convertiste un «sí» blando en un compromiso con fecha, cifra y plan B.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: no te quedes con el primer «sí». Confírmalo tres veces de formas distintas y pide el «cómo».';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+nota+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script></body></html>

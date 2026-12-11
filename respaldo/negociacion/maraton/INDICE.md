@@ -10,3 +10,5 @@
 - 2026-12-10 · Bloque 3 — Vender tu PC en Wallapop sin malvenderlo (espejos + buscar el «no»): https://claude.ai/artifact/VCeL7kwYbf8jG9zTGWKcu7 · `2026-12-10_bloque-3_vender-pc-wallapop.html`
 - 2026-12-11 · Bloque 1 — Coche en un compraventa: el precio que solo vale si financias (preguntas calibradas): https://claude.ai/artifact/V9x4yjyLudA4kkZeF9yiga · `2026-12-11_bloque-1_coche-compraventa-calibradas.html`
 - 2026-12-11 · Bloque 1 — Pedir un cambio de horario a tu jefa (preguntas calibradas): https://claude.ai/artifact/H9rmh3oAvwJB938F5vpKQm · `2026-12-11_bloque-1_horario-trabajo-calibradas.html`
+- 2026-12-11 · Bloque 2 — El servicio técnico que dice «sí, para el martes» (sí falso y regla de tres): https://claude.ai/artifact/CDV8q1mjhfjK6Vmxe3URVS · `2026-12-11_bloque-2_servicio-tecnico-movil.html`
+- 2026-12-11 · Bloque 2 — El compañero de piso del «mañana te hago Bizum» (sí falso y regla de tres): https://claude.ai/artifact/NWy34WMzm3R9YWzEdRA5eE · `2026-12-11_bloque-2_luz-companero-piso.html`
