@@ -16,3 +16,5 @@ Copia del HTML de cada pieza de la maratón (artifacts privados en claude.ai). S
 | 2026-12-11 | 2 | La escarcha que cruje (análisis de virales ASMR con IA, reel 9:16 de 8 s en bucle, Veo 3.1 y Seedance 2.5, plan de publicación sin publicar) | https://claude.ai/artifact/NwWUZyZSi5CTM8V1SNackx |
 | 2026-12-11 | 3 | La última carta (personaje constante y continuidad en 3 clips de 8 s, biblia, mapa del eje de 180°, animatic Blender, Veo 3.1 JSON y Seedance 2.5) | https://claude.ai/artifact/F5E8zfgAqUKW98vF64pC3F |
 | 2026-12-11 | 3 | Se busca mecánica (anuncio 9:16 de 15 s para reclutar mecánicos en Natural Life RP, animatic Blender, Veo 3.1 y Kling 3.0, textos sin publicar) | https://claude.ai/artifact/6Lg34g1sW5m6xQvY7XFbKD |
+| 2026-12-11 | 4 | La mañana que no arrancó (pieza final: explicativo 9:16 de 24 s en 3 clips para Averías Comunes, personaje constante, pasada de retención, animatic Blender, Veo 3.1 ×3 y Seedance 2.5 de 24 s) | https://claude.ai/artifact/6RWPo6P3U5uZQQXEVoGnNT |
+| 2026-12-11 | Resumen | Resumen del día (7 piezas, aprendizajes y qué practicar) | https://claude.ai/artifact/6NLCSnzR72ckTMo2WaCr71 |
