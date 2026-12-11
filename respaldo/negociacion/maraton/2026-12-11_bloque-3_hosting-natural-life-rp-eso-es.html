@@ -1,0 +1,196 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 3 — El hosting de Natural Life RP sube en la renovación</title><meta name="description" content="Gimnasio de «eso es»: negociar con la comercial del proveedor de hosting una subida por el precio de la memoria sin farolear."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · «eso es» con resumen y etiquetas</div><h1>El hosting de Natural Life RP sube en la renovación</h1><p class="lead">Llevas el servidor de Natural Life RP (FiveM, gratis para los jugadores). Tu proveedor de hosting avisa de que en la renovación se aplica una tarifa nueva. No ponemos cifras: usa las de tu factura. Hablas por el chat de soporte con Marta, del equipo comercial. No tienes caja para pagar de golpe y no quieres migrar a ciegas. Tu objetivo: suavizar la subida sin mentir ni amenazar.</p>
+<div class="chips"><span class="chip">Maratón 11-12-2026 · Bloque 3/4</span><span class="chip">Chat de soporte</span><span class="chip">10 turnos</span><span class="chip t">Llegar al «eso es»</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Hay dos respuestas que suenan parecido y significan lo contrario. <strong>«Tienes razón»</strong> suele querer decir «vale, cállate ya»: la otra persona te da la razón para cerrar el tema, no porque se haya movido. <strong>«Eso es»</strong> aparece cuando siente que has entendido su postura tan bien como ella misma. En ese momento baja la guardia y empieza a colaborar.</p><p>Se consigue con un <strong>resumen</strong>: repites con tus palabras lo que te ha contado (parafraseo) y le pones nombre a lo que siente (etiquetas). Es un resumen de <em>su</em> manera de verlo, no de la tuya ni de tu propuesta. Si añades un «pero…» o una petición, ya no es un resumen.</p><p>Úsalo dos veces: primero, para resumir <strong>su postura y sus miedos</strong>, antes de pedir nada; al final, para resumir <strong>el acuerdo</strong>, que es la última de tus tres confirmaciones. Si en lugar de «eso es» oyes «sí, bueno» o «tienes razón», todavía te falta algo por entender.</p></div><div class="stats"><div class="stat card"><b>×4</b>se ha multiplicado el coste de la memoria en un año, según Contabo. Este proveedor anuncia ajustes de precio, pero los contratos de 12 o 24 meses mantienen su precio hasta que vencen (07-12-2026).</div><div class="stat card"><b>Hasta +87 %</b>subieron algunos servidores dedicados de OVHcloud (la gama de gaming) desde septiembre. Los compromisos en curso no sufrieron subidas (DatacenterDynamics, 21-08-2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Mantener la tarifa antigua o algo cercano, sin pagar un año de golpe y sin perder rendimiento.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Tarifa antigua con pago semestral o un plan más pequeño que se ajuste al uso real.</td></tr><tr><td><strong>MAAN</strong></td><td>Migrar a otro proveedor. Es real, pero cuesta horas, tiene riesgo de caídas y los precios están subiendo en todo el sector.</td></tr><tr><td><strong>La otra parte</strong></td><td>Comercial que da la cara por una subida que no decide ella. Hoy recibe quejas en cadena.</td></tr><tr><td><strong>Variables</strong></td><td>Duración del contrato, forma de pago, tamaño del plan, migración, fecha de la reserva y horario de corte.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>El consumo real del servidor en su panel y la política pública del sector: los contratos en curso conservan su precio (Contabo, OVHcloud).</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>03</span>Del choque al «eso es»</h2><div class="card nos"><div><p class="h">Lo que sale solo</p><p class="h">Lo que funciona</p></div><div><p class="y">«Es un abuso, me voy a otro.»</p><p class="n">«Seguro que hoy te han escrito muchos clientes enfadados…»</p></div><div><p class="y">«Otro me lo deja a mitad de precio.» (falso)</p><p class="n">«¿Sería una locura repartirlo en dos semestres?»</p></div><div><p class="y">«Dame el más barato.»</p><p class="n">«¿Qué plan nos recomendarías mirando lo que de verdad usamos?»</p></div><div><p class="y">«Vale, gracias.»</p><p class="n">«A ver si lo he entendido… ¿Es así?»</p></div></div></section>
+<section class="rv"><h2><span>04</span>Test rápido: ¿«eso es» de verdad o señal falsa?</h2><div class="card qz" id="qz"><div class="q" data-a="x"><p>«Tienes razón, entiendo tu frustración.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>Señal falsa: frase de manual para calmar, sin moverse.</p></div><div class="q" data-a="c"><p>«Eso es. Nadie lo entiende así, la verdad.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>«Eso es» real: se siente comprendida y se abre.</p></div><div class="q" data-a="x"><p>«Sí, bueno, es la política de la empresa.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>Señal falsa: se protege detrás de la norma.</p></div><div class="q" data-a="c"><p>«Eso es, por eso os recomiendo el semestral.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>«Eso es» real: confirma y propone.</p></div><div class="q" data-a="x"><p>«Claro, claro, lo paso a mi responsable.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>Señal falsa: te despacha hacia otra persona.</p></div><div class="q" data-a="c"><p>«Eso es. Te lo dejo reservado hasta el viernes.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>«Eso es» real sobre el acuerdo, con fecha.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section>
+<section class="rv"><h2><span>05</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Otro proveedor me da lo mismo a mitad de precio. O me lo igualas o me voy.»</p><p class="why">Es un farol: si te pide la oferta, te quedas sin credibilidad. Además, ella no decide la tarifa.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«A ver si lo he entendido: no es un capricho comercial. La memoria se ha disparado, os ha tocado repercutirlo y tú das la cara por algo que no decides.»</p><p class="why">Resumen de su situación. Contesta «eso es» y te cuenta qué margen tiene de verdad.</p></div></div></section>
+<section class="rv"><h2><span>06</span>Frases modelo</h2><ol class="fr"><li>Seguro que hoy te han escrito muchos clientes enfadados por esto, y que piensas que voy a ser otro. No vengo a pelearme contigo.</li><li>Parece que te toca dar la cara por una decisión que no has tomado tú.</li><li>¿Repercutirlo?</li><li>A ver si lo he entendido: … ¿Es así?</li><li>¿Sería una locura repartir ese pago en dos semestres?</li><li>¿Qué plan nos recomendarías mirando lo que de verdad usa el servidor?</li><li>¿Cómo lo hacemos para que los jugadores no se queden sin servidor en hora punta?</li><li>¿Cómo lo dejamos por escrito en el ticket, con la fecha de la reserva?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>07</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">M</div><div><strong>Marta · comercial del hosting</strong><small>amable pero cansada · no decide la tarifa</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>08</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Marta no decide la tarifa, pero sí conoce el margen real: llegar a él pasaba por ponerse de su lado.</li><li>La auditoría de acusaciones y la etiqueta cortaron el guion defensivo.</li><li>El espejo «¿repercutirlo?» destapó la clave: los contratos anuales en curso conservan el precio, y de ahí salió la oferta de reservar la tarifa.</li><li>El primer «eso es» llegó al resumir su situación, no la tuya.</li><li>Ser honesto («no tenemos caja») funcionó mejor que cualquier farol.</li></ul></div></div>
+<div><h2><span>09</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Antes de escribir, comprueba en el panel el consumo real del servidor en el panel: es tu mejor criterio objetivo.</li><li>Pide todo en el ticket por escrito: plan, forma de pago, fecha de la reserva y de la migración.</li><li>Compara con otros proveedores de verdad antes de mencionarlos, nunca de farol.</li><li>Pon tú las cifras de tu factura: aquí no se inventan.</li><li>Reto: consigue el primer «eso es» antes de hablar de tu presupuesto.</li></ul></div></div></section>
+<section class="rv"><h2><span>10</span>Fuentes</h2><ul class="src"><li><a href="https://contabo.com/blog/es/ramageddon-continua-declaracion-director-cambios-precios/" target="_blank" rel="noopener">Contabo · RAMageddon continúa: cambios de precio (07-12-2026)</a></li><li><a href="https://www.datacenterdynamics.com/es/noticias/ovh-cloud-subira-los-precios-de-los-servidores-dedicados-hasta-un-87-a-partir-de-septiembre/" target="_blank" rel="noopener">DatacenterDynamics · OVHcloud subirá los precios de los servidores dedicados hasta un 87 % (21-08-2026)</a></li><li><a href="https://www.bitdoze.com/es/subidas-precios-vps/" target="_blank" rel="noopener">Bitdoze · Subidas de precios de VPS en 2026 (actualizado 11-12-2026)</a></li></ul>
+<p class="note">Marta y el diálogo son un ejemplo para entrenar. No hay cifras inventadas de Natural Life RP: usa las de tu factura. Los datos de mercado tienen fuente y fecha. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1211-b3-hosting", "turnos": [{"otro": "Hola. Como te indicamos por correo, en la renovación se aplica la nueva tarifa. No es algo que dependa de mí.", "pista": "Va a la defensiva antes de que digas nada. Haz una auditoría de acusaciones.", "ops": [["Seguro que hoy te han escrito muchos clientes enfadados por esto, y que piensas que voy a ser otro. No vengo a pelearme contigo.", "A", 10, "", "Auditoría de acusaciones: dices lo que teme y se relaja."], ["Pues es un abuso. Me voy a otro proveedor.", "", 3, "Estás en tu derecho, claro.", "Amenazas a quien no decide: te despacha."], ["¿Por qué sube tanto?", "", 5, "Por el coste de la memoria.", "Pregunta razonable, pero suena a reproche."]]}, {"otro": "Te lo agradezco, de verdad. Hoy está siendo un día largo con este tema.", "pista": "Ponle nombre a cómo está.", "ops": [["Parece que te toca dar la cara por una decisión que no has tomado tú.", "L", 10, "", "Etiqueta: se siente vista y empieza a ponerse de tu lado."], ["Ya, pero a mí me sube igual.", "", 4, "Lo sé…", "Vuelves a tu problema demasiado pronto."], ["Ánimo.", "", 5, "Gracias.", "Amable, pero no abre la conversación."]]}, {"otro": "Totalmente. La memoria nos cuesta muchísimo más que hace un año y hemos tenido que repercutirlo.", "pista": "Un espejo para que te dé detalles.", "ops": [["¿Repercutirlo?", "E", 10, "", "Espejo: amplía y suelta la información clave."], ["Eso es problema vuestro, no mío.", "", 2, "Entiendo. ¿Algo más?", "Cortas el puente que estabas construyendo."], ["Entiendo.", "", 5, "", "Correcto, pero no le invitas a seguir."]]}, {"otro": "Sí, en los planes nuevos y en las renovaciones mensuales. Los contratos anuales mantienen su precio hasta que vencen.", "pista": "Antes de pedir, resume su situación para el primer «eso es».", "ops": [["A ver si lo he entendido: no es un capricho comercial. La memoria se ha disparado, os ha tocado repercutirlo y tú das la cara por algo que no decides.", "LS", 10, "", "Resumen de su mundo con etiqueta: camino directo al «eso es»."], ["Pues ponme anual y ya.", "", 5, "Sería con la tarifa nueva.", "Saltas a la solución sin saber las condiciones."], ["Eso no me lo habíais dicho. Qué poca transparencia.", "", 3, "Estaba en el correo…", "Reproche: vuelve a la defensiva."]]}, {"otro": "Eso es. Nadie lo entiende así, la verdad. Mira, si renuevas hoy a 12 meses por adelantado te puedo dejar la tarifa antigua.", "pista": "¡«Eso es»! Pero no tenéis caja para un año. Pide más con una pregunta que invite al «no», sin farolear.", "ops": [["¿Sería una locura repartir ese pago en dos semestres? El servidor es gratis para los jugadores y no tenemos caja para un año de golpe.", "N", 10, "", "Busca el «no» y es honesto: le das un motivo real para ayudarte."], ["Otro proveedor me da lo mismo a mitad de precio.", "", 1, "¿Me pasas esa oferta y lo reviso?", "Farol: te pide la prueba y pierdes credibilidad. Engaño no."], ["Vale, lo pago todo.", "", 5, "Perfecto, te paso el enlace.", "Si tienes la caja, bien; si no, te ahogas."]]}, {"otro": "Locura no… El semestral existe y mantiene la tarifa antigua, aunque sin el descuento extra del anual.", "pista": "Revisa también el tamaño del plan con una calibrada.", "ops": [["¿Qué plan nos recomendarías mirando lo que de verdad usa el servidor? Según el panel, en hora punta no llegamos a llenar la memoria.", "C", 10, "", "Calibrada con un criterio objetivo: el consumo real."], ["Dame el más barato.", "", 4, "El más barato no aguantaría un servidor de rol.", "Sin datos, puedes acabar con un servidor que se cae."], ["Entonces no me interesa.", "", 3, "Como quieras.", "Rechazas una buena opción por orgullo."]]}, {"otro": "Déjame mirar el consumo… Sí, vais por debajo de lo que tenéis contratado. Con el plan inferior iríais bien, pero migrar tiene su trabajo.", "pista": "Un espejo sobre el obstáculo.", "ops": [["¿Migrar tiene su trabajo?", "E", 10, "", "Espejo: descubres que el obstáculo tiene solución."], ["Pues migrad y ya.", "", 5, "Necesito que abras un ticket.", "Sí, pero no sabes en qué condiciones."], ["Uf, entonces mejor no.", "", 3, "Vale, lo dejamos como está.", "Te rindes ante el primer obstáculo."]]}, {"otro": "Hay que mover el servidor de máquina. Si abres un ticket, lo hace el equipo técnico sin coste, de madrugada.", "pista": "Protege a tus jugadores: calibrada sobre el corte.", "ops": [["¿Cómo lo hacemos para que los jugadores no se queden sin servidor en hora punta?", "C", 10, "", "Calibrada: ella diseña un corte que os encaje."], ["¿Y si se rompe algo? Os hago responsables.", "", 3, "Eso lo vería el equipo técnico.", "Amenaza preventiva: se cubre en lugar de ayudarte."], ["Vale, cuando queráis.", "", 4, "Lo programamos esta semana.", "Dejas que te pongan el corte un viernes por la noche."]]}, {"otro": "Elegís vosotros la noche y os avisamos antes de empezar y al terminar.", "pista": "Resume el acuerdo completo para el segundo «eso es».", "ops": [["A ver si lo he entendido: pasamos al plan inferior porque no usamos toda la memoria, en semestral y con la tarifa antigua. Vuestro equipo hace la migración gratis la noche que elijamos, con aviso antes y después, en cuanto abra el ticket. ¿Es así?", "S", 10, "", "Resumen del acuerdo: tercera confirmación y nada en el aire."], ["Perfecto, gracias.", "", 4, "A ti.", "Sin resumen, el chat se cierra con dudas."], ["Vale, pero que no se caiga nada.", "", 4, "Haremos lo posible.", "Ansiedad en lugar de acuerdo."]]}, {"otro": "Eso es. Y te dejo la tarifa reservada hasta el viernes para que lo hables con tu equipo.", "pista": "Que quede por escrito y con fecha.", "ops": [["Genial, Marta. ¿Cómo lo dejamos por escrito en el ticket, con la fecha de la reserva, para enseñárselo al equipo?", "C", 10, "Claro, te lo dejo ahora mismo.", "Lo tienes por escrito: el acuerdo se puede comprobar."], ["Ya, si no, os vais a quedar sin clientes.", "", 2, "Bueno…", "Pullita final innecesaria."], ["Gracias, ya te digo algo.", "", 6, "", "Buen tono, pero sin nada escrito."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: resumiste tan bien su postura que te dio un «eso es» y el acuerdo salió de ahí.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Etiqueta sus miedos antes de proponer nada.':'Repite: menos argumentos y más etiquetas. Resume su postura hasta que te diga «eso es».';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script></body></html>

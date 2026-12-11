@@ -12,3 +12,5 @@
 - 2026-12-11 · Bloque 1 — Pedir un cambio de horario a tu jefa (preguntas calibradas): https://claude.ai/artifact/H9rmh3oAvwJB938F5vpKQm · `2026-12-11_bloque-1_horario-trabajo-calibradas.html`
 - 2026-12-11 · Bloque 2 — El servicio técnico que dice «sí, para el martes» (sí falso y regla de tres): https://claude.ai/artifact/CDV8q1mjhfjK6Vmxe3URVS · `2026-12-11_bloque-2_servicio-tecnico-movil.html`
 - 2026-12-11 · Bloque 2 — El compañero de piso del «mañana te hago Bizum» (sí falso y regla de tres): https://claude.ai/artifact/NWy34WMzm3R9YWzEdRA5eE · `2026-12-11_bloque-2_luz-companero-piso.html`
+- 2026-12-11 · Bloque 3 — El casero y la caldera rota en diciembre («eso es» con resumen y etiquetas): https://claude.ai/artifact/FVF8hspVHfbTksaSSBrejf · `2026-12-11_bloque-3_caldera-casero-eso-es.html`
+- 2026-12-11 · Bloque 3 — El hosting de Natural Life RP sube en la renovación («eso es» con resumen y etiquetas): https://claude.ai/artifact/3wkBAoJ3JuM6q7C3B9Jp22 · `2026-12-11_bloque-3_hosting-natural-life-rp-eso-es.html`

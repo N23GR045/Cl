@@ -1,0 +1,196 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 3 — El casero y la caldera rota en diciembre</title><meta name="description" content="Gimnasio de «eso es»: conseguir que el casero arregle la caldera esta semana resumiendo sus miedos antes de pedir nada."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · «eso es» con resumen y etiquetas</div><h1>El casero y la caldera rota en diciembre</h1><p class="lead">Vives de alquiler. La caldera de gas del piso tiene 14 años y el lunes 7 se averió: sin calefacción ni agua caliente. Avisaste a Ramón, el casero, y te contestó «ya mandaré a alguien». Nada más. Un técnico al que llamaste tú dice que es la bomba. Ramón es desconfiado y está convencido de que las calderas las rompen los inquilinos. Tu objetivo: que la arregle esta semana, a su cargo, sin romper la relación.</p>
+<div class="chips"><span class="chip">Maratón 11-12-2026 · Bloque 3/4</span><span class="chip">Por teléfono</span><span class="chip">10 turnos</span><span class="chip t">Llegar al «eso es»</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Hay dos respuestas que suenan parecido y significan lo contrario. <strong>«Tienes razón»</strong> suele querer decir «vale, cállate ya»: la otra persona te da la razón para cerrar el tema, no porque se haya movido. <strong>«Eso es»</strong> aparece cuando siente que has entendido su postura tan bien como ella misma. En ese momento baja la guardia y empieza a colaborar.</p><p>Se consigue con un <strong>resumen</strong>: repites con tus palabras lo que te ha contado (parafraseo) y le pones nombre a lo que siente (etiquetas). Es un resumen de <em>su</em> manera de verlo, no de la tuya ni de tu propuesta. Si añades un «pero…» o una petición, ya no es un resumen.</p><p>Úsalo dos veces: primero, para resumir <strong>su postura y sus miedos</strong>, antes de pedir nada; al final, para resumir <strong>el acuerdo</strong>, que es la última de tus tres confirmaciones. Si en lugar de «eso es» oyes «sí, bueno» o «tienes razón», todavía te falta algo por entender.</p></div><div class="stats"><div class="stat card"><b>≈300 €</b>cuesta de media cambiar la bomba de una caldera de gas; una reparación media ronda los 100 € y las graves llegan a 500 € (Habitissimo, guía actualizada el 16-09-2026).</div><div class="stat card"><b>Art. 21</b>de la Ley de Arrendamientos Urbanos: las reparaciones necesarias para que la vivienda sea habitable, como una caldera que se avería por antigüedad, las paga el casero y no puede subir la renta por ellas (El Español, 14-10-2026; Selectra, 11-10-2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Caldera arreglada esta semana y pagada por el casero, con fecha y plan B.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Diagnóstico de su técnico antes del sábado y compromiso por escrito de pagar la reparación.</td></tr><tr><td><strong>MAAN</strong></td><td>Pedirlo por escrito con presupuesto adjunto y, si no responde, informarte de tus opciones legales: según el artículo 21.3 de la LAU, las reparaciones urgentes las puede encargar el inquilino, avisando antes, y reclamar luego lo pagado. Funciona, pero desgasta la relación.</td></tr><tr><td><strong>La otra parte</strong></td><td>Pagó una avería de un inquilino anterior y teme que le vuelva a pasar. Además desconfía de los técnicos que no conoce.</td></tr><tr><td><strong>Variables</strong></td><td>Qué técnico va, cuándo, tope de precio sin consultar, cómo se paga, pruebas (factura y pieza vieja) y cómo os avisáis.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>El precio medio de la reparación (Habitissimo), la antigüedad de la caldera y la factura del técnico.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>03</span>Del choque al «eso es»</h2><div class="card nos"><div><p class="h">Lo que sale solo</p><p class="h">Lo que funciona</p></div><div><p class="y">«La ley dice que la pagas tú.»</p><p class="n">«Parece que te preocupa pagar un mal uso que no es culpa tuya.»</p></div><div><p class="y">«Mi técnico es de confianza.»</p><p class="n">«¿Cómo podríamos comprobar la avería para que te quedes tranquilo?»</p></div><div><p class="y">«El lunes es inaceptable.»</p><p class="n">«¿Sería una locura pedirle a Paco que venga antes?»</p></div><div><p class="y">«Tienes razón, vale.»</p><p class="n">«A ver si lo he entendido… ¿Es así?»</p></div></div></section>
+<section class="rv"><h2><span>04</span>Test rápido: ¿«eso es» de verdad o señal falsa?</h2><div class="card qz" id="qz"><div class="q" data-a="x"><p>«Tienes razón, tienes razón… ya lo miraré.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>Señal falsa: te da la razón para colgar, pero no hay plan.</p></div><div class="q" data-a="c"><p>«Eso es. Exactamente eso me pasó con el anterior.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>«Eso es» real: se siente entendido y añade información.</p></div><div class="q" data-a="x"><p>«Sí, bueno, más o menos.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>Señal falsa: aún te falta algo de su postura.</p></div><div class="q" data-a="c"><p>«Eso es. Por eso no me fío de cualquiera.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>«Eso es» real: confirma y te enseña su miedo de fondo.</p></div><div class="q" data-a="x"><p>«Que sí, que vale, lo que tú digas.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>Señal falsa: cede de boquilla y está incómodo.</p></div><div class="q" data-a="c"><p>«Eso es. Vale, pues así lo hacemos.»</p><div class="bt"><button type="button" data-v="c">«Eso es» real</button><button type="button" data-v="x">Señal falsa</button></div><p class="ex" hidden>«Eso es» real sobre el acuerdo: tercera confirmación.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section>
+<section class="rv"><h2><span>05</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«La caldera tiene 14 años. La ley dice que la pagas tú, así que no hay nada que hablar.»</p><p class="why">Puede ser cierto, pero Ramón se pone a la defensiva, discute contigo y retrasa la visita del técnico.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«A ver si lo entiendo: el último inquilino te la dejó fatal, pagaste 400 € y ahora temes que te vuelva a pasar y que encima un técnico que no conoces te infle la factura.»</p><p class="why">Resumen de su mundo. Responde «eso es» y, desde ahí, es él quien propone cómo arreglarla.</p></div></div></section>
+<section class="rv"><h2><span>06</span>Frases modelo</h2><ol class="fr"><li>Parece que te preocupa que la avería sea por un mal uso y te toque pagar algo que no es culpa tuya.</li><li>¿Por un mal uso?</li><li>Da la sensación de que lo que te quema no es arreglarla, sino pagar de más por algo que no está claro.</li><li>A ver si lo entiendo: … ¿Es así?</li><li>¿Cómo podríamos comprobar la avería para que te quedes tranquilo?</li><li>¿Sería una locura pedirle que venga antes, aunque sea solo a diagnosticar?</li><li>¿Qué hacemos si aun así no puede antes del sábado?</li><li>Te lo mando por WhatsApp tal cual, para que lo tengamos los dos. ¿Cómo lo ves?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>07</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">R</div><div><strong>Ramón · casero</strong><small>desconfiado · teme pagar el mal uso de otro</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>08</span>Aprendizajes</h2><div class="card"><ul class="li"><li>El «ya mandaré a alguien» no era pereza: era miedo a pagar el mal uso de otro y a que le inflaran la factura.</li><li>Dos etiquetas y un espejo bastaron para tener su postura completa antes de pedir nada.</li><li>El primer «eso es» llegó al resumir su mundo; a partir de ahí propuso él la solución.</li><li>La pieza vieja y el tope de 300 € fueron sus criterios objetivos: por eso los cumplirá.</li><li>El segundo «eso es», sobre el acuerdo, sirvió de confirmación final.</li></ul></div></div>
+<div><h2><span>09</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Avisa siempre por escrito (WhatsApp o correo) con fecha y fotos: te protege pase lo que pase.</li><li>Lleva un presupuesto razonable preparado: es tu criterio objetivo.</li><li>No descuentes nada del alquiler sin acuerdo: infórmate antes (OCU o un abogado).</li><li>Si te da un «tienes razón», no lo celebres: vuelve a resumir.</li><li>Reto: consigue un «eso es» antes de mencionar la ley ni una sola vez.</li></ul></div></div></section>
+<section class="rv"><h2><span>10</span>Fuentes</h2><ul class="src"><li><a href="https://selectra.es/energia/noticias/caldera-averiada-2026-alquiler-plazo-casero" target="_blank" rel="noopener">Selectra · Caldera averiada en un alquiler: plazos y qué puedes hacer (11-10-2026)</a></li><li><a href="https://www.habitissimo.es/presupuestos/reparacion-caldera" target="_blank" rel="noopener">Habitissimo · Precio de reparar una caldera (actualizado 16-09-2026)</a></li><li><a href="https://www.elespanol.com/omicrono/20261014/confirmado-ley-caldera-averia-antiguedad-reparacion-pagar-propietario-no-inquilino/1003744417828_0.html" target="_blank" rel="noopener">El Español · Si la caldera se avería por antigüedad, paga el propietario (14-10-2026)</a></li></ul>
+<p class="note">El caso, los nombres y las cifras del piso (14 años, 400 €) son un ejemplo para entrenar. Los datos de mercado tienen fuente y fecha. Las fuentes no coinciden del todo sobre los plazos legales: esto no es asesoramiento legal. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1211-b3-caldera", "turnos": [{"otro": "Ya te dije que mandaría a alguien. Las calderas, si se usan bien, no se rompen.", "pista": "Insinúa que la has roto tú. No te defiendas: ponle nombre a su miedo.", "ops": [["Parece que te preocupa que la avería sea por un mal uso y que te toque pagar algo que no es culpa tuya.", "L", 10, "", "Etiqueta: nombras su miedo sin aceptar la culpa y baja la tensión."], ["La caldera tiene 14 años. La ley dice que la pagas tú.", "", 3, "¿Ahora me vas a dar lecciones de leyes?", "Argumento probablemente correcto (artículo 21 de la LAU), pero en mal momento: se atrinchera."], ["Vale. ¿Y cuándo vendrá alguien?", "", 5, "Cuando pueda, que estamos en diciembre.", "Pregunta neutra, pero no tocas lo que de verdad le frena."]]}, {"otro": "Pues claro. El último inquilino me la dejó fatal por un mal uso y me tocó pagar 400 €.", "pista": "Un espejo para que te cuente más.", "ops": [["¿Por un mal uso?", "E", 10, "", "Espejo: le invitas a explicar su experiencia sin juzgar."], ["Yo no soy el último inquilino.", "", 3, "Eso dicen todos.", "Te defiendes y la conversación se convierte en un juicio."], ["Qué mala suerte.", "", 5, "Pues sí.", "Empatía genérica: no abre nada nuevo."]]}, {"otro": "Sí: no miraba la presión, la tenía a tope día y noche… Y luego los técnicos te cobran lo que quieren.", "pista": "Hay un segundo miedo: que le cobren de más. Etiquétalo.", "ops": [["Da la sensación de que lo que te quema no es arreglarla, sino pagar de más por algo que no está claro.", "L", 10, "", "Etiqueta del miedo de fondo: ahora sabes qué tienes que resolver."], ["El técnico que vino es de confianza, no te preocupes.", "", 4, "Eso dicen todos los técnicos.", "Le pides que se fíe de alguien que no conoce: más desconfianza."], ["Te mando el presupuesto y lo miras.", "", 5, "Ya lo miraré.", "Saltas a la solución antes de que se sienta entendido."]]}, {"otro": "Exacto. Que yo no soy un banco.", "pista": "Ya tienes sus dos miedos. Resume su postura entera para conseguir el primer «eso es».", "ops": [["A ver si lo entiendo: el último inquilino te la dejó fatal, pagaste 400 € y ahora temes que te vuelva a pasar y que encima un técnico que no conoces te infle la factura.", "LS", 10, "", "Resumen de su mundo con etiquetas: es el camino al «eso es»."], ["Tienes razón, pero yo llevo una semana sin agua caliente.", "", 4, "Ya, ya…", "El «pero» borra todo lo anterior: no es un resumen, es una queja."], ["Bueno, ¿entonces qué hacemos?", "", 5, "Pues no sé, ya veremos.", "Pregunta abierta, pero sin haber cerrado la parte emocional."]]}, {"otro": "Eso es. Exactamente eso. Y por eso no me fío de un presupuesto de alguien que no conozco.", "pista": "¡Primer «eso es»! Ahora una calibrada: que diseñe él cómo comprobarlo.", "ops": [["¿Cómo podríamos comprobar la avería para que te quedes tranquilo?", "C", 10, "", "Calibrada: la solución que proponga él será la que cumpla."], ["Pues entonces, ¿qué hago, me ducho con agua fría?", "", 2, "No me hables así.", "Sarcasmo: pierdes todo lo ganado."], ["Si quieres, busca tú otro técnico.", "", 6, "Ya veré.", "Buena idea, pero sin fecha se queda en el aire."]]}, {"otro": "Pues que la vea Paco, mi técnico de siempre. Pero hasta el lunes no puede.", "pista": "Otra semana sin agua caliente. Pide más con una pregunta que invite al «no».", "ops": [["¿Sería una locura pedirle a Paco que venga antes, aunque sea solo a diagnosticar? Llevamos desde el lunes sin agua caliente.", "N", 10, "", "Busca el «no»: decir «no es una locura» le da control y acepta."], ["El lunes es inaceptable.", "", 3, "Pues es lo que hay.", "Ultimátum: se cierra en banda."], ["Vale, el lunes.", "", 4, "Perfecto.", "Aceptas una semana más sin calefacción en diciembre."]]}, {"otro": "No, locura no… Le llamo ahora y le digo que es urgente. ¿Y si aun así no puede?", "pista": "Pregunta él por el plan B. Devuélvele la pregunta para que lo diseñe.", "ops": [["¿Qué hacemos si no puede antes del sábado?", "C", 10, "", "Calibrada sobre el plan B: el compromiso pasa a tener salida."], ["Entonces la arreglo yo y te la descuento del alquiler.", "", 2, "¡Ni se te ocurra tocar el alquiler!", "Suena a amenaza, y descontar sin acuerdo es arriesgado."], ["Ya veremos.", "", 4, "Eso.", "Dejas el plan B sin definir."]]}, {"otro": "Si no puede… que venga el tuyo. Pero quiero la factura y ver la pieza vieja.", "pista": "Un espejo para entender qué necesita ver.", "ops": [["¿La factura y la pieza vieja?", "E", 10, "", "Espejo: descubres que necesita una prueba y un criterio de precio."], ["Qué desconfiado eres.", "", 2, "Con razón, ¿no?", "Etiqueta acusadora: suena a juicio, no a comprensión."], ["Vale.", "", 5, "", "Aceptas, pero no sabes qué le dejaría tranquilo."]]}, {"otro": "Sí, para ver que de verdad era la bomba. Y que no pase de lo normal: me han dicho que una bomba ronda los 300 €. Se lo pago yo al técnico por Bizum.", "pista": "Tienes el acuerdo. Resúmelo entero para el segundo «eso es».", "ops": [["A ver si lo he entendido: llamas hoy a Paco para que venga antes del sábado. Si no puede, el sábado viene mi técnico, guardo la pieza vieja, la factura va a tu nombre y, si pasa de 300 €, te llamo antes de aceptar. Le pagas tú por Bizum. ¿Es así?", "S", 10, "", "Resumen del acuerdo: tercera confirmación y nada en el aire."], ["Pues eso, hecho.", "", 4, "Hecho.", "Sin resumen, cada uno recordará un acuerdo distinto."], ["Perfecto, y la próxima vez no tardes tanto.", "", 2, "Oye, que estoy poniendo de mi parte…", "El reproche final estropea el acuerdo."]]}, {"otro": "Eso es. Y perdona, no pensé que llevaras toda la semana sin agua caliente.", "pista": "Cierra por escrito, sin que parezca un acta.", "ops": [["Gracias, Ramón. Te lo mando por WhatsApp tal cual para que lo tengamos los dos. ¿Cómo lo ves?", "C", 10, "Mándamelo, sí.", "Queda por escrito con buen tono: te protege a ti y a él."], ["Ya, una semana. Que conste.", "", 2, "Vale, vale…", "Rematas con un reproche."], ["Nada, no pasa nada.", "", 6, "", "Buen tono, pero sin nada escrito."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: resumiste tan bien su postura que te dio un «eso es» y el acuerdo salió de ahí.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Etiqueta sus miedos antes de proponer nada.':'Repite: menos argumentos y más etiquetas. Resume su postura hasta que te diga «eso es».';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script></body></html>
