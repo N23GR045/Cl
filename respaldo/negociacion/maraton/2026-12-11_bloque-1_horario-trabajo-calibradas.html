@@ -1,0 +1,194 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 1 — Pedir un cambio de horario a tu jefa</title><meta name="description" content="Gimnasio de preguntas calibradas: pedir jornada de 7:30 a 15:30 para cuidar a un familiar y que tu jefa diseñe contigo la solución."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · preguntas calibradas</div><h1>Pedir un cambio de horario sin que suene a ultimátum</h1><p class="lead">Trabajas en la oficina de una empresa de transporte de 9:00 a 18:00 con una hora para comer. Desde enero tienes que cuidar a un familiar por las tardes y quieres entrar a las 7:30 y salir a las 15:30, con las mismas horas. Tu jefa, Marta, es analítica: quiere datos y no le gustan las sorpresas. El plan: que sea ella quien diseñe contigo la solución.</p>
+<div class="chips"><span class="chip">Maratón 11-12-2026 · Bloque 1/4</span><span class="chip">Reunión en persona</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Una <strong>pregunta calibrada</strong> empieza por «¿cómo…?» o «¿qué…?» y no se puede contestar con un sí o un no. Obliga a la otra parte a pensar en tu problema y a proponer ella la salida. Le das la sensación de control mientras tú marcas el rumbo.</p><p>Evita el «¿por qué…?»: casi siempre suena a reproche y pone al otro a la defensiva. Y la pregunta más útil para decir que no sin cerrar la puerta es «¿cómo se supone que voy a hacer eso?», dicha con calma.</p><p>En el trabajo, la ley te da derecho a <strong>pedir</strong> una adaptación de jornada para cuidar a la familia y a que la empresa la negocie contigo. Pero ese derecho funciona mejor como red de seguridad que como arma: con preguntas calibradas, tu jefa encuentra ella misma cómo cubrir tus tardes.</p></div><div class="stats"><div class="stat card"><b>15 días</b>plazo máximo de negociación que tiene la empresa desde que pides la adaptación de jornada (art. 34.8 del Estatuto de los Trabajadores, según Artículo 14, 26-02-2026).</div><div class="stat card"><b>Con razones</b>La empresa solo puede negarse si explica motivos organizativos o productivos de peso. Además, si no contesta, ese silencio puede tener consecuencias (Artículo 14 y LawAndTrends, 2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>De 7:30 a 15:30 desde enero, con las mismas horas y el mismo sueldo.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>De 8:00 a 16:00, o salir a las 15:30 al menos tres días por semana.</td></tr><tr><td><strong>MAAN</strong></td><td>Si la empresa lo niega sin razones, reclamarlo con asesoría (sindicato o abogado laboralista); o, como último recurso, pedir reducción de jornada con menos sueldo. El art. 34.8 te da derecho a pedir y a negociar, no a imponer.</td></tr><tr><td><strong>La otra parte</strong></td><td>Le preocupa cubrir las incidencias de la tarde y que el equipo piense que hay favoritismos.</td></tr><tr><td><strong>Variables</strong></td><td>Hora de entrada, días de cierre de mes, formar a un compañero, guía de rutas, periodo de prueba.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Art. 34.8 ET, tu convenio y el volumen real de incidencias por la tarde.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>03</span>De la exigencia a la pregunta</h2><div class="card nos"><div><p class="h">Lo que sale solo</p><p class="h">Versión calibrada</p></div><div><p class="y">Necesito salir antes sí o sí.</p><p class="n">¿Cómo lo ves para el equipo si a partir de enero salgo a las 15:30?</p></div><div><p class="y">¿Por qué no se puede?</p><p class="n">¿Qué tendría que pasar para que las tardes quedaran cubiertas?</p></div><div><p class="y">Eso no es mi problema.</p><p class="n">¿Cómo lo hacemos para que Jorge esté listo en enero?</p></div><div><p class="y">No puedo quedarme en los cierres.</p><p class="n">¿Cómo se supone que lo hago si a las 15:30 tengo que estar con mi familiar?</p></div></div></section>
+<section class="rv"><h2><span>04</span>Test rápido: ¿calibrada o no?</h2><div class="card qz" id="qz"><div class="q" data-a="x"><p>¿Por qué siempre me toca a mí la tarde?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>«¿Por qué?» más queja: suena a reproche.</p></div><div class="q" data-a="c"><p>¿Qué tendría que pasar para que las incidencias quedaran cubiertas?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Calibrada: pone a tu jefa a diseñar la solución.</p></div><div class="q" data-a="x"><p>¿Puedo salir a las 15:30?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Cerrada: un «no» rápido y se acaba la conversación.</p></div><div class="q" data-a="c"><p>¿Qué va a necesitar RR. HH. de mí para valorarlo?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Calibrada: descubre quién decide y qué necesita.</p></div><div class="q" data-a="x"><p>¿Me lo firmas ya?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Cerrada y con presión: invita a un sí falso o a un no.</p></div><div class="q" data-a="c"><p>¿Cómo lo hacemos para que funcione también en los cierres de mes?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Calibrada: buscáis la salida entre las dos al punto difícil.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada pregunta.</p></div></section>
+<section class="rv"><h2><span>05</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Necesito cambiar el horario sí o sí. La ley me ampara.»</p><p class="why">Abres con una amenaza legal: Marta se pone en guardia, lo deriva a RR. HH. y la relación se enfría.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«¿Qué tendría que pasar para que las incidencias del norte quedaran cubiertas a partir de las 15:30?»</p><p class="why">Marta propone formar a Jorge. La solución es suya, así que la defenderá ante RR. HH.</p></div></div></section>
+<section class="rv"><h2><span>06</span>Frases modelo</h2><ol class="fr"><li>Igual te parece que pido mucho justo con el cierre de año.</li><li>¿Cómo lo ves para el equipo?</li><li>Parece que te preocupa quedarte sin nadie para las incidencias de la tarde.</li><li>¿Qué tendría que pasar para que las tardes quedaran cubiertas?</li><li>¿Cómo lo hacemos para que en enero Jorge ya esté listo?</li><li>¿Qué va a necesitar RR. HH. de mí para valorarlo?</li><li>¿Cómo se supone que lo hago si a las 15:30 tengo que estar con mi familiar?</li><li>¿Qué haríamos si en el mes de prueba algo no funciona?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>07</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">M</div><div><strong>Marta · tu jefa</strong><small>analítica · quiere datos y odia las sorpresas</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>08</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Marta propuso la solución (formar a Jorge, entrar antes en los cierres) porque le preguntaste «¿qué tendría que pasar…?».</li><li>El «¿cómo se supone que lo hago…?» te permitió decir que no a quedarte hasta las 18 sin romper nada.</li><li>Conocer el plazo de 15 días te da calma; decirlo sin amenazar mantiene la relación.</li><li>El resumen final consiguió el «eso es» antes de pasar a RR. HH.</li></ul></div></div>
+<div><h2><span>09</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Lleva datos: cuántas incidencias hay de verdad de 16 a 18 y quién podría cubrirlas.</li><li>Prepara la guía de rutas antes de la reunión: es tu mejor moneda de cambio.</li><li>Presenta la solicitud por escrito y guarda la fecha: desde ahí cuenta el plazo.</li><li>No cuentes detalles médicos o íntimos: basta con decir que es para cuidar a un familiar.</li><li>Reto: consigue el acuerdo usando al menos cuatro preguntas calibradas y ninguna amenaza.</li></ul></div></div></section>
+<section class="rv"><h2><span>10</span>Fuentes</h2><ul class="src"><li><a href="https://www.articulo14.es/economia/como-pedir-la-adaptacion-de-jornada-laboral-para-conseguir-flexibilidad-horaria-en-2026-20260226.html" target="_blank" rel="noopener">Artículo 14 · Cómo pedir la adaptación de jornada en 2026 (26-02-2026)</a></li><li><a href="https://www.lawandtrends.com/noticias/laboral/adaptacion-de-jornada-del-articulo-34-8-et-negociacion-silencio-de-la-empresa-y-plazo-de-15-dias-1.html" target="_blank" rel="noopener">LawAndTrends · Adaptación de jornada del art. 34.8 ET: negociación, silencio y plazo de 15 días (20-09-2026)</a></li></ul>
+<p class="note">Caso y nombres son un ejemplo para entrenar. El art. 34.8 cubre el cuidado de hijos menores de 12 años, cónyuge o pareja de hecho, familiares hasta segundo grado y otros dependientes que convivan contigo. Esto no es asesoramiento legal: si es tu caso real, revisa tu convenio y consulta con el sindicato o con un abogado laboralista (skill abogado-espana). Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1211-horario-calibradas", "turnos": [{"otro": "Me dijiste que querías hablar del horario. Cuéntame.", "pista": "Adelántate a lo que pueda pensar y termina con una calibrada.", "ops": [["Gracias por el rato. Igual te parece que pido mucho justo con el cierre de año. Desde enero necesito salir a las 15:30 para cuidar a un familiar. ¿Cómo lo ves para el equipo?", "AC", 10, "", "Auditoría de acusaciones + calibrada: le quitas la objeción y la invitas a pensar contigo."], ["Necesito cambiar el horario sí o sí, la ley me ampara.", "", 3, "Vale… mándamelo por escrito y lo vemos.", "Amenaza legal de entrada: se pone en guardia."], ["Nada, una tontería: ¿podría salir antes algunos días?", "", 4, "Algún día suelto, claro.", "Minimizas: consigues un favor, no un horario."]]}, {"otro": "Uf. El problema son las tardes: de 16 a 18 entran muchas incidencias.", "pista": "Un espejo para que te cuente más.", "ops": [["¿Muchas incidencias?", "E", 10, "", "Espejo: amplía y te da el dato que necesitas."], ["Eso lo puede cubrir otro.", "", 3, "Ya, ¿y quién?", "Propones antes de entender el problema."], ["¿Por qué siempre me toca a mí?", "", 1, "No es eso…", "Queja con «¿por qué?»: todo se vuelve personal."]]}, {"otro": "Sí, sobre todo retrasos de entrega. Y tú eres quien mejor conoce las rutas del norte.", "pista": "Ponle nombre a su preocupación.", "ops": [["Parece que te preocupa quedarte sin nadie que resuelva lo del norte a última hora.", "L", 10, "", "Etiqueta: se siente entendida y baja la guardia."], ["Pues que aprendan otros.", "", 2, "No es tan fácil.", "Desprecias su problema."], ["Gracias, pero lo necesito igual.", "", 5, "Ya, ya…", "Firme, pero no conectas con lo que le preocupa."]]}, {"otro": "Exacto. Y tampoco quiero que el equipo piense que hay favoritismos.", "pista": "Que diseñe ella la solución.", "ops": [["¿Qué tendría que pasar para que lo del norte quedara cubierto a partir de las 15:30?", "C", 10, "", "Calibrada: le pasas el problema y ella busca la salida."], ["Nadie va a pensar eso.", "", 3, "Tú no conoces al equipo como yo.", "Niegas su preocupación en vez de reconocerla."], ["¿Y si lo cubre Jorge?", "", 5, "No sé si Jorge podría.", "Cerrada: se responde con duda y no avanza."]]}, {"otro": "Habría que formar a alguien, Jorge por ejemplo, y dejar las rutas documentadas. Eso lleva tiempo.", "pista": "Ofrece algo tuyo a cambio, con una calibrada.", "ops": [["¿Cómo lo hacemos para que en enero Jorge ya esté listo? Puedo preparar una guía de las rutas y formarle estas semanas.", "C", 10, "", "Calibrada + concesión que no te cuesta dinero y resuelve su miedo."], ["Vale, yo lo formo.", "", 6, "Bien. ¿Y cuándo?", "Buena disposición, pero sin plan: queda en el aire."], ["Eso no es mi problema.", "", 1, "Pues entonces es complicado.", "Cierras la colaboración justo cuando se abría."]]}, {"otro": "Eso ayudaría. Pero lo tendría que consultar con Recursos Humanos.", "pista": "Hay alguien más que decide. Pregunta qué necesita.", "ops": [["¿Qué va a necesitar RR. HH. de mí para valorarlo?", "C", 10, "", "Calibrada: descubres el proceso y a quien decide."], ["¿Con Recursos Humanos?", "E", 9, "", "Espejo: también sirve para que te cuente el proceso."], ["Pues entonces se lo pido yo directamente a RR. HH.", "", 3, "Como quieras…", "Te saltas a tu jefa y la pierdes como aliada."]]}, {"otro": "La solicitud por escrito, con el horario y desde cuándo. Aunque no sé si te dirán que sí.", "pista": "Enseña que conoces el marco, sin amenazar.", "ops": [["Lo entiendo. La presento el lunes. Sé que la empresa tiene unos 15 días para hablarlo conmigo; ¿cómo aprovechamos ese tiempo para tenerlo todo listo?", "C", 10, "", "Criterio objetivo dicho con calma, más una calibrada que os pone del mismo lado."], ["Si dicen que no, iré a juicio.", "", 2, "Vaya…", "Amenaza: tensa la relación para nada."], ["Bueno, ya veremos.", "", 4, "Vale.", "Pierdes el impulso de la conversación."]]}, {"otro": "Vale. Una cosa: ¿podrías quedarte hasta las 18 los días de cierre de mes?", "pista": "No digas un sí falso. Usa el «no» amable.", "ops": [["Me gustaría ayudar en los cierres. ¿Cómo se supone que lo hago si a las 15:30 tengo que estar con mi familiar? ¿Qué otra forma se te ocurre?", "C", 10, "", "El «no» calibrado: no cedes y ella busca otra salida."], ["Vale, sin problema.", "", 3, "¡Perfecto!", "Sí falso: luego no podrás cumplirlo y perderás confianza."], ["No.", "", 4, "Mmm.", "Claro, pero seco: corta la colaboración."]]}, {"otro": "Ya… Pues quizá entrando antes esos días, a las 7, y saliendo a las 15:00, para repasar el cierre por la mañana.", "pista": "Resume para conseguir un «eso es».", "ops": [["A ver si lo he entendido: entro a las 7:30 y salgo a las 15:30 desde enero; en diciembre formo a Jorge y dejo la guía de rutas; y los días de cierre entro a las 7 y salgo a las 15:00. ¿Es así?", "S", 10, "", "Resumen completo: busca el «eso es» y evita malentendidos."], ["Perfecto, gracias.", "", 4, "De nada.", "Sin resumen, cada parte puede recordar un acuerdo distinto."], ["¿A las 7? Eso es muy pronto.", "", 4, "Bueno, era una idea…", "Rechazas su propuesta justo cuando ella cede."]]}, {"otro": "Eso es. Mándame la solicitud y se la paso a RR. HH. con mi visto bueno.", "pista": "Asegura cómo se va a cumplir.", "ops": [["Genial. Te la mando el lunes por correo con todo esto y un mes de prueba. ¿Qué haríamos si en ese mes algo no funciona?", "C", 10, "Lo hablamos y lo ajustamos. Me parece bien.", "Garantizas la ejecución: fecha, prueba y plan si se tuerce."], ["Vale, ya te lo mando.", "", 5, "Vale.", "Sin fecha ni plan, se puede quedar en el cajón."], ["¿Me lo firmas tú ya?", "", 3, "No me corresponde a mí…", "Presión que no ayuda: ella no decide sola."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent+=' '+T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: antes de proponer cifras, un espejo o una pregunta que invite al «no». No exijas: pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+nota+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script></body></html>

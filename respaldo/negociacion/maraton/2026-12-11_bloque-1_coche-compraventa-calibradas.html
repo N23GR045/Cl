@@ -1,0 +1,194 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-11 · Bloque 1 — Coche en un compraventa: precio «financiando»</title><meta name="description" content="Gimnasio de preguntas calibradas: desmontar el precio que solo vale si financias, los gastos de gestión y la garantía sin acusar a nadie."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · preguntas calibradas</div><h1>Coche en un compraventa: el precio que solo vale si financias</h1><p class="lead">Te gusta un Seat Ibiza 1.0 TSI de 2019 con 92.000 km anunciado a <strong>12.490 €</strong> en un compraventa. Al llegar, Raúl te explica que ese precio es «financiando con nosotros»: al contado son 13.390 €, más 390 € de «gastos de gestión». Tienes ahorros y un préstamo preaprobado de tu banco. Tu arma hoy: preguntar «¿cómo…?» y «¿qué…?» en vez de discutir.</p>
+<div class="chips"><span class="chip">Maratón 11-12-2026 · Bloque 1/4</span><span class="chip">En el concesionario</span><span class="chip">10 turnos</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Una <strong>pregunta calibrada</strong> empieza por «¿cómo…?» o «¿qué…?» y no se puede contestar con un sí o un no. Obliga a la otra parte a pensar en tu problema y a proponer ella la salida. Le das la sensación de control mientras tú marcas el rumbo.</p><p>Evita el «¿por qué…?»: casi siempre suena a reproche y pone al otro a la defensiva. Y la pregunta más útil para decir que no sin cerrar la puerta es «¿cómo se supone que voy a hacer eso?», dicha con calma.</p><p>En los compraventas, el precio que ves en el anuncio a veces solo vale si firmas su financiación. Con preguntas calibradas sacas a la luz el coste total, qué incluye la gestión y qué garantía te dan, sin acusar a nadie de engañarte.</p></div><div class="stats"><div class="stat card"><b>19.550 €</b>precio típico (mediana) del coche de ocasión en los anuncios online en octubre de 2026, un 4,8 % más que un año antes (Coches.com con GANVAM, 351.000 anuncios).</div><div class="stat card"><b>20 % TAE</b>intereses que, según la OCU, ocultaban algunas webs de coches de ocasión; los préstamos de banco rondaban el 7 % (nota de prensa del 22-01-2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Pagar en total 13.300 € o menos al contado, con dos años de garantía por escrito.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>13.500 € en total y la garantía legal escrita en el contrato.</td></tr><tr><td><strong>MAAN</strong></td><td>Otros dos coches parecidos en otros concesionarios y tu préstamo del banco (solo si de verdad lo tienes: nada de faroles).</td></tr><tr><td><strong>La otra parte</strong></td><td>Gana una comisión con la financiación y quiere cerrar ventas antes de fin de mes.</td></tr><tr><td><strong>Variables</strong></td><td>Precio, gastos de gestión, garantía, revisión, neumáticos, ITV, fecha de entrega.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Anuncios comparables y la garantía legal de un profesional en un coche usado: 3 años, que solo puede reducirse por escrito hasta un mínimo de 1 año.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>03</span>De la exigencia a la pregunta</h2><div class="card nos"><div><p class="h">Lo que sale solo</p><p class="h">Versión calibrada</p></div><div><p class="y">¿Por qué es más caro al contado?</p><p class="n">¿Cómo se calcula la diferencia entre pagar al contado y financiar?</p></div><div><p class="y">Quítame la gestión.</p><p class="n">¿Qué incluyen exactamente esos 390 € de gestión?</p></div><div><p class="y">Eso es carísimo.</p><p class="n">¿Cómo se supone que llego a ese precio si pago al contado?</p></div><div><p class="y">¿Me das más garantía?</p><p class="n">¿Qué haría falta para que la garantía fuera de dos años?</p></div></div></section>
+<section class="rv"><h2><span>04</span>Test rápido: ¿calibrada o no?</h2><div class="card qz" id="qz"><div class="q" data-a="x"><p>¿Por qué me cobráis más si pago al contado?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Empieza por «¿por qué?»: suena a reproche y le pone a la defensiva.</p></div><div class="q" data-a="c"><p>¿Cómo se calcula la diferencia entre contado y financiado?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Calibrada: tiene que explicarte el cálculo, no solo decir sí o no.</p></div><div class="q" data-a="x"><p>¿Me lo dejas en 12.500?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Cerrada: se contesta con un «no» y se acabó la conversación.</p></div><div class="q" data-a="c"><p>¿Qué tendría que pasar para que la garantía fuera de dos años?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Calibrada: le pides que diseñe él la solución.</p></div><div class="q" data-a="x"><p>¿Es obligatorio pagar la gestión?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Cerrada: un «sí» rápido y no sabes qué incluye.</p></div><div class="q" data-a="c"><p>¿Qué incluyen exactamente los gastos de gestión?</p><div class="bt"><button type="button" data-v="c">Calibrada</button><button type="button" data-v="x">Cerrada o acusa</button></div><p class="ex" hidden>Calibrada: saca a la luz qué parte es la tasa y qué parte es margen.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada pregunta.</p></div></section>
+<section class="rv"><h2><span>05</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«¿Por qué me cobráis 900 € más por pagar al contado? Eso es un abuso.»</p><p class="why">La acusación con «¿por qué?» le hace defenderse («son las condiciones») y no te da ni un dato.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«¿Cómo se calcula esa diferencia entre contado y financiado?»</p><p class="why">Raúl tiene que explicar que la financiera le paga una comisión. Ya sabes qué está protegiendo.</p></div></div></section>
+<section class="rv"><h2><span>06</span>Frases modelo</h2><ol class="fr"><li>¿Cómo se calcula la diferencia entre contado y financiado?</li><li>¿Qué TAE y qué coste total me saldría en mi caso?</li><li>¿Cómo me queda el total pagado al final, comparado con el precio al contado?</li><li>¿Qué incluyen exactamente los gastos de gestión?</li><li>Parece que la transferencia tiene un coste real. ¿Qué margen hay en la parte que no es la tasa?</li><li>¿Qué haría falta para que la garantía fuera de dos años?</li><li>¿Cómo se supone que llego a ese precio si pago al contado?</li><li>¿Cómo lo dejamos escrito en el contrato antes de pagar?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>07</span>Simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">R</div><div><strong>Raúl · vendedor</strong><small>asertivo · quiere cerrar antes de fin de mes</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>08</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Las preguntas calibradas sacaron tres datos que no estaban en el anuncio: la comisión de la financiera, la TAE y qué incluye la gestión.</li><li>Pasaste de 13.780 € (13.390 + 390) a 13.240 € (13.090 + 150) y un año más de garantía, sin acusar a nadie.</li><li>El espejo («¿Te la da la financiera?») funciona cuando el otro esquiva.</li><li>Cambiar de variable (garantía) evita partir la diferencia.</li></ul></div></div>
+<div><h2><span>09</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Pide siempre el coste total y la TAE por escrito antes de hablar de cuotas.</li><li>Lleva dos anuncios comparables impresos o en el móvil: son tu criterio objetivo.</li><li>Usa tu MAAN solo si es real: un préstamo preaprobado de verdad o otro coche que te guste.</li><li>Revisa el contrato antes de pagar: precio, gestión, garantía y estado del coche.</li><li>Reto: consigue la mejora sin decir ni una vez «¿por qué?».</li></ul></div></div></section>
+<section class="rv"><h2><span>10</span>Fuentes</h2><ul class="src"><li><a href="https://noticias.coches.com/informes/precios-coches-ocasion-q4-2026/579157" target="_blank" rel="noopener">Coches.com · Precios de coches de ocasión, Q4 2026 (30-11-2026)</a></li><li><a href="https://www.motor.es/noticias/ventas-coches-ocasion-2026-noviembre-2026118093.html" target="_blank" rel="noopener">Motor.es · Ventas de coches de ocasión en noviembre de 2026 (04-12-2026, datos de GANVAM)</a></li><li><a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/cochessegundamano220126" target="_blank" rel="noopener">OCU · Las webs de coches de segunda mano ocultan la TAE de la financiación (22-01-2026)</a></li></ul>
+<p class="note">Caso, nombres e importes son un ejemplo para entrenar. En noviembre de 2026 se vendieron 196.023 coches de ocasión en España (+3,8 %). Antes de firmar, revisa el contrato (skill abogado-espana) y compara con anuncios reales. Método: Chris Voss y Tahl Raz (empatía táctica) y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1211-coche-calibradas", "turnos": [{"otro": "El Ibiza está a 12.490 financiando con nosotros. Al contado son 13.390, más 390 de gestión.", "pista": "No discutas todavía. Pregunta cómo se forma el precio.", "ops": [["¿Cómo se calcula esa diferencia de 900 € entre pagar al contado y financiar?", "C", 10, "", "Calibrada: tiene que explicarte el porqué del precio sin sentirse atacado."], ["¿Por qué me cobráis más por pagar al contado? Eso es un abuso.", "", 2, "Son las condiciones, no las pongo yo.", "«¿Por qué?» más acusación: se pone a la defensiva y no te da información."], ["Vale, pues financio.", "", 1, "Perfecto, te paso con el gestor.", "Aceptas sin conocer la TAE ni el coste total."]]}, {"otro": "La financiera nos da una comisión, por eso podemos bajar el precio. Es lo normal en el sector.", "pista": "Ponle nombre a lo que protege y pide los números.", "ops": [["Parece que la financiación es una parte importante de vuestro margen. ¿Qué TAE y qué coste total tendría en mi caso?", "LC", 10, "", "Etiqueta sin juzgar y calibrada: pides el dato que de verdad decide."], ["Ya, pero a mí no me interesa.", "", 4, "Pues entonces son 13.390.", "Cierras la puerta sin saber cuánto te costaría cada opción."], ["Vale, lo entiendo.", "", 3, "Entonces, ¿te preparo los papeles?", "Comprensivo, pero no avanzas: él vuelve a empujar el cierre."]]}, {"otro": "Te saldría a 8 años, unos 210 al mes. La TAE exacta te la da la financiera.", "pista": "Algo no cuadra. Un espejo le hará ampliar.", "ops": [["¿Te la da la financiera?", "E", 10, "", "Espejo: repites lo que esquiva y callas. Suele llenar el silencio con el dato."], ["210 al mes está bien.", "", 2, "¡Genial! Te lo dejo reservado.", "Mirar solo la cuota esconde el precio total."], ["Me estáis intentando engañar.", "", 1, "Oye, calma, que aquí nadie engaña a nadie.", "Acusar rompe la relación y no te da el dato."]]}, {"otro": "Bueno… ronda el 14 %. Si la cancelas antes hay una comisión pequeña. Pero la cuota es cómoda, ¿eh?", "pista": "Haz que él haga la cuenta, sin acusar.", "ops": [["¿Cómo me queda el total pagado al final con ese 14 %, comparado con los 13.390 al contado?", "C", 10, "", "Calibrada: le pides que ponga en voz alta el coste real."], ["¿Al 14 %? Ni hablar.", "", 4, "Pues es lo que hay.", "Reaccionas en caliente y él se cierra."], ["¿Y si la cancelo al mes me mantienes el precio?", "", 6, "Eso depende de la financiera…", "Buena idea, pero es cerrada: contesta con evasivas sin comprometerse."]]}, {"otro": "Hombre, el total es más, claro, unos 20.000. Pero mucha gente lo cancela luego con su banco.", "pista": "Etiqueta lo que busca y enseña tu alternativa real, sin farol.", "ops": [["Suena a que lo que os importa es que se firme la financiación. Yo tengo un préstamo del banco preaprobado y pagaría al contado. ¿Qué precio puedes darme así?", "LC", 10, "", "Etiqueta + MAAN real + calibrada: le das un motivo para mejorar el contado."], ["Pues me voy a otro concesionario.", "", 4, "Tú verás.", "Amenaza en caliente: si no lo vas a hacer ahora, pierdes credibilidad."], ["Vale, lo firmo y luego lo cancelo.", "", 3, "¡Perfecto!", "Sin leer las condiciones de cancelación, el precio puede no mantenerse."]]}, {"otro": "Al contado lo mínimo es 13.390. Y la gestión son 390, que eso es fijo.", "pista": "Lo «fijo» a menudo tiene aire. Pregunta qué incluye.", "ops": [["¿Qué incluyen exactamente esos 390 € de gestión?", "C", 10, "", "Calibrada: separa la tasa oficial del margen del concesionario."], ["¿Fijo?", "E", 9, "", "Espejo: también funciona, le haces explicarse."], ["Quítame la gestión o no hay trato.", "", 3, "No se puede, lo siento.", "Ultimátum sin información: choca contra un «no»."]]}, {"otro": "La transferencia en Tráfico, el informe del vehículo y prepararlo. Lo cobra todo el mundo.", "pista": "Reconoce lo razonable y pregunta por el resto.", "ops": [["Parece que la transferencia tiene un coste real. ¿Qué margen hay en la parte que no es la tasa de Tráfico?", "LC", 10, "", "Reconoces lo justo y apuntas a lo negociable con una calibrada."], ["Eso es un robo.", "", 1, "Pues como en todos lados.", "Insulto: nada que ganar."], ["Vale, 390 pues.", "", 4, "Perfecto.", "Cedes sin saber qué parte era negociable."]]}, {"otro": "Mira, la gestión te la dejo en 150 y el coche en 13.090 al contado. Más no puedo.", "pista": "No partas la diferencia: cambia a algo que te importe más que el dinero.", "ops": [["Gracias, eso se nota. ¿Qué garantía me dais por escrito y qué cubre exactamente? Si no se pacta otra cosa por escrito, la legal son tres años.", "C", 10, "", "Agradeces, sacas el criterio legal sin amenazar y abres otra variable: si no se pacta por escrito, la garantía legal es de tres años."], ["Partimos: 12.900 y gestión 100.", "", 5, "Uf… venga, vale.", "Partir la diferencia te deja un acuerdo mediocre y sin hablar de garantía."], ["Hecho.", "", 6, "¡Perfecto, firmamos!", "Buen precio, pero sin aclarar garantía ni revisión."]]}, {"otro": "En el contrato ponemos un año, que se puede pactar así en un usado. Si quieres dos, son 290 €.", "pista": "Sabes que sin pacto serían tres años. Pide los dos dentro del precio con una calibrada.", "ops": [["¿Cómo lo hacemos para que la ampliación a dos años vaya incluida en esos 13.090? Si es así, cierro hoy al contado.", "C", 10, "", "Calibrada + algo que a él le importa (cerrar hoy) a cambio."], ["¿Sería una locura pedirte que la incluyas?", "N", 8, "", "Busca el «no»: le da control y suele abrir la puerta."], ["Vale, pago los 290.", "", 4, "Perfecto.", "Aceptas un extra sin pedir nada a cambio."]]}, {"otro": "Venga, te la incluyo. 13.090 al contado, gestión 150 y garantía de dos años.", "pista": "Resume todo para conseguir un «eso es» y que quede por escrito.", "ops": [["Para que lo tengamos claro: 13.090 € al contado, 150 € de gestión con la transferencia, dos años de garantía, sin financiación, y todo escrito en el contrato antes de pagar. ¿Es así?", "S", 10, "Eso es. Te lo preparo.", "Resumen completo: su «eso es» confirma el acuerdo y lo llevas al papel."], ["Perfecto, ¿dónde pago?", "", 4, "Aquí mismo, con tarjeta.", "Sin papel, la garantía de dos años puede desaparecer."], ["¿Y no me bajas 90 más para dejarlo en 13.000?", "", 3, "Oye, ya te he dado mucho…", "Reabres lo cerrado y arriesgas lo conseguido."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent+=' '+T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador: entendiste antes de pedir y cerraste por escrito.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien encaminado. Más etiquetas y más «¿cómo…?», menos afirmaciones.':'Repite: antes de proponer cifras, un espejo o una pregunta que invite al «no». No exijas: pregunta.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+nota+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script></body></html>

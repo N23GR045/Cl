@@ -8,3 +8,5 @@
 - 2026-12-10 · Bloque 2 — Recuperar la fianza cuando el casero «no la tiene» (cisnes negros + MAAN y ZOPA): https://claude.ai/artifact/K35b1QiHBVvxVpc8Zcb1Zf · `2026-12-10_bloque-2_fianza-piso.html`
 - 2026-12-10 · Bloque 3 — Presupuesto del taller con extras de «ya que estamos» (espejos + buscar el «no»): https://claude.ai/artifact/8CN2zusf2Vc8xBJF4BvV71 · `2026-12-10_bloque-3_taller-presupuesto.html`
 - 2026-12-10 · Bloque 3 — Vender tu PC en Wallapop sin malvenderlo (espejos + buscar el «no»): https://claude.ai/artifact/VCeL7kwYbf8jG9zTGWKcu7 · `2026-12-10_bloque-3_vender-pc-wallapop.html`
+- 2026-12-11 · Bloque 1 — Coche en un compraventa: el precio que solo vale si financias (preguntas calibradas): https://claude.ai/artifact/V9x4yjyLudA4kkZeF9yiga · `2026-12-11_bloque-1_coche-compraventa-calibradas.html`
+- 2026-12-11 · Bloque 1 — Pedir un cambio de horario a tu jefa (preguntas calibradas): https://claude.ai/artifact/H9rmh3oAvwJB938F5vpKQm · `2026-12-11_bloque-1_horario-trabajo-calibradas.html`
