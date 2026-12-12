@@ -1,0 +1,17 @@
+{
+ "letrero_caida": 1.38,
+ "ingenuo": {
+  "ocr": "TALLER RITA - GRÚAS 24 H",
+  "acierto": 95,
+  "caida": 1.02,
+  "lum_texto": 0.326
+ },
+ "integrado": {
+  "ocr": "TALLER RITA * GRÚAS 24 H",
+  "acierto": 95,
+  "caida": 1.47,
+  "lum_texto": 0.158
+ },
+ "angulo_borde_sup": -12.9,
+ "angulo_borde_inf": -8.4
+}

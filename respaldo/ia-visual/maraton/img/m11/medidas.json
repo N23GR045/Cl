@@ -1,0 +1,58 @@
+{
+ "cenital": {
+  "senal": 1.85,
+  "ocr": "",
+  "acierto": 0,
+  "caida": 0.98,
+  "izq": 132,
+  "der": 135
+ },
+ "45": {
+  "senal": 3.22,
+  "ocr": "22 MM",
+  "acierto": 62,
+  "caida": 1.97,
+  "izq": 169,
+  "der": 86
+ },
+ "20": {
+  "senal": 2.53,
+  "ocr": "MIN T I 22MM MM",
+  "acierto": 80,
+  "caida": 2.85,
+  "izq": 169,
+  "der": 59
+ },
+ "08": {
+  "senal": 2.89,
+  "ocr": "NINH 22 MM",
+  "acierto": 82,
+  "caida": 8.6,
+  "izq": 136,
+  "der": 16
+ },
+ "20-relleno": {
+  "senal": 3.49,
+  "ocr": "MIDN U7",
+  "acierto": 40,
+  "caida": 1.1,
+  "izq": 173,
+  "der": 157
+ },
+ "12-lejos": {
+  "senal": 2.65,
+  "ocr": "MIN TEL",
+  "acierto": 53,
+  "caida": 5.08,
+  "izq": 147,
+  "der": 29
+ },
+ "12-lejos-frontal": {
+  "senal": 2.72,
+  "ocr": "MIN TH 22 MM",
+  "acierto": 100,
+  "caida": 1.18,
+  "izq": 190,
+  "der": 160
+ }
+}
