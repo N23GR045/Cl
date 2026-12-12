@@ -18,3 +18,5 @@ Copia del HTML de cada pieza de la maratón (artifacts privados en claude.ai). S
 | 2026-12-11 | 3 | Se busca mecánica (anuncio 9:16 de 15 s para reclutar mecánicos en Natural Life RP, animatic Blender, Veo 3.1 y Kling 3.0, textos sin publicar) | https://claude.ai/artifact/6Lg34g1sW5m6xQvY7XFbKD |
 | 2026-12-11 | 4 | La mañana que no arrancó (pieza final: explicativo 9:16 de 24 s en 3 clips para Averías Comunes, personaje constante, pasada de retención, animatic Blender, Veo 3.1 ×3 y Seedance 2.5 de 24 s) | https://claude.ai/artifact/6RWPo6P3U5uZQQXEVoGnNT |
 | 2026-12-11 | Resumen | Resumen del día (7 piezas, aprendizajes y qué practicar) | https://claude.ai/artifact/6NLCSnzR72ckTMo2WaCr71 |
+| 2026-12-12 | 1 | El último turrón (virales mudos: gancho que se entiende sin sonido, prueba del pulgar mudo, reel 9:16 de 8 s, animatic Blender, Kling 4.0 y Seedance 2.5) | https://claude.ai/artifact/4FFxkWsYToAmyoALCHM9N2 |
+| 2026-12-12 | 1 | Todo gira (corte por forma en bucle de 8 s: vinilo, lavadora, rueda y reloj; cortes comprobados fotograma a fotograma; Kling 4.0 inicio/final, Seedance 2.5 y plantilla Luma) | https://claude.ai/artifact/QYgrLqQTioDhF1uckd8zSa |
