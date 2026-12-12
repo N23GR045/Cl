@@ -1,0 +1,239 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-12 · Bloque 2 — Pedir una subida cuando «este año los números no dan»</title><meta name="description" content="Gimnasio de auditoría de acusaciones: pedir una subida de sueldo a un encargado analítico con la inflación al 4,9 % y los convenios al 3,06 %."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+
+.chat{background:#0d1411 radial-gradient(circle at 1px 1px,#16201b 1px,transparent 0) 0 0/18px 18px}
+.bar{background:#13211a}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#8fa79a;margin-top:2px;font-variant-numeric:tabular-nums}
+.b.y .tm{color:#9fd9bd}
+.rules{display:grid;gap:8px}
+.rules li{list-style:none;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--ac)}
+.rules{padding:0}
+.rev textarea{all:unset;box-sizing:border-box;width:100%;min-height:96px;background:var(--s2);border:1px solid #5f7268;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--tx);white-space:pre-wrap}
+.rev textarea:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rev .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:6px 2px 10px}
+.rev .out{display:grid;gap:6px;margin-top:12px}
+.rev .out p{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--s2);border-left:3px solid var(--ln);animation:in .28s var(--e) both}
+.rev .out p.g{border-left-color:var(--ac)}.rev .out p.r{border-left-color:var(--bad)}.rev .out p.w{border-left-color:var(--warn)}
+.rev .sem{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.rev .dot{width:14px;height:14px;border-radius:50%;background:var(--ln);transition:background .3s}
+.rev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style><style>.cnt{grid-template-columns:repeat(5,1fr)}.cnt div{font-size:10.5px}.aud{display:grid;gap:8px}.aud .step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.aud .step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:800;color:var(--tx)}.aud .step b{color:var(--ac)}.quick button{min-height:44px}</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · auditoría de acusaciones</div><h1>Pedir una subida cuando «este año los números no dan»</h1><p class="lead">Llevas dos años de técnico en una tienda de reparación de móviles. Abres la tienda tres días por semana y eres quien saca las reparaciones de placa base, las más rentables. Cobras lo que marca tu convenio, y con la inflación al <strong>4,9 % en octubre</strong> llegas peor que hace un año. Javier, el encargado, es <strong>analítico</strong>: quiere datos, odia las sorpresas y teme abrir una puerta que luego no pueda cerrar con el resto del equipo. Tu objetivo: una mejora que reconozca lo que haces de más, por escrito y con criterios claros.</p>
+<div class="chips"><span class="chip">Maratón 12-12-2026 · Bloque 2/4</span><span class="chip">En persona</span><span class="chip">11 turnos</span><span class="chip">Condiciones en el trabajo</span><span class="chip t">Auditoría de acusaciones</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Cuando vas a pedir algo, la otra persona ya tiene preparada una lista de pegas sobre ti: «este viene a por dinero», «me va a amenazar con irse», «si le subo a él, me lo piden todos». Si esas ideas no salen, se quedan flotando y tiñen todo lo que digas. La <strong>auditoría de acusaciones</strong> consiste en decirlas tú antes que nadie.</p><p>Funciona porque desactiva la defensa. Cuando oyes en voz alta lo que temías, el miedo pierde fuerza, y lo normal es que la otra parte te corrija: «hombre, no pienso eso». En ese momento ya está de tu lado de la mesa.</p><p>Con un perfil <strong>analítico</strong> como Javier, la auditoría va seguida de datos, no de emociones: qué haces, cuánto vale y con qué criterio se revisará. Y antes de cada cifra, otra auditoría corta: «Te va a parecer alto…».</p></div><div class="stats"><div class="stat card"><b>3,06 %</b>fue la subida salarial media pactada en convenio hasta octubre de 2026 (3,60 % en los convenios firmados este año). Demócrata, con datos del Ministerio de Trabajo, 10-11-2026.</div><div class="stat card"><b>4,9 %</b>fue el IPC interanual de octubre (dato adelantado): los salarios de convenio van casi 1,9 puntos por debajo. Solo el 30 % de los convenios tiene cláusula de revisión. Misma fuente (Demócrata, 10-11-2026).</div></div></section>
+<section class="rv"><h2><span>02</span>La auditoría en cinco pasos</h2><div class="aud"><div class="step"><i>1</i><div><b>Haz la lista de lo peor.</b> Antes de hablar, escribe todo lo que la otra parte podría pensar de ti o de tu petición, aunque sea injusto: «interesado», «desagradecido», «viene a amenazar».</div></div><div class="step"><i>2</i><div><b>Dilo tú primero.</b> Abre con dos o tres de esas acusaciones en voz alta: «Igual piensas que…». Lo que se dice en voz alta pierde fuerza; lo que se calla crece.</div></div><div class="step"><i>3</i><div><b>Exagera un poco, no mientas.</b> Formúlalo algo peor de lo que es, para que la otra parte sienta el impulso de corregirte («hombre, tanto no»). Nunca te acuses de algo que sí vas a hacer.</div></div><div class="step"><i>4</i><div><b>Calla.</b> Después de la auditoría, silencio. Deja que la otra parte reaccione. Si contestas tú mismo, la anulas.</div></div><div class="step"><i>5</i><div><b>Repítela antes de cada golpe.</b> Antes de la cifra, de la mala noticia o del dato incómodo, una auditoría corta: «Te va a parecer alto…». Prepara el terreno en cada momento difícil, no solo al principio.</div></div></div></section>
+<section class="rv"><h2><span>03</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Un plus por responsabilidad de unos 1.200 € al año (abrir la tienda y reparaciones avanzadas), además de la subida de convenio.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Una parte ahora y el resto con fecha y criterio objetivo de revisión, todo por escrito.</td></tr><tr><td><strong>MAAN</strong></td><td>Seguir con la subida de convenio y empezar a buscar otro empleo con calma. Solo la mencionas si es verdad, y nunca como amenaza.</td></tr><tr><td><strong>La otra parte</strong></td><td>Analítico. Teme el agravio con los otros tres técnicos y comprometerse sin datos. Valora que alguien saque las reparaciones de placa.</td></tr><tr><td><strong>Variables</strong></td><td>Plus, fecha de revisión, objetivo medible, formación pagada (curso de microsoldadura), horario de apertura.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>IPC de octubre (4,9 %), subida media de convenio (3,06 %), número de reparaciones de placa al mes.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>04</span>Lo que te sale decir → lo que conviene decir</h2><div class="card nos"><div><p class="h">Te sale decir</p><p class="h">Mejor di</p></div><div><p class="y">Quiero un 10 % más o me voy.</p><p class="n">Igual piensas que vengo a amenazarte con irme. No va por ahí.</p></div><div><p class="y">Siempre decís que no hay dinero.</p><p class="n">Parece que te preocupa abrir una puerta que luego no puedas cerrar con el resto.</p></div><div><p class="y">Pues súbenos a todos.</p><p class="n">¿Cómo podríamos reconocer lo que hago de más sin que parezca un favor?</p></div><div><p class="y">Vale, lo que tú veas.</p><p class="n">Te va a parecer alto: unos 1.200 € al año, por abrir y sacar las placas.</p></div></div></section>
+<section class="rv"><h2><span>05</span>Revisor de frases</h2><div class="card rev"><label for="rvta" class="note" style="display:block;margin:0 0 8px">Escribe lo que dirías (o toca un ejemplo). El revisor busca auditorías, etiquetas, preguntas calibradas y fallos típicos. Es orientativo: no sustituye a tu criterio.</label><textarea id="rvta" placeholder="Escribe aquí tu frase…"></textarea><div class="meta"><span id="rvcnt">0 caracteres</span><span>Nada sale de esta página</span></div><div class="quick row"><button type="button" data-ej="O me subes un 10 % o me voy, que SIEMPRE es lo mismo">Ejemplo malo</button><button type="button" data-ej="Igual piensas que vengo a pedirte un dineral justo en un año flojo. No va por ahí.">Auditoría</button><button type="button" data-ej="Te va a parecer alto: unos 1.200 € al año. ¿Cómo lo ves si lo ligamos a las reparaciones de placa?">Cifra con auditoría</button></div><div class="sem"><span class="dot" id="rvdot" aria-hidden="true"></span><span id="rvsem" aria-live="polite"></span></div><div class="out" id="rvout" aria-live="polite"></div></div></section>
+<section class="rv"><h2><span>06</span>Test rápido</h2><div class="card qz" id="qz"><div class="q" data-a="c"><p>«Igual piensas que vengo a pedirte un dineral en un mal año.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Auditoría: dices tú la acusación y le quitas fuerza.</p></div><div class="q" data-a="x"><p>«Ya sé que vas a decir que no, pero…»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Esto no es una auditoría: le das el «no» hecho y suena a queja.</p></div><div class="q" data-a="c"><p>«Te va a parecer alto: 1.200 € al año.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Auditoría corta antes de la cifra: amortigua el golpe del número.</p></div><div class="q" data-a="c"><p>«Lo último que quiero es que esto parezca una amenaza.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Nombra el miedo de él (que le amenaces) y lo desactiva.</p></div><div class="q" data-a="x"><p>«Sé que piensas que soy un vago, pero…»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Exagerar sí, pero inventarte una acusación que no existe le obliga a pensar en ella.</p></div><div class="q" data-a="x"><p>«Si me lo niegas, me voy a la competencia.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Amenaza (y farol si no es verdad): solo le deja defenderse.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section>
+<section class="rv"><h2><span>07</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Con la inflación como está, necesito un 10 % más. Si no, tendré que mirar otras cosas.»</p><p class="why">Javier oye una amenaza y una cifra sin criterio. Su miedo (que se lo pidan todos) sigue intacto y se cierra con «no hay dinero».</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Antes de nada: igual piensas que vengo a pedirte un dineral justo en un año flojo, o a amenazarte con irme. No va por ahí.»</p><p class="why">Has dicho en voz alta sus dos miedos. Lo normal es que conteste «hombre, no pensaba eso» y escuche lo que viene con menos defensa.</p></div></div></section>
+<section class="rv"><h2><span>08</span>Frases modelo</h2><ol class="fr"><li>Antes de nada: igual piensas que vengo a pedirte un dineral justo en un año flojo. No va por ahí.</li><li>Parece que te preocupa abrir una puerta que luego no puedas cerrar con el resto del equipo.</li><li>¿A los otros tres?</li><li>¿Cómo podríamos reconocer lo que hago de más sin que parezca un favor que tienes que dar a todos?</li><li>Te va a parecer alto, y lo entiendo: unos 1.200 € al año.</li><li>¿Sería una locura dividirlo: una parte ahora y el resto en junio con los números del semestre?</li><li>¿Cómo sabremos en junio que ha ido bien? ¿Qué cifra miramos?</li><li>A ver si lo he entendido: … ¿Es así?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>09</span>Simulador</h2><p class="note" style="margin:-4px 0 10px">Reunión de diez minutos en la trastienda, antes de abrir. Elige una respuesta por turno; si fallas, verás cómo reacciona Javier y luego seguimos con la buena.</p>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">J</div><div><strong>Javier · encargado</strong><small>analítico · quiere datos y teme las sorpresas</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div><div><b id="cA">0</b>Auditorías</div></div></div></section>
+<section class="rv two"><div><h2><span>10</span>Aprendizajes</h2><div class="card"><ul class="li"><li>La primera frase decidió la reunión: al decir tú «igual piensas que vengo a amenazarte», Javier dejó de prepararse para una pelea.</li><li>Su «no hay dinero» escondía otro miedo: el agravio con el resto del equipo. La etiqueta lo sacó a la luz.</li><li>Antes de la cifra, «te va a parecer alto» amortiguó los 1.200 €. Sin esa frase, el número habría sonado a exigencia.</li><li>Un «lo miramos en junio» se convirtió en un objetivo medible (40 placas al mes) gracias a un espejo y una calibrada.</li></ul></div></div>
+<div><h2><span>11</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Lleva tus datos apuntados: cuántas veces abres la tienda y cuántas placas sacas al mes. Con un analítico, los datos son tu mejor argumento.</li><li>No uses tu MAAN como amenaza. Si de verdad estás buscando otro empleo, puedes decirlo con calma, nunca como farol.</li><li>Revisa tu convenio: algunos tienen plus de responsabilidad o de apertura que ya te corresponde.</li><li>Pide el acuerdo por escrito y firmado. Un plus prometido de palabra se olvida.</li><li>Reto: escribe tu propia lista de cinco acusaciones antes de tu próxima petición en el trabajo.</li></ul></div></div></section>
+<section class="rv"><h2><span>12</span>Fuentes</h2><ul class="src"><li><a href="https://www.democrata.es/economia/la-subida-salarial-media-en-convenio-alcanza-el-3-06-en-octubre-aun-por-debajo-del-ipc/" target="_blank" rel="noopener">Demócrata · La subida salarial media en convenio alcanza el 3,06 % en octubre, aún por debajo del IPC (10-11-2026)</a></li></ul>
+<p class="note">El caso, los nombres y las cifras de la tienda (plus, reparaciones, curso) son un ejemplo para entrenar. Los datos de IPC y convenios tienen fuente y fecha. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no: nada de ofertas inventadas.</p></section>
+</div><script>window.__D={"slug": "m1212-b2-sueldo", "hh": 9, "h0": 40, "wa": false, "turnos": [{"otro": "Tú dirás. Tengo diez minutos antes de abrir.", "pista": "Abre con una auditoría: di tú lo que él teme antes de pedir nada.", "ops": [["Antes de nada: igual piensas que vengo a pedirte un dineral justo en un año flojo, o a amenazarte con irme. No va por ahí.", "A", 10, "", "Auditoría: has dicho sus dos miedos en voz alta y ya no pesan igual."], ["Quiero un 10 % más o me lo pienso.", "", 2, "Pues piénsatelo. Este año no hay.", "Cifra sin criterio y amenaza velada: se cierra antes de escuchar."], ["Quería hablar de mi sueldo, que no llego a fin de mes.", "", 5, "Ya, como todos. Está todo carísimo.", "Sincero, pero lo convierte en un problema tuyo y no en un valor para la tienda."]]}, {"otro": "Vale… Te escucho. Pero te aviso: este año los números no dan.", "pista": "Etiqueta lo que hay detrás de su «no dan».", "ops": [["Parece que te preocupa abrir una puerta que luego no puedas cerrar con el resto del equipo.", "L", 10, "", "Etiqueta: nombras su miedo real, que no es el dinero sino el precedente."], ["Siempre decís lo mismo.", "", 2, "Pues si siempre lo decimos, por algo será.", "Absoluto y reproche: le obliga a defenderse."], ["Ya, pero el IPC está al 4,9 %.", "", 5, "El IPC no paga las facturas de la tienda.", "Dato bueno, pero lanzado como argumento contra él: lo rebate."]]}, {"otro": "Exacto. Si te subo a ti, mañana tengo a los otros tres en la puerta.", "pista": "Un espejo: repite sus últimas palabras clave y calla.", "ops": [["¿A los otros tres?", "E", 10, "", "Espejo: le invitas a explicar qué te diferencia de ellos."], ["Eso no es mi problema.", "", 2, "Ya. Pero es el mío.", "Desprecias su preocupación justo cuando la estaba contando."], ["Pues súbenos a todos.", "", 4, "No puedo subir a cuatro. Fin.", "Amplías la petición y la haces imposible."]]}, {"otro": "Sí. Y no puedo subir a todos. Aunque está claro que tú haces cosas que ellos no: abres la tienda y las reparaciones de placa las sacas tú.", "pista": "Ha dicho él tu argumento. Una calibrada para que diseñe la solución.", "ops": [["¿Cómo podríamos reconocer eso sin que parezca un favor que tienes que dar a todos?", "C", 10, "", "Calibrada: resuelves su miedo (el agravio) y le pones a buscar la fórmula."], ["Entonces súbeme, ¿no?", "", 5, "No es tan sencillo.", "Pregunta cerrada: invita a un «no»."], ["¿Y por qué no me lo dijiste antes?", "", 2, "Porque no venía a cuento.", "«¿Por qué…?» suena a reproche y desvía la conversación."]]}, {"otro": "Un plus por responsabilidad, quizá. Ligado a abrir y a las reparaciones avanzadas. ¿De cuánto hablas?", "pista": "Antes de la cifra, auditoría corta. Luego la cifra con su motivo y silencio.", "ops": [["Te va a parecer alto, y lo entiendo: unos 1.200 € al año, por abrir tres días a la semana y sacar las placas. Con el IPC al 4,9 %, el convenio solo no lo cubre.", "A", 10, "", "Auditoría antes de la cifra y criterio objetivo: el número llega amortiguado y con lógica."], ["Lo que tú veas justo.", "", 4, "¿50 € al mes?", "Le cedes el ancla y empieza muy abajo."], ["Un 15 %.", "", 2, "Eso es imposible.", "Ancla extrema sin motivo: rompe la confianza que habías creado."]]}, {"otro": "1.200 es más de lo que tengo para este año. El convenio ya sube un 3 % y algo, y eso lo aplico.", "pista": "Busca el «no»: plantea una opción en forma de pregunta fácil de negar.", "ops": [["¿Sería una locura dividirlo: una parte ahora y el resto en junio, con los números del primer semestre?", "N", 10, "", "Invita al «no»: puede negarlo sin riesgo y, si no lo hace, ya está construyendo contigo."], ["Entonces me busco otra cosa.", "", 2, "Tú verás.", "Si es un farol, es engaño; si es verdad, lo usas como amenaza. Ninguna de las dos ayuda."], ["Vale, el 3 % entonces.", "", 4, "Perfecto, eso ya estaba.", "Te conformas con lo que ya tenías: no has ganado nada."]]}, {"otro": "No es una locura. Podría poner 600 ahora como plus y en junio lo miramos.", "pista": "«Lo miramos» es vago. Espejo.", "ops": [["¿Lo miramos?", "E", 10, "", "Espejo: concretas sin desconfiar en voz alta."], ["Genial, gracias.", "", 5, "A ti.", "Aceptas un «lo miramos» que en junio puede no significar nada."], ["Prométeme que en junio me das el resto.", "", 4, "No te puedo prometer nada.", "Exigir una promesa le obliga a negarse."]]}, {"otro": "Que si el semestre va como espero, completamos hasta los 1.200. Con números en la mano.", "pista": "Calibrada: que defina él el criterio medible.", "ops": [["¿Cómo sabremos en junio que ha ido como esperas? ¿Qué cifra miramos?", "C", 10, "", "Calibrada: convierte una promesa vaga en un objetivo medible que él mismo fija."], ["Vale, confío en ti.", "", 5, "Bien.", "Buen clima, pero sin criterio: en junio cada uno recordará algo distinto."], ["¿Y si no va bien? ¿Me quedo con 600 para siempre?", "", 4, "Pues sí, es lo que hay.", "Planteas el peor caso como queja: le empujas a confirmarlo."]]}, {"otro": "Si las reparaciones de placa pasan de 40 al mes. Ahora estamos en 32. Y las sacas tú, así que depende en parte de ti.", "pista": "Etiqueta y calibrada: convierte su objetivo en algo que necesitas para cumplirlo.", "ops": [["Parece que te interesa tanto como a mí que saque más placas. ¿Cómo lo ves si me formo en microsoldadura?", "LC", 10, "", "Etiqueta más calibrada: alineas intereses y propones la formación para cumplir el objetivo."], ["Vale.", "", 5, "Pues ya está.", "Aceptas un objetivo sin pedir los medios para alcanzarlo."], ["Eso es mucha presión.", "", 3, "Es lo que hay si quieres el plus.", "Queja: pierdes la ocasión de pedir los medios."]]}, {"otro": "Si lo pagáis a medias tú y la tienda, te lo cuadro para enero. Son 380 €.", "pista": "Resumen completo para conseguir el «eso es».", "ops": [["A ver si lo he entendido: subida de convenio, más un plus de 600 € al año desde enero. En junio, si pasamos de 40 placas al mes, el plus sube a 1.200. Y el curso de microsoldadura, a medias, en enero. ¿Es así?", "S", 10, "", "Resumen: él oye su propio acuerdo y lo confirma. Todo queda claro antes de escribirlo."], ["Vale, pues ya está.", "", 5, "Bien.", "Sin resumen, cada uno se queda con su versión."], ["A medias no: el curso lo paga la tienda.", "", 3, "Entonces lo dejamos para más adelante.", "Reabres un punto menor y pones en riesgo todo el acuerdo."]]}, {"otro": "Eso es. Lo paso por escrito esta tarde.", "pista": "Cierre: que quede por escrito y con fecha.", "ops": [["Gracias, Javier. Me ayuda tenerlo por escrito. ¿Qué día lo firmamos con la gestoría?", "C", 10, "El lunes. Te mando el borrador antes.", "Calibrada final: fecha y responsable. El acuerdo se puede comprobar."], ["Por cierto, ¿y si me lo dejas ya en 900?", "", 2, "Acabamos de cerrarlo. Si vas a seguir regateando, lo dejamos.", "Reabrir un acuerdo cerrado rompe la confianza."], ["Perfecto.", "", 6, "", "Buen tono, pero sin fecha ni papel."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){mins=0;st={t:0,pts:0,c:{E:0,L:0,C:0,S:0,A:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html+((D.wa&&(cls==='o'||cls==='y'))?'<span class="tm">'+hora()+(cls==='y'?' ✓✓':'')+'</span>':'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+let mins=0;function hora(){mins++;const m=(D.h0+mins)%60,h=D.hh+Math.floor((D.h0+mins)/60);return h+':'+String(m).padStart(2,'0');}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S','A'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing',D.wa?'escribiendo…':'pensando…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.innerHTML=esc(r)+(D.wa?'<span class="tm">'+hora()+'</span>':'');next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?"Nivel negociador: desactivaste sus miedos antes de que salieran, conseguiste una mejora con criterio medible y la dejaste por escrito.":nota>=7?"Muy bien. Revisa los turnos marcados como «Regular» y repite.":nota>=5?"Vas bien. Abre con una auditoría y pon otra antes de cada cifra.":"Repite: di primero lo que él teme, calla, y deja que proponga.";
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+' · Auditorías '+st.c.A+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>
+(function(){const ta=document.getElementById('rvta'),out=document.getElementById('rvout'),cnt=document.getElementById('rvcnt'),dot=document.getElementById('rvdot'),sem=document.getElementById('rvsem');
+const R=[
+[/¿\s*(c[oó]mo|qu[eé])(?=[\s,])[^?]*\?/i,'g',2,'Pregunta calibrada: le pones a pensar en tu problema.'],
+[/(parece que|suena a|da la (impresi[oó]n|sensaci[oó]n)|me da la sensaci[oó]n de que)/i,'g',2,'Etiqueta: nombras lo que siente sin decir «yo creo que tú…».'],
+[/(mala idea|una locura|has dejado de|ser[ií]a rid[ií]culo)/i,'g',2,'Invita al «no»: la otra parte se siente segura al contestar.'],
+[/(igual (vas a pensar|piensas|te parece)|vas a pensar que|te va a (parecer|sonar)|puede que pienses|seguramente (pienses|te preocupa|te preocupe)|lo [uú]ltimo que quiero)/i,'g',2,'Auditoría de acusaciones: desactivas la objeción antes de que salga.'],
+[/a ver si lo he entendido|¿es as[ií]\?/i,'g',2,'Resumen para buscar el «eso es».'],
+[/por qu[eé]/i,'r',-2,'«¿Por qué…?» suena a acusación. Cámbialo por «¿qué…?» o «¿cómo…?».'],
+[/\b(siempre|nunca|jam[aá]s)\b/i,'r',-2,'Absolutos («siempre», «nunca»): suenan a reproche.'],
+[/\b[A-ZÁÉÍÓÚÑ]{4,}\b/,'r',-2,'Palabras en mayúsculas: equivalen a gritar.'],
+[/[!?¡¿]{2,}/,'w',-1,'Signos repetidos: suben el tono sin que lo notes.'],
+[/(o lo tomas|si no,? (me voy|lo dejo)|[uú]ltima vez|(te|os) denuncio|ya ver[aá]s|o me pagas)/i,'r',-3,'Ultimátum o amenaza: la otra parte solo puede defenderse.'],
+[/\b(ilegal|estafa|timo|abuso)\b/i,'w',-1,'Palabras de juicio («ilegal», «abuso»): mejor un criterio objetivo con fuente y una pregunta.']];
+function run(){const v=ta.value.trim();cnt.textContent=v.length+' caracteres';out.innerHTML='';if(!v){sem.textContent='Escribe o toca un ejemplo';dot.style.background='';return;}
+let s=0,n=0;R.forEach(r=>{if(r[0].test(v)){s+=r[2];out.insertAdjacentHTML('beforeend','<p class="'+r[1]+'">'+(r[1]==='g'?'✓ ':r[1]==='w'?'⚠ ':'✗ ')+r[3]+'</p>');n++;}});
+if(v.length>280){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Demasiado largo: una idea cada vez (salvo el resumen final).</p>');}
+const nums=(v.match(/\d[\d.,]*/g)||[]).length;if(nums>2&&!/a ver si lo he entendido/i.test(v)){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muchas cifras a la vez: una cifra, su motivo y después silencio.</p>');}
+if(!n&&v.length<=280)out.insertAdjacentHTML('beforeend','<p>Mensaje neutro. ¿Puedes convertirlo en una etiqueta o en una pregunta de «¿cómo…?»?</p>');
+const c=s>=2?['var(--ac)','Listo para enviar']:s>=0?['var(--warn)','Mejorable']:['var(--bad)','No lo envíes así'];dot.style.background=c[0];sem.textContent=c[1];}
+let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,180);});
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.ej;run();ta.focus({preventScroll:true});});run();})();
+</script></body></html>

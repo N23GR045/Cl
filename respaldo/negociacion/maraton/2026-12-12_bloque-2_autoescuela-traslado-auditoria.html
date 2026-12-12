@@ -1,0 +1,239 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-12 · Bloque 2 — La autoescuela que cobra 300 € por irte</title><meta name="description" content="Gimnasio de auditoría de acusaciones: negociar con una autoescuela que cobra 300 € por trasladar el expediente y no devuelve las clases prepagadas."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+
+.chat{background:#0d1411 radial-gradient(circle at 1px 1px,#16201b 1px,transparent 0) 0 0/18px 18px}
+.bar{background:#13211a}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#8fa79a;margin-top:2px;font-variant-numeric:tabular-nums}
+.b.y .tm{color:#9fd9bd}
+.rules{display:grid;gap:8px}
+.rules li{list-style:none;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--ac)}
+.rules{padding:0}
+.rev textarea{all:unset;box-sizing:border-box;width:100%;min-height:96px;background:var(--s2);border:1px solid #5f7268;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--tx);white-space:pre-wrap}
+.rev textarea:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rev .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:6px 2px 10px}
+.rev .out{display:grid;gap:6px;margin-top:12px}
+.rev .out p{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--s2);border-left:3px solid var(--ln);animation:in .28s var(--e) both}
+.rev .out p.g{border-left-color:var(--ac)}.rev .out p.r{border-left-color:var(--bad)}.rev .out p.w{border-left-color:var(--warn)}
+.rev .sem{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.rev .dot{width:14px;height:14px;border-radius:50%;background:var(--ln);transition:background .3s}
+.rev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style><style>.cnt{grid-template-columns:repeat(5,1fr)}.cnt div{font-size:10.5px}.aud{display:grid;gap:8px}.aud .step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.aud .step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:800;color:var(--tx)}.aud .step b{color:var(--ac)}.quick button{min-height:44px}</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · auditoría de acusaciones</div><h1>La autoescuela que cobra 300 € por irte</h1><p class="lead">Aprobaste el teórico y llevas 4 de las 10 prácticas de tu pack (330 €, a 33 € la clase). Te mudas por trabajo y quieres seguir en una autoescuela cerca de tu nueva casa. En recepción te dicen que el traslado del expediente cuesta <strong>300 € de gestión</strong> y que las 6 clases que te quedan <strong>no se devuelven</strong>. Marisa, la directora, es <strong>complaciente</strong>: amable, evita el conflicto y dice «sí» con facilidad, aunque luego no siempre lo cumple. Tu objetivo: irte sin penalización y recuperar lo que no has usado, sin pelearte.</p>
+<div class="chips"><span class="chip">Maratón 12-12-2026 · Bloque 2/4</span><span class="chip">En persona</span><span class="chip">11 turnos</span><span class="chip">Proveedores · consumo</span><span class="chip t">Auditoría de acusaciones</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Cuando reclamas algo en un mostrador, la otra persona espera una bronca. Se pone a la defensiva antes de que abras la boca: «este viene a montar un lío», «me va a poner una reseña de una estrella», «me va a hablar de abogados». La <strong>auditoría de acusaciones</strong> desactiva eso diciéndolo tú primero, con calma.</p><p>Con un perfil <strong>complaciente</strong> como Marisa hay un riesgo más: el «sí» falso. Te dirá «seguro que se puede hacer algo» para acabar la conversación sin tensión. Por eso, tras cada «sí», una pregunta calibrada: ¿qué necesita el titular?, ¿cuándo lo sabrás?</p><p>La auditoría también sirve para usar un dato incómodo sin que suene a amenaza. «Te va a sonar a que vengo con abogado; no» y, justo después, el criterio objetivo: lo que dice la OCU sobre estas cláusulas. El dato hace el trabajo; no necesitas subir la voz.</p></div><div class="stats"><div class="stat card"><b>hasta 300 €</b>de penalización por trámites sencillos como trasladar el expediente: es una de las cinco cláusulas que la OCU considera abusivas en autoescuelas (OCU, 15-09-2026).</div><div class="stat card"><b>&gt; 1.200 €</b>puede costar con facilidad sacarse el carnet, sumando matrícula, clases teóricas y prácticas y tasas de la DGT, según la OCU (15-09-2026). Las tasas de examen rondan los 100 € y suelen cobrarse aparte.</div></div></section>
+<section class="rv"><h2><span>02</span>La auditoría en cinco pasos</h2><div class="aud"><div class="step"><i>1</i><div><b>Haz la lista de lo peor.</b> Antes de hablar, escribe todo lo que la otra parte podría pensar de ti o de tu petición, aunque sea injusto: «interesado», «desagradecido», «viene a amenazar».</div></div><div class="step"><i>2</i><div><b>Dilo tú primero.</b> Abre con dos o tres de esas acusaciones en voz alta: «Igual piensas que…». Lo que se dice en voz alta pierde fuerza; lo que se calla crece.</div></div><div class="step"><i>3</i><div><b>Exagera un poco, no mientas.</b> Formúlalo algo peor de lo que es, para que la otra parte sienta el impulso de corregirte («hombre, tanto no»). Nunca te acuses de algo que sí vas a hacer.</div></div><div class="step"><i>4</i><div><b>Calla.</b> Después de la auditoría, silencio. Deja que la otra parte reaccione. Si contestas tú mismo, la anulas.</div></div><div class="step"><i>5</i><div><b>Repítela antes de cada golpe.</b> Antes de la cifra, de la mala noticia o del dato incómodo, una auditoría corta: «Te va a parecer alto…». Prepara el terreno en cada momento difícil, no solo al principio.</div></div></div></section>
+<section class="rv"><h2><span>03</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Traslado del expediente sin penalización y devolución de las 6 clases no usadas (198 €), todo por escrito.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Sin los 300 € y con al menos 5 clases devueltas o canjeables antes de la mudanza.</td></tr><tr><td><strong>MAAN</strong></td><td>Reclamación por escrito a la autoescuela y, si no contesta, hoja de reclamaciones y oficina de consumo de tu comunidad. Es tu derecho, no una amenaza.</td></tr><tr><td><strong>La otra parte</strong></td><td>Complaciente: no decide sola, teme la bronca y las malas reseñas, quiere quedar bien. El titular fija las tarifas.</td></tr><tr><td><strong>Variables</strong></td><td>Coste del traslado, clases devueltas o dadas antes de irte, plazo de devolución, forma de pago, carta de confirmación.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Lo que pagaste por clase (33 €), la nota de la OCU sobre cláusulas abusivas y la ley de consumidores: una cláusula declarada abusiva en un contrato con un consumidor es nula.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>04</span>Lo que te sale decir → lo que conviene decir</h2><div class="card nos"><div><p class="h">Te sale decir</p><p class="h">Mejor di</p></div><div><p class="y">¿300 €? Eso es un robo.</p><p class="n">Igual piensas que vengo a montar un lío. Nada de eso: quiero entender los números.</p></div><div><p class="y">El contrato es ilegal.</p><p class="n">Parece que estás en medio: tú no pusiste esa cláusula y te toca explicarla.</p></div><div><p class="y">Si no me lo quitas, voy a Consumo.</p><p class="n">Te va a sonar a que vengo con abogado; no. Solo te cuento lo que publicó la OCU.</p></div><div><p class="y">¡Genial, gracias!</p><p class="n">Gracias. ¿Qué necesita el titular para decidirlo y cuándo lo sabrás?</p></div></div></section>
+<section class="rv"><h2><span>05</span>Revisor de frases</h2><div class="card rev"><label for="rvta" class="note" style="display:block;margin:0 0 8px">Escribe lo que dirías (o toca un ejemplo). El revisor busca auditorías, etiquetas, preguntas calibradas y fallos típicos. Es orientativo: no sustituye a tu criterio.</label><textarea id="rvta" placeholder="Escribe aquí tu frase…"></textarea><div class="meta"><span id="rvcnt">0 caracteres</span><span>Nada sale de esta página</span></div><div class="quick row"><button type="button" data-ej="Esto es una ESTAFA. O me devolvéis todo o os denuncio">Ejemplo malo</button><button type="button" data-ej="Igual piensas que vengo a montarte un lío o a ponerte una mala reseña. Nada de eso.">Auditoría</button><button type="button" data-ej="Te va a sonar a que vengo con abogado; no. ¿Cómo encaja esa tarifa con lo que publicó la OCU?">Dato con auditoría</button></div><div class="sem"><span class="dot" id="rvdot" aria-hidden="true"></span><span id="rvsem" aria-live="polite"></span></div><div class="out" id="rvout" aria-live="polite"></div></div></section>
+<section class="rv"><h2><span>06</span>Test rápido</h2><div class="card qz" id="qz"><div class="q" data-a="c"><p>«Igual piensas que vengo a montarte un lío.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Auditoría: dices lo que ella teme y baja la guardia.</p></div><div class="q" data-a="x"><p>«Te va a sonar a amenaza, pero si no me lo quitas, voy a Consumo.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Una auditoría seguida de una amenaza sigue siendo una amenaza.</p></div><div class="q" data-a="c"><p>«Te va a sonar a que vengo con abogado; no. Solo te cuento lo que dice la OCU.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Auditoría antes del dato incómodo: el criterio objetivo llega sin tono de pelea.</p></div><div class="q" data-a="x"><p>«¡Genial! Pues espero tu llamada.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Con un perfil complaciente, ese «sí» puede no llegar nunca. Pregunta qué necesita y cuándo.</p></div><div class="q" data-a="c"><p>«¿Sería una locura que me devolvierais las 6 clases?»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Busca el «no»: le dejas negarse sin miedo, y muchas veces no lo hace.</p></div><div class="q" data-a="x"><p>«Me han dicho que en otra autoescuela me lo hacen gratis.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Solo si es verdad. Inventarlo es engaño, y además se puede comprobar.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section>
+<section class="rv"><h2><span>07</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«¿300 € por un trámite? Esto es una estafa. Si no me lo quitáis, os pongo una reclamación hoy mismo.»</p><p class="why">Marisa se siente atacada, se escuda en «lo pone el contrato» y te remite al titular. Marisa deja de ayudarte.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Gracias, Marisa, aquí he estado a gusto. Igual piensas que vengo a montar un lío o a ponerte una mala reseña; nada de eso. Solo quiero entender los números.»</p><p class="why">Marisa se relaja y te explica de dónde sale la tarifa. Te da la información que necesitas y acaba defendiendo tu caso ante el titular.</p></div></div></section>
+<section class="rv"><h2><span>08</span>Frases modelo</h2><ol class="fr"><li>Igual piensas que vengo a montar un lío o a ponerte una mala reseña; nada de eso.</li><li>Parece que estás en medio: tú no pusiste esa cláusula y te toca explicarla.</li><li>¿Mucho trabajo?</li><li>¿Cómo se calcula esa cifra para un trámite de media hora?</li><li>Te va a sonar a que vengo con abogado; no. Solo te cuento lo que publicó la OCU.</li><li>¿Qué necesita el titular para decidirlo y cuándo crees que lo sabrás?</li><li>¿Sería una locura pedir que me devolváis las 6 clases que no he usado?</li><li>A ver si lo he entendido: … ¿Es así?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>09</span>Simulador</h2><p class="note" style="margin:-4px 0 10px">En el mostrador de la autoescuela, a última hora de la tarde (los turnos 9 a 11 son al día siguiente). Elige una respuesta por turno; si fallas, verás cómo reacciona Marisa y luego seguimos con la buena.</p>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">M</div><div><strong>Marisa · directora de la autoescuela</strong><small>complaciente · amable, evita el conflicto, dice «sí» fácil</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div><div><b id="cA">0</b>Auditorías</div></div></div></section>
+<section class="rv two"><div><h2><span>10</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Marisa esperaba una bronca. La auditoría («igual piensas que vengo a montar un lío») la convirtió en tu aliada.</li><li>El dato de la OCU pesó más porque llegó después de «te va a sonar a que vengo con abogado; no».</li><li>Su «seguro que se puede hacer algo» era un «sí» complaciente. La calibrada «¿qué necesita Ramón y cuándo lo sabrás?» le puso fecha.</li><li>Las 6 clases salieron gracias a pedirlo en forma de pregunta fácil de negar y con un criterio claro: lo que pagaste por cada una.</li></ul></div></div>
+<div><h2><span>11</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Lleva el contrato y el recibo del pack. Mira la cláusula del traslado antes de ir.</li><li>Si no cumplen lo acordado, reclama por escrito y guarda copia. Después, hoja de reclamaciones y oficina de consumo. Es tu derecho, no una amenaza.</li><li>No digas que otra autoescuela te lo hace gratis si no es verdad: es engaño y se comprueba.</li><li>La ley de consumidores no te obliga a aceptar una cláusula abusiva, pero en último término lo decide un juez; la oficina de consumo puede mediar o abrir expediente. Si hay mucho dinero en juego, consulta.</li><li>Reto: antes de tu próxima reclamación, escribe tres cosas que la otra parte teme de ti y empieza diciendo una.</li></ul></div></div></section>
+<section class="rv"><h2><span>12</span>Fuentes</h2><ul class="src"><li><a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/autoescuelas150926" target="_blank" rel="noopener">OCU · Nota de prensa sobre autoescuelas: precios y cláusulas abusivas (15-09-2026)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555" target="_blank" rel="noopener">BOE · Ley General para la Defensa de los Consumidores y Usuarios (RDL 1/2007), cláusulas abusivas, arts. 82 y siguientes</a></li></ul>
+<p class="note">El caso, los nombres y las cifras del pack (330 €, 33 € por clase) son un ejemplo para entrenar. Los datos de la OCU tienen fuente y fecha. Esto no es asesoramiento legal: si el importe es alto, consulta con consumo o con un abogado. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1212-b2-autoescuela", "hh": 17, "h0": 5, "wa": false, "turnos": [{"otro": "¡Hola! Ya me ha dicho Lucía que te mudas. Qué pena, con lo bien que ibas. Para el traslado ya sabes que son 300 € de gestión, ¿vale?", "pista": "Espera un enfado. Abre con una auditoría.", "ops": [["Gracias, Marisa, aquí he estado a gusto. Igual piensas que vengo a montar un lío o a ponerte una mala reseña; nada de eso. Solo quiero entender los números.", "A", 10, "", "Auditoría: nombras lo que teme y conviertes el mostrador en una conversación."], ["¿300 €? Eso es un robo.", "", 2, "Son las condiciones que firmaste.", "Ataque: se refugia en el contrato."], ["Vale, ¿te lo pago con tarjeta?", "", 3, "Claro, ahora mismo.", "Pagas sin entender lo que pagas: pierdes 300 € por no preguntar."]]}, {"otro": "Ay, tranquilo, si no pasa nada… Es que es lo que pone el contrato. Yo no lo decido.", "pista": "Etiqueta su posición incómoda.", "ops": [["Parece que estás en medio: tú no pusiste esa cláusula y te toca a ti explicarla.", "L", 10, "", "Etiqueta: reconoces su incomodidad y pasa a sentirse comprendida, no acusada."], ["Pues el contrato es ilegal.", "", 3, "Eso lo tendrás que hablar con el titular.", "Juicio legal sin datos: te manda a otra ventanilla."], ["¿Y quién lo decide entonces?", "", 6, "El titular, Ramón.", "Útil, pero no conectas con ella, que es quien puede ayudarte."]]}, {"otro": "Uf, sí. Y la gente se enfada conmigo. Ramón dice que el traslado nos da mucho trabajo.", "pista": "Espejo sobre la justificación.", "ops": [["¿Mucho trabajo?", "E", 10, "", "Espejo: le invitas a contar en qué consiste el trámite."], ["Ese no es mi problema.", "", 3, "Ya… pero son las normas.", "Le quitas importancia a lo que te acaba de confiar."], ["Ya, pero 300 € es mucho.", "", 5, "Lo sé, lo sé…", "Queja sin pregunta: no descubres nada nuevo."]]}, {"otro": "Bueno… hay que pedir el expediente a Tráfico y mandarlo. Es un trámite por internet, la verdad. Media hora.", "pista": "Calibrada sobre el criterio de la tarifa, sin acusar.", "ops": [["Entiendo. ¿Cómo se calcula esa cifra para un trámite de media hora?", "C", 10, "", "Calibrada: ella misma se da cuenta de que la tarifa no se sostiene."], ["¡Lo sabía! Me estáis timando.", "", 2, "Oye, sin faltar, ¿eh?", "Acusación directa: rompe la confianza que habías ganado."], ["Ah, pues entonces gratis, ¿no?", "", 5, "Eso no lo puedo decidir yo.", "Cerrada y directa: le das una salida fácil, el «no»."]]}, {"otro": "No sé… es una tarifa fija. Ya sé que la gente dice que es mucho.", "pista": "Ahora el dato incómodo, con una auditoría delante.", "ops": [["Te va a sonar a que vengo con abogado; no. Solo te cuento lo que leí: en septiembre la OCU señaló como abusivas las penalizaciones de hasta 300 € por trasladar el expediente.", "A", 10, "", "Auditoría antes del criterio objetivo: el dato pesa sin sonar a amenaza."], ["Si no me lo quitas, voy hoy mismo a Consumo.", "", 2, "Pues haz lo que tengas que hacer.", "Amenaza: la empujas a defender la tarifa."], ["Ya, pero yo no lo pienso pagar.", "", 4, "Entonces no podemos hacer el traslado.", "Posición cerrada: bloqueo."]]}, {"otro": "Vaya… no lo sabía. Mira, déjame hablarlo con Ramón. Seguro que se puede hacer algo, sí, sí.", "pista": "Cuidado con el «sí» complaciente: calibrada para concretar qué y cuándo.", "ops": [["Te lo agradezco mucho. ¿Qué necesita Ramón de mí para decidirlo, y cuándo crees que lo sabrás?", "C", 10, "", "Calibrada: conviertes un «sí» vago en un compromiso con fecha."], ["¡Genial, gracias! Eres un sol.", "", 4, "¡A ti! Ya te llamo.", "Te quedas con un «ya te llamo» sin fecha. Con perfiles complacientes, suele no llegar."], ["No, quiero respuesta ya.", "", 3, "Es que ahora no está…", "Presión: la pones entre tú y su jefe."]]}, {"otro": "Le mando tu caso por WhatsApp ahora mismo y mañana te digo. Lo de las clases que te quedan, eso sí que no sé…", "pista": "Espejo sobre el segundo tema.", "ops": [["¿Las clases que me quedan?", "E", 10, "", "Espejo: abres el segundo tema sin exigir nada."], ["Ya, bueno, las doy por perdidas.", "", 3, "Vale…", "Renuncias a 198 € sin preguntar."], ["Las clases me las devolvéis sí o sí.", "", 4, "Eso ya no depende de mí.", "Exigencia: ella vuelve a escudarse en el titular."]]}, {"otro": "Sí, tenías el pack de 10 y llevas 4. El pack no se devuelve: pone que caduca a los 12 meses.", "pista": "Busca el «no»: una petición fácil de negar.", "ops": [["¿Sería una locura pedir que me devolváis las 6 que no he usado, a 33 €, que es lo que pagué por cada una?", "N", 10, "", "Invita al «no»: ella se siente libre de contestar y la petición queda con su criterio (lo que pagaste)."], ["Eso es una estafa.", "", 2, "Oye, que yo te estoy intentando ayudar.", "Insulto: pierdes a tu aliada."], ["¿Y si las doy todas esta semana?", "", 6, "Es que no tengo huecos hasta enero.", "Buena idea, pero choca con su agenda. Ahora tienes un argumento: no puedes usarlas por falta de huecos."]]}, {"otro": "(Al día siguiente) Hola. He hablado con Ramón: el traslado te lo hacemos sin cobrar. Y de las clases te devolvemos 5; una se queda por la gestión.", "pista": "Has ganado mucho. Etiqueta su esfuerzo y calibra el detalle que no encaja.", "ops": [["Gracias, Marisa, se nota que lo has peleado. ¿Cómo encaja quedarse una clase por la gestión si el traslado ya es gratis?", "LC", 10, "", "Etiqueta su esfuerzo y calibrada sobre la incoherencia, sin reproche."], ["Hecho, acepto.", "", 7, "¡Genial!", "Buen resultado y razonable. Pero te dejas 33 € que tenían poca defensa."], ["¿Solo 5? Vaya cutrez.", "", 2, "Pues es lo que hay. Bastante hemos hecho.", "Desprecias lo conseguido y ella se cierra."]]}, {"otro": "Jaja, ya… tienes razón. Vale, le digo que las 6. Son 198 €.", "pista": "Resumen completo para el «eso es».", "ops": [["A ver si lo he entendido: el traslado del expediente sin coste y me devolvéis 198 € por las 6 clases no usadas, por transferencia. ¿Es así? ¿Cuándo pedís el expediente? ¿Me lo puedes mandar por correo?", "S", 10, "", "Resumen: ella confirma el acuerdo completo y lo pides por escrito."], ["Genial.", "", 5, "¡Genial!", "Sin resumen ni papel, el acuerdo depende de la memoria de los dos."], ["Y que conste que, si no, iba a Consumo.", "", 3, "Pues así me lo pones difícil…", "Amenaza tardía: estropea el cierre."]]}, {"otro": "Eso es. Te lo mando por correo hoy y la transferencia, antes del día 23.", "pista": "Cierre: confirma por escrito y deja buena relación.", "ops": [["Perfecto, gracias de verdad. Cuando me llegue el correo te contesto para confirmarlo. Y si alguien me pregunta por autoescuelas, os recomiendo por el trato.", "", 10, "¡Qué bien! Mucha suerte con el práctico.", "Confirmas por escrito y cierras con algo que a ella le importa: su reputación. Elogio sincero, no adulación."], ["Ya era hora.", "", 2, "…", "Reproche final: puede retrasar la transferencia."], ["Vale.", "", 6, "", "Correcto, pero pierdes la ocasión de dejar el acuerdo confirmado por escrito."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){mins=0;st={t:0,pts:0,c:{E:0,L:0,C:0,S:0,A:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html+((D.wa&&(cls==='o'||cls==='y'))?'<span class="tm">'+hora()+(cls==='y'?' ✓✓':'')+'</span>':'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+let mins=0;function hora(){mins++;const m=(D.h0+mins)%60,h=D.hh+Math.floor((D.h0+mins)/60);return h+':'+String(m).padStart(2,'0');}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S','A'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing',D.wa?'escribiendo…':'pensando…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.innerHTML=esc(r)+(D.wa?'<span class="tm">'+hora()+'</span>':'');next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?"Nivel negociador: desactivaste el miedo a la bronca, usaste el dato sin amenazar y saliste con todo por escrito.":nota>=7?"Muy bien. Revisa los turnos marcados como «Regular» y repite.":nota>=5?"Vas bien. Abre con una auditoría y pon otra antes de cada dato incómodo.":"Repite: di primero lo que ella teme, pregunta «¿cómo…?» y no amenaces.";
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+' · Auditorías '+st.c.A+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>
+(function(){const ta=document.getElementById('rvta'),out=document.getElementById('rvout'),cnt=document.getElementById('rvcnt'),dot=document.getElementById('rvdot'),sem=document.getElementById('rvsem');
+const R=[
+[/¿\s*(c[oó]mo|qu[eé])(?=[\s,])[^?]*\?/i,'g',2,'Pregunta calibrada: le pones a pensar en tu problema.'],
+[/(parece que|suena a|da la (impresi[oó]n|sensaci[oó]n)|me da la sensaci[oó]n de que)/i,'g',2,'Etiqueta: nombras lo que siente sin decir «yo creo que tú…».'],
+[/(mala idea|una locura|has dejado de|ser[ií]a rid[ií]culo)/i,'g',2,'Invita al «no»: la otra parte se siente segura al contestar.'],
+[/(igual (vas a pensar|piensas|te parece)|vas a pensar que|te va a (parecer|sonar)|puede que pienses|seguramente (pienses|te preocupa|te preocupe)|lo [uú]ltimo que quiero)/i,'g',2,'Auditoría de acusaciones: desactivas la objeción antes de que salga.'],
+[/a ver si lo he entendido|¿es as[ií]\?/i,'g',2,'Resumen para buscar el «eso es».'],
+[/por qu[eé]/i,'r',-2,'«¿Por qué…?» suena a acusación. Cámbialo por «¿qué…?» o «¿cómo…?».'],
+[/\b(siempre|nunca|jam[aá]s)\b/i,'r',-2,'Absolutos («siempre», «nunca»): suenan a reproche.'],
+[/\b[A-ZÁÉÍÓÚÑ]{4,}\b/,'r',-2,'Palabras en mayúsculas: equivalen a gritar.'],
+[/[!?¡¿]{2,}/,'w',-1,'Signos repetidos: suben el tono sin que lo notes.'],
+[/(o lo tomas|si no,? (me voy|lo dejo)|[uú]ltima vez|(te|os) denuncio|ya ver[aá]s|o me pagas)/i,'r',-3,'Ultimátum o amenaza: la otra parte solo puede defenderse.'],
+[/\b(ilegal|estafa|timo|abuso)\b/i,'w',-1,'Palabras de juicio («ilegal», «abuso»): mejor un criterio objetivo con fuente y una pregunta.']];
+function run(){const v=ta.value.trim();cnt.textContent=v.length+' caracteres';out.innerHTML='';if(!v){sem.textContent='Escribe o toca un ejemplo';dot.style.background='';return;}
+let s=0,n=0;R.forEach(r=>{if(r[0].test(v)){s+=r[2];out.insertAdjacentHTML('beforeend','<p class="'+r[1]+'">'+(r[1]==='g'?'✓ ':r[1]==='w'?'⚠ ':'✗ ')+r[3]+'</p>');n++;}});
+if(v.length>280){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Demasiado largo: una idea cada vez (salvo el resumen final).</p>');}
+const nums=(v.match(/\d[\d.,]*/g)||[]).length;if(nums>2&&!/a ver si lo he entendido/i.test(v)){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muchas cifras a la vez: una cifra, su motivo y después silencio.</p>');}
+if(!n&&v.length<=280)out.insertAdjacentHTML('beforeend','<p>Mensaje neutro. ¿Puedes convertirlo en una etiqueta o en una pregunta de «¿cómo…?»?</p>');
+const c=s>=2?['var(--ac)','Listo para enviar']:s>=0?['var(--warn)','Mejorable']:['var(--bad)','No lo envíes así'];dot.style.background=c[0];sem.textContent=c[1];}
+let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,180);});
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.ej;run();ta.focus({preventScroll:true});});run();})();
+</script></body></html>

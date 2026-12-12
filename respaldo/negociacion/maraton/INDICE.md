@@ -18,3 +18,5 @@
 - 2026-12-11 · Resumen del día: https://claude.ai/artifact/ScmLcBgaTzQ1F7pEaMScWt · `2026-12-11_bloque-4_resumen.html`
 - 2026-12-12 · Bloque 1 — El pintor que presupuesta por WhatsApp (negociar por escrito: etiquetas y calibradas): https://claude.ai/artifact/BbbJxcPLzMWWYjRo26wCU6 · `2026-12-12_bloque-1_pintor-whatsapp.html`
 - 2026-12-12 · Bloque 1 — La habitación que pide tres meses de fianza (negociar por escrito: etiquetas y calibradas): https://claude.ai/artifact/QWU2Qk4xCkLcYQWkYx1k4C · `2026-12-12_bloque-1_habitacion-fianza-whatsapp.html`
+- 2026-12-12 · Bloque 2 — Pedir una subida cuando «este año los números no dan» (auditoría de acusaciones): https://claude.ai/artifact/NC7szQs9GQ2aDuFqE7Xjv1 · `2026-12-12_bloque-2_subida-sueldo-auditoria.html`
+- 2026-12-12 · Bloque 2 — La autoescuela que cobra 300 € por irte (auditoría de acusaciones): https://claude.ai/artifact/Kq63kFH45QPDQM5fb49KoL · `2026-12-12_bloque-2_autoescuela-traslado-auditoria.html`
