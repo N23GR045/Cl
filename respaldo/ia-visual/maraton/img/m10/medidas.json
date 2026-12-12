@@ -1,0 +1,147 @@
+{
+ "referencia_mono_rgb": [
+  160,
+  163,
+  136
+ ],
+ "cartas": {
+  "Sin carta": {
+   "ganancia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mono_rgb": [
+    128,
+    112,
+    70
+   ],
+   "L": 47.9,
+   "tono": 89.0,
+   "dE": 19.6
+  },
+  "Carta a la izquierda (farola de sodio)": {
+   "ganancia": [
+    1.271,
+    2.015,
+    4.44
+   ],
+   "mono_rgb": [
+    143,
+    154,
+    143
+   ],
+   "L": 62.8,
+   "tono": 142.7,
+   "dE": 7.3
+  },
+  "Carta a la derecha (escaparate azul)": {
+   "ganancia": [
+    3.008,
+    5.886,
+    24.722
+   ],
+   "mono_rgb": [
+    212,
+    250,
+    254
+   ],
+   "L": 95.8,
+   "tono": 210.2,
+   "dE": 26.0
+  },
+  "Carta en el pecho de Rita": {
+   "ganancia": [
+    1.16,
+    1.83,
+    4.056
+   ],
+   "mono_rgb": [
+    138,
+    148,
+    137
+   ],
+   "L": 60.3,
+   "tono": 142.9,
+   "dE": 8.5
+  }
+ },
+ "geometria": {
+  "serie": {
+   "filas": [
+    {
+     "escena": "noche",
+     "cabeza_y": 36.2,
+     "centro_x": 50.0,
+     "alto": 40.0
+    },
+    {
+     "escena": "taller",
+     "cabeza_y": 36.2,
+     "centro_x": 50.0,
+     "alto": 40.0
+    },
+    {
+     "escena": "cafeteria",
+     "cabeza_y": 36.2,
+     "centro_x": 50.0,
+     "alto": 40.0
+    }
+   ],
+   "rango": {
+    "cabeza_y": 0.0,
+    "centro_x": 0.0,
+    "alto": 0.0
+   }
+  },
+  "libre": {
+   "filas": [
+    {
+     "escena": "noche",
+     "cabeza_y": 35.6,
+     "centro_x": 49.7,
+     "alto": 33.2
+    },
+    {
+     "escena": "taller",
+     "cabeza_y": 30.9,
+     "centro_x": 50.1,
+     "alto": 43.4
+    },
+    {
+     "escena": "cafeteria",
+     "cabeza_y": 27.0,
+     "centro_x": 50.0,
+     "alto": 49.1
+    }
+   ],
+   "rango": {
+    "cabeza_y": 8.6,
+    "centro_x": 0.4,
+    "alto": 15.9
+   }
+  }
+ },
+ "contraste_titulo": {
+  "serie": {
+   "noche": 17.7,
+   "taller": 10.9,
+   "cafeteria": 11.0
+  },
+  "anti": {
+   "noche": 6.5,
+   "taller": 2.1,
+   "cafeteria": 3.8
+  }
+ },
+ "por_lados": {
+  "pecho": {
+   "sodio": 3.6,
+   "azul": 14.6
+  },
+  "izquierda": {
+   "sodio": 2.5,
+   "azul": 13.5
+  }
+ }
+}
