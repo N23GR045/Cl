@@ -16,3 +16,5 @@
 - 2026-12-11 · Bloque 3 — El hosting de Natural Life RP sube en la renovación («eso es» con resumen y etiquetas): https://claude.ai/artifact/3wkBAoJ3JuM6q7C3B9Jp22 · `2026-12-11_bloque-3_hosting-natural-life-rp-eso-es.html`
 - 2026-12-11 · Bloque 4 — Examen: la renovación del seguro del coche sube un 31 % (todas las técnicas): https://claude.ai/artifact/PZY1vACpfKWd25L6GifiVq · `2026-12-11_bloque-4_examen-seguro-coche.html`
 - 2026-12-11 · Resumen del día: https://claude.ai/artifact/ScmLcBgaTzQ1F7pEaMScWt · `2026-12-11_bloque-4_resumen.html`
+- 2026-12-12 · Bloque 1 — El pintor que presupuesta por WhatsApp (negociar por escrito: etiquetas y calibradas): https://claude.ai/artifact/BbbJxcPLzMWWYjRo26wCU6 · `2026-12-12_bloque-1_pintor-whatsapp.html`
+- 2026-12-12 · Bloque 1 — La habitación que pide tres meses de fianza (negociar por escrito: etiquetas y calibradas): https://claude.ai/artifact/QWU2Qk4xCkLcYQWkYx1k4C · `2026-12-12_bloque-1_habitacion-fianza-whatsapp.html`

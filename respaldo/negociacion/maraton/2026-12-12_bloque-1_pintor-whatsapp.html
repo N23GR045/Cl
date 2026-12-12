@@ -1,0 +1,239 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-12 · Bloque 1 — El pintor que presupuesta por WhatsApp</title><meta name="description" content="Gimnasio de negociar por WhatsApp: etiquetas y preguntas calibradas por escrito con un pintor que manda un presupuesto cerrado de 1.650 € para un piso de 80 m²."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+
+.chat{background:#0d1411 radial-gradient(circle at 1px 1px,#16201b 1px,transparent 0) 0 0/18px 18px}
+.bar{background:#13211a}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#8fa79a;margin-top:2px;font-variant-numeric:tabular-nums}
+.b.y .tm{color:#9fd9bd}
+.rules{display:grid;gap:8px}
+.rules li{list-style:none;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--ac)}
+.rules{padding:0}
+.rev textarea{all:unset;box-sizing:border-box;width:100%;min-height:96px;background:var(--s2);border:1px solid #5f7268;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--tx);white-space:pre-wrap}
+.rev textarea:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rev .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:6px 2px 10px}
+.rev .out{display:grid;gap:6px;margin-top:12px}
+.rev .out p{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--s2);border-left:3px solid var(--ln);animation:in .28s var(--e) both}
+.rev .out p.g{border-left-color:var(--ac)}.rev .out p.r{border-left-color:var(--bad)}.rev .out p.w{border-left-color:var(--warn)}
+.rev .sem{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.rev .dot{width:14px;height:14px;border-radius:50%;background:var(--ln);transition:background .3s}
+.rev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · negociar por WhatsApp</div><h1>El pintor que presupuesta por WhatsApp</h1><p class="lead">Quieres pintar tu piso de 80 m². Rafa, un pintor autónomo con buenas referencias, vino a verlo ayer y hoy te escribe: <strong>1.650 €, empieza el lunes y pide el 50 % por adelantado</strong>. Es asertivo: contesta rápido, en frases cortas, y valora su tiempo. Por internet has visto pisos de 80 m² por bastante menos. Tu objetivo es entender qué estás pagando, ajustar el precio a lo que de verdad necesitas y no adelantar la mitad antes de que empiece, todo por chat y sin que se ofenda.</p>
+<div class="chips"><span class="chip">Maratón 12-12-2026 · Bloque 1/4</span><span class="chip">Por WhatsApp</span><span class="chip">10 turnos</span><span class="chip">Proveedores</span><span class="chip t">Etiquetas y calibradas por escrito</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Por escrito pierdes el tono de voz, la cara y las pausas. Lo que en persona suena amable («¿y eso por qué?») en un chat puede leerse como un ataque. Por eso, en WhatsApp las herramientas de Voss funcionan igual de bien, pero hay que <strong>escribirlas con más cuidado</strong>: etiquetas que empiezan por «parece que…», espejos de dos palabras con interrogación y preguntas de «¿cómo…?» o «¿qué…?», nunca de «¿por qué…?».</p><p>La ventaja del chat es que tienes tiempo. Puedes leer dos veces lo que te han escrito, buscar el dato de mercado y redactar tu respuesta sin prisa. La desventaja es que cada silencio se interpreta: si tardas, la otra parte piensa que no te interesa. Avisa («lo miro esta tarde y te digo») y cumple.</p><p>Con un perfil <strong>asertivo</strong> como Rafa, no le escribas párrafos. Déjale explicar su trabajo, pon nombre a lo que le molesta y haz que sea él quien proponga cómo bajar el precio. Así defenderá la solución, porque será suya.</p></div><div class="stats"><div class="stat card"><b>≈ 720 €</b>cuesta de media pintar un piso de 80 m² en España, con un rango de 320 € a 1.120 € (paredes y techos, pintura plástica y dos manos). Fuente: Cronoshare, guía de precios 2026.</div><div class="stat card"><b>&gt; 15 €/m²</b>puede costar quitar el gotelé y alisar, frente a los 4–6 €/m² de pintar sin más. Pintar una habitación ha pasado de unos 150 € a más de 300 € (El Español, 06-06-2026).</div></div></section>
+<section class="rv"><h2><span>02</span>Seis reglas del chat</h2><ol class="rules"><li><b>Una idea por mensaje.</b> Los mensajes largos se leen en diagonal y se contesta solo a la última frase. El único mensaje largo es el resumen final.</li><li><b>El espejo se escribe.</b> Copia sus dos o tres palabras clave y añade una interrogación: «¿Incluye todo?». Después, no escribas nada más.</li><li><b>Etiqueta en lugar de suponer.</b> «Parece que…» o «Suena a que…» en vez de «Tú lo que quieres es…». Por escrito, una suposición se lee como una acusación.</li><li><b>Nada de «¿por qué?».</b> Sin tono de voz, «¿por qué cobras eso?» suena a juicio. «¿Qué incluye?» o «¿Cómo se reparte?» consiguen el mismo dato.</li><li><b>No contestes en caliente.</b> Si un mensaje te molesta, espera diez minutos. Un chat guarda todo lo que escribes, también lo que escribes enfadado.</li><li><b>Lo acordado, en un mensaje fijado.</b> Cierra con un resumen completo que la otra parte confirme («eso es») y fíjalo en el chat. Ese mensaje es tu prueba.</li></ol></section>
+<section class="rv"><h2><span>03</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Saber qué incluye el precio y dejarlo en unos 1.450–1.500 €, con factura y sin adelantar más de lo que cuesta el material.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Precio desglosado por escrito, IVA incluido y pago final después de revisar el trabajo juntos.</td></tr><tr><td><strong>MAAN</strong></td><td>Pedir otros dos presupuestos con visita (tarda una o dos semanas) o pintar tú solo las habitaciones y contratar únicamente el alisado.</td></tr><tr><td><strong>La otra parte</strong></td><td>Asertivo, con trabajo de sobra. Le molesta que comparen su precio con anuncios que no incluyen alisar. Quiere cobrar seguro y no perder días.</td></tr><tr><td><strong>Variables</strong></td><td>Qué paredes se alisan, color, techos, material, fechas, forma de pago, factura, retoques y quién protege los muebles.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Precio medio por m² de Cronoshare, coste de quitar gotelé (El Español) y su propio desglose.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>04</span>Lo que te sale escribir → lo que conviene enviar</h2><div class="card nos"><div><p class="h">Te sale escribir</p><p class="h">Mejor envía</p></div><div><p class="y">¿1.650? ¿Por qué tan caro?</p><p class="n">¿Qué incluye exactamente?</p></div><div><p class="y">Lo he visto por 700 en internet.</p><p class="n">Parece que te molesta que te comparen con presupuestos que no incluyen alisar.</p></div><div><p class="y">No te pago nada por adelantado.</p><p class="n">¿Cómo hacemos con el pago para que tú tengas el material cubierto y yo no adelante la mitad?</p></div><div><p class="y">Ok 👍</p><p class="n">A ver si lo he entendido: … ¿Es así?</p></div></div></section>
+<section class="rv"><h2><span>05</span>Revisor antes de enviar</h2><div class="card rev"><label for="rvta" class="note" style="display:block;margin:0 0 8px">Escribe el mensaje que mandarías (o toca un ejemplo). El revisor busca etiquetas, preguntas calibradas y fallos típicos del canal escrito. Es orientativo: no sustituye a tu criterio.</label><textarea id="rvta" placeholder="Escribe aquí tu mensaje…"></textarea><div class="meta"><span id="rvcnt">0 caracteres</span><span>Nada sale de esta página</span></div><div class="quick row"><button type="button" data-ej="¿¿Por qué cobras TANTO?? Siempre igual con los pintores">Ejemplo malo</button><button type="button" data-ej="Parece que el gotelé del salón es lo que más trabajo lleva. ¿Cómo se reparte el precio entre alisar y pintar?">Ejemplo bueno</button><button type="button" data-ej="¿Sería una locura dejar el pasillo sin alisar y solo pintarlo?">Busca el no</button></div><div class="sem"><span class="dot" id="rvdot" aria-hidden="true"></span><span id="rvsem" aria-live="polite"></span></div><div class="out" id="rvout" aria-live="polite"></div></div></section>
+<section class="rv"><h2><span>06</span>Test rápido</h2><div class="card qz" id="qz"><div class="q" data-a="c"><p>«¿Todo?»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Espejo escrito: dos palabras y una interrogación. Le invitas a explicar.</p></div><div class="q" data-a="x"><p>«¿POR QUÉ es tan caro??»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Mayúsculas, «por qué» y doble interrogación: se lee como un grito.</p></div><div class="q" data-a="c"><p>«Suena a que el gotelé es lo que se lleva las horas.»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Etiqueta: describe lo que él piensa sin acusarle.</p></div><div class="q" data-a="x"><p>«O me lo dejas en 1.000 o busco a otro.»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Ultimátum: solo le deja defenderse o irse.</p></div><div class="q" data-a="c"><p>«¿Cómo se reparte el precio entre alisar y pintar?»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Calibrada: te da el desglose sin exigirlo.</p></div><div class="q" data-a="x"><p>Un audio de tres minutos explicándole tu presupuesto.</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Difícil de escuchar en el trabajo y no deja nada por escrito.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada mensaje.</p></div></section>
+<section class="rv"><h2><span>07</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Lo he visto por 700 € en internet. Si no me lo dejas en eso, lo siento.»</p><p class="why">Rafa se siente comparado con un precio que no incluye alisar. Responde con un «pues contrata a ese» y pierdes a un buen profesional y la información.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Parece que te molesta que te comparen con presupuestos que no incluyen quitar el gotelé.»</p><p class="why">Le das la razón en lo que siente, no en el precio. Te explica dónde está el trabajo y te deja ver qué parte se puede recortar.</p></div></div></section>
+<section class="rv"><h2><span>08</span>Frases modelo para escribir</h2><ol class="fr"><li>Gracias por venir a verlo tan rápido. Igual te parece que voy a regatearte cada euro; no va por ahí, quiero entender bien qué incluye.</li><li>¿Todo?</li><li>Parece que el gotelé del salón es lo que más trabajo lleva.</li><li>¿Cómo se reparten los 1.650 € entre alisar y pintar?</li><li>¿Sería una locura dejar el pasillo sin alisar y solo pintarlo?</li><li>Suena a que no te gusta entregar algo que luego se vea mal.</li><li>¿Cómo hacemos con el pago para que tú tengas el material cubierto y yo no adelante la mitad antes de empezar?</li><li>A ver si lo he entendido: … ¿Es así?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>09</span>Simulador de WhatsApp</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">R</div><div><strong>Rafa · pintor</strong><small>asertivo · contesta rápido y seco</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>10</span>Aprendizajes</h2><div class="card"><ul class="li"><li>El precio «caro» tenía una explicación que no conocías: el gotelé del salón. Lo descubriste con un espejo de una palabra («¿Todo?»).</li><li>La etiqueta sobre el gotelé («parece que es lo que más trabajo lleva») hizo que Rafa pasara de defender su precio a explicar su trabajo.</li><li>Con el desglose, la pregunta que invitaba al «no» sobre el pasillo hizo que él mismo propusiera una opción más barata (1.480 €).</li><li>El 50 % por adelantado se convirtió en pagar solo el material (200 €) gracias a una calibrada que reconocía su necesidad.</li></ul></div></div>
+<div><h2><span>11</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Si pides otros presupuestos, exige que vengan a verlo antes: sin ver el gotelé, ningún precio por WhatsApp es comparable.</li><li>Si Rafa te manda audios, contesta con un texto que resuma lo que ha dicho: así queda constancia.</li><li>Antes de pagar nada, pide el presupuesto firmado en PDF y comprueba que el IVA está incluido.</li><li>Si buscas otros presupuestos, dilo solo si es verdad. Inventar una oferta mejor es engañar, y por escrito queda grabado.</li><li>Reto: escribe tu próximo mensaje a un proveedor sin un solo «¿por qué?» y con una etiqueta.</li></ul></div></div></section>
+<section class="rv"><h2><span>12</span>Fuentes</h2><ul class="src"><li><a href="https://www.cronoshare.com/cuanto-cuesta/pintar-piso" target="_blank" rel="noopener">Cronoshare · ¿Cuánto cuesta pintar un piso? Guía de precios 2026</a></li><li><a href="https://www.elespanol.com/mujer/interiorismo/20260606/arquitecto-pintar-habitacion-costaba-euros-ahora-supera-espana/1003744242111_0.html" target="_blank" rel="noopener">El Español · Pintar una habitación costaba 150 euros y ahora supera los 300 (06-06-2026)</a></li><li><a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/to-text-or-not-to-text-these-days-theres-no-question-nb" target="_blank" rel="noopener">Program on Negotiation (Harvard) · How to negotiate via text message (10-09-2026)</a></li></ul>
+<p class="note">El caso, el nombre y las cifras del presupuesto (1.650 € y su desglose) son un ejemplo para entrenar. Los datos de mercado tienen fuente y fecha; los rangos de precio varían mucho según la ciudad y el estado de las paredes. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1212-b1-pintor", "hh": 13, "h0": 2, "turnos": [{"otro": "Buenas. Lo del piso: 1.650 € con pintura, todo en blanco, paredes y techos. Empiezo el lunes. El 50 % por adelantado para el material.", "pista": "Por escrito no hay tono. Abre con una auditoría de acusaciones corta antes de tocar el precio.", "ops": [["Gracias por venir a verlo tan rápido, Rafa. Igual te parece que voy a regatearte cada euro; no va por ahí, quiero entender bien qué incluye.", "A", 10, "", "Auditoría de acusaciones: dices tú primero lo que él teme y baja la guardia."], ["¿1.650? ¿Por qué tan caro? Lo he visto por 700 en internet.", "", 2, "Pues búscate al de internet.", "«¿Por qué?» por escrito suena a acusación, y el dato sin contexto le ofende."], ["Vale, ¿me haces un descuento?", "", 4, "Ya está ajustado.", "Pides rebaja sin entender el presupuesto: le facilitas cerrarse."]]}, {"otro": "Ok. Incluye todo.", "pista": "«Todo» es vago. Un espejo escrito: sus palabras clave con interrogación.", "ops": [["¿Todo?", "E", 10, "", "Espejo: con una sola palabra le invitas a detallar sin exigir nada."], ["Ok, perfecto entonces.", "", 3, "👍 El lunes a las 8.", "Aceptas sin saber qué estás pagando."], ["Mándame el desglose ya, por favor.", "", 5, "No hago desgloses, es precio cerrado.", "Exigencia seca: por WhatsApp suena a orden."]]}, {"otro": "Sí. Quitar el gotelé del salón y del pasillo, alisar, dos manos de plástica y tapar los muebles. El salón tiene gotelé gordo, eso es lo que lleva tiempo.", "pista": "Aquí está lo que no sabías: el gotelé explica el precio. Etiqueta lo que acaba de contarte.", "ops": [["Parece que el gotelé del salón es lo que más trabajo lleva.", "L", 10, "", "Etiqueta: describes lo que él piensa sin acusarle y se abre a explicar dónde está el trabajo."], ["Ah, pero el gotelé no hace falta quitarlo.", "", 4, "Entonces es otro precio. Tú dirás.", "Decides sin preguntar y cortas la información."], ["Ya, pero sigue siendo mucho.", "", 3, "Es lo que vale un trabajo bien hecho.", "Queja sin dato: él defiende su precio."]]}, {"otro": "Exacto. La gente me pide precio por metro sin ver que hay que alisar. Alisar es casi la mitad del trabajo.", "pista": "Ahora una calibrada: que sea él quien te dé el desglose.", "ops": [["Tiene sentido. ¿Cómo se reparten los 1.650 € entre alisar y pintar?", "C", 10, "", "Calibrada: consigues el desglose sin pedirlo como una exigencia."], ["¿Por qué alisar cuesta tanto?", "", 3, "Porque es trabajo. ¿Lo quieres o no?", "«Por qué» vuelve a sonar a acusación."], ["Vale, ¿y sin alisar cuánto?", "", 6, "Unos 900.", "Útil, pero cerrada: no averiguas qué parte se puede ajustar."]]}, {"otro": "Más o menos 750 el alisado del salón y el pasillo, 700 la pintura de todo el piso y 200 el material.", "pista": "Ya tienes un criterio objetivo. Haz una pregunta que invite al «no».", "ops": [["¿Sería una locura dejar el pasillo sin alisar y solo pintarlo? Tiene menos gotelé.", "N", 10, "", "Invita al «no»: puede negarse con libertad y, si no se niega, te propone algo."], ["Un piso de 80 m² sale de media por 720 € con material, así que me cobras de más.", "", 4, "Pues contrata al de la media.", "Buen dato, mal usado: como reproche, le pone a la defensiva."], ["Vale, lo pienso y te digo.", "", 5, "Ok. Si no me dices nada antes del jueves, cojo otra obra.", "Sin pregunta, la conversación se enfría y aparece la prisa."]]}, {"otro": "No es una locura. Sin alisar el pasillo te ahorras unos 250. Pero con luz de lado queda peor.", "pista": "Etiqueta lo que él valora y deja que proponga.", "ops": [["Suena a que no te gusta entregar algo que luego se vea mal y te deje mal a ti.", "L", 10, "", "Etiqueta su orgullo profesional: ahora busca él una solución intermedia."], ["Me da igual cómo quede el pasillo.", "", 4, "Luego no me vengas con quejas.", "Desprecias su trabajo y sube la tensión."], ["Ok, quítalo entonces.", "", 6, "Vale, 1.400.", "Funciona, pero no descubres si había una opción mejor."]]}, {"otro": "Eso. Si quieres ahorrar, del pasillo alisamos solo la pared de la ventana, que es donde se nota. Se quedaría en 1.480.", "pista": "Ha propuesto él. Ahora el pago: calibrada sobre el 50 % por adelantado.", "ops": [["Me cuadra. ¿Cómo hacemos con el pago para que tú tengas el material cubierto y yo no adelante la mitad antes de empezar?", "C", 10, "", "Calibrada: reconoces su necesidad (el material) y le pides que resuelva la tuya."], ["Vale, pero por adelantado no te pago nada.", "", 3, "Sin señal no empiezo, lo siento.", "Ultimátum por escrito: lo deja todo en sí o no."], ["Vale, te paso 740 el lunes.", "", 5, "Perfecto.", "Aceptas el 50 % sin explorar y arriesgas la mitad antes de ver el trabajo."]]}, {"otro": "El material son 200. Me pagas el material al empezar y el resto cuando termine. Con factura.", "pista": "Comprueba ese «sí» con un espejo: ¿qué significa «cuando termine»?", "ops": [["¿Cuando termine?", "E", 10, "", "Espejo: concreta el momento del pago sin sonar desconfiado."], ["Ok.", "", 4, "👍", "Queda vago: ¿cuándo termina y quién lo revisa?"], ["¿Y si tardas más de lo que dices?", "", 6, "No tardo, llevo 20 años en esto.", "Bien pensado, pero suena a desconfianza; el espejo consigue lo mismo sin roce."]]}, {"otro": "Cuando lo revisemos juntos el viernes. Si hay algo que retocar, lo retoco antes de cobrar. Son cuatro días, de lunes a jueves.", "pista": "Resumen completo en un solo mensaje ordenado para conseguir el «eso es».", "ops": [["A ver si lo he entendido: alisar el salón y la pared del pasillo de la ventana, dos manos de blanco en todo el piso y muebles tapados. 1.480 € con factura: 200 € de material el lunes al empezar y 1.280 € el viernes, cuando lo revisemos juntos y retoques lo que haga falta. De lunes a jueves. ¿Es así?", "S", 10, "", "Resumen completo: el único mensaje largo que conviene mandar. Deja todo por escrito."], ["Perfecto, hasta el lunes.", "", 4, "Hasta el lunes.", "Sin resumen, cada uno se queda con su versión."], ["Vale. Y si queda mal, no pago.", "", 3, "Así no trabajo.", "Amenaza: el acuerdo se tambalea en el último paso."]]}, {"otro": "Eso es. Y el IVA va incluido.", "pista": "Cierre: el acuerdo por escrito y comprobado.", "ops": [["Perfecto, IVA incluido. Fijo este mensaje en el chat. ¿Cómo me haces llegar el presupuesto en PDF con esto antes del lunes?", "C", 10, "Te lo mando esta noche. 👍", "Lo dejáis por escrito y él se compromete a mandarlo: el acuerdo se puede comprobar."], ["Genial. Oye, ¿y no me lo dejas en 1.400?", "", 2, "Ya lo hemos cerrado. Si vas a seguir regateando, lo dejamos.", "Reabrir un acuerdo cerrado rompe la confianza."], ["👍", "", 6, "", "Buen tono, pero te quedas sin presupuesto escrito."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){mins=0;st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html+((cls==='o'||cls==='y')?'<span class="tm">'+hora()+(cls==='y'?' ✓✓':'')+'</span>':'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+let mins=0;function hora(){mins++;const m=(D.h0+mins)%60,h=D.hh+Math.floor((D.h0+mins)/60);return h+':'+String(m).padStart(2,'0');}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.innerHTML=esc(r)+'<span class="tm">'+hora()+'</span>';next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador por escrito: sin tono de voz, conseguiste información, una propuesta suya y un acuerdo fijado en el chat.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien. Por escrito, más etiquetas y más «¿cómo…?», y ningún «¿por qué?».':'Repite: escribe mensajes cortos, pon nombre a lo que siente y pregunta «¿cómo…?» antes de dar cifras.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+nota+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>
+(function(){const ta=document.getElementById('rvta'),out=document.getElementById('rvout'),cnt=document.getElementById('rvcnt'),dot=document.getElementById('rvdot'),sem=document.getElementById('rvsem');
+const R=[
+[/¿\s*(c[oó]mo|qu[eé])(?=[\s,])[^?]*\?/i,'g',2,'Pregunta calibrada: le pones a pensar en tu problema.'],
+[/(parece que|suena a|da la (impresi[oó]n|sensaci[oó]n)|me da la sensaci[oó]n de que)/i,'g',2,'Etiqueta: nombras lo que siente sin decir «yo creo que tú…».'],
+[/(mala idea|una locura|has dejado de|ser[ií]a rid[ií]culo)/i,'g',2,'Invita al «no»: la otra parte se siente segura al contestar.'],
+[/(igual (vas a pensar|piensas|te parece)|vas a pensar que|puede que pienses|seguramente (pienses|te preocupa|te preocupe))/i,'g',2,'Auditoría de acusaciones: desactivas la objeción antes de que salga.'],
+[/a ver si lo he entendido|¿es as[ií]\?/i,'g',2,'Resumen para buscar el «eso es».'],
+[/por qu[eé]/i,'r',-2,'«¿Por qué…?» por escrito suena a acusación. Cámbialo por «¿qué…?» o «¿cómo…?».'],
+[/\b(siempre|nunca|jam[aá]s)\b/i,'r',-2,'Absolutos («siempre», «nunca»): por escrito se leen como reproche.'],
+[/\b[A-ZÁÉÍÓÚÑ]{4,}\b/,'r',-2,'Palabras en mayúsculas: en un chat equivalen a gritar.'],
+[/[!?¡¿]{2,}/,'w',-1,'Signos repetidos: suben el tono sin que lo notes.'],
+[/(o lo tomas|si no,? (me voy|lo dejo)|[uú]ltima vez|te denuncio|ya ver[aá]s|o me pagas)/i,'r',-3,'Ultimátum o amenaza: la otra parte solo puede defenderse.'],
+[/\b(ilegal|estafa|timo|abuso)\b/i,'w',-1,'Palabras de juicio («ilegal», «abuso»): mejor un criterio objetivo con fuente y una pregunta.']];
+function run(){const v=ta.value.trim();cnt.textContent=v.length+' caracteres';out.innerHTML='';if(!v){sem.textContent='Escribe o toca un ejemplo';dot.style.background='';return;}
+let s=0,n=0;R.forEach(r=>{if(r[0].test(v)){s+=r[2];out.insertAdjacentHTML('beforeend','<p class="'+r[1]+'">'+(r[1]==='g'?'✓ ':r[1]==='w'?'⚠ ':'✗ ')+r[3]+'</p>');n++;}});
+if(v.length>280){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muro de texto: divide en mensajes cortos, una idea por mensaje (salvo el resumen final).</p>');}
+const nums=(v.match(/\d[\d.,]*/g)||[]).length;if(nums>2&&!/a ver si lo he entendido/i.test(v)){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muchas cifras en un mensaje: una cifra por mensaje, y después silencio.</p>');}
+if(!n&&v.length<=280)out.insertAdjacentHTML('beforeend','<p>Mensaje neutro. ¿Puedes convertirlo en una etiqueta o en una pregunta de «¿cómo…?»?</p>');
+const c=s>=2?['var(--ac)','Listo para enviar']:s>=0?['var(--warn)','Mejorable']:['var(--bad)','No lo envíes así'];dot.style.background=c[0];sem.textContent=c[1];}
+let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,180);});
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.ej;run();ta.focus({preventScroll:true});});run();})();
+</script></body></html>

@@ -1,0 +1,239 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-12 · Bloque 1 — La habitación que pide tres meses de fianza</title><meta name="description" content="Gimnasio de negociar por WhatsApp: etiquetas y preguntas calibradas por escrito con una casera que pide tres meses de fianza por una habitación de 480 €."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+
+.chat{background:#0d1411 radial-gradient(circle at 1px 1px,#16201b 1px,transparent 0) 0 0/18px 18px}
+.bar{background:#13211a}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#8fa79a;margin-top:2px;font-variant-numeric:tabular-nums}
+.b.y .tm{color:#9fd9bd}
+.rules{display:grid;gap:8px}
+.rules li{list-style:none;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--ac)}
+.rules{padding:0}
+.rev textarea{all:unset;box-sizing:border-box;width:100%;min-height:96px;background:var(--s2);border:1px solid #5f7268;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--tx);white-space:pre-wrap}
+.rev textarea:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rev .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:6px 2px 10px}
+.rev .out{display:grid;gap:6px;margin-top:12px}
+.rev .out p{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--s2);border-left:3px solid var(--ln);animation:in .28s var(--e) both}
+.rev .out p.g{border-left-color:var(--ac)}.rev .out p.r{border-left-color:var(--bad)}.rev .out p.w{border-left-color:var(--warn)}
+.rev .sem{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.rev .dot{width:14px;height:14px;border-radius:50%;background:var(--ln);transition:background .3s}
+.rev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style></head><body><div class="w">
+<header class="rv"><div class="k">Gimnasio · negociar por WhatsApp</div><h1>La habitación que pide tres meses de fianza</h1><p class="lead">Buscas habitación y encuentras una que te encaja: <strong>480 € al mes más gastos</strong>, en un piso compartido. Pilar, la casera, contesta por WhatsApp: tres meses de fianza y el primero por adelantado, <strong>1.920 € para entrar</strong>. Es analítica y desconfiada: prefiere los datos y no le gustan las sorpresas. Tu objetivo es bajar lo que adelantas sin perder la habitación y, de paso, conseguir lo que te protege a ti: un contrato por escrito.</p>
+<div class="chips"><span class="chip">Maratón 12-12-2026 · Bloque 1/4</span><span class="chip">Por WhatsApp</span><span class="chip">10 turnos</span><span class="chip">Alquiler</span><span class="chip t">Etiquetas y calibradas por escrito</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Lo que te sale es contestar con la ley. Pero la ley no te da ese argumento: incluso en un piso entero de vivienda habitual se puede pedir un mes de fianza más hasta dos de garantía adicional, es decir, <strong>tres meses en total</strong>, que es justo lo que pide Pilar. Y en una <strong>habitación suelta</strong> muchas veces ni se aplica esa parte de la ley, sino lo que se pacte. Si dices «eso es ilegal», te equivocas y Pilar se la alquila a otra persona. Aquí ganas negociando, no citando artículos.</p><p>Detrás de una fianza alta casi siempre hay <strong>miedo</strong>: alguien que se fue sin pagar o que rompió cosas. Por escrito, ese miedo no se ve en la cara: hay que preguntarlo. Un espejo («¿te han pasado cosas?») y una etiqueta («parece que aquella vez te sentiste vendida») convierten una cifra cerrada en un problema que resolvéis juntos.</p><p>Con una persona <strong>analítica</strong> como Pilar, no metas prisa y dale datos: nóminas, contrato, inventario con fotos. Son garantías que a ti no te cuestan dinero y a ella le quitan el miedo. Así la fianza deja de ser la única garantía.</p></div><div class="stats"><div class="stat card"><b>15,2 €/m²</b>precio medio del alquiler en España en noviembre de 2026, un 6 % más que hace un año, según el informe de idealista (Qué!, 02-12-2026).</div><div class="stat card"><b>1 + 2</b>meses como tope en la vivienda habitual: un mes de fianza y hasta dos mensualidades de garantía adicional (El Español, 10-10-2026). Lo que pide Pilar (3 meses) cabe en ese tope.</div></div></section>
+<section class="rv"><h2><span>02</span>Seis reglas del chat</h2><ol class="rules"><li><b>Una idea por mensaje.</b> Los mensajes largos se leen en diagonal y se contesta solo a la última frase. El único mensaje largo es el resumen final.</li><li><b>El espejo se escribe.</b> Copia sus dos o tres palabras clave y añade una interrogación: «¿Incluye todo?». Después, no escribas nada más.</li><li><b>Etiqueta en lugar de suponer.</b> «Parece que…» o «Suena a que…» en vez de «Tú lo que quieres es…». Por escrito, una suposición se lee como una acusación.</li><li><b>Nada de «¿por qué?».</b> Sin tono de voz, «¿por qué cobras eso?» suena a juicio. «¿Qué incluye?» o «¿Cómo se reparte?» consiguen el mismo dato.</li><li><b>No contestes en caliente.</b> Si un mensaje te molesta, espera diez minutos. Un chat guarda todo lo que escribes, también lo que escribes enfadado.</li><li><b>Lo acordado, en un mensaje fijado.</b> Cierra con un resumen completo que la otra parte confirme («eso es») y fíjalo en el chat. Ese mensaje es tu prueba.</li></ol></section>
+<section class="rv"><h2><span>03</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Entrar con dos meses de fianza como máximo y el primer mes por adelantado, con contrato escrito e inventario.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Contrato por escrito, nada de dinero antes de firmar y las condiciones de devolución de la fianza, por escrito.</td></tr><tr><td><strong>MAAN</strong></td><td>Seguir buscando, sabiendo que los precios están altos (en septiembre, una habitación de estudiante costaba de media 689 € en Madrid y 735 € en Barcelona, según la OCU). Tu límite real es lo que puedes adelantar sin quedarte sin colchón.</td></tr><tr><td><strong>La otra parte</strong></td><td>Analítica. Le dejaron a deber dos meses y cosas rotas. Teme volver a perder dinero y tener que reclamar.</td></tr><tr><td><strong>Variables</strong></td><td>Fianza, meses por adelantado, contrato, inventario con fotos, nóminas, día y forma de pago, recibos y devolución parcial de la fianza.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>El tope de la vivienda habitual como referencia (sabiendo que 3 meses caben en él), el precio medio del alquiler y las garantías que le ofreces.</td></tr></tbody></table></div></section>
+<section class="rv"><h2><span>04</span>Lo que te sale escribir → lo que conviene enviar</h2><div class="card nos"><div><p class="h">Te sale escribir</p><p class="h">Mejor envía</p></div><div><p class="y">¿3 meses? Eso es ilegal.</p><p class="n">Seguramente te escriben muchos y te preocupa meter a alguien que luego no pague.</p></div><div><p class="y">Ya, pero yo no soy así.</p><p class="n">¿Te han pasado cosas?</p></div><div><p class="y">Te pago 1 mes y ya está.</p><p class="n">¿Cómo lo hacemos para que tú estés cubierta y a mí me dé para entrar?</p></div><div><p class="y">Te paso ya el dinero para reservar.</p><p class="n">¿Te viene bien el martes? La transferencia la hago allí, al firmar.</p></div></div></section>
+<section class="rv"><h2><span>05</span>Revisor antes de enviar</h2><div class="card rev"><label for="rvta" class="note" style="display:block;margin:0 0 8px">Escribe el mensaje que mandarías (o toca un ejemplo). El revisor busca etiquetas, preguntas calibradas y fallos típicos del canal escrito. Es orientativo: no sustituye a tu criterio.</label><textarea id="rvta" placeholder="Escribe aquí tu mensaje…"></textarea><div class="meta"><span id="rvcnt">0 caracteres</span><span>Nada sale de esta página</span></div><div class="quick row"><button type="button" data-ej="¿¿Por qué pides 3 meses?? Eso es un ABUSO">Ejemplo malo</button><button type="button" data-ej="Parece que te preocupa volver a tener a alguien que no pague. ¿Qué te haría sentir tranquila, aparte de la fianza?">Ejemplo bueno</button><button type="button" data-ej="¿Te parecería mala idea firmar un contrato con inventario y fotos de la habitación?">Busca el no</button></div><div class="sem"><span class="dot" id="rvdot" aria-hidden="true"></span><span id="rvsem" aria-live="polite"></span></div><div class="out" id="rvout" aria-live="polite"></div></div></section>
+<section class="rv"><h2><span>06</span>Test rápido</h2><div class="card qz" id="qz"><div class="q" data-a="c"><p>«¿Te han pasado cosas?»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Espejo: le invitas a contar el motivo real de los tres meses.</p></div><div class="q" data-a="x"><p>«Eso es ILEGAL, la ley dice un mes!!»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Mayúsculas, juicio y además es falso: hasta 3 meses de garantías caben en la ley.</p></div><div class="q" data-a="c"><p>«Parece que aquella vez te sentiste vendida.»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Etiqueta: nombras su miedo y deja de defenderse.</p></div><div class="q" data-a="x"><p>«Te mando los 1.920 € ahora para que no me la quiten.»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Pagar antes de ver contrato ni llaves es el mayor riesgo al alquilar una habitación.</p></div><div class="q" data-a="c"><p>«¿Te parecería mala idea firmar un contrato con inventario y fotos?»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Invita al «no» y le ofrece una garantía que no cuesta dinero.</p></div><div class="q" data-a="x"><p>«¿Por qué pides tanto?»</p><div class="bt"><button type="button" data-v="c">Bien escrito</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>«Por qué» por escrito suena a reproche. Mejor un espejo o una etiqueta.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada mensaje.</p></div></section>
+<section class="rv"><h2><span>07</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Por ley solo me puedes pedir un mes. Si no, te denuncio.»</p><p class="why">Es una amenaza y además es falso: la ley permite hasta tres meses de garantías en total. Pilar se cierra y elige a otra persona.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«¿Qué te haría sentir tranquila con alguien nuevo, aparte de la fianza?»</p><p class="why">Pilar te dice qué necesita de verdad (ingresos y alguien que responda) y puedes darle garantías que no son dinero.</p></div></div></section>
+<section class="rv"><h2><span>08</span>Frases modelo para escribir</h2><ol class="fr"><li>Seguramente te escriben muchos y te preocupa meter a alguien que luego no pague.</li><li>¿Te han pasado cosas?</li><li>Parece que aquella vez te sentiste vendida y no quieres volver a pasar por lo mismo.</li><li>¿Qué te haría sentir tranquila con alguien nuevo, aparte de la fianza?</li><li>¿Te parecería mala idea que firmemos un contrato con inventario y fotos, y te enseñe mis dos últimas nóminas?</li><li>Entre fianza y primer mes serían 1.920 € de golpe. ¿Cómo lo hacemos para que tú estés cubierta y a mí me dé para entrar?</li><li>¿Cómo lo dejamos escrito en el contrato para que ninguno tenga que acordarse de memoria?</li><li>A ver si lo he entendido: … ¿Es así?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>09</span>Simulador de WhatsApp</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">P</div><div><strong>Pilar · casera</strong><small>analítica · desconfiada tras un impago</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div></section>
+<section class="rv two"><div><h2><span>10</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Los tres meses no eran codicia: eran el miedo que dejó un impago. Lo descubriste con un espejo de cuatro palabras.</li><li>Al etiquetar ese miedo, Pilar dejó de defender la cifra y te dijo qué necesitaba de verdad.</li><li>Las garantías que no son dinero (contrato, inventario y nóminas) sustituyeron a un mes de fianza, y a ti te protegen igual.</li><li>Pilar ofreció por su cuenta devolver un mes a los seis meses. La calibrada sobre el «cómo» hizo que lo pusiera por escrito.</li></ul></div></div>
+<div><h2><span>11</span>Qué mejorar</h2><div class="card"><ul class="li"><li>No uses la ley como arma sin comprobarla: aquí habría jugado en tu contra. Antes de firmar, pásame el contrato y lo revisamos juntos.</li><li>Nunca transfieras dinero para «reservar» sin haber visto la habitación, a la casera y el contrato: es la estafa más típica.</li><li>Pide recibo o transferencia con concepto en cada pago: es tu prueba si un día hay que reclamar la fianza.</li><li>Haz el inventario con fotos fechadas y que lo firmen los dos.</li><li>Reto: escribe el primer mensaje a un anuncio real con una auditoría de acusaciones de dos líneas, sin mandarlo.</li></ul></div></div></section>
+<section class="rv"><h2><span>12</span>Fuentes</h2><ul class="src"><li><a href="https://www.que.es/2026/12/02/precio-alquiler-noviembre-espana/" target="_blank" rel="noopener">Qué! · El precio del alquiler sube un 6 % en noviembre y llega a 15,2 €/m² (02-12-2026)</a></li><li><a href="https://www.elespanol.com/sociedad/20261010/vigor-propietario-vivienda-no-podra-exigir-meses-garantia-adicional-fianza/1003744413888_0.html" target="_blank" rel="noopener">El Español · El propietario no podrá exigir más de 2 meses de garantía adicional a la fianza (10-10-2026)</a></li><li><a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/preciohabitaciones110926" target="_blank" rel="noopener">OCU · Precio de las habitaciones para estudiantes (11-09-2026)</a></li><li><a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/to-text-or-not-to-text-these-days-theres-no-question-nb" target="_blank" rel="noopener">Program on Negotiation (Harvard) · How to negotiate via text message (10-09-2026)</a></li></ul>
+<p class="note">El caso, el nombre y las cifras de la habitación (480 €) son un ejemplo para entrenar. El régimen legal de una habitación en piso compartido depende de cada caso: esto no es asesoramiento legal. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1212-b1-habitacion", "hh": 19, "h0": 40, "turnos": [{"otro": "Hola. La habitación sigue libre. 480 al mes, gastos aparte. Pido 3 meses de fianza y el primero por adelantado. Si te interesa, me dices.", "pista": "Antes de hablar de la fianza, haz una auditoría de acusaciones.", "ops": [["Hola, Pilar, gracias por contestar. Seguramente te escriben muchos y te preocupa meter a alguien que luego no pague. Me interesa mucho y quiero que estés tranquila.", "A", 10, "", "Auditoría de acusaciones: dices en voz alta su miedo antes de que lo use contra ti."], ["¿3 meses? Eso es ilegal, la ley dice un mes.", "", 2, "Pues entonces no te interesa. Suerte.", "Es falso (la ley permite hasta tres meses de garantías) y suena a acusación."], ["¿Podría ser 1 mes?", "", 4, "No, lo siento, son 3.", "Pides sin entender por qué pide tanto: el «no» le sale fácil."]]}, {"otro": "Gracias. Sí, la verdad es que me han pasado cosas.", "pista": "Un espejo de sus últimas palabras.", "ops": [["¿Te han pasado cosas?", "E", 10, "", "Espejo: le das pie a contar el motivo real."], ["Ya, pero yo no soy así.", "", 4, "Eso dicen todos.", "Te defiendes antes de saber qué pasó."], ["Lo entiendo. ¿Entonces 2 meses?", "", 4, "No, 3.", "Saltas a la cifra sin el dato clave."]]}, {"otro": "El último chico se fue debiendo dos meses y con el colchón destrozado. Desde entonces pido tres.", "pista": "No es codicia, es miedo. Etiquétalo.", "ops": [["Parece que aquella vez te sentiste vendida y no quieres volver a pasar por lo mismo.", "L", 10, "", "Etiqueta: nombras su miedo y deja de defender la cifra."], ["Ya, pero eso no es culpa mía.", "", 4, "No he dicho eso. Pero las condiciones son esas.", "Es verdad, pero suena frío y refuerza su postura."], ["Qué mala suerte.", "", 6, "Pues sí.", "Empatía genérica: no nombra lo que siente."]]}, {"otro": "Exacto. Y encima tuve que reclamar y no saqué nada.", "pista": "Una calibrada: que te diga qué la tranquilizaría además del dinero.", "ops": [["¿Qué te haría sentir tranquila con alguien nuevo, aparte de la fianza?", "C", 10, "", "Calibrada: te dice qué necesita y abre otras garantías."], ["Si hubieras tenido contrato, habrías cobrado.", "", 3, "¿Me vas a dar lecciones ahora?", "Puede que tengas razón, pero suena a lección."], ["Yo tengo nómina, eso te sirve, ¿no?", "", 6, "Bueno, algo es.", "Buen dato, pero lo das antes de saber qué necesita."]]}, {"otro": "Saber que la persona tiene ingresos y que si rompe algo responde. Y no tener que andar detrás.", "pista": "Ofrece garantías que no son dinero con una pregunta que invite al «no».", "ops": [["¿Te parecería mala idea que firmemos un contrato por escrito con inventario y fotos de la habitación, y te enseñe mis dos últimas nóminas?", "N", 10, "", "Invita al «no» y ofrece justo lo que pidió: ingresos y alguien que responda."], ["Te pago los 3 meses si me bajas el alquiler.", "", 4, "El alquiler no se toca.", "Mezclas cosas sin resolver su miedo."], ["Te enseño la nómina.", "", 6, "Vale, mándamela.", "Bien, pero te olvidas del contrato, que también te protege a ti."]]}, {"otro": "No, nada mala idea. El inventario lo tengo hecho de otra vez. ¿Y la fianza?", "pista": "Pregunta ella por la cifra. Calibrada para que trabaje en tu problema.", "ops": [["Ahora mismo, entre fianza y primer mes, serían 1.920 € de golpe. ¿Cómo lo hacemos para que tú estés cubierta y a mí me dé para entrar?", "C", 10, "", "Calibrada con un dato: le pides que resuelva tu problema sin perder su garantía."], ["1 mes y ya está.", "", 3, "Entonces no.", "Una postura sin razones."], ["¿2 meses?", "", 5, "Me lo pienso.", "Partes la diferencia sin dar motivos."]]}, {"otro": "Pues… ¿dos meses de fianza y el primero por adelantado? Con el contrato y las nóminas, me vale.", "pista": "Comprueba con un espejo.", "ops": [["¿Dos meses con contrato y nóminas?", "E", 10, "", "Espejo: lo confirma y, a menudo, añade algo más."], ["Vale, hecho. Te mando 1.440 € ahora.", "", 3, "Perfecto, te paso el número de cuenta.", "Pagar antes de firmar: todo el riesgo es tuyo."], ["¿Y uno solo?", "", 5, "No, dos.", "Aprietas justo donde ella acaba de ceder."]]}, {"otro": "Sí. Y si a los seis meses va todo bien, te devuelvo uno de los dos.", "pista": "Ella mejora su oferta. Asegura cómo se va a cumplir.", "ops": [["Me encaja. ¿Cómo lo dejamos escrito en el contrato para que ninguno tenga que acordarse de memoria?", "C", 10, "", "Calibrada sobre el «cómo»: una promesa a seis meses solo vale si está escrita."], ["Perfecto.", "", 4, "👍", "Una promesa de palabra a seis meses se olvida."], ["¿Me lo firmas?", "", 6, "Sí, claro.", "Bien, pero es una pregunta cerrada y no concreta cómo."]]}, {"otro": "Pongo una cláusula: a los 6 meses, si estás al corriente, te devuelvo un mes por transferencia. El pago, por transferencia el día 1, y te mando recibo cada mes.", "pista": "Resumen completo para el «eso es».", "ops": [["A ver si lo he entendido: 480 € al mes más gastos, por transferencia el día 1 y con recibo. Contrato por escrito con inventario y fotos, y te enseño mis dos últimas nóminas. Fianza de dos meses (960 €) y el primer mes por adelantado, al firmar. A los seis meses, si estoy al corriente, me devuelves 480 € por transferencia. ¿Es así?", "S", 10, "", "Resumen completo: el único mensaje largo que conviene enviar."], ["Ok, todo bien.", "", 4, "Bien.", "Sin resumen, detalles como el día 1 o el recibo se pierden."], ["Ok, pero que conste que 3 meses no era legal.", "", 2, "Mira, mejor busco a otra persona.", "Reproche y además falso: tira por tierra el acuerdo."]]}, {"otro": "Eso es. ¿Cuándo vienes a firmar?", "pista": "Cierre: una fecha concreta y nada de dinero hasta firmar.", "ops": [["¿Te viene bien el martes a las 19:00? Llevo las nóminas, hacemos el inventario juntos y la transferencia la hago allí al firmar.", "", 10, "Martes a las 19:00, perfecto. Te espero.", "Fecha concreta y el dinero solo al firmar: os protegéis los dos."], ["Te paso el dinero ya para reservarla.", "", 3, "Vale, te mando la cuenta.", "Pagar sin contrato ni llaves es el riesgo número uno de estafa con habitaciones."], ["Cuando puedas.", "", 6, "Ya te digo.", "Sin fecha, el acuerdo se enfría y puede aparecer otra persona."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){mins=0;st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html+((cls==='o'||cls==='y')?'<span class="tm">'+hora()+(cls==='y'?' ✓✓':'')+'</span>':'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+let mins=0;function hora(){mins++;const m=(D.h0+mins)%60,h=D.hh+Math.floor((D.h0+mins)/60);return h+':'+String(m).padStart(2,'0');}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.innerHTML=esc(r)+'<span class="tm">'+hora()+'</span>';next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Nivel negociador por escrito: sin tono de voz, conseguiste información, una propuesta suya y un acuerdo fijado en el chat.':nota>=7?'Muy bien. Revisa los turnos marcados como «Regular» y repite.':nota>=5?'Vas bien. Por escrito, más etiquetas y más «¿cómo…?», y ningún «¿por qué?».':'Repite: escribe mensajes cortos, pon nombre a lo que siente y pregunta «¿cómo…?» antes de dar cifras.';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+nota+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>
+(function(){const ta=document.getElementById('rvta'),out=document.getElementById('rvout'),cnt=document.getElementById('rvcnt'),dot=document.getElementById('rvdot'),sem=document.getElementById('rvsem');
+const R=[
+[/¿\s*(c[oó]mo|qu[eé])(?=[\s,])[^?]*\?/i,'g',2,'Pregunta calibrada: le pones a pensar en tu problema.'],
+[/(parece que|suena a|da la (impresi[oó]n|sensaci[oó]n)|me da la sensaci[oó]n de que)/i,'g',2,'Etiqueta: nombras lo que siente sin decir «yo creo que tú…».'],
+[/(mala idea|una locura|has dejado de|ser[ií]a rid[ií]culo)/i,'g',2,'Invita al «no»: la otra parte se siente segura al contestar.'],
+[/(igual (vas a pensar|piensas|te parece)|vas a pensar que|puede que pienses|seguramente (pienses|te preocupa|te preocupe))/i,'g',2,'Auditoría de acusaciones: desactivas la objeción antes de que salga.'],
+[/a ver si lo he entendido|¿es as[ií]\?/i,'g',2,'Resumen para buscar el «eso es».'],
+[/por qu[eé]/i,'r',-2,'«¿Por qué…?» por escrito suena a acusación. Cámbialo por «¿qué…?» o «¿cómo…?».'],
+[/\b(siempre|nunca|jam[aá]s)\b/i,'r',-2,'Absolutos («siempre», «nunca»): por escrito se leen como reproche.'],
+[/\b[A-ZÁÉÍÓÚÑ]{4,}\b/,'r',-2,'Palabras en mayúsculas: en un chat equivalen a gritar.'],
+[/[!?¡¿]{2,}/,'w',-1,'Signos repetidos: suben el tono sin que lo notes.'],
+[/(o lo tomas|si no,? (me voy|lo dejo)|[uú]ltima vez|te denuncio|ya ver[aá]s|o me pagas)/i,'r',-3,'Ultimátum o amenaza: la otra parte solo puede defenderse.'],
+[/\b(ilegal|estafa|timo|abuso)\b/i,'w',-1,'Palabras de juicio («ilegal», «abuso»): mejor un criterio objetivo con fuente y una pregunta.']];
+function run(){const v=ta.value.trim();cnt.textContent=v.length+' caracteres';out.innerHTML='';if(!v){sem.textContent='Escribe o toca un ejemplo';dot.style.background='';return;}
+let s=0,n=0;R.forEach(r=>{if(r[0].test(v)){s+=r[2];out.insertAdjacentHTML('beforeend','<p class="'+r[1]+'">'+(r[1]==='g'?'✓ ':r[1]==='w'?'⚠ ':'✗ ')+r[3]+'</p>');n++;}});
+if(v.length>280){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muro de texto: divide en mensajes cortos, una idea por mensaje (salvo el resumen final).</p>');}
+const nums=(v.match(/\d[\d.,]*/g)||[]).length;if(nums>2&&!/a ver si lo he entendido/i.test(v)){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muchas cifras en un mensaje: una cifra por mensaje, y después silencio.</p>');}
+if(!n&&v.length<=280)out.insertAdjacentHTML('beforeend','<p>Mensaje neutro. ¿Puedes convertirlo en una etiqueta o en una pregunta de «¿cómo…?»?</p>');
+const c=s>=2?['var(--ac)','Listo para enviar']:s>=0?['var(--warn)','Mejorable']:['var(--bad)','No lo envíes así'];dot.style.background=c[0];sem.textContent=c[1];}
+let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,180);});
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.ej;run();ta.focus({preventScroll:true});});run();})();
+</script></body></html>
