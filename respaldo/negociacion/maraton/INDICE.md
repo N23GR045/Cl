@@ -22,3 +22,5 @@
 - 2026-12-12 · Bloque 2 — La autoescuela que cobra 300 € por irte (auditoría de acusaciones): https://claude.ai/artifact/Kq63kFH45QPDQM5fb49KoL · `2026-12-12_bloque-2_autoescuela-traslado-auditoria.html`
 - 2026-12-12 · Bloque 4 — Examen: comprar un portátil gaming en Wallapop (todas las técnicas): https://claude.ai/artifact/7h5XQFqx3awXME5cnD3BQX · `2026-12-12_bloque-4_examen-portatil-wallapop.html`
 - 2026-12-12 · Resumen del día (el bloque 3 no se lanzó por límite de uso): https://claude.ai/artifact/YS4FLVHh6hohS3mjVxWZAu · `2026-12-12_bloque-4_resumen.html`
+- 2026-12-13 · Bloque 3 — El concesionario que te tasa el coche en 4.000 € (anclas y rangos): https://claude.ai/artifact/Fxh453yK8RqWson7dYGnW2 · `2026-12-13_bloque-3_coche-parte-de-pago-anclas.html`
+- 2026-12-13 · Bloque 3 — «¿Cuánto me cobras por la web del bar?» (anclas y rangos): https://claude.ai/artifact/9qJuLAYmA9nGW9kfnRMHuX · `2026-12-13_bloque-3_presupuesto-web-bar-rangos.html`
