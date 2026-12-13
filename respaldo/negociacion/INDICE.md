@@ -13,6 +13,7 @@
 | 2026-12-05 | 09 | Negociación · Sesión 9 — Estilos: analítico, complaciente y asertivo | https://claude.ai/artifact/JjRSX8eqyY8LnKq4rvFYFG |
 | 2026-12-08 | 10 | Negociación · Sesión 10 — Aversión a la pérdida, plazos y «justo» | https://claude.ai/artifact/EpCfiEFcPYhFrYnB58EsFc |
 | 2026-12-10 | 11 | Negociación · Sesión 11 — Anclas, rangos y no partir la diferencia | https://claude.ai/artifact/VZFbKKcQ8qe1XRTi13ZKVp |
+| 2026-12-12 | 12 | Negociación · Sesión 12 — Regateo Ackerman con números reales (recuperada el 13-12) | https://claude.ai/artifact/188FVCTYWRSMtSNqJzDyH5 |
 
 ## Extras (maratón)
 
@@ -20,3 +21,9 @@
 |---|---|---|---|
 | 2026-12-09 | Extra 1a | Negociación · Extra 09-12 · Bloque 1 — Gimnasio: PC gaming en Wallapop | https://claude.ai/artifact/5JNH87QpjQhy93FDvFmKUH |
 | 2026-12-09 | Extra 1b | Negociación · Extra 09-12 · Bloque 1 — Gimnasio: mejores condiciones en el trabajo | https://claude.ai/artifact/BNGzCzVeHqjijRhEdk6E6Q |
+
+## Skills propuestas
+
+| Fecha | Sesión | Skill | Tipo | Estado |
+|---|---|---|---|---|
+| 2026-12-13 | 12 | negociacion (`skills-propuestas/negociacion/SKILL.md`) | mejora: Ackerman con reglas y cierre de compraventa | pendiente de guardar en la app |
