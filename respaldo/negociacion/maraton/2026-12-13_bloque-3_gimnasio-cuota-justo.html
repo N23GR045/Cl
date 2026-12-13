@@ -1,0 +1,237 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-13 · Bloque 3 — El gimnasio que sube la cuota en enero</title><meta name="description" content="Gimnasio de la palabra «justo» y la aversión a la pérdida: negociar en persona con el gerente de tu gimnasio una subida del 23 % en la cuota."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+
+.chat{background:#0d1411 radial-gradient(circle at 1px 1px,#16201b 1px,transparent 0) 0 0/18px 18px}
+.bar{background:#13211a}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#8fa79a;margin-top:2px;font-variant-numeric:tabular-nums}
+.b.y .tm{color:#9fd9bd}
+.rules{display:grid;gap:8px}
+.rules li{list-style:none;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--ac)}
+.rules{padding:0}
+.rev textarea{all:unset;box-sizing:border-box;width:100%;min-height:96px;background:var(--s2);border:1px solid #5f7268;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--tx);white-space:pre-wrap}
+.rev textarea:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rev .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:6px 2px 10px}
+.rev .out{display:grid;gap:6px;margin-top:12px}
+.rev .out p{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--s2);border-left:3px solid var(--ln);animation:in .28s var(--e) both}
+.rev .out p.g{border-left-color:var(--ac)}.rev .out p.r{border-left-color:var(--bad)}.rev .out p.w{border-left-color:var(--warn)}
+.rev .sem{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.rev .dot{width:14px;height:14px;border-radius:50%;background:var(--ln);transition:background .3s}
+.rev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style><style>.cnt{grid-template-columns:repeat(3,1fr)}.cnt div{font-size:10.5px}.aud{display:grid;gap:8px}.aud .step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.aud .step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:800;color:var(--tx)}.aud .step b{color:var(--ac)}.quick button{min-height:44px}</style></head><body><div class="w">
+<header class="rv"><div class="k">Entrenamiento · «justo» y aversión a la pérdida</div><h1>El gimnasio que sube la cuota en enero</h1><p class="lead">Llevas dos años en tu gimnasio de barrio pagando <strong>34,90 € al mes</strong> y vas cuatro días por semana. Te llega un correo: desde el 1 de enero, <strong>42,90 €</strong> (un 23 % más). Quieres quedarte, pero no así. Óscar, el gerente, es <strong>asertivo</strong>: va con prisa, quiere ir al grano y repite que «lo justo es que todos paguemos lo mismo».</p>
+<div class="chips"><span class="chip">Maratón 13-12-2026 · Bloque 3/4</span><span class="chip">En persona</span><span class="chip">11 turnos</span><span class="chip">Proveedores · consumo</span><span class="chip t">«Justo» y aversión a la pérdida</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Dos ideas del método de Voss para cambiar cómo ve la situación la otra parte. La primera: <strong>perder pesa más que ganar</strong>. Al gerente le mueve más perder a un socio fiel que ganar 8 € al mes. Tu trabajo es que lo vea, con datos ciertos y sin amenazar.</p><p>La segunda: <strong>«justo» es una palabra cargada de emoción</strong>. Cuando Óscar dice «lo justo es que todos paguen lo mismo», no te da un argumento: te dice que teme abrir una puerta que luego no pueda cerrar. Si contestas «pues no es justo para mí», empieza un pulso que nadie gana.</p><p>La salida: etiquetar lo que hay detrás, buscar lo que sí puede mover (cisne negro: el precio lo fija la central, los extras no) y usar «justo» solo para ofrecer.</p></div><div class="stats"><div class="stat card"><b>53 €/mes</b>es la cuota media de un gimnasio en España según un cálculo propio de cuantomecuesta.com (actualizado en abril de 2026). Low cost: 10–45 €.</div><div class="stat card"><b>desde 29,90 €</b>cuesta VivaGym al mes y Fitness Park pide 37 € cada cuatro semanas sin compromiso, según la comparativa de Consumoteca (17-08-2026). Es tu MAAN real.</div></div></section>
+<section class="rv"><h2><span>02</span>«Justo» y pérdida en cinco pasos</h2><div class="aud"><div class="step"><i>1</i><div><b>Escucha la palabra «justo».</b> Cuando la otra parte dice «lo justo es…», no está dando un argumento: está diciendo cómo se siente. No la discutas; etiqueta lo que hay detrás («parece que te preocupa…»).</div></div><div class="step"><i>2</i><div><b>No la uses como arma.</b> «No es justo» acusa al otro de algo y le obliga a defenderse. Si la usas, que sea para ofrecer: «quiero ser justo contigo; si en algo sientes que no lo soy, párame».</div></div><div class="step"><i>3</i><div><b>Cambia «justo» por un criterio.</b> En lugar de pelear por quién tiene razón, pon encima de la mesa un dato que no sea tuyo: un precio de mercado, una regla conocida, lo que pone el contrato.</div></div><div class="step"><i>4</i><div><b>Enmarca en pérdida, con datos ciertos.</b> Perder algo duele más que ganar lo mismo. Di qué se pierde si no hay acuerdo (un cliente, una amistad, tiempo), siempre que sea verdad y sin convertirlo en amenaza.</div></div><div class="step"><i>5</i><div><b>Desconfía de la prisa.</b> «La oferta acaba el 31» a menudo es más flexible de lo que parece. No aceptes una cifra solo porque te meten prisa: pregunta cómo encaja.</div></div></div></section><section class="rv"><h2><span>03</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Quedarte pagando menos que con la subida, con extras que te sirvan (por ejemplo, congelar los meses que no vas), todo por escrito.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Cuota anual por debajo de 40 € al mes con algún extra (congelación, matrícula, sesiones).</td></tr><tr><td><strong>MAAN</strong></td><td>Darte de baja según tu contrato y apuntarte a una cadena low cost (desde 29,90 € al mes, Consumoteca). Es real, pero perderías tu horario y tu club.</td></tr><tr><td><strong>La otra parte</strong></td><td>Asertivo: poco tiempo, quiere resultados. Teme que se corra la voz en recepción. No controla la tarifa (la fija la central), sí algunos extras.</td></tr><tr><td><strong>Variables</strong></td><td>Modalidad (mensual o anual), meses de congelación, matrícula si vuelves, sesiones con entrenador, fecha de inicio, confirmación por correo.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Tu cuota actual (418,80 € al año), la media del mercado (53 €/mes), los precios low cost publicados y lo que diga tu contrato sobre subidas y bajas.</td></tr></tbody></table></div></section><section class="rv"><h2><span>04</span>Lo que te sale decir → lo que conviene decir</h2><div class="card nos"><div><p class="h">Te sale decir</p><p class="h">Mejor di</p></div><div><p class="y">Lo justo sería dejarme como estaba.</p><p class="n">Parece que te preocupa abrir una puerta que luego no puedas cerrar con todos.</p></div><div><p class="y">Un 23 % es un abuso.</p><p class="n">¿Cómo se decide la subida para alguien que lleva dos años viniendo cuatro días por semana?</p></div><div><p class="y">Pues me voy a VivaGym.</p><p class="n">Te va a sonar a amenaza y no lo es: si me voy, el club pierde 418,80 € al año de un socio fijo. Prefiero quedarme.</p></div><div><p class="y">Vale, firmo el anual.</p><p class="n">A ver si lo he entendido: la tarifa no la tocas, pero los extras sí. ¿Es así?</p></div></div></section><section class="rv"><h2><span>05</span>Revisor de frases</h2><div class="card rev"><label for="rvta" class="note" style="display:block;margin:0 0 8px">Escribe lo que dirías (o toca un ejemplo). El revisor busca etiquetas, preguntas calibradas, marcos de pérdida, el uso de «justo» y fallos típicos. Es orientativo: no sustituye a tu criterio.</label><textarea id="rvta" placeholder="Escribe aquí tu frase…"></textarea><div class="meta"><span id="rvcnt">0 caracteres</span><span>Nada sale de esta página</span></div><div class="quick row"><button type="button" data-ej="Esto es un ABUSO. Lo justo es que me dejéis el precio o me voy!!">Ejemplo malo</button><button type="button" data-ej="Parece que te preocupa que, si me haces un precio a mí, se entere todo el club.">Etiqueta</button><button type="button" data-ej="Te va a sonar a amenaza y no lo es: si me voy, perdéis a un socio fijo. ¿Cómo lo hacemos para que no lo pierda nadie?">Pérdida + calibrada</button></div><div class="sem"><span class="dot" id="rvdot" aria-hidden="true"></span><span id="rvsem" aria-live="polite"></span></div><div class="out" id="rvout" aria-live="polite"></div></div></section><section class="rv"><h2><span>06</span>Test rápido</h2><div class="card qz" id="qz"><div class="q" data-a="c"><p>«Quiero ser justo contigo: si en algo te pido de más, párame.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Usas «justo» para ofrecer: baja la guardia y te escucha.</p></div><div class="q" data-a="x"><p>«No es justo que me subáis un 23 %.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>«Justo» como arma: le obliga a defender al club en vez de buscar opciones.</p></div><div class="q" data-a="c"><p>«¿Se entera todo el mundo?»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Espejo: le haces contar qué tipo de excepción sí podría hacer.</p></div><div class="q" data-a="x"><p>«La oferta acaba el 31… vale, firmo ya.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>La prisa suele ser flexible. No aceptes una cifra solo por el plazo.</p></div><div class="q" data-a="c"><p>«Si me voy, el club pierde a un socio que paga 418,80 € al año.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Marco de pérdida con un dato cierto y tuyo, sin amenaza.</p></div><div class="q" data-a="x"><p>«En el gimnasio de al lado me lo dejan a 20 €.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Solo si es verdad. Inventar ofertas es engaño y se comprueba en dos minutos.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section><section class="rv"><h2><span>07</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«Lo justo es que me dejéis como estaba. Un 23 % de golpe es un abuso y si no me lo arregláis me doy de baja.»</p><p class="why">Óscar oye una acusación y un ultimátum. Responde «la puerta está abierta» y la conversación se acaba con tu baja o con tu cuota nueva.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Cinco minutos me sobran. Igual piensas que vengo a pedirte un trato que no puedes dar a nadie. Solo quiero ver qué podemos mover para que me quede.»</p><p class="why">Óscar se relaja, te cuenta que el precio lo fija la central y que los extras sí dependen de él. Ahí está el acuerdo.</p></div></div></section>
+<section class="rv"><h2><span>08</span>Frases modelo</h2><ol class="fr"><li>Igual piensas que vengo a pedirte un trato especial que no puedes dar a nadie.</li><li>Parece que te preocupa abrir una puerta que luego no puedas cerrar.</li><li>¿Se entera todo el mundo?</li><li>¿Qué puedes mover tú sin tocar la tarifa?</li><li>Te va a sonar a amenaza y no lo es: si me voy, el club pierde un socio fijo. Prefiero quedarme.</li><li>¿Sería una locura mantener el precio si pago el año ahora?</li><li>Quiero ser justo contigo: si en algo te pido de más, párame.</li><li>¿Cómo lo dejamos por escrito para que en recepción lo vean aunque no estés?</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>09</span>Simulador</h2><p class="note" style="margin:-4px 0 10px">En la recepción del gimnasio, diez minutos antes de una clase. Elige una respuesta por turno; si fallas, verás cómo reacciona Óscar y seguimos.</p>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">Ó</div><div><strong>Óscar · gerente del gimnasio</strong><small>asertivo · prisa, va al grano, «lo justo es que todos paguen lo mismo»</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div><div><b id="cA">0</b>Auditorías</div><div><b id="cP">0</b>Marcos de pérdida</div></div></div></section>
+<section class="rv two"><div><h2><span>10</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Óscar no se movió por quejas, sino cuando vio lo que perdía: un socio fijo de 418,80 € al año.</li><li>Su «lo justo es que todos paguemos lo mismo» escondía un miedo: que se corriera la voz. La etiqueta lo sacó a la luz.</li><li>El cisne negro: la tarifa la fija la central, pero los extras dependen de él. Preguntar qué sí podía mover abrió el acuerdo.</li><li>Haz la cuenta: anual a 38,90 € (466,80 €) con dos meses de congelación son 12 meses de uso repartidos en 14 de calendario, unos 33,34 € por mes de calendario. Si de verdad congelas en vacaciones, te sale más barato que antes; si no, pagas 4 € más que antes, pero 4 € menos que con la subida.</li></ul></div></div>
+<div><h2><span>11</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Antes de ir, lee tu contrato: qué dice sobre subidas, preaviso y baja. La ley de consumidores (RDL 1/2007, art. 85) considera abusivo que la empresa cambie el contrato a su antojo sin un motivo previsto y sin dejarte resolverlo.</li><li>Si la subida no estaba prevista o no te avisaron, puedes pedir la hoja de reclamaciones y acudir a consumo. Esto no es asesoramiento legal.</li><li>No digas que otro gimnasio te lo deja a 20 € si no es verdad: es engaño y se comprueba.</li><li>Usa «justo» solo para ofrecer. Si te lo lanzan, etiqueta: «parece que te preocupa…».</li><li>Reto: en tu próxima subida de una cuota (gimnasio, móvil, seguro), calcula cuánto pierde la empresa si te vas y dilo con calma, sin amenazar.</li></ul></div></div></section>
+<section class="rv"><h2><span>12</span>Fuentes</h2><ul class="src"><li><a href="https://cuantomecuesta.com/es/gimnasio/" target="_blank" rel="noopener">Cuánto me cuesta · Precio del gimnasio en España (cálculo propio, actualizado en abril de 2026)</a></li><li><a href="https://www.consumoteca.com/deporte/cuanto-cuesta-el-gimnasio-comparativa-de-precios-y-condiciones/" target="_blank" rel="noopener">Consumoteca · Cuánto cuesta el gimnasio: comparativa de precios y condiciones (17-08-2026)</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555" target="_blank" rel="noopener">BOE · Ley General para la Defensa de los Consumidores y Usuarios (RDL 1/2007), cláusulas abusivas, art. 85</a></li><li><a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/vivagym-sube-el-coste-de-mi-co/0bb82068682e26cccf" target="_blank" rel="noopener">OCU · Reclamación pública «VivaGym sube el coste de mi contrato» (03-02-2026): la cadena alega que avisó con antelación</a></li></ul>
+<p class="note">El caso, el gimnasio, los nombres y las cifras de la cuota (34,90 €, 42,90 €, 38,90 €) son un ejemplo para entrenar. Los precios de mercado tienen fuente y fecha. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1213-b3-gimnasio", "hh": 18, "h0": 48, "wa": false, "turnos": [{"otro": "Hola, ¿qué tal? Te aviso de que tengo cinco minutos, que a las siete hay clase. Si es por la subida, es para todos, ¿eh?", "pista": "Asertivo: respeta su tiempo y abre con una auditoría corta.", "ops": [["Cinco minutos me sobran. Igual piensas que vengo a pedirte un trato especial que no puedes dar a nadie. Solo quiero ver si hay algo que nos funcione a los dos.", "A", 10, "", "Auditoría breve: respetas su prisa y desactivas lo que teme."], ["Pues me parece una vergüenza: un 23 % de golpe.", "", 3, "Ya, pero todo ha subido: luz, sueldos, alquiler. Es lo que hay.", "Queja: le das pie a su discurso de siempre."], ["Vale, solo quería saber si se puede hacer algo.", "", 5, "Pues no, la verdad.", "Planteamiento cerrado y débil: le pones fácil un «no» que cierra, no uno que abre."]]}, {"otro": "Mira, lo justo es que todos paguemos lo mismo. Si a ti te dejo el precio de antes, mañana tengo cola en recepción.", "pista": "Ha dicho «justo». No discutas la palabra: etiqueta lo que hay detrás.", "ops": [["Parece que te preocupa abrir una puerta que luego no puedas cerrar con todos.", "L", 10, "", "Etiqueta: nombras su miedo real y deja de defender «lo justo»."], ["No es justo que me subáis un 23 % después de dos años.", "", 2, "Lo justo es que el gimnasio pueda pagar sus facturas.", "Pelear por quién tiene «lo justo» es un pulso emocional: nadie lo gana."], ["Bueno, pero yo no soy cualquiera, llevo dos años.", "", 5, "Ya, como la mitad del club.", "Pides trato especial sin darle un motivo que pueda defender."]]}, {"otro": "Exacto. Si hago una excepción, se entera todo el mundo.", "pista": "Espejo sobre su miedo.", "ops": [["¿Se entera todo el mundo?", "E", 10, "", "Espejo: le invitas a contar qué tipo de excepción sí podría hacer."], ["Nadie tiene por qué enterarse.", "", 4, "Siempre se enteran.", "Le prometes algo que no controlas."], ["Entonces me doy de baja hoy mismo.", "", 2, "Tú verás. La puerta está abierta.", "Amenaza antes de explorar: él se defiende y tú pierdes poder."]]}, {"otro": "Bueno… en recepción se habla mucho. Otra cosa es cambiar de plan, eso no lo ve nadie. Pero el precio de antes, no.", "pista": "Ha abierto una puerta (cisne negro). Pregunta calibrada.", "ops": [["¿Qué planes hay que te sirvan a ti y no se vean como una excepción?", "C", 10, "", "Calibrada: le pones a resolver tu problema con sus propias reglas."], ["¿Qué planes tenéis?", "C", 7, "Mensual, trimestral y anual. Lo tienes en la web.", "Calibrada, pero genérica: te manda a la web."], ["No quiero cambiar de plan, quiero mi precio.", "", 3, "Pues entonces no puedo ayudarte.", "Cierras la única puerta que había abierto."]]}, {"otro": "Está el anual: pagas doce meses por adelantado y sale a 38,90 al mes. Lo tomas o lo dejas, la oferta acaba el 31.", "pista": "Cifra y prisa. No respondas a la cifra: pon su pérdida sobre la mesa, sin amenazar.", "ops": [["Te va a sonar a amenaza y no lo es. Si me voy, el club pierde a un socio que viene cuatro días por semana y paga 418,80 € al año. Prefiero quedarme. ¿Cómo lo hacemos para que eso no lo pierda nadie?", "APC", 10, "", "Auditoría, marco de pérdida y calibrada: ve lo que pierde y le das la tarea de evitarlo."], ["Pues en VivaGym tengo cuotas desde 29,90. Me voy mañana.", "", 3, "Pues allí tendrás cola en las máquinas. Tú decides.", "El dato es cierto, pero usado como ultimátum le obliga a defender su club."], ["Vale, el anual a 38,90. ¿Dónde firmo?", "", 4, "Ahí mismo, en recepción.", "Aceptas la primera cifra por una prisa que seguramente no era tanta."]]}, {"otro": "Vale, vale, lo entiendo. Socios que se van en enero veo todos los años. ¿Qué propones?", "pista": "Te pide cifra. Proponla con una pregunta que invite al «no».", "ops": [["¿Sería una locura mantener el anual a 34,90 al mes si lo pago ya, en diciembre, antes de que entre la subida?", "N", 10, "", "Invita al «no»: se siente seguro para contestar y la propuesta lleva tu cifra."], ["Lo justo sería dejarme como estaba.", "", 3, "«Lo justo», «lo justo»… Lo justo es que el gimnasio no cierre.", "«Justo» como arma: lo vive como acusación."], ["Dime tú cuánto me puedes dejar.", "", 5, "38,90 y ya es mucho.", "Le dejas anclar con su cifra."]]}, {"otro": "Una locura, sí. A 34,90 no puedo: el sistema de la central no me deja meter un precio por debajo de la tarifa del año.", "pista": "Límite real. Etiqueta y pregunta por lo que sí puede mover.", "ops": [["Suena a que el precio está atado y no depende de ti. ¿Qué sí puedes mover dentro del anual sin tocar la tarifa?", "LC", 10, "", "Etiqueta + calibrada: aceptas su límite y le llevas a las variables que controla."], ["Pues cambia el sistema.", "", 2, "Ya, claro, lo cambio yo.", "Le pides lo imposible: se cierra."], ["¿Por qué no te deja?", "", 4, "Porque lo decide la central. ¿Algo más?", "«¿Por qué?» suena a acusación y no abre nada nuevo."]]}, {"otro": "Puedo darte dos meses de congelación gratis, la matrícula gratis si un día te das de baja y vuelves, y una sesión con entrenador. Eso no sale en la tarifa.", "pista": "Resume para conseguir un «eso es».", "ops": [["A ver si lo he entendido: la tarifa no la puedes tocar porque la fija la central, te preocupa que se vea como trato especial, y lo que sí puedes mover son extras que no salen en recepción. ¿Es así?", "S", 10, "", "Resumen con sus motivos y sus miedos: busca el «eso es»."], ["Eso no me sirve de nada.", "", 3, "Pues es lo que hay.", "Desprecias lo que ofrece sin ver cuánto vale para ti."], ["Vale, pues todo eso.", "", 6, "Perfecto, te lo apunto.", "Aceptas deprisa: no compruebas que entendéis lo mismo."]]}, {"otro": "Eso es. Justo eso. ¿Entonces qué, te quedas?", "pista": "Tu propuesta final: cerrada y con algo que no te cuesta. Usa «justo» para ofrecer.", "ops": [["Quiero ser justo contigo: si en algo te pido de más, párame. Anual a 38,90, con los dos meses de congelación, la matrícula gratis si vuelvo y la sesión de entrenador en enero. Y le diré a la central lo bien que me has atendido.", "", 10, "", "«Justo» para ofrecer, propuesta cerrada y algo que no te cuesta y a él le importa: que la central sepa que te ha atendido bien."], ["Me quedo si me dejas 34,90; si no, me voy.", "", 2, "Pues te echaremos de menos.", "Ultimátum sobre algo que ya te dijo que no puede hacer."], ["Vale, me quedo a 38,90.", "", 5, "Genial.", "Te dejas los extras que él mismo había ofrecido."]]}, {"otro": "Hecho. Te lo apunto.", "pista": "Un «sí» no vale sin el «cómo». Calibrada de ejecución.", "ops": [["Genial. ¿Cómo lo dejamos por escrito para que en recepción vean lo de la congelación y la matrícula si un día no estás tú?", "C", 10, "", "Calibrada de ejecución: el acuerdo no depende de la memoria de Óscar."], ["Perfecto, gracias. ¡Hasta mañana!", "", 4, "¡Hasta mañana!", "Sin nada escrito, los extras dependen de que Óscar se acuerde."], ["¿Me lo firmas?", "", 6, "Hombre, firmar… ya te lo pongo en la ficha.", "Buena intención, pero pregunta cerrada: él decide cómo."]]}, {"otro": "Te lo mando al correo desde el sistema y lo dejo en tu ficha con una nota.", "pista": "Regla de tres: confírmalo por tercera vez, con otras palabras.", "ops": [["Perfecto. Entonces: anual a 38,90, dos meses de congelación, matrícula gratis si vuelvo y sesión con entrenador en enero, todo en el correo de hoy. Si en algo me he pasado, dímelo.", "", 10, "", "Tercera confirmación con los cuatro puntos: si había un «sí» falso, sale ahora."], ["Vale.", "", 5, "Venga.", "Lo das por hecho sin repasar los detalles."], ["¿Qué hago si no me llega el correo?", "C", 7, "Pues vienes y lo miramos.", "Calibrada útil, pero no repasas el acuerdo."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',P:'Marco de pérdida',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){mins=0;st={t:0,pts:0,c:{E:0,L:0,C:0,S:0,A:0,P:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html+((D.wa&&(cls==='o'||cls==='y'))?'<span class="tm">'+hora()+(cls==='y'?' ✓✓':'')+'</span>':'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+let mins=0;function hora(){mins++;const m=(D.h0+mins)%60,h=D.hh+Math.floor((D.h0+mins)/60);return h+':'+String(m).padStart(2,'0');}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S','A','P'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing',D.wa?'escribiendo…':'pensando…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.innerHTML=esc(r)+(D.wa?'<span class="tm">'+hora()+'</span>':'');next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?"Nivel negociador: no peleaste por «lo justo», hiciste ver lo que se perdía y saliste con los extras por escrito.":nota>=7?"Muy bien. Revisa los turnos marcados como «Regular» y repite.":nota>=5?"Vas bien. Etiqueta el «justo» del otro y busca qué puede mover sin tocar la tarifa.":"Repite: nada de «no es justo» ni ultimátums; etiqueta, pregunta «¿qué puedes mover?» y enmarca la pérdida con datos.";
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+' · Auditorías '+st.c.A+' · Marcos de pérdida '+st.c.P+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>
+(function(){const ta=document.getElementById('rvta'),out=document.getElementById('rvout'),cnt=document.getElementById('rvcnt'),dot=document.getElementById('rvdot'),sem=document.getElementById('rvsem');
+const R=[
+[/(quiero ser justo contigo|p[aá]rame|dime si en algo (no )?(soy|estoy siendo) justo)/i,'g',2,'Usas «justo» para ofrecer, no para acusar: la otra parte baja la guardia.'],
+[/(no es justo|lo justo es|injust[oa])/i,'w',-1,'«Justo» lanzado como arma enciende al otro. Cámbialo por un criterio objetivo con fuente.'],
+[/(perder|pierde|pierdes|perd[eé]is|te quedas sin|os quedáis sin|nos cuesta)/i,'g',1,'Marco de pérdida: lo que se pierde pesa más que lo que se gana. Que sea un dato cierto, no una amenaza.'],
+[/¿\s*(c[oó]mo|qu[eé])(?=[\s,])[^?]*\?/i,'g',2,'Pregunta calibrada: le pones a pensar en tu problema.'],
+[/(parece que|suena a|da la (impresi[oó]n|sensaci[oó]n)|me da la sensaci[oó]n de que)/i,'g',2,'Etiqueta: nombras lo que siente sin decir «yo creo que tú…».'],
+[/(mala idea|una locura|has dejado de|ser[ií]a rid[ií]culo)/i,'g',2,'Invita al «no»: la otra parte se siente segura al contestar.'],
+[/(igual (vas a pensar|piensas|te parece)|vas a pensar que|te va a (parecer|sonar)|puede que pienses|seguramente (pienses|te preocupa|te preocupe)|lo [uú]ltimo que quiero)/i,'g',2,'Auditoría de acusaciones: desactivas la objeción antes de que salga.'],
+[/a ver si lo he entendido|¿es as[ií]\?/i,'g',2,'Resumen para buscar el «eso es».'],
+[/por qu[eé]/i,'r',-2,'«¿Por qué…?» suena a acusación. Cámbialo por «¿qué…?» o «¿cómo…?».'],
+[/\b(siempre|nunca|jam[aá]s)\b/i,'r',-2,'Absolutos («siempre», «nunca»): suenan a reproche.'],
+[/\b[A-ZÁÉÍÓÚÑ]{4,}\b/,'r',-2,'Palabras en mayúsculas: equivalen a gritar.'],
+[/[!?¡¿]{2,}/,'w',-1,'Signos repetidos: suben el tono sin que lo notes.'],
+[/(o lo tomas|si no,? (me voy|lo dejo)|[uú]ltima vez|(te|os) denuncio|ya ver[aá]s|o me pagas)/i,'r',-3,'Ultimátum o amenaza: la otra parte solo puede defenderse.'],
+[/\b(ilegal|estafa|timo|abuso)\b/i,'w',-1,'Palabras de juicio («ilegal», «abuso»): mejor un criterio objetivo con fuente y una pregunta.']];
+function run(){const v=ta.value.trim();cnt.textContent=v.length+' caracteres';out.innerHTML='';if(!v){sem.textContent='Escribe o toca un ejemplo';dot.style.background='';return;}
+let s=0,n=0;R.forEach(r=>{if(r[0].test(v)){s+=r[2];out.insertAdjacentHTML('beforeend','<p class="'+r[1]+'">'+(r[1]==='g'?'✓ ':r[1]==='w'?'⚠ ':'✗ ')+r[3]+'</p>');n++;}});
+if(v.length>280){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Demasiado largo: una idea cada vez (salvo el resumen final).</p>');}
+const nums=(v.match(/\d[\d.,]*/g)||[]).length;if(nums>2&&!/a ver si lo he entendido/i.test(v)){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muchas cifras a la vez: una cifra, su motivo y después silencio.</p>');}
+if(!n&&v.length<=280)out.insertAdjacentHTML('beforeend','<p>Mensaje neutro. ¿Puedes convertirlo en una etiqueta o en una pregunta de «¿cómo…?»?</p>');
+const c=s>=2?['var(--ac)','Listo para enviar']:s>=0?['var(--warn)','Mejorable']:['var(--bad)','No lo envíes así'];dot.style.background=c[0];sem.textContent=c[1];}
+let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,180);});
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.ej;run();ta.focus({preventScroll:true});});run();})();
+</script></body></html>

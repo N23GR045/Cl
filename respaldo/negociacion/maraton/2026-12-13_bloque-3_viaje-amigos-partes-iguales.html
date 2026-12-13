@@ -1,0 +1,237 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-13 · Bloque 3 — «Lo justo es a partes iguales»: el viaje con amigos</title><meta name="description" content="Gimnasio de la palabra «justo» y la aversión a la pérdida: renegociar por WhatsApp con un amigo el reparto de gastos de un viaje, sin romper la amistad."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+
+.chat{background:#0d1411 radial-gradient(circle at 1px 1px,#16201b 1px,transparent 0) 0 0/18px 18px}
+.bar{background:#13211a}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#8fa79a;margin-top:2px;font-variant-numeric:tabular-nums}
+.b.y .tm{color:#9fd9bd}
+.rules{display:grid;gap:8px}
+.rules li{list-style:none;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--ac)}
+.rules{padding:0}
+.rev textarea{all:unset;box-sizing:border-box;width:100%;min-height:96px;background:var(--s2);border:1px solid #5f7268;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--tx);white-space:pre-wrap}
+.rev textarea:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rev .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:6px 2px 10px}
+.rev .out{display:grid;gap:6px;margin-top:12px}
+.rev .out p{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--s2);border-left:3px solid var(--ln);animation:in .28s var(--e) both}
+.rev .out p.g{border-left-color:var(--ac)}.rev .out p.r{border-left-color:var(--bad)}.rev .out p.w{border-left-color:var(--warn)}
+.rev .sem{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.rev .dot{width:14px;height:14px;border-radius:50%;background:var(--ln);transition:background .3s}
+.rev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style><style>.cnt{grid-template-columns:repeat(3,1fr)}.cnt div{font-size:10.5px}.aud{display:grid;gap:8px}.aud .step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.aud .step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:800;color:var(--tx)}.aud .step b{color:var(--ac)}.quick button{min-height:44px}</style></head><body><div class="w">
+<header class="rv"><div class="k">Entrenamiento · «justo» y aversión a la pérdida</div><h1>«Lo justo es a partes iguales»</h1><p class="lead">Volvéis de un fin de semana en una casa rural, cinco amigos. Dani lo adelantó todo con su tarjeta: casa 700 €, compra común 150 €, bebidas 200 € y una excursión en quad 240 € (cuatro personas). Total, <strong>1.290 €</strong>. Dani manda al grupo «<strong>258 € cada uno</strong>». Tú no bebes y no fuiste al quad: lo tuyo serían <strong>170 €</strong>. Dani es <strong>analítico</strong>: lleva un Excel, le gustan las reglas claras y odia los líos.</p>
+<div class="chips"><span class="chip">Maratón 13-12-2026 · Bloque 3/4</span><span class="chip">WhatsApp</span><span class="chip">11 turnos</span><span class="chip">Deudas entre amigos</span><span class="chip t">«Justo» y aversión a la pérdida</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave</h2><div class="card idea"><p>Entre amigos, «a partes iguales» suena a lo más justo, y por eso es difícil de cambiar: quien lo discute parece tacaño. Si contestas «no es justo para mí», Dani oye que le llamas injusto después de dos horas con el Excel.</p><p>La clave es separar a la persona del criterio. Etiqueta lo que le preocupa (que nadie se sienta vigilado, no quedar como el contable), dale una <strong>regla externa</strong> que no sea tuya y enmarca la <strong>pérdida</strong> de verdad: no son 88 €, son las ganas de repetir el viaje.</p><p>Con un analítico, datos y método sencillo: el reparto por partidas en una app (por ejemplo, tu Reparto de Deudas) hace el trabajo y nadie queda como el malo.</p></div><div class="stats"><div class="stat card"><b>+10 € o +33 %</b>es el límite de la regla que propone el economista Fernando Trías de Bes para la cuenta del restaurante, y sirve de referencia aquí: si al dividir pagas más que eso sobre lo tuyo, cada uno paga lo suyo y lo común se reparte (El Español, 06-10-2026). Aquí son 88 € y un 52 % más.</div><div class="stat card"><b>4.685 M€</b>dividieron los usuarios españoles de Tricount en 2025, un 50 % más que en 2024, según su informe anual (Finantres, 22-06-2026). Repartir gastos con apps ya es lo normal.</div></div></section>
+<section class="rv"><h2><span>02</span>«Justo» y pérdida en cinco pasos</h2><div class="aud"><div class="step"><i>1</i><div><b>Escucha la palabra «justo».</b> Cuando la otra parte dice «lo justo es…», no está dando un argumento: está diciendo cómo se siente. No la discutas; etiqueta lo que hay detrás («parece que te preocupa…»).</div></div><div class="step"><i>2</i><div><b>No la uses como arma.</b> «No es justo» acusa al otro de algo y le obliga a defenderse. Si la usas, que sea para ofrecer: «quiero ser justo contigo; si en algo sientes que no lo soy, párame».</div></div><div class="step"><i>3</i><div><b>Cambia «justo» por un criterio.</b> En lugar de pelear por quién tiene razón, pon encima de la mesa un dato que no sea tuyo: un precio de mercado, una regla conocida, lo que pone el contrato.</div></div><div class="step"><i>4</i><div><b>Enmarca en pérdida, con datos ciertos.</b> Perder algo duele más que ganar lo mismo. Di qué se pierde si no hay acuerdo (un cliente, una amistad, tiempo), siempre que sea verdad y sin convertirlo en amenaza.</div></div><div class="step"><i>5</i><div><b>Habla en privado antes que en el grupo.</b> Nadie cede delante de cuatro personas. En privado, la otra parte puede cambiar de idea sin quedar mal.</div></div></div></section><section class="rv"><h2><span>03</span>Tu hoja de preparación</h2><div class="card"><table class="t"><tbody><tr><td><strong>Objetivo</strong></td><td>Pagar 170 € (tu parte de casa y compra común), con Dani de acuerdo y sin mal rollo en el grupo.</td></tr><tr><td><strong>Mínimo aceptable</strong></td><td>Que se excluya al menos el quad (48 € de tu parte: pagarías 210 € en vez de 258 €) y se hable de las bebidas.</td></tr><tr><td><strong>MAAN</strong></td><td>Pagar 258 € y comentarlo antes del próximo viaje. Pierdes 88 €, pero no la amistad. No es una mala alternativa, y saberlo te quita presión.</td></tr><tr><td><strong>La otra parte</strong></td><td>Analítico: quiere que cuadre y no quiere líos. Adelantó 1.290 €. Teme quedar como «el contable» ante el grupo.</td></tr><tr><td><strong>Variables</strong></td><td>Qué gastos son comunes, quién participó en cada uno, cuándo pagas tú, quién lo comunica al grupo y con qué herramienta.</td></tr><tr><td><strong>Criterios objetivos</strong></td><td>Los tickets, quién participó en cada gasto y la regla de +10 € / +33 % de Trías de Bes.</td></tr></tbody></table></div></section><section class="rv"><h2><span>04</span>Lo que te sale decir → lo que conviene decir</h2><div class="card nos"><div><p class="h">Te sale decir</p><p class="h">Mejor di</p></div><div><p class="y">No es justo que pague lo que no he bebido.</p><p class="n">Parece que te importa que nadie se sienta vigilado ni contando lo que come cada uno.</p></div><div><p class="y">Los demás os habéis bebido 200 € 🙃</p><p class="n">Hay una regla que explica Trías de Bes: si pagas más de 10 € o un 33 % sobre lo tuyo, cada uno paga lo suyo.</p></div><div><p class="y">Que se quejen, no es mi problema.</p><p class="n">No quiero que por esto perdamos las ganas de repetir.</p></div><div><p class="y">Cuando lo mandes, te pago.</p><p class="n">Te hago ahora el Bizum de 170 € para que no adelantes más tiempo.</p></div></div></section><section class="rv"><h2><span>05</span>Revisor de frases</h2><div class="card rev"><label for="rvta" class="note" style="display:block;margin:0 0 8px">Escribe lo que dirías (o toca un ejemplo). El revisor busca etiquetas, preguntas calibradas, marcos de pérdida, el uso de «justo» y fallos típicos. Es orientativo: no sustituye a tu criterio.</label><textarea id="rvta" placeholder="Escribe aquí tu frase…"></textarea><div class="meta"><span id="rvcnt">0 caracteres</span><span>Nada sale de esta página</span></div><div class="quick row"><button type="button" data-ej="NO es justo. Yo no pienso pagar vuestras copas!!">Ejemplo malo</button><button type="button" data-ej="Parece que lo que te preocupa es quedar tú como el que lo complica.">Etiqueta</button><button type="button" data-ej="No quiero que por esto perdamos las ganas de repetir. ¿Te parecería mala idea separar por partidas?">Pérdida + no</button></div><div class="sem"><span class="dot" id="rvdot" aria-hidden="true"></span><span id="rvsem" aria-live="polite"></span></div><div class="out" id="rvout" aria-live="polite"></div></div></section><section class="rv"><h2><span>06</span>Test rápido</h2><div class="card qz" id="qz"><div class="q" data-a="c"><p>«Gracias por adelantarlo todo. Te va a parecer que soy el típico que cuenta céntimos…»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Agradecer y auditar antes de la cifra: Dani no se pone a la defensiva.</p></div><div class="q" data-a="x"><p>«No es justo para mí.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Le acusas de injusto a quien ha hecho el trabajo.</p></div><div class="q" data-a="c"><p>«¿No acabamos nunca?»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Espejo: le dejas explicar qué le da miedo del reparto.</p></div><div class="q" data-a="x"><p>«Los demás os habéis bebido 200 € 🙃»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Ironía por escrito = reproche. Se lee peor de lo que suena.</p></div><div class="q" data-a="c"><p>«No quiero que por esto perdamos las ganas de repetir.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Marco de pérdida cierto: lo que está en juego es el próximo viaje.</p></div><div class="q" data-a="x"><p>«Cuando lo mandes al grupo, te pago.»</p><div class="bt"><button type="button" data-v="c">Buena idea</button><button type="button" data-v="x">Mejor no</button></div><p class="ex" hidden>Paga tú primero: Dani ya ha adelantado bastante.</p></div><p class="qs" id="qsc" aria-live="polite">Toca una opción en cada frase.</p></div></section><section class="rv"><h2><span>07</span>Ejemplo malo y bueno</h2><div class="vs">
+<div class="card"><div class="lab">Malo</div><p class="msg">«¿258? Yo no bebí ni fui al quad, no es justo. No pienso pagar eso.»</p><p class="why">Dani lee «no es justo» como «eres injusto» y defiende su Excel. El grupo se entera, tú quedas como el tacaño y él, dolido.</p></div>
+<div class="card ok"><div class="lab">Bueno</div><p class="msg">«Gracias por adelantarlo todo y por hacer las cuentas, de verdad. Te va a parecer que soy el típico que cuenta céntimos. ¿Tienes un minuto para comentarte una cosa del reparto?»</p><p class="why">Dani se siente reconocido y abierto a escuchar. La conversación va de cómo hacerlo, no de quién tiene razón.</p></div></div></section>
+<section class="rv"><h2><span>08</span>Frases modelo</h2><ol class="fr"><li>Gracias por adelantarlo todo. Te va a parecer que soy el típico que cuenta céntimos.</li><li>Parece que te importa que nadie se sienta vigilado.</li><li>¿No acabamos nunca?</li><li>¿Qué método te parecería sencillo para que cuadre y nadie pague lo que no ha usado?</li><li>Hay una regla: si pagas más de 10 € o un 33 % sobre lo tuyo, cada uno paga lo suyo.</li><li>No quiero que por esto perdamos las ganas de repetir.</li><li>¿Te parecería mala idea meterlo en la app por partidas y que lo mandes tú?</li><li>Y si en algo crees que no estoy siendo justo contigo, dímelo.</li></ol></section>
+<section class="rv" aria-labelledby="simh"><h2 id="simh"><span>09</span>Simulador</h2><p class="note" style="margin:-4px 0 10px">Por WhatsApp, en privado con Dani, la noche que volvéis. Por escrito no hay tono ni silencios: cada palabra pesa más. Elige una respuesta por turno; si fallas, verás la reacción de Dani y seguimos.</p>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">D</div><div><strong>Dani · organizador del viaje</strong><small>analítico · Excel, reglas claras, odia los líos</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div><div><b id="cA">0</b>Auditorías</div><div><b id="cP">0</b>Marcos de pérdida</div></div></div></section>
+<section class="rv two"><div><h2><span>10</span>Aprendizajes</h2><div class="card"><ul class="li"><li>Dani no defendía 258 €: defendía no meterse en líos ni quedar como el contable. La etiqueta lo sacó.</li><li>La regla de Trías de Bes funcionó porque no era tuya: a un analítico le convence un criterio, no una queja.</li><li>La pérdida real no eran 88 €, sino las ganas de repetir el viaje. Dicho con calma, movió más que cualquier cifra.</li><li>Pagar tú primero los 170 € quitó a Dani la carga de adelantar y cerró el acuerdo con hechos.</li></ul></div></div>
+<div><h2><span>11</span>Qué mejorar</h2><div class="card"><ul class="li"><li>Habla en privado antes que en el grupo: nadie cede delante de cuatro personas.</li><li>Usa «justo» solo para ofrecer («si en algo no soy justo contigo, dímelo»), nunca para acusar.</li><li>Antes del próximo viaje, acordad el método por escrito (gastos comunes y por participante) y apuntadlo en Reparto de Deudas desde el primer ticket.</li><li>Si quieres que se te escuche por 88 €, acepta también pagar tu parte de cosas que no te apetecían pero que eran comunes.</li><li>Reto: la próxima vez que alguien te diga «lo justo es…», etiqueta lo que hay detrás antes de contestar.</li></ul></div></div></section>
+<section class="rv"><h2><span>12</span>Fuentes</h2><ul class="src"><li><a href="https://www.elespanol.com/sociedad/20261006/fernando-trias-bes-economista-pagar-cuenta-sin-perder-dinero-aplico-regla-eur/1003744395270_0.html" target="_blank" rel="noopener">El Español · Fernando Trías de Bes y su regla para pagar la cuenta entre amigos (06-10-2026)</a></li><li><a href="https://finantresnoticias.com/bancos/gasto-compartido-festivales-verano-tricount-bunq/" target="_blank" rel="noopener">Finantres · Gasto compartido y datos de Tricount by bunq (22-06-2026, actualizado 23-09-2026)</a></li></ul>
+<p class="note">El caso, los nombres y las cifras del viaje son un ejemplo para entrenar. La regla de Trías de Bes y los datos de Tricount tienen fuente y fecha. Método de Chris Voss y Tahl Raz y método Harvard, explicados con palabras propias. Firmeza sí, engaño no.</p></section>
+</div><script>window.__D={"slug": "m1213-b3-viaje", "hh": 22, "h0": 6, "wa": true, "turnos": [{"otro": "Bueno, ya tengo las cuentas del viaje 🙌 1.290 € entre 5 = 258 € cada uno. Mandad Bizum cuando podáis 😊", "pista": "Antes de hablar de cifras, agradece y haz una auditoría.", "ops": [["Gracias por adelantarlo todo y por hacer las cuentas, de verdad. Te va a parecer que soy el típico que cuenta céntimos después de un viaje. ¿Tienes un minuto para comentarte una cosa del reparto?", "A", 10, "", "Agradecimiento + auditoría: Dani no se pone a la defensiva."], ["¿258? Yo no bebí ni fui al quad, no pienso pagar eso.", "", 2, "Vaya… pues lo hemos hecho siempre así.", "El «no pienso» llega antes que el gracias: se pone a la defensiva."], ["Ok 👍", "", 3, "👍", "Pagas 88 € de más por no tener una conversación de dos minutos."]]}, {"otro": "Claro, dime. Aunque ya te digo que lo justo es a partes iguales, siempre lo hemos hecho así.", "pista": "Ha dicho «justo». No la discutas: etiqueta lo que hay detrás.", "ops": [["Parece que te importa que nadie se sienta vigilado ni contando lo que come cada uno.", "L", 10, "", "Etiqueta: reconoces su motivo y deja de defender la palabra."], ["Pues no es justo para mí.", "", 3, "¿Ahora resulta que soy injusto? Me he pasado dos horas con el Excel.", "Contraatacas con la misma palabra: lo lee como acusación."], ["Ya, pero esta vez es distinto.", "", 5, "¿Distinto en qué?", "Abre algo, pero no conecta con lo que le preocupa."]]}, {"otro": "Eso. Que luego es un rollo: uno no come carne, otro no bebe… Si empezamos a separar, no acabamos nunca.", "pista": "Espejo.", "ops": [["¿No acabamos nunca?", "E", 10, "", "Espejo: le dejas explicar de dónde viene su miedo."], ["Yo no he dicho de separarlo todo.", "", 5, "Ya, pero empieza así.", "Te defiendes en vez de dejarle hablar."], ["Bueno, tampoco es para tanto.", "", 3, "Para ti no, que no llevas el Excel 😅", "Quitas importancia a lo que le preocupa."]]}, {"otro": "Hombre, el año pasado nos tiramos una semana discutiendo lo del barco. Yo solo quiero que cuadre y ya.", "pista": "Analítico: quiere un método sencillo. Pregunta calibrada.", "ops": [["Te entiendo. ¿Qué método te parecería sencillo para que cuadre y nadie pague lo que no ha usado?", "C", 10, "", "Calibrada: le pones a diseñar la solución con sus reglas."], ["Pues que cuadre bien, que yo no bebo.", "", 4, "Ya, ya lo sé…", "Repites tu postura en vez de invitarle a resolver."], ["Ya.", "", 3, "Ya.", "Por escrito, el silencio no funciona igual: parece desinterés."]]}, {"otro": "No sé… ¿quitar las bebidas y el quad a los que no participaron? Pero eso sería solo por ti, ¿no?", "pista": "Dale un criterio externo, con fuente.", "ops": [["Algo así. Hay una regla que propone el economista Fernando Trías de Bes para la cuenta del restaurante y que sirve aquí: si al dividir pagas más de 10 € o un 33 % por encima de lo tuyo, cada uno paga lo suyo y lo común se reparte. Aquí son 88 € y un 52 % más.", "", 10, "", "Criterio externo con datos: a un analítico le convence una regla, no una queja."], ["Sí, porque los demás os habéis bebido 200 € 🙃", "", 2, "Bueno, bueno… tampoco hace falta.", "Ironía por escrito = reproche."], ["Sí, solo por mí.", "", 6, "Vale, pero entonces los demás pagan más…", "Es verdad, pero sin criterio suena a privilegio."]]}, {"otro": "Ostras, 88 €. No lo había mirado así. Pero los demás pasarían de 258 a 280 y se van a quejar.", "pista": "Marco de pérdida honesto: qué se pierde si el reparto queda mal.", "ops": [["Lo que no quiero es que por esto perdamos las ganas de repetir. Pagar lo que no has disfrutado escuece más que 22 € a cada uno; y a quien bebió y fue al quad le sale a 280, que es lo que le costó.", "P", 10, "", "Marco de pérdida cierto: lo que está en juego es el próximo viaje, no 88 €."], ["Que se quejen, no es mi problema.", "", 2, "Ya, pero me lo van a decir a mí.", "Le dejas solo con el marrón: él es quien da la cara."], ["Bueno, son solo 22 € más cada uno.", "", 5, "Ya, pero se nota.", "Minimizas su coste en vez de enseñar lo que se pierde si no."]]}, {"otro": "Ya… también es verdad. Pero no quiero ser yo el que lo cambie, que parece que voy de contable.", "pista": "Cisne negro: le frena quedar mal ante el grupo. Etiqueta.", "ops": [["Suena a que te preocupa quedar como el que lo complica, cuando has sido el que más ha currado.", "L", 10, "", "Etiqueta: le quitas el miedo a quedar mal y reconoces su trabajo."], ["Pues lo digo yo en el grupo y ya.", "", 5, "Mmm… preferiría que no lo sacaras así en el grupo.", "Resuelve tu parte, pero le quita el control y puede sonar a reproche público."], ["Tranquilo, nadie va a pensar eso.", "", 4, "Tú no los conoces cuando hay dinero 😂", "Le niegas lo que siente en vez de reconocerlo."]]}, {"otro": "Tal cual. Me he pasado dos horas con esto.", "pista": "Busca el «no» con una propuesta que le deje el control.", "ops": [["¿Te parecería mala idea meterlo en Reparto de Deudas marcando quién participó en cada gasto? Lo calcula sola y lo mandas tú, como siempre.", "N", 10, "", "Invita al «no» y le deja el papel de organizador. La app hace de criterio."], ["Vale, pues lo hago yo, pásame el Excel.", "", 5, "Eh… vale, si quieres.", "Le quitas su papel: puede sentir que le corriges."], ["Pues haz otro Excel.", "", 3, "Otro Excel, sí, otras dos horas 😩", "Le cargas más trabajo justo cuando se queja de eso."]]}, {"otro": "No, mala idea no es. Así lo calcula la app y no soy yo 😂 ¿Entonces a ti te salen 170?", "pista": "Resume para conseguir el «eso es».", "ops": [["Sí, 170. A ver si lo he entendido: quieres que cuadre, que nadie se sienta vigilado y no quedar tú como el contable. Con la app, lo común va a partes iguales, lo demás a quien participó, y lo calcula ella, no tú. ¿Es así?", "S", 10, "", "Resumen con sus motivos: le das la ocasión de decir «eso es»."], ["Sí, 170, y no 258 😉", "", 6, "Ja, ja. Vale.", "Correcto, pero con retintín; no confirmas lo que le importa a él."], ["Sí, 170.", "", 7, "Ok.", "Bien, pero te saltas el resumen que cierra la parte emocional."]]}, {"otro": "Eso es 👌 Pues lo meto esta noche y lo mando al grupo.", "pista": "Un «sí» sin «cómo» no vale. Paga tú primero y pregunta por lo que puede torcerse.", "ops": [["Genial. Te hago ahora mismo el Bizum de 170 € para que no sigas adelantando. ¿Cómo lo hacemos si alguien del grupo pregunta por el cambio?", "C", 10, "", "Pagas primero y preparas el «qué pasa si…»: el acuerdo se cumple."], ["Perfecto, cuando lo mandes te pago.", "", 5, "Vale 👍", "Haces depender tu pago del resto: Dani sigue adelantando tu parte."], ["Ok, gracias, crack.", "", 4, "😎", "Cierras sin aclarar cuándo pagas ni qué pasa si alguien protesta."]]}, {"otro": "Si alguien pregunta, digo que lo hemos metido en la app por partidas y ya. ¿Te parece?", "pista": "Regla de tres: confírmalo por tercera vez, con otras palabras.", "ops": [["Me parece perfecto. Entonces: Bizum de 170 € ahora, tú metes los gastos por partidas esta noche y, si alguien pregunta, manda la app. Y si en algo crees que no estoy siendo justo contigo, dímelo.", "", 10, "", "Tercera confirmación con los detalles y «justo» usado para ofrecer."], ["Sí, y si se quejan, que se aguanten.", "", 3, "Hombre… tampoco así.", "Estropeas el cierre con un reproche a los demás."], ["Sí 👍", "", 6, "👍", "Correcto, pero sin la tercera confirmación."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',P:'Marco de pérdida',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){mins=0;st={t:0,pts:0,c:{E:0,L:0,C:0,S:0,A:0,P:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html+((D.wa&&(cls==='o'||cls==='y'))?'<span class="tm">'+hora()+(cls==='y'?' ✓✓':'')+'</span>':'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+let mins=0;function hora(){mins++;const m=(D.h0+mins)%60,h=D.hh+Math.floor((D.h0+mins)/60);return h+':'+String(m).padStart(2,'0');}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S','A','P'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing',D.wa?'escribiendo…':'pensando…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.innerHTML=esc(r)+(D.wa?'<span class="tm">'+hora()+'</span>':'');next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?"Nivel negociador: cambiaste «lo justo» por un criterio, hiciste ver lo que se perdía y cerraste pagando tú primero.":nota>=7?"Muy bien. Revisa los turnos marcados como «Regular» y repite.":nota>=5?"Vas bien. Agradece antes de pedir, etiqueta su «justo» y trae una regla externa.":"Repite: nada de «no es justo» ni ironías por escrito; agradece, etiqueta y propone un método.";
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+' · Auditorías '+st.c.A+' · Marcos de pérdida '+st.c.P+'.';
+ res.hidden=false;
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>
+(function(){const ta=document.getElementById('rvta'),out=document.getElementById('rvout'),cnt=document.getElementById('rvcnt'),dot=document.getElementById('rvdot'),sem=document.getElementById('rvsem');
+const R=[
+[/(quiero ser justo contigo|p[aá]rame|dime si en algo (no )?(soy|estoy siendo) justo)/i,'g',2,'Usas «justo» para ofrecer, no para acusar: la otra parte baja la guardia.'],
+[/(no es justo|lo justo es|injust[oa])/i,'w',-1,'«Justo» lanzado como arma enciende al otro. Cámbialo por un criterio objetivo con fuente.'],
+[/(perder|pierde|pierdes|perd[eé]is|te quedas sin|os quedáis sin|nos cuesta)/i,'g',1,'Marco de pérdida: lo que se pierde pesa más que lo que se gana. Que sea un dato cierto, no una amenaza.'],
+[/¿\s*(c[oó]mo|qu[eé])(?=[\s,])[^?]*\?/i,'g',2,'Pregunta calibrada: le pones a pensar en tu problema.'],
+[/(parece que|suena a|da la (impresi[oó]n|sensaci[oó]n)|me da la sensaci[oó]n de que)/i,'g',2,'Etiqueta: nombras lo que siente sin decir «yo creo que tú…».'],
+[/(mala idea|una locura|has dejado de|ser[ií]a rid[ií]culo)/i,'g',2,'Invita al «no»: la otra parte se siente segura al contestar.'],
+[/(igual (vas a pensar|piensas|te parece)|vas a pensar que|te va a (parecer|sonar)|puede que pienses|seguramente (pienses|te preocupa|te preocupe)|lo [uú]ltimo que quiero)/i,'g',2,'Auditoría de acusaciones: desactivas la objeción antes de que salga.'],
+[/a ver si lo he entendido|¿es as[ií]\?/i,'g',2,'Resumen para buscar el «eso es».'],
+[/por qu[eé]/i,'r',-2,'«¿Por qué…?» suena a acusación. Cámbialo por «¿qué…?» o «¿cómo…?».'],
+[/\b(siempre|nunca|jam[aá]s)\b/i,'r',-2,'Absolutos («siempre», «nunca»): suenan a reproche.'],
+[/\b[A-ZÁÉÍÓÚÑ]{4,}\b/,'r',-2,'Palabras en mayúsculas: equivalen a gritar.'],
+[/[!?¡¿]{2,}/,'w',-1,'Signos repetidos: suben el tono sin que lo notes.'],
+[/(o lo tomas|si no,? (me voy|lo dejo)|[uú]ltima vez|(te|os) denuncio|ya ver[aá]s|o me pagas)/i,'r',-3,'Ultimátum o amenaza: la otra parte solo puede defenderse.'],
+[/\b(ilegal|estafa|timo|abuso)\b/i,'w',-1,'Palabras de juicio («ilegal», «abuso»): mejor un criterio objetivo con fuente y una pregunta.']];
+function run(){const v=ta.value.trim();cnt.textContent=v.length+' caracteres';out.innerHTML='';if(!v){sem.textContent='Escribe o toca un ejemplo';dot.style.background='';return;}
+let s=0,n=0;R.forEach(r=>{if(r[0].test(v)){s+=r[2];out.insertAdjacentHTML('beforeend','<p class="'+r[1]+'">'+(r[1]==='g'?'✓ ':r[1]==='w'?'⚠ ':'✗ ')+r[3]+'</p>');n++;}});
+if(v.length>280){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Demasiado largo: una idea cada vez (salvo el resumen final).</p>');}
+const nums=(v.match(/\d[\d.,]*/g)||[]).length;if(nums>2&&!/a ver si lo he entendido/i.test(v)){s-=1;out.insertAdjacentHTML('beforeend','<p class="w">⚠ Muchas cifras a la vez: una cifra, su motivo y después silencio.</p>');}
+if(!n&&v.length<=280)out.insertAdjacentHTML('beforeend','<p>Mensaje neutro. ¿Puedes convertirlo en una etiqueta o en una pregunta de «¿cómo…?»?</p>');
+const c=s>=2?['var(--ac)','Listo para enviar']:s>=0?['var(--warn)','Mejorable']:['var(--bad)','No lo envíes así'];dot.style.background=c[0];sem.textContent=c[1];}
+let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,180);});
+document.querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.ej;run();ta.focus({preventScroll:true});});run();})();
+</script></body></html>
