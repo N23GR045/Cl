@@ -1,0 +1,69 @@
+{
+ "ganancia_carta_pecho": [
+  1.178,
+  1.841,
+  3.923
+ ],
+ "dE_mono": {
+  "sin_corregir": 15.2,
+  "con_carta_del_pecho": 13.3
+ },
+ "barrido_k": {
+  "0": {
+   "dE": 15.2,
+   "tono_fondo": 50.4
+  },
+  "0.25": {
+   "dE": 11.1,
+   "tono_fondo": 34.8
+  },
+  "0.5": {
+   "dE": 7.5,
+   "tono_fondo": 355.7
+  },
+  "0.65": {
+   "dE": 6.9,
+   "tono_fondo": 327.7
+  },
+  "0.8": {
+   "dE": 8.4,
+   "tono_fondo": 309.7
+  },
+  "1.0": {
+   "dE": 13.3,
+   "tono_fondo": 297.9
+  }
+ },
+ "k_elegido": 0.65,
+ "ocr": {
+  "integrado": {
+   "texto": "TALLER RITA - GRÚAS 24 H IA B",
+   "acierto": 88
+  },
+  "ingenuo": {
+   "texto": "TALLER ROS 20",
+   "acierto": 60
+  }
+ },
+ "caida_luz": {
+  "letrero_vacio": 0.93,
+  "texto_integrado": 0.9,
+  "texto_ingenuo": 0.76
+ },
+ "angulo_letrero": -2.7,
+ "geometria": {
+  "cabeza_y": 36.2,
+  "centro_x": 50.0,
+  "alto": 40.0,
+  "serie_m10": {
+   "escena": "noche",
+   "cabeza_y": 36.2,
+   "centro_x": 50.0,
+   "alto": 40.0
+  }
+ },
+ "contraste_titulo": {
+  "cartel": 9.3,
+  "anti": 2.9
+ }
+}
