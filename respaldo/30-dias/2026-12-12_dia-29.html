@@ -1,0 +1,133 @@
+<title>Entrenamiento · Día 29 — Portafolio consolidado</title>
+<meta name="claude:search" content="Portafolio que reúne los 28 días del Entrenamiento Claude 30 días: marketing social con neuromarketing y web para el servidor de rol Natural Life RP, y apps, ciberseguridad y finanzas para la app Reparto de Deudas. Una banda de 30 casillas enlaza cada pieza y cuatro casos de estudio resumen decisiones y resultados. Fondo oscuro con violeta y azul.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: portafolio para enseñar a quien decide
+   IDEA un tablero de salidas: 30 casillas en orden, cada una una pieza real
+   PICTURE la banda de 30 días a escala, coloreada por semana, entregables grandes
+   COLOUR negro violáceo, violeta Natural Life, azul Reparto de Deudas, lima para entregables
+   TYPE Space Grotesk + Inter
+   LAYOUT título y cifras arriba, banda a todo el ancho, casos en dos columnas; móvil apilado */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#0d0b14);--panel:light-dark(#fff,#16131f);--ink:light-dark(#15121d,#efeaf8);--mut:light-dark(#5b5568,#a49cb5);--line:light-dark(#dcd6e8,#2a2538);--nl:light-dark(#6d28d9,#a78bfa);--rd:light-dark(#0b63b6,#5fb0ff);--hi:light-dark(#4d7c0f,#c6f36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:18ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.lead{color:var(--mut);max-width:62ch;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.kpi{border-top:2px solid var(--line);padding-top:8px}
+.kpi b{display:block;font:700 clamp(28px,3vw,38px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:26px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid30{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.d{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:96px;padding:8px;border-radius:8px;text-decoration:none;background:color-mix(in oklab,var(--c) 16%,var(--panel));border:1px solid color-mix(in oklab,var(--c) 40%,transparent);transition:transform .15s ease,background .15s ease}
+.d:hover,.d:focus-visible{transform:translateY(-2px);background:color-mix(in oklab,var(--c) 30%,var(--panel));outline:none}
+.d:focus-visible{box-shadow:0 0 0 3px var(--hi)}
+.d .n{font:700 22px/1 "Space Grotesk",sans-serif;color:var(--c)}
+.d .t{font-size:12.5px;line-height:1.25}
+.d.big{background:var(--c);border-color:var(--c)}
+.d.big .n,.d.big .t{color:light-dark(#fff,#0d0b14)}
+.d.big::after{content:"Entregable";position:absolute;top:8px;right:8px;font-size:11px;font-weight:600;color:light-dark(#fff,#0d0b14);opacity:.85}
+.d.now{background:transparent;border:2px dashed var(--hi)}
+.d.now .n{color:var(--hi)}
+.nl{--c:var(--nl)}.rd{--c:var(--rd)}
+.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:6px;font-size:12.5px;color:var(--mut)}
+.weeks div{border-top:2px solid var(--line);padding-top:4px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:20px}
+.case .meta{font-size:13px;color:var(--mut);margin-bottom:10px}
+.case ul{margin:10px 0 0;padding-left:18px}
+.case li{margin-bottom:6px}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.res span{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in oklab,var(--c) 14%,transparent);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.top,.cases,.cols{grid-template-columns:minmax(0,1fr)}.grid30,.weeks{grid-template-columns:repeat(5,minmax(0,1fr))}.weeks{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.d{transition:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>28 días, 2 casos, 4 entregables y 5 skills mejoradas</h1>
+      <p class="lead">Del sesgo cognitivo al panel de negocio: Natural Life RP (servidor FiveM sin comunidad) pasó por marketing y web; Reparto de Deudas (app local de deudas) por arquitectura, seguridad, cumplimiento y finanzas. Cada casilla abre la pieza original.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>28/28</b><span>días publicados</span></div>
+      <div class="kpi"><b>0 €</b><span>gastados en herramientas</span></div>
+      <div class="kpi"><b>5</b><span>skills consolidadas</span></div>
+      <div class="kpi"><b>0</b><span>críticos abiertos hoy en la app</span></div>
+    </div>
+  </div>
+  <div class="legend"><span><i style="background:var(--nl)"></i>Natural Life RP · semanas 1–2</span><span><i style="background:var(--rd)"></i>Reparto de Deudas · semanas 3–4</span><span><i style="border:2px dashed var(--hi)"></i>Cierre</span></div>
+  <nav class="grid30" id="grid" aria-label="Los 30 días"></nav>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Cuatro casos de estudio</h2>
+  <div class="cases">
+    <article class="case nl"><div class="meta">Semana 1 · Natural Life RP · Día 7</div><h3>Campaña «Aquí todavía no hay nadie arriba»</h3>
+      <p>Decisión: convertir la falta de comunidad en el gancho. Ser de los primeros 18 es la recompensa, sin escasez falsa ni contadores inventados.</p>
+      <ul><li>Persona «el que busca su sitio», de 18 a 28 años, cansado de ser un número en servidores grandes (día 2).</li><li>Un mismo Reel escrito 5 veces cambiando solo el gatillo, y 5 hipótesis A/B medibles gratis (días 4 y 5).</li><li>Calendario de Instagram y TikTok del 30-11 al 13-12 (día 6).</li></ul>
+      <div class="res"><span>10 sesgos mapeados</span><span>5 copys</span><span>5 hipótesis A/B</span></div></article>
+    <article class="case nl"><div class="meta">Semana 2 · Natural Life RP · Día 14</div><h3>Sitio de 1 página + landing para móvil y tele</h3>
+      <p>Decisión: una tarea por página y todo empuja a Discord. Las 18 plazas son un dato fijo, nunca un «quedan X».</p>
+      <ul><li>Violeta #7C3AED solo como fondo con texto blanco (5,7:1); como texto sobre negro no pasa (3,46:1) (día 9).</li><li>Auditoría WCAG 2.2: 1 fallo real (foco tapado) corregido y 0 avisos de axe-core (día 13).</li><li>Vistas Android a 412 px y Fire TV con foco de mando; emblema 3D con Blender (día 14).</li></ul>
+      <div class="res"><span>0 avisos axe</span><span>5 páginas</span><span>Android + Fire TV</span></div></article>
+    <article class="case rd"><div class="meta">Semana 3 · Reparto de Deudas · Día 21</div><h3>Diseño seguro: apto con reservas</h3>
+      <p>Decisión: local-first. «Tus deudas viven en tu móvil, no en un servidor», y la sync solo se abre tras la puerta P1.</p>
+      <ul><li>STRIDE: 0 amenazas críticas hoy; el riesgo está en el APK, la copia JSON y la futura sync (día 17).</li><li>23 normas revisadas, 25 riesgos registrados y 31 controles DevSecOps, 15 automatizados (días 18–20).</li><li>1 crítico latente: tablas sin RLS si se activa la sync.</li></ul>
+      <div class="res"><span>0 críticos hoy</span><span>25 riesgos</span><span>31 controles</span></div></article>
+    <article class="case rd"><div class="meta">Semana 4 · Reparto de Deudas · Día 28</div><h3>Panel de negocio sin ingresos</h3>
+      <p>Decisión: medir techo gratis, riesgo y horas en vez de MRR, separando dato e hipótesis.</p>
+      <ul><li>Hoy cuesta 0 $/mes; con sync sigue gratis hasta unas 8.500 instalaciones (día 22).</li><li>Escenario Base: 342 activos en dic. 2027 y 10 % del plan gratis (día 23).</li><li>Una brecha de la sync expondría a 1.149 personas en Base, porque cada usuario nombra a otras (día 24).</li></ul>
+      <div class="res"><span>0 $ hoy</span><span>12 reglas éticas</span><span>45 h de campaña</span></div></article>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Skills que salieron del entrenamiento</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Día</th><th>Skill</th><th>Qué aprendió</th><th>Respaldo</th></tr></thead><tbody id="skills"></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div><h2>Estudio</h2><p>Lidera Producto y portafolio (copywriting de caso de estudio, critica-diseno). Datos verifica cada cifra contra el respaldo del día; Diseño (diseno-interfaz, color-experto) monta la banda; Calidad (control-calidad) revisa a 1200 y 400 px. Contenido externo leído con blindaje-web.</p><p>Gana «banda de 30 días + 4 casos» (8,5/10) frente a «galería de capturas» (5/10, sin decisiones) y «documento largo por día» (4/10, no se escanea).</p></div>
+  <div><h2>Aprendizajes</h2><ul><li>Un portafolio vende decisiones y resultados, no el proceso: cada caso abre con su decisión.</li><li>Los 4 entregables bastan para contar el mes; los otros 24 días son la prueba detrás.</li><li>Las cifras solo se reutilizan si el respaldo del día las trae con fuente.</li></ul></div>
+  <div><h2>Qué mejorar mañana</h2><ul><li>Día 30: el pitch abre con la señal más fuerte (local-first, 0 € y 0 críticos), no con el problema.</li><li>Medir de verdad: hoy no hay datos de redes ni instalaciones reales, y el portafolio lo dice.</li></ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <p class="note">Fuentes del enfoque: <a href="https://learnui.design/blog/great-ux-ui-portfolio-case-study.html">Learn UI Design, «great UX/UI portfolio case study»</a> (empezar por el final, decisiones y resultados). Cifras: respaldo en GitHub N23GR045/Cl, carpeta respaldo/30-dias. Datos de Natural Life RP y Reparto de Deudas son planes y modelos; no hay métricas reales de audiencia todavía.</p>
+</div></section>
+
+<script>
+{
+const A='https://claude.ai/artifact/';
+const days=[
+['QeJRp5Wr8DN2LQJTBvbWMr','10 sesgos y gatillos'],['CD1vivR4vE1EPQMNcTHpK3','Buyer persona'],['9267qKcjUYJK55w1t9NCoy','Moodboard neuro'],['BCFfYKAXR8ZcU76W8VjpkZ','5 copys'],['CkN1rKxnvYFLSRqNXLCQ7e','Hipótesis A/B'],['2FHCvaBPFwNYVLVdEBAtGu','Calendario 2 sem.'],['2FQK62VXzapjHjb2PuebSm','Campaña neuro'],
+['QyAjqTC4ojjuUPMzcpRxXg','Wireframe home'],['VnAXNTYvQmjFA547SMMyV6','Componentes'],['Bf3ed3vq2hZ2K2fZKNe46p','Prototipo'],['KQ5nvcHrpG1JzEUr3zoX3G','Landing'],['8kKotm6Mk4LuuBqD34AY55','Multipágina'],['5zKev65crA7XdDFizhJsTM','Auditoría a11y'],['VSAm4J4TLZmGqA72K4m7Hy','Sitio + landing'],
+['U877vjx8LZj3WCqSfSJKMn','Arquitectura'],['DhgUWLmegfJovZ29RrToj2','Mockup 2 pant.'],['5tDDWpeqzoRaCoPo1G6agG','STRIDE'],['Q53UV2i5noFTW7hryc5ChT','Cumplimiento'],['CrUHFEr6rJ7FjA7Dh7jk7h','Riesgos'],['NtC12ddxoE6QfTVc5nAMuQ','DevSecOps'],['KwZNg3hgxW9UWh88Eu8h4h','Diseño seguro'],
+['7NtWDYjSB7tWSzsDvg8Qbv','Unit economics'],['RShznH6YXzabKYujQn6zU1','Modelo 12 meses'],['5MsSwriMYoPnETSd5jcezR','Impacto brecha'],['NqGRTEdx1T3aboY2jwC2Gj','Business case'],['E4oNTSSMCdkW6DvyeyXqPD','Skill financiera'],['Vd2VV4nXGMoDX5nMr5rSKL','Ética de datos'],['UbZUu9UynSzqCPUaorJesL','Dashboard'],
+[null,'Portafolio'],[null,'Pitch']];
+const big=[7,14,21,28];
+document.getElementById('grid').innerHTML=days.map(([id,t],i)=>{const n=i+1,cls=n>28?'now':(n<=14?'nl':'rd')+(big.includes(n)?' big':'');
+ return id?`<a class="d ${cls}" href="${A+id}" title="Día ${n} · ${t}"><span class="n">${n}</span><span class="t">${t}</span></a>`:`<div class="d ${cls}"><span class="n">${n}</span><span class="t">${t}${n===29?' · hoy':''}</span></div>`}).join('');
+const sk=[['7','neuro-social','Gatillo principal, formato de 1 idea y variante A/B con mecanismo explicado','skill-neuro-social_dia-07.md'],['14','flujo-web-completo','Contraste calculado antes de dibujar, vistas Android y Fire TV, auditoría axe obligatoria','skill-flujo-web-completo_dia-14.md'],['21','auditor-seguridad','Puertas por fase (hoy, APK, sync) y críticos latentes separados de los actuales','skill-auditor-seguridad_dia-21.md'],['26','modelo-financiero','Nueva: 5 pasos, métrica según el tipo de proyecto y cada cifra con fuente o etiqueta','skill-modelo-financiero_dia-26.md'],['28','estudio-agentes','Departamentos de Finanzas y Legal, tabla de formatos y reglas aprendidas','skill-estudio-agentes_dia-28.md']];
+document.getElementById('skills').innerHTML=sk.map(r=>`<tr><td data-l="Día">${r[0]}</td><td data-l="Skill"><b>${r[1]}</b></td><td data-l="Qué aprendió">${r[2]}</td><td data-l="Respaldo">${r[3]}</td></tr>`).join('');
+}
+</script>
