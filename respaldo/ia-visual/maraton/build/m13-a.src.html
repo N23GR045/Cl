@@ -1,0 +1,100 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Visual · Maratón 2026-12-13 · Bloque 1 — El charco que miente</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f11;--panel:#17171a;--line:#2a2a2e;--tx:#ece8de;--mut:#a5a198;--acc:#FFC83D;--bad:#ff7a6b;--ok:#7ddc9a}
+:root[data-theme="light"]{--bg:#f6f4ef;--panel:#fff;--line:#e2ddd2;--tx:#1b1a17;--mut:#5f5b52;--acc:#a87300;--bad:#c0392b;--ok:#1d7a42}
+:root[data-theme="dark"]{--bg:#0f0f11;--panel:#17171a;--line:#2a2a2e;--tx:#ece8de;--mut:#a5a198;--acc:#FFC83D;--bad:#ff7a6b;--ok:#7ddc9a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:0 16px 80px}
+header{padding:40px 0 8px}
+.eyebrow{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:800 clamp(34px,8vw,60px)/1.02 Inter;letter-spacing:-.03em;margin:12px 0 14px}
+h2{font:800 24px/1.2 Inter;letter-spacing:-.01em;margin:56px 0 12px}
+h3{font:600 17px/1.3 Inter;margin:24px 0 6px}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+.lead{font-size:19px;color:var(--mut);max-width:640px}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+.hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr 1fr}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font:800 26px/1.1 Inter;color:var(--acc)}.kpi span{font-size:12.5px;color:var(--mut)}
+.paso{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.paso .n{font:600 12px/1 'JetBrains Mono',monospace;color:var(--acc)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.duo figure,.trio figure{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}
+td.num{font-family:'JetBrains Mono',monospace;text-align:right}
+tr.win td{color:var(--ok);font-weight:600}
+.prompt{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:14px 16px;margin:14px 0}
+.prompt .mod{font:600 12px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.prompt pre{white-space:pre-wrap;font:13.5px/1.55 'JetBrains Mono',monospace;margin:0;color:var(--tx)}
+.copy{margin-top:10px;background:transparent;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:6px 12px;font:600 13px Inter;cursor:pointer;min-height:36px}
+ul{padding-left:20px}li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:6px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+.slider{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);aspect-ratio:3/2;max-width:880px;margin:16px auto;touch-action:none}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slider .top{clip-path:inset(0 50% 0 0)}
+.slider .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--acc)}
+.slider .lab{position:absolute;bottom:10px;font:600 12px Inter;background:#000a;color:#fff;padding:3px 8px;border-radius:6px}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+a{color:var(--acc)}
+footer{margin-top:60px;font-size:13px;color:var(--mut)}
+</style></head><body><main><header><div class="eyebrow">IA Visual · Maratón 13-12 · Bloque 1 · De-slop por la física</div>
+<h1>El charco que miente</h1>
+<p class="lead">Una foto de noche con suelo mojado de Natural Life RP se delata sola si el reflejo no cae donde manda la geometría. Hoy lo medimos con una regla, no a ojo.</p>
+<span class="tag">Natural Life RP</span><span class="tag">de-slop</span><span class="tag">reflejos</span></header>
+<section class="reveal"><h2>La idea clave</h2>
+<p>En un suelo mojado, cada punto y su reflejo están en la <b>misma vertical del mundo</b>. Al hacer la foto, todas esas verticales se juntan en un único punto de fuga (aquí, muy por debajo del encuadre porque la cámara mira un poco hacia abajo). Si la línea que une un objeto con su reflejo no apunta a ese punto, el reflejo es inventado. Es la prueba que proponen los forenses de imagen: la IA dibuja reflejos que «parecen» reflejos, pero no los calcula.</p>
+<div class="kpis"><div class="kpi"><b>0,0°</b><span>desvío del reflejo real</span></div><div class="kpi"><b>11,5°</b><span>desvío medio del reflejo inventado</span></div><div class="kpi"><b>17,1°</b><span>peor caso (bolardo cercano)</span></div><div class="kpi"><b>4,1°</b><span>la farola alta casi engaña</span></div></div></section>
+<section class="reveal"><h2>Las dos fotos</h2><p class="mut">Canva <i>generate-image</i> volvió a fallar hoy (respuesta sin <code>jobId</code>, igual que desde el día 10), así que las imágenes son una maqueta propia en Blender: mismo encuadre, luz controlada y, sobre todo, medible.</p>
+<p>Misma escena: taller con la persiana a medio subir, cuatro bolardos y una farola de sodio. A la izquierda del deslizador, el reflejo calculado por Cycles. A la derecha, el reflejo «de IA»: el charco refleja copias desplazadas medio metro y torcidas 6°, el error típico de un generador.</p>
+<div class="slider"><img src="{{m13-falso}}" alt="Reflejo inventado"><img class="top" src="{{m13-real}}" alt="Reflejo real"><div class="bar"></div><span class="lab" style="left:10px">Real</span><span class="lab" style="right:10px">Inventado</span><input type="range" min="0" max="100" value="50" aria-label="Comparar reflejo real e inventado"></div>
+<p class="mut">Mira el segundo bolardo por la izquierda: en la versión inventada su reflejo sale inclinado hacia la derecha aunque el bolardo está recto. A tamaño de móvil casi no se ve; con la regla salta.</p></section>
+<section class="reveal"><h2>La prueba de la regla</h2>
+<p>Amarillo: la vertical que va al punto de fuga. Verde o rojo: la línea real objeto → reflejo. El número es el ángulo entre las dos.</p>
+<div class="duo"><figure><img src="{{m13-real-lineas-s}}" alt="Líneas del reflejo real"><figcaption>Real: las cinco líneas caen encima de la vertical (0,0°).</figcaption></figure>
+<figure><img src="{{m13-falso-lineas-s}}" alt="Líneas del reflejo inventado"><figcaption>Inventado: 4–17° de desvío.</figcaption></figure></div>
+<table><tr><th>Objeto</th><th class="num">Real</th><th class="num">Inventado</th></tr>
+<tr><td>Bolardo 1</td><td class='num ok'>0,0°</td><td class='num bad'>17,1°</td></tr><tr><td>Bolardo 2</td><td class='num ok'>0,0°</td><td class='num bad'>14,9°</td></tr><tr><td>Bolardo 3</td><td class='num ok'>0,0°</td><td class='num bad'>11,8°</td></tr><tr><td>Bolardo 4</td><td class='num ok'>0,0°</td><td class='num bad'>9,7°</td></tr><tr><td>Farola</td><td class='num ok'>0,0°</td><td class='num bad'>4,1°</td></tr></table>
+<p><b>Lo que enseña el dato:</b> el mismo error (medio metro y 6°) se nota mucho más en los objetos bajos y cercanos (17°) que en la farola alta (4°). Cuanto más largo es el objeto, más pequeño parece el mismo fallo. Por eso el sitio donde mirar primero es lo bajito y cerca del charco: bolardos, ruedas, bordillos.</p></section>
+<section class="reveal"><h2>Técnica: cómo pedirlo para que no mienta</h2>
+<ul><li><b>Que el reflejo tenga de qué ser reflejo.</b> Pide pocos objetos verticales y simples junto al agua; cuantos más, más reflejos tiene que inventar.</li>
+<li><b>Cámara baja y casi horizontal.</b> Con la cámara recta, el punto de fuga se va al infinito y las verticales son paralelas: mucho más fácil de comprobar y de acertar.</li>
+<li><b>Charcos rotos, no espejo.</b> Un suelo que es un espejo entero obliga a reflejarlo todo. Charcos sueltos con asfalto rugoso entre medias esconden menos y fallan menos.</li>
+<li><b>Edita, no regeneres.</b> Si solo falla un reflejo, se corrige esa zona (máscara) y se conserva el resto, como en el bloque «Editar sin re-generar» del día 10.</li></ul></section>
+<section><h2 class="reveal">3 prompts de director</h2>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · generar</div><pre>Night documentary photograph, 35 mm lens, camera at 1.2 m height and level (no tilt), small independent car repair garage on a rainy industrial estate, metal shutter half open, warm tungsten light inside, four short steel bollards in front, one sodium streetlight on the right. Scattered puddles on rough asphalt, each puddle reflects only the objects directly above it, reflections vertically aligned with their objects. Visible sensor noise in the shadows, slight lens vignette, no people, no text, no logos. Avoid: glossy mirror floor, HDR halos, oversaturated orange.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · editar una zona (Change / Preserve / Constraints)</div><pre>Change: only the reflection of the second bollard from the left inside the puddle; make it a straight vertical mirror image directly below the bollard, same length, slightly darker and softer than the bollard.\nPreserve: everything else exactly as it is — framing, light, colours, grain, the other reflections.\nConstraints: do not add objects, do not change the puddle shape, keep the noise pattern.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">FLUX.2 [pro] · alternativa con cámara fijada</div><pre>Photograph, eye-level level camera, 35mm, f/4, 1/30 s, ISO 3200. A quiet garage forecourt at night after rain: half-raised steel shutter glowing warm, four bollards, a streetlight to the right. Broken puddles on matte wet asphalt; reflections fall straight down under each object. Fine luminance noise, stronger in the shadows. Muted colour, no people, no signage, no brand marks.</pre><button class="copy">Copiar prompt</button></div>
+</section>
+<section class="reveal"><h2>Ejercicio (10 minutos)</h2>
+<div class="paso"><div class="n">1</div>Genera una escena nocturna con charcos (prompt 1) o coge cualquier imagen de IA tuya con agua en el suelo.</div>
+<div class="paso"><div class="n">2</div>Ábrela en el móvil con cualquier editor que dibuje líneas. Une la punta de tres objetos con la punta de su reflejo.</div>
+<div class="paso"><div class="n">3</div>Si la cámara está recta, las tres líneas deben ser verticales y paralelas. Si una se tuerce, ese reflejo es el que corriges con el prompt 2.</div></section>
+<section class="reveal"><h2>Aprendizajes</h2><ul>
+<li>El reflejo es una prueba de geometría: objeto y reflejo comparten vertical, y todas las verticales van al mismo punto de fuga.</li>
+<li>El mismo fallo pesa más en lo bajo y cercano: 17,1° en el bolardo frente a 4,1° en la farola.</li>
+<li>La cámara recta convierte la prueba en «¿son paralelas?», que se ve sin herramientas.</li></ul>
+<h2>Qué mejorar</h2><ul><li>Canva sigue sin devolver imágenes: no he podido comprobar si Nano Banana acierta este reflejo de verdad. Primera tarea cuando el conector vuelva.</li>
+<li>Falta la misma prueba con sombras de una sola luz (la farola): debería repetirse en el siguiente bloque.</li></ul></section>
+<section class="reveal"><h2>Fuentes</h2><ul>
+<li><a href="https://www.techspot.com/community/topics/ai-images-are-getting-harder-to-spot-but-physics-still-gives-them-away-if-you-know-where-to-look.297407/">TechSpot — la física aún delata a la IA (reflejos y puntos de fuga, Hany Farid)</a>, 07-05-2026</li>
+<li><a href="https://www.digitaltrends.com/contributor-content/sieving-the-pixels-detecting-ai-generated-media-in-2026/">Digital Trends — Detecting AI-generated media in 2026</a>, 13-08-2026</li>
+<li><a href="https://blog.google/products/gemini/prompting-tips-nano-banana-pro/">Google — 7 consejos para Nano Banana Pro</a> (sin fecha visible)</li></ul></section>
+<footer>Maratón IA Visual · Bloque 1 de 4 · 13-12-2026 · Escena montada en Blender 5.3 (Cycles, CPU) y medida con Python. Sin personas reales, marcas ni logos.</footer></main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(el)});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar prompt',1600)}));
+document.querySelectorAll('.slider').forEach(s=>{const r=s.querySelector('input'),top=s.querySelector('.top'),bar=s.querySelector('.bar');const f=()=>{top.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'};r.addEventListener('input',f);f()});
+</script></body></html>

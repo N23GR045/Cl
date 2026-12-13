@@ -1,0 +1,59 @@
+{
+ "reflejo_real": {
+  "errores_grados": {
+   "bolardo1": 0.0,
+   "bolardo2": 0.0,
+   "bolardo3": 0.0,
+   "bolardo4": 0.0,
+   "farola": 0.0
+  },
+  "media": 0.0,
+  "max": 0.0
+ },
+ "reflejo_falso": {
+  "errores_grados": {
+   "bolardo1": 17.14,
+   "bolardo2": 14.93,
+   "bolardo3": 11.76,
+   "bolardo4": 9.66,
+   "farola": 4.11
+  },
+  "media": 11.52,
+  "max": 17.14
+ },
+ "render": {
+  "ruido_sombra": 0.41,
+  "ruido_luz": 0.56,
+  "cociente_sombra_luz": 0.73,
+  "halo": 29.3,
+  "saturacion": 0.447
+ },
+ "foto": {
+  "ruido_sombra": 4.58,
+  "ruido_luz": 4.1,
+  "cociente_sombra_luz": 1.12,
+  "halo": 29.6,
+  "saturacion": 0.484
+ },
+ "slop": {
+  "ruido_sombra": 0.2,
+  "ruido_luz": 0.94,
+  "cociente_sombra_luz": 0.21,
+  "halo": 21.2,
+  "saturacion": 0.643
+ },
+ "sobre": {
+  "ruido_sombra": 11.04,
+  "ruido_luz": 17.49,
+  "cociente_sombra_luz": 0.63,
+  "halo": 28.7,
+  "saturacion": 0.374
+ },
+ "deslop": {
+  "ruido_sombra": 4.58,
+  "ruido_luz": 4.19,
+  "cociente_sombra_luz": 1.09,
+  "halo": 26.0,
+  "saturacion": 0.496
+ }
+}

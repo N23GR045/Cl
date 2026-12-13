@@ -1,0 +1,98 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Visual · Maratón 2026-12-13 · Bloque 1 — El ruido que falta</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f11;--panel:#17171a;--line:#2a2a2e;--tx:#ece8de;--mut:#a5a198;--acc:#FFC83D;--bad:#ff7a6b;--ok:#7ddc9a}
+:root[data-theme="light"]{--bg:#f6f4ef;--panel:#fff;--line:#e2ddd2;--tx:#1b1a17;--mut:#5f5b52;--acc:#a87300;--bad:#c0392b;--ok:#1d7a42}
+:root[data-theme="dark"]{--bg:#0f0f11;--panel:#17171a;--line:#2a2a2e;--tx:#ece8de;--mut:#a5a198;--acc:#FFC83D;--bad:#ff7a6b;--ok:#7ddc9a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:0 16px 80px}
+header{padding:40px 0 8px}
+.eyebrow{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:800 clamp(34px,8vw,60px)/1.02 Inter;letter-spacing:-.03em;margin:12px 0 14px}
+h2{font:800 24px/1.2 Inter;letter-spacing:-.01em;margin:56px 0 12px}
+h3{font:600 17px/1.3 Inter;margin:24px 0 6px}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+.lead{font-size:19px;color:var(--mut);max-width:640px}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+.hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr 1fr}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font:800 26px/1.1 Inter;color:var(--acc)}.kpi span{font-size:12.5px;color:var(--mut)}
+.paso{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.paso .n{font:600 12px/1 'JetBrains Mono',monospace;color:var(--acc)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.duo figure,.trio figure{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}
+td.num{font-family:'JetBrains Mono',monospace;text-align:right}
+tr.win td{color:var(--ok);font-weight:600}
+.prompt{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:14px 16px;margin:14px 0}
+.prompt .mod{font:600 12px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.prompt pre{white-space:pre-wrap;font:13.5px/1.55 'JetBrains Mono',monospace;margin:0;color:var(--tx)}
+.copy{margin-top:10px;background:transparent;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:6px 12px;font:600 13px Inter;cursor:pointer;min-height:36px}
+ul{padding-left:20px}li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:6px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+.slider{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);aspect-ratio:3/2;max-width:880px;margin:16px auto;touch-action:none}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slider .top{clip-path:inset(0 50% 0 0)}
+.slider .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--acc)}
+.slider .lab{position:absolute;bottom:10px;font:600 12px Inter;background:#000a;color:#fff;padding:3px 8px;border-radius:6px}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+a{color:var(--acc)}
+footer{margin-top:60px;font-size:13px;color:var(--mut)}
+</style></head><body><main><header><div class="eyebrow">IA Visual · Maratón 13-12 · Bloque 1 · De-slop por el ruido</div>
+<h1>El ruido que falta</h1>
+<p class="lead">Una foto real de noche tiene más ruido en las sombras que en las luces. La imagen «de IA» no tiene casi nada en las sombras, y el grano de filtro lo reparte igual en todas partes. Las dos cosas se miden.</p>
+<span class="tag">Natural Life RP</span><span class="tag">de-slop</span><span class="tag">grano y halo</span></header>
+<section class="reveal"><h2>La idea clave</h2>
+<p>El sensor de una cámara cuenta luz, y esa cuenta tiene un error que crece con la raíz de la luz. Tras la curva de la foto, el resultado es que <b>las sombras se ven igual o más granuladas que las luces</b>. Una imagen generada suele traer las sombras limpias como plástico; y el grano de una app se pone parejo en toda la foto. Ninguna de las dos se comporta como un sensor. Los forenses lo miran en el canal de luminancia: la IA deja «parches demasiado lisos».</p>
+<div class="kpis"><div class="kpi"><b>1,12</b><span>ruido sombra ÷ luz, «foto»</span></div><div class="kpi"><b>0,21</b><span>lo mismo en la versión «IA»</span></div><div class="kpi"><b>0,63</b><span>grano de filtro parejo</span></div><div class="kpi"><b>−47 %</b><span>el anillo oscuro del halo</span></div></div></section>
+<section class="reveal"><h2>Cuatro versiones del mismo recorte</h2><p class="mut">Canva <i>generate-image</i> volvió a fallar hoy (respuesta sin <code>jobId</code>, igual que desde el día 10), así que las imágenes son una maqueta propia en Blender: mismo encuadre, luz controlada y, sobre todo, medible.</p>
+<p>Recorte del borde del hueco iluminado, ampliado 3 veces. Parto del render limpio y fabrico las otras tres.</p>
+<div class="duo"><figure><img src="{{m13-z-render}}" alt="Render limpio"><figcaption>Render limpio (punto de partida).</figcaption></figure>
+<figure><img src="{{m13-z-slop}}" alt="Versión con aspecto de IA"><figcaption class="bad">«IA»: suavizado, saturación ×1,45 y claridad: halo oscuro junto al borde.</figcaption></figure>
+<figure><img src="{{m13-z-foto}}" alt="Versión con ruido de sensor"><figcaption class="ok">«Foto»: ruido que depende de la luz, viñeta y 1 px de aberración.</figcaption></figure>
+<figure><img src="{{m13-z-sobre}}" alt="Grano excesivo"><figcaption class="bad">Grano de filtro: fuerte y parejo. Se ve añadido.</figcaption></figure></div>
+<table><tr><th>Versión</th><th class="num">Ruido sombra</th><th class="num">Ruido luz</th><th class="num">Sombra ÷ luz</th><th class="num">Saturación</th></tr>
+<tr><td>Render limpio</td><td class='num'>0,41</td><td class='num'>0,56</td><td class='num'>0,73</td><td class='num'>0,45</td></tr><tr><td>«IA»</td><td class='num'>0,20</td><td class='num'>0,94</td><td class='num'>0,21</td><td class='num'>0,64</td></tr><tr><td>Grano de filtro</td><td class='num'>11,04</td><td class='num'>17,49</td><td class='num'>0,63</td><td class='num'>0,37</td></tr><tr class=win><td>«Foto»</td><td class='num'>4,58</td><td class='num'>4,10</td><td class='num'>1,12</td><td class='num'>0,48</td></tr><tr><td>«IA» + pila de de-slop</td><td class='num'>4,58</td><td class='num'>4,19</td><td class='num'>1,09</td><td class='num'>0,50</td></tr></table>
+<p class="mut">Ruido = desviación típica de la luminancia tras quitar el detalle grande (0–255). Sombra: suelo oscuro abajo a la izquierda; luz: pared iluminada por la farola.</p></section>
+<section class="reveal"><h2>La pila de de-slop, y lo que no arregla</h2>
+<p>Apliqué a la versión «IA» la misma receta que da la «foto»: bajar la saturación a ⅔ (0,64 → 0,50), ruido que depende de la luz, viñeta suave y 1 px de aberración. El ruido queda bien (sombra ÷ luz 1.09, casi igual que la «foto»).</p>
+<div class="slider"><img src="{{m13-deslop-s}}" alt="Después de la pila"><img class="top" src="{{m13-slop-s}}" alt="Versión IA"><div class="bar"></div><span class="lab" style="left:10px">«IA»</span><span class="lab" style="right:10px">Tras la pila</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después de la pila"></div>
+<p><b>Pero el halo se queda.</b> Junto al borde del hueco, el render tiene un brillo de 44,5; la versión «IA» lo hunde a 23,4 (el anillo oscuro de la «claridad»), y después de la pila sigue en 26,2. El grano tapa el plástico; el halo es una forma, y no se tapa. Se quita pidiéndolo bien desde el prompt o editando esa zona.</p></section>
+<section><h2 class="reveal">3 prompts de director</h2>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · generar con ruido creíble</div><pre>Night photograph shot handheld on a small-sensor camera at ISO 3200, 28 mm, 1/30 s. Garage forecourt after rain, half-open shutter glowing warm, steel bollards, sodium streetlight. Natural luminance noise, more visible in the dark areas than in the lit wall; slight vignette; muted colours. No HDR, no clarity halos around bright edges, no people, no text, no logos.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">GPT Image · editar solo el halo</div><pre>Change: remove the dark halo ring around the bright garage opening so the light falls off smoothly into the dark wall.\nPreserve: composition, colours, noise and every object exactly as they are.\nConstraints: no sharpening, no added glow, no new elements.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">Negativo para FLUX / SDXL (revisa antes de culpar al prompt)</div><pre>Negative: plastic, waxy, oversaturated, HDR, glow halo, overprocessed, CGI render\n— NO pongas «grainy, noise, low quality» en el negativo: borra justo el grano que buscas.</pre><button class="copy">Copiar prompt</button></div>
+</section>
+<section class="reveal"><h2>Ejercicio (10 minutos)</h2>
+<div class="paso"><div class="n">1</div>Haz con el móvil una foto de noche de tu calle sin flash. Genera otra parecida con el prompt 1.</div>
+<div class="paso"><div class="n">2</div>Amplía las dos al máximo en una zona oscura y en una clara. La foto del móvil tendrá grano en la oscura; fíjate si la generada lo tiene.</div>
+<div class="paso"><div class="n">3</div>Busca el borde más brillante de la generada: si hay un anillo oscuro alrededor, usa el prompt 2 en vez de añadir grano.</div></section>
+<section class="reveal"><h2>Aprendizajes</h2><ul>
+<li>El grano creíble depende de la luz: más en las sombras (sombra ÷ luz ≈ 1,1). La «IA» da 0,21 y el filtro parejo 0,63.</li>
+<li>Pocas imperfecciones bien elegidas (3–4) ganan a una lista larga de adjetivos.</li>
+<li>El grano disimula la piel de plástico, pero no quita los halos: esos se arreglan en el prompt o editando la zona.</li></ul>
+<h2>Qué mejorar</h2><ul><li>La aberración de 1 px se ve demasiado al ampliar (borde cian): en la próxima, 0,5 px o solo en las esquinas.</li>
+<li>Medir el halo con un perfil de borde automático, no con una franja elegida a mano.</li>
+<li>Probar con imágenes reales de Canva en cuanto el conector devuelva trabajos.</li></ul></section>
+<section class="reveal"><h2>Fuentes</h2><ul>
+<li><a href="https://www.promptzone.com/cillian_yoon/prompting-deliberate-imperfection-for-realistic-ai-photos-3129">PromptZone — Prompting deliberate imperfection</a>, 19-09-2026 (3–4 imperfecciones; el negativo que borra el grano)</li>
+<li><a href="https://www.digitaltrends.com/contributor-content/sieving-the-pixels-detecting-ai-generated-media-in-2026/">Digital Trends — luminancia y parches demasiado lisos</a>, 13-08-2026</li>
+<li><a href="https://www.techspot.com/community/topics/ai-images-are-getting-harder-to-spot-but-physics-still-gives-them-away-if-you-know-where-to-look.297407/">TechSpot — la física aún delata a la IA</a>, 07-05-2026</li></ul></section>
+<footer>Maratón IA Visual · Bloque 1 de 4 · 13-12-2026 · Escena montada en Blender 5.3 (Cycles, CPU) y medida con Python. Sin personas reales, marcas ni logos.</footer></main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(el)});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar prompt',1600)}));
+document.querySelectorAll('.slider').forEach(s=>{const r=s.querySelector('input'),top=s.querySelector('.top'),bar=s.querySelector('.bar');const f=()=>{top.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'};r.addEventListener('input',f);f()});
+</script></body></html>
