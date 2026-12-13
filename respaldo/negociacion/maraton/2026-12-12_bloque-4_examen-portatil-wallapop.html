@@ -1,0 +1,249 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-12 · Bloque 4 — Examen: comprar un portátil gaming en Wallapop</title><meta name="description" content="Examen del día: comprar un portátil gaming de segunda mano en Wallapop con todas las técnicas, con ficha de una página, simulador de 12 turnos y nota."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style><style>
+.ficha{display:grid;gap:10px}
+.fr2{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.fr2:last-child{border-bottom:0}.fr2 b{color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.zopa{position:relative;height:64px;margin:14px 4px 6px}
+.zopa .ax{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--ln);border-radius:4px}
+.zopa .z{position:absolute;top:24px;height:16px;background:linear-gradient(90deg,var(--acd),var(--ac));border-radius:8px;transform-origin:left;animation:grow .9s var(--e) .2s both}
+.zopa .m{position:absolute;top:0;font-size:11px;color:var(--mu);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.zopa .m.b{top:44px}.zopa .m i{display:block;width:1px;height:8px;background:var(--mu);margin:2px auto 0}
+.zopa .m.b i{margin:0 auto 2px}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.fr2.full{grid-template-columns:1fr}
+.lad{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:58px 1fr;gap:2px 10px;align-items:center;font-size:13px;color:var(--mu)}
+.lr .lv{font-variant-numeric:tabular-nums;color:var(--tx);font-weight:600}
+.lr .lb{height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.lr .lb i{display:block;height:100%;width:var(--w);background:#3a4a42;border-radius:4px;transform-origin:left;animation:grow .8s var(--e) both}
+.lr.in .lb i{background:var(--ac)}.lr.in .lt{color:var(--ac)}
+.lr .lt{grid-column:2}
+.final{margin-top:12px;text-align:center}.final .n{font-size:48px;font-weight:800;color:var(--ac);line-height:1}
+.final p{color:var(--mu);font-size:14px;margin-top:6px}
+@media print{body{background:#fff;color:#000}.sim,.qz,header .chips{display:none}}
+@media(prefers-reduced-motion:reduce){.lr .lb i{animation:none}}
+</style></head><body><div class="w"><header class="rv"><p class="k">Maratón 12-12-2026 · Bloque 4/4 · Examen del día</p>
+<h1>Comprar un portátil gaming en Wallapop sin pagar de más</h1>
+<p class="lead">Has visto un Acer Nitro V15 con RTX 4060, Ryzen 7, 16 GB y 1 TB anunciado a 760 €. Le escribes a Marcos, el vendedor, por el chat de Wallapop. Objetivo: llevártelo por unos 650 €, con factura y pagando dentro de la app. Tu límite: 690 €. Por encima, compras otro.</p>
+<div class="chips"><span class="chip t">Examen completo</span><span class="chip">Por chat</span><span class="chip">12 turnos</span><span class="chip">Todas las técnicas del día</span></div></header>
+<section class="rv"><h2><span>01</span>Idea clave del examen</h2><div class="card idea"><p>Hoy has entrenado dos cosas: negociar por escrito (bloque 1) y la auditoría de acusaciones (bloque 2). El examen las junta con todo lo anterior en el sitio donde más se regatea en España: el chat de Wallapop. El orden es el de siempre: <strong>primero la relación, después la información, luego los números y al final el cierre por escrito</strong>.</p><p>En Wallapop el error típico es abrir con «¿último precio?» o con una oferta ridícula. El vendedor recibe decenas así y bloquea. Tú ganas si te ve como el comprador serio que le soluciona el problema. Y aquí hay un dato escondido: Marcos se va a trabajar fuera el día 20 y le importa más vender rápido y sin líos que sacar el último euro.</p>
+<div class="stats"><div class="stat"><b>680–910 €</b>precio pedido por portátiles con RTX 4060 en Wallapop esta semana</div><div class="stat"><b>1.202,87 €</b>el Acer Nitro V 15 con RTX 4060 nuevo en PcComponentes</div></div><p class="note">Anuncios de Wallapop y ficha de PcComponentes consultados el 13-12-2026. Son precios pedidos, no de venta final.</p></div></section>
+<section class="rv"><h2><span>02</span>Ficha de una página</h2><div class="card ficha">
+<div class="fr2"><b>Objetivo</b><span>Unos 650 € (cierre ideal: 652 €), con cargador, caja y factura (la factura mantiene la garantía del fabricante).</span></div>
+<div class="fr2"><b>Mi límite</b><span>690 €. Por encima, voy a por el otro.</span></div>
+<div class="fr2"><b>MAAN</b><span>Un ASUS TUF A15 con la misma gráfica anunciado a 680 €, pero con 512 GB. Lo cuento tal cual, con su punto débil.</span></div>
+<div class="fr2"><b>ZOPA</b><span>Entre su suelo (quizá unos 620 €, por la prisa) y mis 690 €.</span></div><div class="fr2 full"><div class="lad"><div class="lr"><span class="lv">760 €</span><span class="lb"><i style="--w:98%"></i></span><span class="lt">Precio del anuncio</span></div><div class="lr in"><span class="lv">690 €</span><span class="lb"><i style="--w:70%"></i></span><span class="lt">Mi límite</span></div><div class="lr in"><span class="lv">680 €</span><span class="lb"><i style="--w:66%"></i></span><span class="lt">MAAN (otro anuncio real, menos disco)</span></div><div class="lr in"><span class="lv">652 €</span><span class="lb"><i style="--w:55%"></i></span><span class="lt">Acuerdo del simulador</span></div><div class="lr in"><span class="lv">620 €</span><span class="lb"><i style="--w:42%"></i></span><span class="lt">Su suelo probable</span></div><div class="lr"><span class="lv">615 €</span><span class="lb"><i style="--w:40%"></i></span><span class="lt">Mi primera oferta</span></div></div><p class="note">En verde, la zona de acuerdo posible (ZOPA).</p></div>
+<div class="fr2"><b>Auditoría</b><span>«Seguramente te escriben muchos ofreciendo la mitad sin leer el anuncio.»</span></div>
+<div class="fr2"><b>Calibradas</b><span>«¿Cómo podría comprobar la batería y las temperaturas antes de pagar?» · «¿Cómo se supone que llego a 720 si hay otro a 680?» · «¿Cómo lo hacemos para que los dos estemos tranquilos?»</span></div>
+<div class="fr2"><b>Cisnes negros</b><span>¿Por qué lo vende? ¿Tiene prisa? ¿Le han fallado otros compradores? ¿Tiene factura?</span></div>
+<div class="fr2"><b>Escalones</b><span>615 → 638 → 652. Cada subida más pequeña que la anterior, con cifras exactas y algo que a él no le cuesta nada (pago yo el envío y la protección).</span></div>
+<div class="fr2"><b>Derechos</b><span>Entre particulares no tienes los 3 años de garantía de una tienda. Te quedan la protección de Wallapop Envíos (si pagas dentro de la app), el saneamiento por vicios ocultos del Código Civil y la garantía del fabricante si hay factura.</span></div>
+<div class="fr2"><b>Nunca</b><span>Inventar otra oferta, pagar por Bizum fuera de la app, usar su prisa como amenaza ni cerrar sin resumir.</span></div>
+</div><p class="note">No soy abogado. Compra entre particulares: el vendedor responde de defectos ocultos y graves, y la acción caduca a los 6 meses desde la entrega (artículos 1484 y 1490 del Código Civil). Si hay problema, abre la incidencia en la app antes de aceptar la entrega; la protección de Wallapop solo cubre pagos hechos dentro de la app.</p></section>
+<section class="rv"><h2><span>03</span>Malo y bueno</h2><div class="vs"><div class="card"><p class="lab">Mal</p><p class="msg">«¿Último precio? Te doy 450 y voy ahora, que otro me lo deja en 480.»</p><p class="why">Oferta ofensiva y un farol. Marcos ni contesta o te bloquea, y pierdes el mejor portátil del barrio.</p></div><div class="card ok"><p class="lab">Bien</p><p class="msg">«He visto un ASUS con la misma gráfica a 680 €, aunque con la mitad de disco. ¿Sería una locura dejarlo en 615 si lo cierro hoy?»</p><p class="why">Plan B real con su defecto incluido, una cifra con motivo y una pregunta a la que es cómodo decir «no».</p></div></div></section>
+<section class="rv"><h2><span>04</span>Frases modelo</h2><ol class="fr">
+<li>«Seguramente te escriben muchos ofreciendo la mitad sin leer el anuncio. No es mi caso.»</li>
+<li>«¿Te vas fuera?» (espejo)</li>
+<li>«Parece que te importa más venderlo rápido y sin sustos que sacar el último euro.»</li>
+<li>«¿Cómo podría comprobar la batería y las temperaturas antes de pagar?»</li>
+<li>«¿Sería una locura dejarlo en 615 si lo cierro hoy?»</li>
+<li>«¿Cómo se supone que llego a 720 si hay otro a 680?»</li>
+<li>«Puedo subir a 638 y corro yo con el envío y la protección.»</li>
+<li>«Resumo para tenerlo igual los dos… ¿Es así?»</li></ol></section>
+<section class="rv"><h2><span>05</span>Examen práctico · simulador</h2>
+<div class="sim"><div class="bar"><div class="av" aria-hidden="true">M</div><div><strong>Marcos · vendedor en Wallapop</strong><small>cuidadoso con sus cosas · se va fuera el día 20</small></div><div class="prog" id="prog"></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="chat" id="chat"></div><p class="sr" id="anun" aria-live="polite"></p><p class="pista" id="pista"></p><div class="ops" id="ops"></div>
+<div class="res" id="res" hidden><div class="n" id="nota">0</div><p id="msgf"></p><p id="prev" class="note"></p><button class="btn" id="again">Repetir con otro orden</button></div>
+<div class="cnt"><div><b id="cE">0</b>Espejos</div><div><b id="cL">0</b>Etiquetas</div><div><b id="cC">0</b>Calibradas</div><div><b id="cS">0</b>«Eso es»</div></div></div>
+<p class="note">Si eliges una respuesta floja, verás cómo reacciona Marcos y luego rebobinamos para seguir por el buen camino. Resultado ideal: 652 € (108 € menos que el anuncio), con caja y factura, pagando por la app.</p></section>
+<section class="rv"><h2><span>06</span>Examen teórico</h2><div class="card qz" id="qz">
+<div class="q" data-a="n"><p>Marcos propone que le pagues por Bizum y te lo manda él. ¿Tienes la misma protección que pagando en la app?</p><div class="bt"><button type="button" data-v="s">Sí</button><button type="button" data-v="n">No</button></div><p class="ex" hidden>La protección de Wallapop Envíos cubre lo que pagas dentro de la app. Fuera de ella, si llega roto o no llega, te toca reclamar por tu cuenta.</p></div>
+<div class="q" data-a="s"><p>¿Qué primera oferta funciona mejor en Wallapop?</p><div class="bt"><button type="button" data-v="s">615 € con un motivo real</button><button type="button" data-v="n">400 € a ver si cuela</button></div><p class="ex" hidden>El ancla agresiva del método Ackerman clásico (65 %) en Wallapop suele acabar en bloqueo. Ancla firme, pero con un criterio que él pueda comprobar.</p></div>
+<div class="q" data-a="s"><p>Te cuenta que se va a Dublín el día 20. ¿Qué haces con ese dato?</p><div class="bt"><button type="button" data-v="s">Lo etiqueto: quiere vender rápido y sin líos</button><button type="button" data-v="n">Le aprieto: «o 500 o te lo comes»</button></div><p class="ex" hidden>Firmeza sí, aprovecharse no. Al etiquetarlo te conviertes en la solución a su problema, y eso vale dinero sin presionar.</p></div>
+<div class="q" data-a="s"><p>Tú estás en 615 y él en 720. ¿Partís la diferencia (667)?</p><div class="bt"><button type="button" data-v="s">No: «¿cómo se supone que llego a 720?»</button><button type="button" data-v="n">Sí, es lo justo</button></div><p class="ex" hidden>Partir la diferencia premia a quien ancló más alto. La pregunta calibrada le hace justificar su número.</p></div>
+<div class="q" data-a="s"><p>¿Qué cifra final suena más calculada?</p><div class="bt"><button type="button" data-v="s">652 €</button><button type="button" data-v="n">650 €</button></div><p class="ex" hidden>Una cifra exacta transmite que has hecho las cuentas; una redonda deja el hueco del «venga, 660».</p></div>
+<div class="q" data-a="n"><p>Compras a un particular. ¿Tienes los 3 años de garantía legal de una tienda?</p><div class="bt"><button type="button" data-v="s">Sí</button><button type="button" data-v="n">No</button></div><p class="ex" hidden>Esa garantía es para productos comprados a empresas. Entre particulares quedan los vicios ocultos (6 meses) y la garantía del fabricante si hay factura: por eso la pides.</p></div>
+<p class="qs" id="qsc" aria-live="polite">Responde las seis preguntas.</p></div></section>
+<section class="rv"><h2><span>07</span>Nota del examen</h2><div class="card final" id="fin"><div class="n" id="finn">–</div><p id="fint" aria-live="polite"></p></div></section>
+<section class="rv two"><div class="card"><h2>Aprendizajes</h2><ul class="li"><li>La auditoría del primer mensaje te separa de los cien «¿último precio?» que recibe.</li><li>El espejo «¿te vas fuera?» destapó el cisne negro: la prisa y el miedo a que le líen.</li><li>Comprobar el estado antes de hablar de dinero sube tu credibilidad y baja tu riesgo.</li><li>Escalones cada vez más pequeños (615, 638, 652) le muestran que tu margen se acaba.</li><li>Pagar por la app no es desconfianza: es la forma en que los dos estáis protegidos.</li></ul></div>
+<div class="card"><h2>Qué mejorar</h2><ul class="li"><li>Lleva preparados dos anuncios comparables reales antes de escribir, con captura.</li><li>Pide la factura desde el principio: sin ella, la garantía del fabricante puede no servirte.</li><li>No hables de dinero hasta tener las pruebas de batería y temperaturas.</li><li>Si insiste en cobrar fuera de la app, retírate con educación: tu límite también es de seguridad.</li><li>Reto: tu próximo mensaje en Wallapop, sin la palabra «precio» en las dos primeras frases.</li></ul></div></section>
+<section class="rv"><h2><span>08</span>Fuentes</h2><ul class="src"><li><a href="https://es.wallapop.com/electronica/portatil-gaming" target="_blank" rel="noopener">Wallapop · Portátiles gaming (anuncios con RTX 4060, 680–910 €)</a></li><li><a href="https://es.wallapop.com/item/portatil-gaming-acer-nitro-v16-ryzen-7-rtx-4060-1287132913" target="_blank" rel="noopener">Wallapop · Acer Nitro V16 RTX 4060 anunciado a 700 €</a></li><li><a href="https://www.pccomponentes.com/portatiles/geforce-rtx-4060/windows" target="_blank" rel="noopener">PcComponentes · Portátiles con RTX 4060 (Acer Nitro V 15 nuevo, 1.202,87 €)</a></li><li><a href="https://es.wallapop.com/envios-wallapop" target="_blank" rel="noopener">Wallapop · Cómo funciona Wallapop Envíos y la protección</a></li></ul><p class="note">Caso y personaje inventados para practicar; las cifras de mercado son reales. Método explicado con mis palabras a partir de Chris Voss (Rompe la barrera del no) y el método Harvard.</p></section></div>
+<script>window.__D={"slug": "m1212-examen-portatil", "turnos": [{"otro": "¡Hola! Sí, sigue disponible.", "pista": "Abre con una auditoría de acusaciones: di tú lo peor que él podría pensar de ti.", "ops": [["Hola, Marcos. Seguramente te escriben muchos ofreciendo la mitad sin haber leído el anuncio. No es mi caso: me lo he leído entero y me encaja. ¿Te puedo hacer un par de preguntas antes de hablar de precio?", "A", 10, "", "Auditoría de acusaciones: desactivas su prejuicio de «otro regateador» y le dices que vienes en serio."], ["¿Lo dejas en 450?", "", 2, "Ni de broma. El precio está puesto.", "Oferta ofensiva en el primer mensaje: te mete en el saco de los que no respeta."], ["¿Último precio?", "", 5, "760, está muy bien de precio.", "La pregunta de siempre: le invita a repetir su número y no aprendes nada."]]}, {"otro": "Claro, pregunta. Está como nuevo, lo vendo porque me voy fuera.", "pista": "Un espejo: repite sus últimas palabras para que te cuente más.", "ops": [["¿Te vas fuera?", "E", 10, "", "Espejo: sin preguntar directamente, le invitas a explicarse. Ahí suele salir lo que de verdad le importa."], ["Ya, eso dicen todos.", "", 2, "Pues es verdad, oye.", "Le llamas mentiroso de rebote: se pone a la defensiva."], ["Vale. ¿Tiene garantía?", "", 6, "Sí, hasta 2028 con la factura.", "Buena pregunta, pero te saltas el dato que más vale: por qué vende."]]}, {"otro": "Sí, el día 20 me voy a trabajar a Dublín. Voy con una maleta y no me lo puedo llevar. Quiero venderlo antes y que no me líe nadie, que ya me han dejado tirado dos.", "pista": "Acabas de destapar un cisne negro. Etiquétalo, sin usarlo como arma.", "ops": [["Parece que, más que sacar el último euro, te importa venderlo rápido y sin sustos antes del 20.", "L", 10, "", "Etiqueta: nombras su prioridad real. A partir de aquí, tú eres la solución a su problema."], ["Entonces tendrás que bajarlo bastante, ¿no?", "", 2, "No tengo tanta prisa como para regalarlo.", "Usas su prisa como amenaza: se ofende y se cierra."], ["¡Qué bien, enhorabuena!", "", 6, "Gracias.", "Amable, pero no aprovechas la información."]]}, {"otro": "Eso es. Justo eso. Estoy harto de que me escriban, queden y luego no aparezcan.", "pista": "Antes de hablar de dinero, comprueba el estado con una pregunta calibrada (empieza por «cómo» o «qué»).", "ops": [["Te entiendo. ¿Cómo podría comprobar el estado antes de pagar, sobre todo la batería y las temperaturas jugando?", "C", 10, "", "Calibrada: él decide cómo demostrarlo. Y para ti, comprobar antes de pagar es la mejor protección."], ["¿Pero está bien de verdad?", "", 5, "Sí, sí, perfecto.", "Pregunta de sí o no: te llevas un «sí» que no prueba nada."], ["Seguro que lo has usado para minar criptos.", "", 1, "Pues búscate otro.", "Acusación sin base: rompes la confianza que habías ganado."]]}, {"otro": "Te paso captura del desgaste de batería, está al 94 %, y un vídeo jugando a tope. Si quieres, también la factura.", "pista": "Ahora sí, números: un ancla con motivo real y una pregunta que invite al «no».", "ops": [["Muchas gracias, eso da mucha tranquilidad. Te soy claro: he visto un ASUS TUF con la misma gráfica a 680 €, aunque con la mitad de disco. ¿Sería una locura dejarlo en 615 si lo cierro hoy y no te hago perder más tiempo?", "N", 10, "", "Plan B real con su defecto incluido, cifra exacta y «¿sería una locura…?»: decir «no» le da el control."], ["Te doy 500 y me lo llevo hoy; otro me lo deja en 480.", "", 1, "Pues cómprale a ese.", "Farol: si te pide el enlace, te quedas sin argumento. Firmeza sí, engaño no."], ["¿Cuánto es lo mínimo?", "", 5, "Lo mínimo, 740.", "Le pides que negocie contra sí mismo: te da un número casi igual al del anuncio."]]}, {"otro": "615 es poco… Ese ASUS tiene la mitad de disco y seguro que más trote. Te lo podría dejar en 720.", "pista": "No partas la diferencia. Reconoce su punto y haz que justifique su cifra.", "ops": [["Tienes razón en lo del disco. ¿Cómo se supone que llego a 720 si el otro está en 680?", "C", 10, "", "Calibrada «¿cómo se supone…?»: reconoces su argumento y le devuelves el problema sin decir que no."], ["Partimos la diferencia: 667 y listo.", "", 4, "Vale, 667.", "Partir la diferencia premia su ancla alta: regalas 50 € en una frase."], ["720 es un abuso.", "", 2, "Pues nada, suerte.", "Juicio sobre su precio: se planta."]]}, {"otro": "Ya… no sé. Es que yo pagué 1.100 € y tiene garantía hasta 2028.", "pista": "Etiqueta lo que siente: perder dinero duele más que ganarlo.", "ops": [["Parece que te da rabia venderlo tan por debajo de lo que te costó, y más estando tan cuidado.", "L", 10, "", "Etiqueta de la pérdida: cuando la nombras, pesa menos. No discutes su número, reconoces su emoción."], ["Lo que pagaste da igual, ahora vale lo que vale.", "", 3, "Ya, pero no lo malvendo.", "Tienes razón en el fondo, pero le humillas: se aferra a su precio."], ["Ya, pero es de segunda mano.", "", 5, "Como nuevo, de segunda mano.", "Argumento obvio: no mueve nada."]]}, {"otro": "Pues sí, me da rabia. Está impecable.", "pista": "Segundo escalón: sube menos que la vez anterior, con cifra exacta y algo que no te cuesta dinero.", "ops": [["Lo entiendo. Puedo subir a 638 €, pagando por Wallapop Envíos y corriendo yo con el envío y la protección. Tú no adelantas nada y cobras en cuanto confirme que ha llegado bien.", "", 10, "", "Subida pequeña y precisa + ventaja para él (cero líos, cobro seguro). Le resuelves el miedo a que le dejen tirado."], ["Venga, 700 y no se hable más.", "", 3, "Hecho, 700.", "Saltas por encima de tu límite (690 €) de golpe: además de pasarte, le dices que te sobraba margen."], ["Si me lo dejas en 640, te hago Bizum ahora mismo.", "", 4, "Vale, mándamelo.", "Precio bueno, pero pagar fuera de la app te deja sin protección si llega roto o no llega."]]}, {"otro": "Mmm. ¿Y no prefieres Bizum y te lo mando yo? Me ahorro líos con la app.", "pista": "Protégete sin acusarle: etiqueta y pregunta calibrada.", "ops": [["Parece que la app te ha dado guerra alguna vez. ¿Cómo lo hacemos para que los dos estemos tranquilos? Por la app tú cobras seguro y yo tengo protección si se rompe en el envío.", "LC", 10, "", "Etiqueta + calibrada: defiendes tu seguridad sin llamarle tramposo, y la propuesta beneficia a los dos."], ["No me fío de ti.", "", 2, "Pues entonces no hay trato.", "Directo y ofensivo: echa por tierra todo lo ganado."], ["Vale, Bizum.", "", 3, "Perfecto.", "Cedes lo único que no deberías: la protección del pago."]]}, {"otro": "Vale, por la app. Pero 638 no; 660 y te meto la caja original y la factura.", "pista": "Último escalón: tu cifra final, exacta, aceptando lo que te ofrece.", "ops": [["La caja y la factura me encajan mucho, la factura es lo que mantiene la garantía. Puedo llegar a 652 € si lo cerramos hoy, y te lo compro ya para que te olvides antes del 20.", "", 10, "", "Cifra final exacta y condicionada a cerrar hoy (sin inventar un tope), valoras su regalo y le das lo que quiere: certeza y rapidez."], ["660, venga.", "", 6, "¡Hecho!", "Aceptable y dentro de tu límite, pero dejas dinero en la mesa sin necesidad."], ["638 o nada.", "", 4, "Pues nada.", "Ultimátum cuando él ya se estaba moviendo: arriesgas el trato por 22 €."]]}, {"otro": "652… venga, vale. Pero hoy.", "pista": "Antes de cerrar, resume el acuerdo para conseguir un «eso es».", "ops": [["Resumo para tenerlo igual los dos: 652 € por Wallapop Envíos, que pago yo, con cargador, caja y factura, y lo envías mañana. ¿Es así?", "S", 10, "", "Resumen del acuerdo: nada queda en el aire y él lo confirma con sus palabras."], ["¡Genial!", "", 5, "👍", "Correcto, pero sin resumen cada uno recordará algo distinto (¿iba el cargador?)."], ["¿Y me metes también el ratón?", "", 3, "No te pases, que ya te lo he dejado bien.", "Pedir un extra al final cuando ya cerrasteis: quema la buena relación."]]}, {"otro": "Eso es. Te mando la oferta ajustada en la app.", "pista": "Regla de tres: que te confirme el compromiso con un dato concreto, no con un «sí».", "ops": [["Perfecto. ¿Qué día me dices que lo llevas a Correos, para estar pendiente del seguimiento?", "C", 10, "Mañana a primera hora, antes del trabajo.", "Calibrada de compromiso: si te dice el día él mismo, es mucho más probable que lo cumpla."], ["Ok.", "", 5, "", "Cierras sin fecha: si se retrasa, no tienes a qué agarrarte."], ["Y si llega mal, te denuncio.", "", 2, "Oye, tranqui…", "Amenaza innecesaria al final: enfría lo ganado."]]}]};</script><script>
+(function(){
+const D=window.__D, TAGN={E:'Espejo',L:'Etiqueta',C:'Calibrada',S:'«Eso es»',A:'Auditoría',N:'Busca el no'};
+const chat=document.getElementById('chat'),ops=document.getElementById('ops'),pista=document.getElementById('pista'),
+ prog=document.getElementById('prog'),meter=document.getElementById('meter'),res=document.getElementById('res');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st,kb=false;addEventListener('keydown',()=>kb=true);addEventListener('pointerdown',()=>kb=false);const anun=document.getElementById('anun');
+function reset(){st={t:0,pts:0,c:{E:0,L:0,C:0,S:0}};chat.innerHTML='';res.hidden=true;ops.hidden=false;upd();turn();}
+function bub(cls,html){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function upd(){for(const k of ['E','L','C','S'])document.getElementById('c'+k).textContent=st.c[k];
+ prog.textContent='Turno '+Math.min(st.t+1,D.turnos.length)+'/'+D.turnos.length;
+ meter.style.width=(st.t/D.turnos.length*100)+'%';}
+function turn(){st.busy=false;const T=D.turnos[st.t];ops.innerHTML='';pista.textContent=T.pista;
+ if(st.rw){bub('fb','↺ <strong>Rebobinamos.</strong> Así seguiría la conversación con una buena respuesta.');st.rw=false;}
+ if(T.otro){bub('o',esc(T.otro));}
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ order.forEach((i,n)=>{const o=T.ops[i];const b=document.createElement('button');b.className='op';
+  b.innerHTML='<b>'+'ABC'[n]+'</b>'+esc(o[0]);b.onclick=()=>pick(i);ops.appendChild(b);});
+ const f=ops.querySelector('button');if(f&&kb&&(st.t>0||st.again))f.focus({preventScroll:true});if(st.t>0)ops.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});if(T.otro)anun.textContent=T.otro;}
+function pick(i){if(st.busy)return;st.busy=true;const T=D.turnos[st.t],o=T.ops[i];ops.innerHTML='';
+ bub('y',esc(o[0]));
+ for(const ch of o[1]){if(st.c[ch]!==undefined)st.c[ch]++;}
+ st.pts+=o[2];
+ const tags=[...o[1]].map(c=>'<span class="tg">'+TAGN[c]+'</span>').join('');
+ const ok=o[2]>=8?'Bien':o[2]>=4?'Regular':'Falla';
+ setTimeout(()=>{
+  bub('fb','<strong>'+ok+' · '+o[2]+'/10.</strong> '+esc(o[4])+(tags?'<br>'+tags:''));anun.textContent=ok+', '+o[2]+' de 10. '+o[4]+(o[3]?' Responde: '+o[3]:'');
+  if(o[3]&&o[2]<8)st.rw=true;
+  if(o[3]){const r=o[3];const ty=bub('o typing','escribiendo…');ty.setAttribute('aria-hidden','true');
+   setTimeout(()=>{ty.className='b o';ty.removeAttribute('aria-hidden');ty.textContent=r;next();},RM?0:650);}
+  else next();
+ },RM?0:250);}
+function next(){st.t++;upd();if(st.t<D.turnos.length){setTimeout(turn,RM?0:350);}else end();}
+function end(){ops.hidden=true;pista.textContent='';const nota=Math.round(st.pts/D.turnos.length*10)/10;
+ document.getElementById('nota').textContent=nota.toFixed(1).replace('.',',');
+ const msg=nota>=9?'Examen superado con nota alta: usaste el método completo, de la auditoría al cierre por escrito.':nota>=7?'Aprobado alto. Repasa los turnos «Regular» y repite.':nota>=5?'Aprobado justo. Menos prisa por cerrar y más preguntas calibradas.':'Suspenso: repite. Nada de faroles ni ultimátums; escucha, etiqueta y pregunta «cómo».';
+ document.getElementById('msgf').textContent=msg+' Espejos '+st.c.E+' · Etiquetas '+st.c.L+' · Calibradas '+st.c.C+' · «Eso es» '+st.c.S+'.';
+ res.hidden=false;window.__sim=nota;window.__fin&&window.__fin();
+ try{const k='neg-maraton-'+D.slug;const prev=JSON.parse(localStorage.getItem(k)||'null');
+  if(prev!==null)document.getElementById('prev').textContent='Tu mejor nota anterior: '+String(prev).replace('.',',');
+  if(!prev||nota>prev)localStorage.setItem(k,JSON.stringify(nota));}catch(e){}
+ if(kb)document.getElementById('again').focus({preventScroll:true});anun.textContent='Nota final '+String(nota).replace('.',',')+' de 10.';}
+document.getElementById('again').onclick=()=>{reset();st.again=1;const f=ops.querySelector('button');if(f)f.focus();};
+reset();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+})();
+</script><script>
+(function(){const box=document.getElementById('qz'),sc=document.getElementById('qsc');let ok=0,done=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.querySelectorAll('.q').forEach(q=>{const bs=q.querySelectorAll('button');bs.forEach(b=>b.onclick=()=>{const good=b.dataset.v===q.dataset.a;q.classList.add(good?'ok':'ko');bs.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');b.classList.add('sel');const ex=q.querySelector('.ex');ex.textContent=(good?'✓ Correcto. ':'✗ No. ')+ex.textContent;q.querySelector('.ex').hidden=false;done++;if(good)ok++;const tot=box.querySelectorAll('.q').length;sc.innerHTML='Aciertos: <b>'+ok+'/'+done+'</b>'+(done===tot?(ok===tot?' · ¡Perfecto!':' · Repasa las marcadas en rojo.'):' · quedan '+(tot-done));window.__qz=[ok,done,box.querySelectorAll('.q').length];window.__fin&&window.__fin();if(!RM)q.animate([{transform:'scale(.98)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});});});})();
+</script><script>(function(){const el=document.getElementById('fin'),n=document.getElementById('finn'),t=document.getElementById('fint');
+window.__fin=function(){const s=window.__sim,q=window.__qz;if(s==null||!q||q[1]<q[2]){t.textContent=(s==null?'Termina el simulador':'Simulador: '+String(s).replace('.',','))+' · '+(q&&q[1]>=q[2]?'teórico hecho':'completa el teórico')+' para ver la nota final.';return;}
+const f=Math.round((s*0.7+q[0]/q[2]*10*0.3)*10)/10;n.textContent=f.toFixed(1).replace('.',',');
+t.textContent='70 % simulador ('+String(s).replace('.',',')+') + 30 % teórico ('+q[0]+'/'+q[2]+'). '+(f>=9?'Sobresaliente.':f>=7?'Notable.':f>=5?'Aprobado.':'Suspenso: repite mañana.');
+try{const k='neg-maraton-examen-1212';const p=JSON.parse(localStorage.getItem(k)||'null');if(!p||f>p)localStorage.setItem(k,JSON.stringify(f));}catch(e){}};window.__fin();})();</script></body></html>

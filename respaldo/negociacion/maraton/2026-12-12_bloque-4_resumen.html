@@ -1,0 +1,182 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negociación · Maratón 2026-12-12 · Resumen</title><meta name="description" content="Resumen de la maratón de negociación del 12-12-2026: negociar por escrito y auditoría de acusaciones, con enlaces, aprendizajes y qué practicar."><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0f0d;--s1:#121815;--s2:#18201c;--ln:#24302a;--tx:#e9efe9;--mu:#9fb0a6;--ac:#3DDC97;--acd:#1f6e4c;--bad:#ff7a7a;--warn:#f2c46d;--r:16px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 64px;overflow-x:hidden}
+.w{max-width:720px;margin:0 auto}
+a{color:var(--ac)}
+header{padding:40px 0 20px;position:relative}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mu);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mu)}
+section{margin-top:36px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.01em}
+h2 span{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:8px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.idea p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat b{display:block;font-size:30px;color:var(--ac);letter-spacing:-.02em}
+.stat{font-size:14px;color:var(--mu)}
+.vs{display:grid;gap:10px}
+.vs .card{border-left:4px solid var(--bad)}
+.vs .card.ok{border-left-color:var(--ac)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}
+.ok .lab{color:var(--ac)}
+.msg{font-size:17px;margin:8px 0;font-weight:500}
+.why{color:var(--mu);font-size:14px}
+ol.fr{padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fr li{counter-increment:f;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 12px 46px;position:relative}
+ol.fr li::before{content:counter(f);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acd);color:var(--tx);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* simulador */
+.sim{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s2);border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acd);display:grid;place-items:center;font-weight:700}
+.bar small{display:block;color:var(--mu);font-size:12px}
+.prog{margin-left:auto;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--ln)}.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--e)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:60vh;overflow-y:auto;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;animation:in .32s var(--e) both}
+.b.o{background:var(--s2);align-self:flex-start;border-top-left-radius:4px}
+.b.y{background:#1d4d37;align-self:flex-end;border-top-right-radius:4px}
+.b.fb{align-self:stretch;max-width:100%;background:transparent;border:1px dashed var(--ln);color:var(--mu);font-size:13px}
+.b.fb strong{color:var(--tx)}
+.b.typing{color:var(--mu);font-style:italic}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;background:#0f2a1f;color:var(--ac)}
+.pista{padding:0 14px 6px;color:var(--warn);font-size:13px}
+.ops{padding:8px 14px 16px;display:grid;gap:8px}.ops[hidden]{display:none}
+.op{all:unset;box-sizing:border-box;cursor:pointer;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:15px;min-height:44px;transition:border-color .2s,transform .15s var(--e)}
+.op:hover{border-color:var(--ac)}.op:active{transform:scale(.98)}
+.op:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.op b{color:var(--ac);margin-right:6px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-top:1px solid var(--ln);background:var(--s2)}
+.cnt div{text-align:center;font-size:11px;color:var(--mu)}
+.cnt b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.res{padding:18px 14px;text-align:center}
+.res .n{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.res p{color:var(--mu);margin:8px 0 14px}
+.btn{all:unset;display:inline-block;cursor:pointer;background:var(--ac);color:#06281a;font-weight:700;border-radius:99px;padding:12px 20px;min-height:44px;box-sizing:border-box}
+.btn:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+ul.li{padding-left:18px;display:grid;gap:6px}
+.two{display:grid;gap:10px}
+.src{font-size:14px;color:var(--mu)}.src li{margin:4px 0}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .6s var(--e)}
+.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+
+.lab2{display:grid;gap:10px}
+.lab2 label{font-size:14px;color:var(--mu)}
+.lab2 input{all:unset;box-sizing:border-box;width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px;color:var(--tx)}
+.lab2 input:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.mir{display:flex;align-items:center;gap:10px;min-height:56px;font-size:20px;font-weight:600}
+.mir .mi{display:inline-block;transform-origin:left center}
+.mir .mi.pop{animation:pop .45s var(--e) both}
+.mir small{font-size:13px;font-weight:400;color:var(--mu)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:6px 10px;min-height:32px;box-sizing:border-box;color:var(--mu)}
+.quick button:hover,.quick button:focus-visible{border-color:var(--ac);color:var(--tx)}
+.nos{display:grid;gap:8px}
+.nos div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nos p{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.nos p.y{border-color:#5a2a2a;color:#f3c9c9}.nos p.n{border-color:var(--acd)}
+.nos .h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:none;border:0;padding:0}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+
+.qz{display:grid;gap:10px}
+.qz .q{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:border-color .25s}
+.qz .q p{font-size:16px;font-weight:500;margin-bottom:10px}
+.qz .q.ok{border-color:var(--ac)}.qz .q.ko{border-color:var(--bad)}
+.qz .bt{display:flex;gap:8px}
+.qz .bt button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.qz .bt button:hover,.qz .bt button:focus-visible{border-color:var(--ac)}
+.qz .bt button[disabled]{cursor:default;opacity:.55}
+.qz .ex{font-size:13px;color:var(--mu);margin-top:8px}
+.qz .ex[hidden]{display:none}
+.qs{font-size:14px;color:var(--mu);margin-top:4px}.qs b{color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{white-space:normal;}
+.qz .bt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.qz .bt button.sel{opacity:1;border-color:currentColor;font-weight:700}
+.op,.qz .bt button{border-color:#5f7268}
+.src li{margin:0}.src a{display:block;padding:10px 0}
+.prog{white-space:nowrap}
+.chat{max-height:min(60vh,calc(100svh - 420px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.t th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+.chip.t{border-color:var(--acd);color:var(--ac)}
+</style><style>
+.ficha{display:grid;gap:10px}
+.fr2{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.fr2:last-child{border-bottom:0}.fr2 b{color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.zopa{position:relative;height:64px;margin:14px 4px 6px}
+.zopa .ax{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--ln);border-radius:4px}
+.zopa .z{position:absolute;top:24px;height:16px;background:linear-gradient(90deg,var(--acd),var(--ac));border-radius:8px;transform-origin:left;animation:grow .9s var(--e) .2s both}
+.zopa .m{position:absolute;top:0;font-size:11px;color:var(--mu);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.zopa .m.b{top:44px}.zopa .m i{display:block;width:1px;height:8px;background:var(--mu);margin:2px auto 0}
+.zopa .m.b i{margin:0 auto 2px}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.fr2.full{grid-template-columns:1fr}
+.lad{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:58px 1fr;gap:2px 10px;align-items:center;font-size:13px;color:var(--mu)}
+.lr .lv{font-variant-numeric:tabular-nums;color:var(--tx);font-weight:600}
+.lr .lb{height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.lr .lb i{display:block;height:100%;width:var(--w);background:#3a4a42;border-radius:4px;transform-origin:left;animation:grow .8s var(--e) both}
+.lr.in .lb i{background:var(--ac)}.lr.in .lt{color:var(--ac)}
+.lr .lt{grid-column:2}
+.final{margin-top:12px;text-align:center}.final .n{font-size:48px;font-weight:800;color:var(--ac);line-height:1}
+.final p{color:var(--mu);font-size:14px;margin-top:6px}
+@media print{body{background:#fff;color:#000}.sim,.qz,header .chips{display:none}}
+@media(prefers-reduced-motion:reduce){.lr .lb i{animation:none}}
+</style></head><body><div class="w"><header class="rv"><p class="k">Maratón 12-12-2026 · Resumen del día</p>
+<h1>Negociar por escrito sin ponerte a la defensiva</h1>
+<p class="lead">Un día dedicado a lo que más usas: WhatsApp y el chat de Wallapop. Primero aprendiste a negociar por escrito; después, a decir tú lo peor que pueden pensar de ti antes de que lo piensen. El examen lo juntó todo en una compra real.</p>
+<div class="chips"><span class="chip t">5 piezas</span><span class="chip">Por escrito</span><span class="chip">Auditoría de acusaciones</span><span class="chip">Examen</span></div></header>
+<section class="rv"><h2><span>01</span>Lo que hiciste hoy</h2><div class="lk">
+<a class="card it" href="https://claude.ai/artifact/BbbJxcPLzMWWYjRo26wCU6" target="_blank" rel="noopener"><small>Bloque 1 · Por escrito</small><b>El pintor que presupuesta por WhatsApp</b><span>Etiquetas y calibradas en mensajes cortos</span></a>
+<a class="card it" href="https://claude.ai/artifact/QWU2Qk4xCkLcYQWkYx1k4C" target="_blank" rel="noopener"><small>Bloque 1 · Por escrito</small><b>La habitación que pide tres meses de fianza</b><span>Firmeza por chat sin sonar borde</span></a>
+<a class="card it" href="https://claude.ai/artifact/NC7szQs9GQ2aDuFqE7Xjv1" target="_blank" rel="noopener"><small>Bloque 2 · Auditoría de acusaciones</small><b>Pedir una subida cuando «los números no dan»</b><span>Desactivar el «no» antes de que llegue</span></a>
+<a class="card it" href="https://claude.ai/artifact/Kq63kFH45QPDQM5fb49KoL" target="_blank" rel="noopener"><small>Bloque 2 · Auditoría de acusaciones</small><b>La autoescuela que cobra 300 € por irte</b><span>Reclamar sin pelear</span></a>
+<a class="card it ex" href="https://claude.ai/artifact/7h5XQFqx3awXME5cnD3BQX" target="_blank" rel="noopener"><small>Bloque 4 · Examen</small><b>Comprar un portátil gaming en Wallapop</b><span>Todas las técnicas · ficha de una página · nota</span></a>
+</div><p class="note">El bloque 3 no llegó a lanzarse ayer (se agotó el límite de uso) y el examen se hizo a la mañana siguiente. No se ha rellenado con otro tema para no repetir.</p></section>
+<section class="rv"><h2><span>02</span>Las 5 ideas del día</h2><ol class="fr">
+<li>Por escrito no hay tono: la etiqueta («parece que…») hace el trabajo de la voz amable.</li>
+<li>Mensajes cortos, una idea y una pregunta por mensaje. Un ladrillo de texto se lee como un ataque.</li>
+<li>La auditoría de acusaciones va al principio: dices tú lo peor que pueden pensar y ya no lo piensan.</li>
+<li>Comprueba antes de negociar: pruebas, factura, fechas. Te da seguridad y credibilidad.</li>
+<li>Escalones cada vez más pequeños y cifras exactas; y el acuerdo, resumido y por escrito.</li></ol></section>
+<section class="rv"><h2><span>03</span>Antes de tu próximo mensaje</h2><div class="card chk" id="chk">
+<label><input type="checkbox"> Tengo mi límite escrito y mi plan B real (sin inventar).</label>
+<label><input type="checkbox"> Mi primer mensaje lleva una auditoría y ninguna cifra.</label>
+<label><input type="checkbox"> He preparado dos preguntas que empiezan por «cómo» o «qué».</label>
+<label><input type="checkbox"> Sé qué le importa a la otra parte, aparte del dinero.</label>
+<label><input type="checkbox"> Pago y acuerdo quedan dentro de la app o por escrito.</label>
+<p class="qs" id="chs" aria-live="polite">0/5 listo.</p></div></section>
+<section class="rv two"><div class="card"><h2>Aprendizajes</h2><ul class="li"><li>El espejo sigue siendo la forma más barata de sacar información, también por chat.</li><li>El cisne negro del examen fue una prisa ajena: el vendedor se iba fuera y temía que le dejaran tirado.</li><li>Usar la prisa del otro como arma rompe la negociación; etiquetarla la acelera.</li><li>Decir la verdad sobre tu plan B, con su defecto, convence más que inflarlo.</li><li>Un «tope» que no es tu tope es un farol: mejor «puedo llegar a… si cerramos hoy».</li></ul></div>
+<div class="card"><h2>Qué practicar</h2><ul class="li"><li>Escribe hoy un mensaje real (Wallapop, casero o trabajo) sin la palabra «precio» en las dos primeras frases.</li><li>Practica tres etiquetas por escrito al día, aunque sea con amigos.</li><li>Repite el examen hasta sacar 9 o más sin mirar las pistas.</li><li>Próximo foco de la maratón: anclas y rangos con números reales, y «eso es» por escrito.</li><li>Reto en el chat: dime un anuncio que te interese y te hago de vendedor tres rondas.</li></ul></div></section>
+<section class="rv"><h2><span>04</span>Fuentes del examen</h2><ul class="src"><li><a href="https://es.wallapop.com/electronica/portatil-gaming" target="_blank" rel="noopener">Wallapop · Portátiles gaming</a></li><li><a href="https://www.pccomponentes.com/portatiles/geforce-rtx-4060/windows" target="_blank" rel="noopener">PcComponentes · Portátiles con RTX 4060</a></li><li><a href="https://es.wallapop.com/envios-wallapop" target="_blank" rel="noopener">Wallapop · Wallapop Envíos</a></li></ul><p class="note">Método explicado con mis palabras a partir de Chris Voss (Rompe la barrera del no) y el método Harvard. Firmeza sí, engaño no.</p></section></div>
+<style>.lk{display:grid;gap:10px}.it{display:block;text-decoration:none;color:var(--tx);transition:border-color .2s,transform .2s var(--e)}.it:hover,.it:focus-visible{border-color:var(--ac);transform:translateY(-2px)}.it:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.it small{color:var(--ac);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.it b{display:block;font-size:17px;margin:4px 0}.it span{color:var(--mu);font-size:14px}.it.ex{border-color:var(--acd);background:linear-gradient(135deg,#123326,var(--s1))}
+.chk{display:grid;gap:10px}.chk label{display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;cursor:pointer}.chk input{accent-color:#3DDC97;width:20px;height:20px;margin-top:2px;flex:none}
+@media(min-width:640px){.lk{grid-template-columns:1fr 1fr}.it.ex{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.it:hover{transform:none}}</style>
+<script>(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{if(io&&!RM){el.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(el);}else el.classList.add('on');});
+const K='neg-maraton-resumen-1212',bs=[...document.querySelectorAll('#chk input')],s=document.getElementById('chs');let v=[];try{v=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+function u(){const n=bs.filter(b=>b.checked).length;s.innerHTML='<b>'+n+'/5</b> listo'+(n===5?' · ¡a escribir!':'.');try{localStorage.setItem(K,JSON.stringify(bs.map(b=>b.checked)))}catch(e){}}
+bs.forEach((b,i)=>{b.checked=!!v[i];b.onchange=u});u();})();</script></body></html>
