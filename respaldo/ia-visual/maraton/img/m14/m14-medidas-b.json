@@ -1,0 +1,26 @@
+{
+ "apoyada": {
+  "contacto": 0.94,
+  "lado_sombra": 0.64,
+  "lado_luz": 1.14,
+  "asimetria": 0.5
+ },
+ "hueco": {
+  "contacto": 0.94,
+  "lado_sombra": 0.64,
+  "lado_luz": 1.14,
+  "asimetria": 0.5
+ },
+ "flota": {
+  "contacto": 1.05,
+  "lado_sombra": 0.99,
+  "lado_luz": 1.15,
+  "asimetria": 0.16
+ },
+ "falsa": {
+  "contacto": 0.58,
+  "lado_sombra": 0.96,
+  "lado_luz": 1.11,
+  "asimetria": 0.15
+ }
+}

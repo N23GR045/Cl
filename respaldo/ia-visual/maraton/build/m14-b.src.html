@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Visual · Maratón 2026-12-13 · Bloque 3 — La pieza que flota</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!--CSS--></head><body><main>
+<header><div class="eyebrow">IA Visual · Maratón 13-12 · Bloque 3 · De-slop de producto</div>
+<h1>La pieza que flota</h1>
+<p class="lead">La foto de producto generada por IA suele fallar en el último milímetro: donde la pieza toca el suelo. Mismo pistón, cuatro apoyos, y una medida que separa la sombra de verdad de la que se pinta.</p>
+<span class="tag">Averías Comunes</span><span class="tag">sombra de contacto</span><span class="tag">de-slop</span></header>
+
+<section class="reveal"><h2>La idea clave</h2>
+<p>Una pieza apoyada deja <b>dos cosas distintas</b> en el suelo: la oclusión de contacto (una línea fina y oscura justo donde toca) y la sombra proyectada (larga, hacia el lado contrario a la luz). Los generadores y las herramientas de «sombra automática» suelen poner otra cosa: un <b>óvalo simétrico debajo</b>, sin dirección. Y si la pieza se queda a unos milímetros del suelo, la foto se delata con una raya negra.</p>
+<div class="kpis"><div class="kpi"><b>0,50</b><span>asimetría izq./dcha. con sombra real</span></div><div class="kpi"><b>0,15</b><span>con el óvalo de generador</span></div><div class="kpi"><b>0,58</b><span>el óvalo oscurece de más el contacto (real 0,94)</span></div><div class="kpi"><b>3 / 255</b><span>la raya negra de 4 mm de hueco</span></div></div></section>
+
+<section class="reveal"><h2>Los cuatro apoyos</h2>
+<p class="mut">Canva <i>generate-image</i> volvió a fallar (sin <code>jobId</code>); maqueta en Blender 5.3 con luz principal desde la izquierda, la misma en las cuatro.</p>
+<div class="duo"><figure><img src="{{m14-apoyada}}" alt="Pistón apoyado con sombra real"><figcaption><b class="ok">Apoyada.</b> Base que se funde con el suelo y sombra hacia la derecha.</figcaption></figure>
+<figure><img src="{{m14-hueco}}" alt="Pistón 4 mm por encima del suelo"><figcaption><b class="bad">Hueco de 4 mm.</b> Una raya negra bajo la falda.</figcaption></figure>
+<figure><img src="{{m14-flota}}" alt="Pistón recortado sin sombra"><figcaption><b class="bad">Recorte sin sombra.</b> La pieza parece pegada encima.</figcaption></figure>
+<figure><img src="{{m14-falsa}}" alt="Pistón con óvalo de sombra genérico"><figcaption><b class="bad">Óvalo de generador.</b> Oscuro y simétrico, no sabe de dónde viene la luz.</figcaption></figure></div>
+<div class="slider"><img src="{{m14-falsa}}" alt="Óvalo genérico"><img class="top" src="{{m14-apoyada}}" alt="Sombra real"><div class="bar"></div><span class="lab" style="left:10px">Real</span><span class="lab" style="right:10px">Óvalo</span><input type="range" min="0" max="100" value="50" aria-label="Comparar sombra real y óvalo genérico"></div></section>
+
+<section class="reveal"><h2>La medida</h2>
+<p>Brillo del suelo comparado con el suelo lejano (1,00 = igual): justo delante de la base, a la derecha (lado de sombra) y a la izquierda (lado de luz). La asimetría es izquierda menos derecha.</p>
+<table><tr><th>Apoyo</th><th class="num">Contacto</th><th class="num">Lado sombra</th><th class="num">Lado luz</th><th class="num">Asimetría</th></tr>
+<tr class="win"><td>Apoyada</td><td class="num">0,94</td><td class="num">0,64</td><td class="num">1,14</td><td class="num">0,50</td></tr>
+<tr><td>Recorte sin sombra</td><td class="num">1,05</td><td class="num bad">0,99</td><td class="num">1,15</td><td class="num bad">0,16</td></tr>
+<tr><td>Óvalo de generador</td><td class="num bad">0,58</td><td class="num bad">0,96</td><td class="num">1,11</td><td class="num bad">0,15</td></tr></table>
+<p><b>Lectura:</b> el óvalo oscurece el contacto mucho más que la realidad (0,58 frente a 0,94) y no oscurece el lado al que debería ir la sombra (0,96 frente a 0,64). Por eso «se ve bien» de un vistazo y aun así se siente falso: tiene sombra, pero no tiene luz. Esto encaja con lo que avisa la guía de Rewarx de noviembre: bajar la opacidad de una sombra mala esconde el problema, no lo arregla.</p>
+<h3>El hueco de 4 mm, de cerca</h3>
+<div class="duo"><figure><img src="{{m14-apoyada-zoom}}" alt="Base apoyada ampliada"><figcaption>Apoyada: el borde pasa de 49 a 69 sin escalón.</figcaption></figure>
+<figure><img src="{{m14-hueco-zoom}}" alt="Base con hueco ampliada"><figcaption>Hueco: cae a 3 de 255 en una franja de unos 20 píxeles.</figcaption></figure></div>
+<p class="mut">En la tabla, la apoyada y la del hueco dan los mismos números lejos de la base: la sombra proyectada es igual. Solo el borde las separa, así que hay que mirarlo con zoom.</p></section>
+
+<section class="reveal"><h2>Técnica: cómo se pide y cómo se arregla</h2>
+<ul><li><b>Di de dónde viene la luz y hacia dónde va la sombra.</b> «Key light from the left, shadow falling to the right» obliga a una sombra con dirección.</li>
+<li><b>Pide las dos sombras por su nombre:</b> «thin dark contact line where the base touches the floor» y «soft cast shadow to the right».</li>
+<li><b>Si ya flota, baja la pieza; no oscurezcas el óvalo.</b> Primero que la base toque el plano; luego una línea de contacto estrecha.</li>
+<li><b>Una sola sombra.</b> Si el generador puso un óvalo y además hay sombra proyectada, quita una antes de añadir nada.</li></ul></section>
+
+<section><h2 class="reveal">3 prompts de director</h2>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · generar</div><pre>Studio product photograph of a polished chrome car engine piston standing directly on a matte charcoal seamless floor, base fully touching the surface. Key light: one soft box from the left at about 30° above the floor, so a soft cast shadow falls to the right of the piston and the right side of the floor is darker. A thin dark contact line where the base meets the floor. Two narrow strip lights reflected in the chrome, black between them. 85 mm, f/11. No text, no logos, no floating, no symmetric shadow under the object.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · editar (Change / Preserve / Constraints)</div><pre>Change: remove the round soft shadow centred under the piston; add one soft cast shadow falling to the right, consistent with the light coming from the left, and a thin dark contact line along the base.
+Preserve: the piston, its reflections, the camera, framing and background exactly as they are.
+Constraints: only one shadow; the left side of the floor must stay lighter than the right; do not move or resize the piston.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">FLUX.2 [pro] · alternativa</div><pre>Catalogue photo, 85mm f/11. Chrome piston resting on dark matte floor, no gap under the base. Single key light camera-left, 30° elevation; cast shadow camera-right, length about one piston diameter, soft edge; contact occlusion as a hairline under the base. Reflections show two strip lights and black. No text, no brand marks.</pre><button class="copy">Copiar prompt</button></div></section>
+
+<section class="reveal"><h2>Ejercicio (10 minutos)</h2>
+<div class="paso"><div class="n">1</div>Abre tres fotos de producto hechas con IA (tuyas o de cualquier tienda) en el móvil.</div>
+<div class="paso"><div class="n">2</div>En cada una, contesta: ¿la sombra es más oscura a un lado que al otro? ¿Ese lado es el contrario a la luz que se ve en la pieza?</div>
+<div class="paso"><div class="n">3</div>Amplía la base al máximo. Si ves una raya negra fina o un halo claro entre pieza y suelo, está flotando: corrígelo con el prompt 2.</div></section>
+
+<section class="reveal"><h2>Aprendizajes</h2><ul>
+<li>Una pieza apoyada deja dos huellas: contacto (fino) y sombra proyectada (con dirección).</li>
+<li>El óvalo de generador oscurece de más el contacto y no tiene dirección: asimetría 0,15 frente a 0,50.</li>
+<li>Unos milímetros de hueco se ven como raya negra (3 de 255) aunque la sombra lejana sea idéntica.</li></ul>
+<h2>Qué mejorar</h2><ul><li>Medir la longitud de la sombra frente a la altura de la luz para dar una regla («sombra = X diámetros»).</li>
+<li>Repetir con una pieza con huecos (pinza de freno) donde el óvalo debería tener agujeros.</li></ul></section>
+
+<section class="reveal"><h2>Fuentes</h2><ul>
+<li><a href="https://www.rewarx.com/blogs/ai-product-shadow-generators-2027">Rewarx — AI product shadow generators 2027</a>, 15-11-2026</li>
+<li><a href="https://www.rewarx.com/blogs/floating-product-problem-ai-product-images-2026">Rewarx — The floating product problem</a> (2026, sin fecha exacta; página de un fabricante)</li>
+<li><a href="https://fstoppers.com/education/lighting-chrome-golf-clubs-harder-it-looks-905024">Fstoppers — Lighting chrome golf clubs</a>, 12-10-2026</li></ul></section>
+<footer>Maratón IA Visual · Bloque 3 de 4 · 13-12-2026 · Escena en Blender 5.3 (Cycles, CPU); óvalo pintado con Python para imitar una sombra automática. Sin marcas, logos ni personas.</footer></main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(el)});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar prompt',1600)}));
+document.querySelectorAll('.slider').forEach(s=>{const r=s.querySelector('input'),top=s.querySelector('.top'),bar=s.querySelector('.bar');const f=()=>{top.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'};r.addEventListener('input',f);f()});
+</script></body></html>

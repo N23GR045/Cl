@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Visual · Maratón 2026-12-13 · Bloque 3 — El cromo enseña el estudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!--CSS--></head><body><main>
+<header><div class="eyebrow">IA Visual · Maratón 13-12 · Bloque 3 · Foto de producto</div>
+<h1>El cromo enseña el estudio</h1>
+<p class="lead">Un pistón cromado para Averías Comunes no tiene color propio: es un espejo. Lo que se ve en él es lo que hay alrededor. Por eso la luz no se elige por cuánto ilumina, sino por la forma que deja reflejada.</p>
+<span class="tag">Averías Comunes</span><span class="tag">foto de producto</span><span class="tag">Blender · Cycles</span></header>
+
+<section class="reveal"><h2>La idea clave</h2>
+<p>En una pieza mate, una caja de luz grande ablanda. En cromo pasa lo contrario: la caja aparece dentro de la pieza como una ventana blanca y plana, y el cilindro deja de parecer redondo. Lo que da volumen al metal son <b>dos tiras estrechas</b> a los lados, con <b>negro entre medias</b>, y que la luz de cada tira <b>se apague hacia un extremo</b>: un reflejo que pasa de brillante a oscuro se lee como superficie curva; uno uniforme, como una raya plana (lo explica Karl Taylor con palos de golf cromados).</p>
+<div class="kpis"><div class="kpi"><b>31–35 %</b><span>del ancho ocupado por la «ventana» de la caja</span></div><div class="kpi"><b>2</b><span>líneas que dibujan los bordes con tiras</span></div><div class="kpi"><b>10,8 %</b><span>quemado con tiras a tope</span></div><div class="kpi"><b>0 %</b><span>quemado abajo con tiras en degradado</span></div></div></section>
+
+<section class="reveal"><h2>Tres luces, mismo pistón</h2>
+<p class="mut">Canva <i>generate-image</i> volvió a fallar hoy (sin <code>jobId</code>), así que el estudio es una maqueta en Blender 5.3: mismo pistón, misma cámara a 85 mm, mismo suelo. Solo cambia lo que el cromo refleja.</p>
+<div class="trio"><figure><img src="{{m14-caja}}" alt="Pistón con caja de luz frontal"><figcaption>Caja grande delante: una ventana blanca en el centro.</figcaption></figure>
+<figure><img src="{{m14-tiras}}" alt="Pistón con dos tiras laterales"><figcaption>Dos tiras laterales: dos arcos que dibujan el borde.</figcaption></figure>
+<figure><img src="{{m14-degradado}}" alt="Pistón con tiras en degradado y contraluz"><figcaption>Tiras en degradado + contra fina: el arco se apaga y la corona gana un filo.</figcaption></figure></div>
+<p>Desliza para comparar la caja con las tiras en degradado:</p>
+<div class="slider"><img src="{{m14-degradado}}" alt="Tiras en degradado"><img class="top" src="{{m14-caja}}" alt="Caja frontal"><div class="bar"></div><span class="lab" style="left:10px">Caja</span><span class="lab" style="right:10px">Tiras</span><input type="range" min="0" max="100" value="50" aria-label="Comparar caja frontal y tiras en degradado"></div></section>
+
+<section class="reveal"><h2>Lo que dice la medida</h2>
+<p>Dos filas de píxeles cruzan el pistón por la banda negra (arriba, en los segmentos; abajo, encima de la falda). «Brillo» es la parte del ancho por encima del 60 %; «quemado», por encima del 95 %.</p>
+<table><tr><th>Luz</th><th class="num">Brillo arriba</th><th class="num">Quemado arriba</th><th class="num">Quemado abajo</th><th class="num">Líneas</th></tr>
+<tr><td>Caja frontal</td><td class="num bad">30,6 %</td><td class="num">0,0 %</td><td class="num">0,0 %</td><td class="num">1 mancha</td></tr>
+<tr><td>Tiras a tope</td><td class="num">14,1 %</td><td class="num bad">10,8 %</td><td class="num bad">7,1 %</td><td class="num">2</td></tr>
+<tr class="win"><td>Tiras en degradado</td><td class="num">13,7 %</td><td class="num">10,6 %</td><td class="num">0,0 %</td><td class="num">2</td></tr></table>
+<p><b>Lectura:</b> la caja no quema nada pero se come un tercio del pistón con una mancha sin forma. Las tiras resuelven la forma pero, a tope, queman el 7–11 % del ancho: en cromo media diafragma ya revienta la luz, por eso los fotógrafos de producto ajustan en décimas. El degradado conserva las dos líneas y deja la parte baja sin quemar. <span class="mut">Lo que no salió: la caída arriba/abajo del pico es solo 1,06; el degradado de la tira se nota en el quemado, no en el brillo máximo. Una tira más larga o más inclinada lo marcaría más.</span></p></section>
+
+<section class="reveal"><h2>Técnica: cómo se pide</h2>
+<ul><li><b>Nombra lo que se refleja, no la luz.</b> «Two tall narrow strip softboxes left and right, black flags between them» funciona mejor que «studio lighting» o «softbox lighting».</li>
+<li><b>Pide negro.</b> Sin «deep black bands», el generador rellena el cromo de gris y pierde el contraste que da el volumen.</li>
+<li><b>Pide la caída.</b> «Highlights that fade from bright at the top to dark at the bottom» es la frase que convierte una raya en curva.</li>
+<li><b>Fondo oscuro y mate.</b> La mitad baja del pistón refleja el suelo: un suelo claro aplana la falda.</li>
+<li><b>Revisa siempre</b> si en el reflejo aparece una ventana, una persona o un estudio inventado: es el fallo típico en cromo generado.</li></ul></section>
+
+<section><h2 class="reveal">3 prompts de director</h2>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · generar</div><pre>Studio product photograph of a single polished chrome car engine piston standing upright on a matte charcoal seamless sweep. Lighting: two tall narrow strip softboxes just out of frame left and right, black flags between them, so the chrome shows two thin clean white vertical highlights and deep black bands in between. Each highlight fades from bright at the top to dark at the bottom. One thin rim light from behind to separate the top edge. 85 mm lens, f/11, camera slightly above, sharp. No text, no logos, no brand marks, no people or room visible in the reflections.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">GPT Image · editar (Change / Preserve / Constraints)</div><pre>Change: replace the large white rectangular reflection in the middle of the chrome piston with two thin vertical highlights near the left and right edges, separated by deep black.
+Preserve: the piston's shape, ring grooves, camera angle, background, floor and shadow exactly as they are.
+Constraints: no new objects, no visible light stands, no text; highlights must follow the curve of the cylinder.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">FLUX.2 [pro] · alternativa con ficha técnica</div><pre>Product shot, 85mm, f/11, 1/125 s, ISO 100, tethered studio. Subject: polished chrome piston with three ring grooves, upright, centred. Set: dark matte seamless, black foam boards around the subject. Light: two 20×120 cm strip boxes at 90° left and right with gradient diffusion, falling off downward; one narrow overhead strip behind for a rim. Reflections show only lights and black. Clean, no dust, no fingerprints, no text.</pre><button class="copy">Copiar prompt</button></div></section>
+
+<section class="reveal"><h2>Ejercicio (10 minutos)</h2>
+<div class="paso"><div class="n">1</div>Busca cualquier objeto brillante de casa (una cuchara, un grifo) y hazle una foto con el móvil junto a una ventana grande.</div>
+<div class="paso"><div class="n">2</div>Tapa la ventana con una cartulina o cortina dejando solo una franja vertical de luz. Repite la foto.</div>
+<div class="paso"><div class="n">3</div>Compara: en la primera, la ventana entera se ve dentro del metal; en la segunda, una línea que dibuja la curva. Luego genera el pistón con el prompt 1 y comprueba si el reflejo tiene esa forma.</div></section>
+
+<section class="reveal"><h2>Aprendizajes</h2><ul>
+<li>En cromo no se ilumina la pieza: se diseña lo que refleja.</li>
+<li>Una caja grande quema poco pero ocupa un tercio del pistón con una mancha sin forma.</li>
+<li>Las tiras dan forma; el degradado evita que quemen (7,1 % → 0 % abajo).</li></ul>
+<h2>Qué mejorar</h2><ul><li>Hacer la tira en degradado más larga para que la caída se vea también en el brillo, no solo en el quemado.</li>
+<li>Cuando Canva vuelva a dar imágenes, comprobar si Nano Banana Pro respeta «black bands» o rellena de gris.</li></ul></section>
+
+<section class="reveal"><h2>Fuentes</h2><ul>
+<li><a href="https://fstoppers.com/education/lighting-chrome-golf-clubs-harder-it-looks-905024">Fstoppers — Lighting chrome golf clubs is harder than it looks (Karl Taylor)</a>, 12-10-2026</li>
+<li><a href="https://petapixel.com/how-to-create-gradients-of-light-product-photography/">PetaPixel — How to create gradients of light for product photography</a>, 24-08-2023 (referencia clásica)</li>
+<li><a href="https://www.rewarx.com/blogs/ai-product-shadow-generators-2027">Rewarx — AI product shadow generators 2027</a>, 15-11-2026</li></ul></section>
+<footer>Maratón IA Visual · Bloque 3 de 4 · 13-12-2026 · Escena en Blender 5.3 (Cycles, CPU) y medida con Python. Sin marcas, logos ni personas.</footer></main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(el)});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar prompt',1600)}));
+document.querySelectorAll('.slider').forEach(s=>{const r=s.querySelector('input'),top=s.querySelector('.top'),bar=s.querySelector('.bar');const f=()=>{top.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'};r.addEventListener('input',f);f()});
+</script></body></html>

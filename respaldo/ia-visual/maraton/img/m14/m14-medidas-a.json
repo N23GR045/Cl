@@ -1,0 +1,53 @@
+{
+ "caja": {
+  "arriba": {
+   "quemado": 0.0,
+   "brillo": 30.6,
+   "lineas": 1,
+   "contraste": 0.93,
+   "pico": 0.93
+  },
+  "abajo": {
+   "quemado": 0.0,
+   "brillo": 34.9,
+   "lineas": 1,
+   "contraste": 0.94,
+   "pico": 0.94
+  },
+  "caida": 0.99
+ },
+ "tiras": {
+  "arriba": {
+   "quemado": 10.8,
+   "brillo": 14.1,
+   "lineas": 2,
+   "contraste": 0.99,
+   "pico": 0.99
+  },
+  "abajo": {
+   "quemado": 7.1,
+   "brillo": 8.7,
+   "lineas": 2,
+   "contraste": 0.99,
+   "pico": 0.99
+  },
+  "caida": 1.0
+ },
+ "degradado": {
+  "arriba": {
+   "quemado": 10.6,
+   "brillo": 13.7,
+   "lineas": 2,
+   "contraste": 0.98,
+   "pico": 0.99
+  },
+  "abajo": {
+   "quemado": 0.0,
+   "brillo": 8.3,
+   "lineas": 2,
+   "contraste": 0.93,
+   "pico": 0.93
+  },
+  "caida": 1.06
+ }
+}
