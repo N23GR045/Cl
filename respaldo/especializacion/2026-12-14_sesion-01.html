@@ -1,0 +1,250 @@
+<title>Especialización · Sesión 1 — Arquitectura de un SKILL.md</title>
+<meta name="claude:search" content="Sesión de formación sobre cómo se construye una skill de agente: cabecera, descripción que decide la activación, revelación progresiva y estándar abierto Agent Skills. Incluye un diagrama de capas con datos reales de 138 skills, un ejercicio resuelto con un banco de pruebas de activación y una tabla de validación. Parece una ficha técnica de ingeniería en blanco, negro y rojo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: ficha de formación técnica, densa y ordenada
+   IDEA hoja de especificación de ingeniería (datasheet) de una pieza: la skill
+   PICTURE corte en tres capas de una skill con el presupuesto de tokens real de sus 138 skills
+   COLOUR blanco, negro, rojo señal #e4002b, un gris; noche #0e0e0e
+   TYPE Archivo ancho 800 para cifras y títulos + Archivo texto
+   LAYOUT portátil: título arriba, figura a ancho completo con cifras colgadas a la izquierda; móvil: título, figura, cifras apiladas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hang{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.hang{grid-template-columns:260px minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;align-content:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);overflow-x:auto;line-height:1.5;margin:0}
+.desc{background:var(--panel);padding:12px 14px;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.desc.bad{border-left:4px solid var(--mute)}.desc.good{border-left:4px solid var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.y{color:var(--red)}.n{color:var(--mute)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.r{border-top-color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .6s ease}}
+</style>
+
+<section class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 5 Automatización con skills · Sesión 1 de 3 · lunes 14-12-2026</p>
+<h1>Arquitectura de un SKILL.md</h1>
+<p class="lead">Una skill son dos líneas que se leen siempre y un manual que solo se abre cuando esas dos líneas convencen. Hoy medimos tus 138 skills con las reglas del estándar abierto y arreglamos un choque real entre tres de ellas.</p>
+
+<div class="hang">
+ <div class="figs">
+  <div><div class="num">138</div><div class="cap">skills en tu sesión, 137 cumplen la especificación</div></div>
+  <div><div class="num r">≈12.500</div><div class="cap">tokens de descripciones que el agente carga siempre (50.146 caracteres ÷ 4, aprox.)</div></div>
+  <div><div class="num">23</div><div class="cap">descripciones de más de 700 caracteres: salen cortadas con «…» en la lista</div></div>
+  <div><div class="num">11</div><div class="cap">cuerpos por encima de los 5.000 tokens recomendados</div></div>
+ </div>
+ <div class="fig" id="layers" role="img" aria-label="Diagrama de las tres capas de una skill: metadatos siempre cargados, instrucciones al activarse y recursos bajo demanda, con las cifras de tus skills"></div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div>
+<h2>Objetivo</h2>
+<p>Saber leer y escribir un SKILL.md como lo lee el agente: qué campos son obligatorios, qué capa se carga cuándo y por qué la <b>description</b> es lo único que decide si la skill se activa. Al acabar, sabrás diagnosticar una skill que no salta (o que salta donde no debe) y probarlo con un banco de 20 frases.</p>
+<h3>Las tres capas (revelación progresiva)</h3>
+<ul class="tight">
+<li><b>Nivel 1, metadatos.</b> <code>name</code> + <code>description</code>, unos 100 tokens por skill, en contexto desde el arranque. Es el «menú» que el modelo mira para decidir.</li>
+<li><b>Nivel 2, instrucciones.</b> El cuerpo del SKILL.md entra al activarse. La especificación recomienda menos de 5.000 tokens y menos de 500 líneas.</li>
+<li><b>Nivel 3, recursos.</b> <code>scripts/</code>, <code>references/</code>, <code>assets/</code>: solo se leen o ejecutan si el cuerpo lo pide, a un nivel de profundidad.</li>
+</ul>
+</div>
+<div>
+<h2>La cabecera, campo a campo</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Campo</th><th>Regla del estándar</th></tr></thead>
+<tbody>
+<tr><td data-l="Campo"><code>name</code></td><td data-l="Regla">Obligatorio. 1–64 caracteres, minúsculas, cifras y guiones; sin guion al principio, al final ni doble. Igual que la carpeta.</td></tr>
+<tr><td data-l="Campo"><code>description</code></td><td data-l="Regla">Obligatorio. 1–1.024 caracteres. Qué hace y cuándo usarla.</td></tr>
+<tr><td data-l="Campo"><code>license</code></td><td data-l="Regla">Opcional, corto.</td></tr>
+<tr><td data-l="Campo"><code>compatibility</code></td><td data-l="Regla">Opcional, hasta 500 caracteres. Casi ninguna skill lo necesita.</td></tr>
+<tr><td data-l="Campo"><code>metadata</code></td><td data-l="Regla">Opcional, mapa de texto a texto.</td></tr>
+<tr><td data-l="Campo"><code>allowed-tools</code></td><td data-l="Regla">Opcional y experimental: <code>Bash(git:*) Read</code>.</td></tr>
+</tbody></table></div>
+<p class="small">Fuente: especificación de agentskills.io (leída hoy).</p>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div>
+<h2>Por qué la description lo decide todo</h2>
+<p>El agente no lee tus 138 manuales: lee 138 descripciones y elige. Si la tuya no nombra la <b>intención del usuario</b>, la skill no existe para él. La guía oficial de optimización resume cuatro reglas:</p>
+<ul class="tight">
+<li>Imperativo y centrado en lo que pide la persona: «Usar cuando…», no cómo funciona por dentro.</li>
+<li>Algo insistente: enumera contextos en los que aplica aunque el usuario no diga la palabra clave.</li>
+<li>Por debajo de 1.024 caracteres, y no meter a la fuerza palabras de las frases que fallaron (sobreajuste).</li>
+<li>Se mide con unas 20 frases: 8–10 que deben activarla y 8–10 «casi» que no. Cada una 3 veces; aprueba si la tasa supera 0,5. 60 % para ajustar, 40 % para validar; unas 5 iteraciones bastan.</li>
+</ul>
+<p><b>Hallazgo propio en tu sesión:</b> la lista de skills que recibe el agente corta las descripciones largas con «…». En las 23 que pasan de 700 caracteres, lo que va al final puede no verse nunca. Regla práctica: <b>el «cuándo» va en la primera frase.</b></p>
+</div>
+<div>
+<h2>El estándar abierto</h2>
+<ul class="tight">
+<li><b>Diciembre de 2025:</b> Anthropic publica Agent Skills como estándar abierto en agentskills.io.</li>
+<li><b>22 de octubre de 2026:</b> lo dona, con nombre, logo, organización de GitHub y dominio, a la Agentic AI Foundation de la Linux Foundation (cofundada con Block y OpenAI; allí está también MCP).</li>
+<li>Según ese anuncio: más de 70 plataformas integradas (ChatGPT, Cursor, GitHub Copilot, VS Code…), 1 millón de skills publicadas y casi 280 millones de instalaciones. Son cifras de Anthropic, no auditadas.</li>
+<li>Para ti significa que una skill bien escrita funciona igual en Claude, Codex o Gemini CLI. La skill <b>skills-portables</b> ya recoge cómo enlazarlas en el portátil y validarlas con <code>skills-ref validate</code>.</li>
+</ul>
+<pre>mi-skill/
+├── SKILL.md        ← cabecera + instrucciones (&lt;500 líneas)
+├── scripts/        ← código que se ejecuta
+├── references/     ← documentación larga, bajo demanda
+└── assets/         ← plantillas, imágenes, datos</pre>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Ejercicio resuelto: tres skills que se pisan en Reparto de Deudas</h2>
+<p class="lead">Petición real que harás en la Semana 2: «analiza el riesgo de Reparto de Deudas». Hoy saltan a la vez <b>threat-model-fintech</b>, <b>auditor-seguridad</b> y <b>flujo-ingenieria</b>, porque las tres hablan de «apps con dinero». Ninguna dice cuándo <i>no</i> usarla.</p>
+<div class="cols3" style="margin-top:22px" id="pairs"></div>
+
+<h3 style="margin-top:34px">Banco de pruebas para threat-model-fintech (20 frases)</h3>
+<p class="small">Diseño siguiendo el método de agentskills.io: 10 deben activarla, 10 son casi-aciertos que van a otra skill. Reparto fijo: 12 para ajustar, 8 para validar. La columna «hoy» es una predicción razonada, no una medición; la medición se hace en el portátil con <code>claude -p</code>, 3 pasadas por frase.</p>
+<div class="tabs" role="group" aria-label="Filtrar frases">
+<button type="button" data-f="all" aria-pressed="true">Todas</button>
+<button type="button" data-f="train" aria-pressed="false">Ajuste (12)</button>
+<button type="button" data-f="val" aria-pressed="false">Validación (8)</button>
+<button type="button" data-f="risk" aria-pressed="false">Choques previstos</button>
+</div>
+<div class="scroll"><table class="stack" id="evals"><thead><tr><th>Frase</th><th>¿Debe activar?</th><th>Hoy</th><th>Conjunto</th></tr></thead><tbody></tbody></table></div>
+<p class="small" id="evsum"></p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Validación de tus 138 skills</h2>
+<p>Script propio con las reglas de la especificación (nombre, carpeta, longitud de description, cuerpo de 500 líneas) pasado hoy sobre las skills sincronizadas de tu cuenta.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Comprobación</th><th>Resultado</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td data-l="Comprobación">Cabecera YAML válida, name = carpeta, formato del name</td><td data-l="Resultado"><span class="pill" style="color:var(--ok)">138/138</span></td><td data-l="Qué hacer">Nada.</td></tr>
+<tr><td data-l="Comprobación">description ≤ 1.024</td><td data-l="Resultado"><span class="pill" style="color:var(--ok)">138/138</span></td><td data-l="Qué hacer">marketing-plan, social e iphone-widget-builder rozan el límite (1.020–1.021).</td></tr>
+<tr><td data-l="Comprobación">Cuerpo &lt; 500 líneas</td><td data-l="Resultado"><span class="pill y">137/138</span></td><td data-l="Qué hacer">skill-creator tiene 513: pasar ejemplos a references/.</td></tr>
+<tr><td data-l="Comprobación">Cuerpo &lt; 5.000 tokens (recomendación)</td><td data-l="Resultado"><span class="pill y">127/138</span></td><td data-l="Qué hacer">Las más pesadas: android-widget-builder (~11.900), iphone-widget-builder (~10.500), skill-creator (~9.400), ai-seo (~8.900).</td></tr>
+<tr><td data-l="Comprobación">«Cuándo» en la primera frase</td><td data-l="Resultado"><span class="pill y">revisar</span></td><td data-l="Qué hacer">Las 3 del ejercicio fallan: lo arreglan las versiones de arriba.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band rule"><div class="wrap cols3">
+<div class="box r"><h2>Aprendizajes</h2><ul class="tight">
+<li>La description es un enrutador, no un resumen: primero el cuándo, luego el qué.</li>
+<li>Una buena skill dice también cuándo <b>no</b> usarse y a quién derivar.</li>
+<li>Activación se mide, no se intuye: 20 frases, 3 pasadas, umbral 0,5, conjunto de validación fijo.</li>
+<li>Tus descripciones ocupan ≈12.500 tokens fijos: cada palabra cuenta en todas las conversaciones.</li>
+</ul></div>
+<div class="box"><h2>Qué mejorar</h2><ul class="tight">
+<li>Aplicar las tres descripciones nuevas (te las dejo en el respaldo) y medir con el banco.</li>
+<li>Recortar skill-creator y las 4 más pesadas moviendo ejemplos a references/.</li>
+<li>Este entrenamiento no tiene acceso al repo Reparto-de-deudas-: hace falta para la Semana 2 y el Módulo 7.</li>
+</ul></div>
+<div class="box"><h2>Estudio</h2><p><b>Lidera Ingeniería</b> (skills-portables, skill-creator): reglas del estándar y script de validación. <b>Seguridad</b> (blindaje-web) revisó que ninguna description ni fuente externa introduzca órdenes: todo lo leído en la web se trató como datos. <b>Calidad audita</b> (control-calidad): cifras recalculadas desde los archivos y predicciones marcadas como tales.</p>
+<p class="small">Próxima sesión, miércoles 16-12: encadenar skills y revelación progresiva (explorador-redes → radar-tendencias → auditoria-perfil).</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Fuentes</h2>
+<ul class="tight small">
+<li><a href="https://agentskills.io/specification">Agent Skills · Specification</a></li>
+<li><a href="https://agentskills.io/skill-creation/optimizing-descriptions">Agent Skills · Optimizing skill descriptions</a></li>
+<li><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic · Donating Agent Skills to the Agentic AI Foundation (22-10-2026)</a></li>
+<li><a href="https://agentscamp.com/guides/skills/agent-skills-open-standard">AgentsCamp · The Agent Skills Standard: One SKILL.md, Every Tool</a></li>
+<li><a href="https://stackpicks.dev/blog/best-new-agent-skills-december-2026">StackPicks · Best new agent skills (diciembre 2026)</a></li>
+</ul>
+</div></section>
+
+<script>
+{
+const PAIRS=[
+ {s:'threat-model-fintech',old:'Modelado de amenazas STRIDE para apps financieras (pagos, saldos, deudas, transferencias). Usar cuando se pida un threat model, análisis de riesgos o revisión de arquitectura de una app que maneja dinero o datos financieros.',neu:'Usar cuando se pida un threat model, un análisis STRIDE o «qué puede salir mal» en el diseño de una app con dinero (pagos, saldos, deudas, transferencias), antes de escribir código o al cambiar la arquitectura. Entrega amenazas por componente con impacto y mitigación. No para auditar código ya escrito (auditor-seguridad) ni para escribir o arreglar la lógica (flujo-ingenieria).'},
+ {s:'auditor-seguridad',old:'Auditoría de seguridad de apps, datos personales o financieros, pagos, configuración de agentes o cumplimiento, con hallazgos HALLAZGO/EVIDENCIA/RIESGO/ACCIÓN.',neu:'Usar cuando haya que revisar algo que ya existe (código, repo, configuración de agentes, almacenamiento de datos personales o financieros) en busca de fallos de seguridad o de cumplimiento (RGPD, PSD2, DORA). Entrega hallazgos HALLAZGO/EVIDENCIA/RIESGO/ACCIÓN y para si hay algo crítico. No para diseñar amenazas desde cero (threat-model-fintech).'},
+ {s:'flujo-ingenieria',old:'Desarrollo guiado por specs para código que importa (apps con dinero, datos o lógica crítica): clarificar, spec, plan, TDD, depuración sistemática y revisión en frío antes de entregar.',neu:'Usar cuando haya que escribir, cambiar o depurar lógica crítica (cálculos de dinero, céntimos, redondeos, permisos): clarificar, spec, plan, tests primero, depurar y revisión en frío. No para evaluar riesgos ni auditar (threat-model-fintech, auditor-seguridad).'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('pairs').innerHTML=PAIRS.map(p=>`<div class="box"><h3 style="margin-top:0"><code>${esc(p.s)}</code></h3><div class="small">Antes (${p.old.length} car.)</div><p class="desc bad">${esc(p.old)}</p><div class="small" style="margin-top:10px">Después (${p.neu.length} car.)</div><p class="desc good">${esc(p.neu)}</p></div>`).join('');
+// q, debe, hoy (predicción: 'sí','no','choque'), set
+const E=[
+['Hazme un threat model de Reparto de Deudas',1,'sí','train'],
+['¿Qué puede salir mal si alguien manipula el saldo de un grupo?',1,'choque','train'],
+['Analiza con STRIDE el flujo de liquidar deudas entre amigos',1,'sí','train'],
+['Voy a añadir pagos con Bizum, ¿qué riesgos de diseño tiene?',1,'choque','train'],
+['Antes de programar la sincronización en la nube, piensa amenazas',1,'choque','val'],
+['Riesgos de suplantación al invitar a alguien a un grupo de gastos',1,'choque','train'],
+['¿Cómo podría un usuario repudiar un pago que marcó como hecho?',1,'no','val'],
+['Diagrama de amenazas para la app de deudas con Supabase',1,'sí','train'],
+['Analiza el riesgo de este proyecto (app de gastos compartidos)',1,'choque','val'],
+['Evalúa la arquitectura de Reparto de Deudas pensando en atacantes',1,'sí','val'],
+['Revisa este repo y dime si hay claves expuestas',0,'choque','train'],
+['¿Cumple mi app el RGPD al guardar nombres y teléfonos?',0,'choque','train'],
+['El reparto da 33,34 + 33,33 + 33,33: arregla el redondeo',0,'choque','train'],
+['Escribe tests para la función que divide gastos',0,'no','val'],
+['Audita las cabeceras de seguridad de la web publicada',0,'no','train'],
+['Haz un threat model del servidor de Natural Life RP',0,'choque','val'],
+['¿Qué riesgo tiene invertir en un fondo indexado?',0,'choque','train'],
+['Mejora el onboarding de Reparto de Deudas',0,'no','val'],
+['Convierte Reparto de Deudas en APK',0,'no','train'],
+['Comprueba la política RLS de la tabla gastos en Supabase',0,'choque','val']
+];
+const tb=document.querySelector('#evals tbody'),sum=document.getElementById('evsum');
+function render(f){
+ const rows=E.filter(e=>f==='all'||(f==='risk'?e[2]==='choque':e[3]===f));
+ tb.innerHTML=rows.map(e=>`<tr><td data-l="Frase">${esc(e[0])}</td><td data-l="¿Debe activar?"><span class="pill ${e[1]?'y':'n'}">${e[1]?'sí':'no'}</span></td><td data-l="Hoy">${e[2]==='choque'?'<b class="y">choque</b>':esc(e[2])}</td><td data-l="Conjunto">${e[3]==='train'?'ajuste':'validación'}</td></tr>`).join('');
+ const c=E.filter(e=>e[2]==='choque').length;
+ sum.textContent=`Mostrando ${rows.length} de ${E.length}. Choques previstos con las descripciones actuales: ${c} de ${E.length}. Objetivo tras el cambio: ≥ 0,8 de acierto en validación.`;
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
+render('all');
+
+// Diagrama de capas
+const s=document.getElementById('layers');
+const L=[
+ {t:'Nivel 1 · metadatos',d:'name + description · siempre en contexto',v:'≈100 tok/skill · tus 138 ≈ 12.500',w:.34,c:'var(--red)'},
+ {t:'Nivel 2 · instrucciones',d:'cuerpo del SKILL.md · al activarse',v:'< 5.000 tok · tu mediana ≈ 1.040',w:.62,c:'var(--ink)'},
+ {t:'Nivel 3 · recursos',d:'scripts/ references/ assets/ · bajo demanda',v:'sin límite: solo se paga lo que se lee',w:1,c:'var(--mute)'}
+];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=8,top=26,gap=14,bh=(H-top-pad-gap*2)/3,narrow=W<560;
+ let o=`<text x="0" y="18" font-size="14" fill="var(--mute)">Lo que paga cada capa en contexto</text>`;
+ L.forEach((l,i)=>{const y=top+i*(bh+gap),bw=Math.max(Math.min(W,340),W*l.w);
+  o+=`<rect x="0" y="${y}" width="${bw}" height="${bh}" fill="${l.c}" opacity="${i===2?.18:i===1?.9:1}"/>`;
+  const inside=i<2, tc=inside?'var(--bg)':'var(--ink)';
+  o+=`<text x="14" y="${y+28}" font-size="${narrow?16:20}" font-weight="800" fill="${tc}" style="stroke:none">${l.t}</text>`;
+  o+=`<text x="14" y="${y+50}" font-size="14" fill="${tc}" style="stroke:none">${narrow?l.d.split(' · ')[1]:l.d}</text>`;
+  if(bh>80)o+=`<text x="14" y="${y+bh-14}" font-size="14" font-weight="600" fill="${tc}" style="stroke:none">${l.v}</text>`;
+ });
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${o}</svg>`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
