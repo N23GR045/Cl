@@ -1,0 +1,29 @@
+{
+ "fps": 24,
+ "impacto_f": 64,
+ "frente_fin_f": 118,
+ "gota2_f": 160,
+ "planos": [
+  {
+   "plano": "P1",
+   "ini_s": 0,
+   "fin_s": 2.5,
+   "camara": "85 mm, detalle, fija",
+   "accion": "la gota se hincha y se suelta; su golpe se oye en 2,42 s, antes del corte"
+  },
+  {
+   "plano": "P2",
+   "ini_s": 2.5,
+   "fin_s": 5.5,
+   "camara": "50 mm, cenital oblicuo, push-in lento",
+   "accion": "impacto en f64; el frente avanza 2,25 s con ease-in y convierte la llave en vidrio"
+  },
+  {
+   "plano": "P3",
+   "ini_s": 5.5,
+   "fin_s": 8.0,
+   "camara": "40 mm, bajo lateral, fija",
+   "accion": "segunda gota en f160: suena a vidrio; imagen final, llave de vidrio en un taller de acero"
+  }
+ ]
+}
