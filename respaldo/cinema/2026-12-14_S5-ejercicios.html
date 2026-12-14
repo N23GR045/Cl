@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S5 · Ejercicios — Coreografía de estados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0e0918; --v900: #1a0f2e; --v800: #271543; --v700: #3b1e63;
+  --v600: #5a2a9a; --v500: #7c3aed; --v400: #9b6bff; --v300: #b69cff; --v200: #d8ccff;
+  --amber: #ffc46b; --ok: #7cffb2; --bad: #ff7a8a;
+  --text: #efe9fb; --muted: #b2a5cb; --line: #2a2140;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --dur-press: 140ms; --dur-ui: 200ms; --dur-panel: 320ms; --dur-scene: 600ms;
+  --display: "Special Gothic Condensed One", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; padding: 0 env(safe-area-inset-right) 40px env(safe-area-inset-left); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: .88; margin: 0; text-transform: uppercase; letter-spacing: .01em; }
+em.s { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; color: var(--v300); }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .85em; color: var(--v200); }
+button { font: 600 15px/1 var(--body); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.mono { font: 500 12px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--v500); color: #fff; padding: 12px 16px; border-radius: 10px; z-index: 99; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- HUD ---------- */
+.hud { position: fixed; z-index: 40; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; align-items: center; padding: 5px; border-radius: 999px; background: #110b1eeb; border: 1px solid var(--line); transition: transform 320ms var(--ease-out); }
+.hud.up { transform: translate(calc(-100vw + 100% + 24px + env(safe-area-inset-left) + env(safe-area-inset-right)), calc(-100vh + 100% + 24px + env(safe-area-inset-top))); }
+.hud button { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 140ms var(--ease-out); }
+.hud button:active { transform: scale(.97); }
+.hud button[aria-pressed="true"] { background: var(--v600); color: #fff; }
+.hud button#lastre[aria-pressed="true"] { background: #6b2a3a; }
+.hud .fps { font: 500 12px/1 var(--mono); color: var(--ok); padding: 0 10px; min-width: 66px; text-align: center; }
+.hud .fps.low { color: var(--bad); }
+
+/* ---------- Portada ---------- */
+.hero { padding: 72px 0 36px; position: relative; }
+.hero h1 { font-size: clamp(40px, 11vw, 150px); margin-top: 18px; }
+.hero h1 .l2 { display: block; color: var(--v300); }
+.hero p.lede { max-width: 640px; font-size: 18px; color: var(--muted); margin: 22px 0 0; }
+.rule { margin-top: 34px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, #150d26, #0b0714); }
+.rule .big { font: 400 54px/.8 var(--display); color: var(--ok); }
+.rule h2 { font-size: 30px; }
+.rule p { margin: 8px 0 0; color: var(--muted); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--text); font: 500 13px/1 var(--mono); transition: border-color 200ms var(--ease-out), transform 140ms var(--ease-out); }
+.toc a:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .toc a:hover { border-color: var(--v400); } }
+
+/* ---------- Ejercicio ---------- */
+.ex { padding: 56px 0 18px; border-top: 1px solid var(--line); margin-top: 40px; }
+.ex h2 { font-size: clamp(42px, 9vw, 92px); margin-top: 10px; }
+.ex .what { max-width: 700px; color: var(--muted); margin: 14px 0 18px; font-size: 17px; }
+.meta { display: grid; gap: 4px; margin: 0 0 18px; }
+.meta div { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+.meta b { color: var(--v200); font-weight: 500; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3a2d5c; background: #1a1130; transition: transform 140ms var(--ease-out), background-color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.btn:active { transform: scale(.97); }
+.btn.pri { background: var(--v500); border-color: var(--v500); color: #fff; }
+.btn[aria-pressed="true"] { background: var(--v600); border-color: var(--v400); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { border-color: var(--v400); } }
+.note { margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--v500); background: #120b20; border-radius: 0 12px 12px 0; color: var(--muted); font-size: 15px; max-width: 760px; }
+.note b { color: var(--text); }
+
+/* Gobernador «60 fps o nada» */
+.gov { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.gov .bud { position: relative; width: 120px; height: 8px; border-radius: 99px; background: #1d1531; overflow: hidden; }
+.gov .bud i { position: absolute; inset: 0; background: var(--ok); transform-origin: left; transform: scaleX(0); transition: transform 200ms linear, background-color 200ms; }
+.gov .bud.over i { background: var(--bad); }
+.gov .chip { padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); }
+.gov .chip.cut { border-color: #6b2a3a; color: #ffc0c8; }
+.gov button { min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: transparent; font: 500 12px/1 var(--mono); color: var(--muted); }
+
+/* ================= 18 · Timeline maestra ================= */
+.tl-stage { position: relative; height: clamp(440px, 72vh, 620px); border-radius: 22px; overflow: hidden; background: #0a0613; isolation: isolate; }
+.tl-media { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; clip-path: inset(0 0 0 0); background:
+  radial-gradient(120% 70% at 50% 108%, #7c3aed 0, #3b1e63 34%, transparent 62%),
+  linear-gradient(#0b0716, #1a0f2e 60%, #271543); }
+.tl-city { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: #0a0614;
+  clip-path: polygon(0 46%, 7% 46%, 7% 22%, 15% 22%, 15% 52%, 22% 52%, 22% 10%, 26% 10%, 26% 0, 30% 0, 30% 10%, 34% 10%, 34% 40%, 44% 40%, 44% 26%, 53% 26%, 53% 56%, 60% 56%, 60% 16%, 70% 16%, 70% 44%, 78% 44%, 78% 30%, 88% 30%, 88% 50%, 100% 50%, 100% 100%, 0 100%); }
+.tl-city::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffc46b 1px, transparent 1.6px); background-size: 13px 17px; opacity: .32;
+  -webkit-mask: linear-gradient(#000 0 90%, transparent); mask: linear-gradient(#000 0 90%, transparent); }
+.tl-grain { position: absolute; inset: -50%; z-index: 5; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain .8s steps(5) infinite; animation-play-state: paused; }
+.tl-stage.live .tl-grain { animation-play-state: running; }
+@keyframes grain { 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -4%); } 60% { transform: translate(-2%, 5%); } 80% { transform: translate(4%, -2%); } }
+.off { display: none !important; }
+.tl-copy { position: absolute; inset: 0; padding: 28px 22px; display: grid; align-content: center; z-index: 3; }
+#tl-block { transform-origin: 0 0; }
+.tl-stage.warm :is(.tl-media, #tl-block, .tl-rule, .tl-beta .n, .tl-beta .pill) { will-change: transform, opacity; }
+.tl-kick { font: 500 12px/1 var(--mono); letter-spacing: .14em; color: var(--v200); text-transform: uppercase; }
+.tl-title { font-size: clamp(60px, 16vw, 150px); line-height: .84; margin-top: 10px; }
+.tl-title .w { display: block; overflow: hidden; padding-bottom: .02em; }
+.tl-title .w > span { display: inline-block; }
+.tl-title .w:nth-child(3) > span { color: var(--v300); }
+.tl-sub { margin: 12px 0 0; font: italic 400 clamp(22px, 5vw, 32px)/1.1 var(--serif); color: var(--v200); }
+.tl-rules { position: absolute; left: 22px; right: 22px; bottom: 24px; display: grid; gap: 8px; z-index: 3; }
+.tl-rule { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #120a22e6; border: 1px solid #3a2d5c; }
+.tl-rule b { font: 400 28px/1 var(--display); color: var(--v300); }
+.tl-rule span { font-size: 15px; }
+.tl-beta { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px; }
+.tl-beta .n { font: 400 clamp(120px, 34vw, 230px)/.8 var(--display); color: var(--text); }
+.tl-beta .n small { display: block; font-size: .24em; color: var(--v300); letter-spacing: .06em; margin-top: 8px; }
+.tl-beta .pill { margin-top: 18px; padding: 12px 18px; border-radius: 999px; background: var(--v500); color: #fff; font-weight: 600; position: relative; }
+.tl-glow { position: absolute; inset: -10px; border-radius: 999px; background: var(--v400); filter: blur(14px); opacity: 0; z-index: -1; }
+.tracks { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 10px; background: #0c0816; position: relative; }
+.tracks .row { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: center; height: 22px; }
+.tracks .row span { font: 500 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; }
+.tracks .lane { position: relative; height: 10px; border-radius: 4px; background: #160f27; }
+.tracks .bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--v500); }
+.tracks .bar.r { background: var(--v400); }
+.tracks .bar.b { background: var(--amber); }
+.tracks .bar.d { background: #4a3a70; }
+.tracks .ruler { display: grid; grid-template-columns: 74px 1fr; gap: 8px; margin-top: 6px; }
+.tracks .marks { position: relative; height: 18px; }
+.tracks .marks i { position: absolute; top: 0; font: 500 10px/1 var(--mono); color: var(--v200); font-style: normal; translate: -1px 0; border-left: 1px solid var(--v300); padding-left: 4px; height: 14px; }
+.tracks .marks i:last-child { translate: -100% 0; border-left: 0; border-right: 1px solid var(--v300); padding: 0 4px 0 0; }
+.tracks .head { position: absolute; top: 6px; bottom: 6px; left: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px #0008; pointer-events: none; will-change: transform; }
+.scrub { width: 100%; margin-top: 10px; accent-color: var(--v400); min-height: 32px; }
+.statebar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ================= 19 · Cursor cámara ================= */
+.cam-stage { position: relative; height: clamp(420px, 66vh, 580px); border-radius: 22px; overflow: hidden; background: #08050f; touch-action: pan-y; isolation: isolate; user-select: none; -webkit-user-select: none; }
+.cam-stage.drag { touch-action: none; }
+@media (pointer: fine) { .cam-stage.live { cursor: none; } }
+.cam-world { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.cam-layer { position: absolute; inset: -18%; will-change: transform; }
+.L0 { background: radial-gradient(60% 50% at 70% 24%, #3b1e63, transparent 70%), linear-gradient(#0b0716, #1a0f2e 70%, #271543); }
+.L0::after { content: ""; position: absolute; left: 66%; top: 22%; width: 54px; height: 54px; border-radius: 50%; background: #e9e0ff; box-shadow: 0 0 60px 16px #9b6bff55; }
+.L1::before { content: ""; position: absolute; left: 0; right: 0; bottom: 30%; height: 34%; background:
+  linear-gradient(90deg, #1c1033 0 6%, transparent 6% 8%, #1c1033 8% 13%, transparent 13% 15%, #22133c 15% 24%, transparent 24% 26%, #1c1033 26% 31%, transparent 31% 33%, #22133c 33% 41%, transparent 41% 44%, #1c1033 44% 52%, transparent 52% 54%, #22133c 54% 63%, transparent 63% 65%, #1c1033 65% 71%, transparent 71% 74%, #22133c 74% 84%, transparent 84% 86%, #1c1033 86% 93%, transparent 93% 95%, #22133c 95%);
+  clip-path: polygon(0 20%, 6% 20%, 6% 0, 13% 0, 13% 35%, 24% 35%, 24% 10%, 31% 10%, 31% 40%, 41% 40%, 41% 5%, 52% 5%, 52% 30%, 63% 30%, 63% 0, 71% 0, 71% 25%, 84% 25%, 84% 12%, 93% 12%, 93% 38%, 100% 38%, 100% 100%, 0 100%); }
+.L2::before { content: ""; position: absolute; left: 0; right: 0; bottom: 18%; height: 30%; background: #0d0819;
+  clip-path: polygon(0 30%, 10% 30%, 10% 6%, 22% 6%, 22% 40%, 34% 40%, 34% 14%, 46% 14%, 46% 0, 56% 0, 56% 34%, 70% 34%, 70% 10%, 84% 10%, 84% 28%, 100% 28%, 100% 100%, 0 100%); }
+.L2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22%; height: 24%; background-image: radial-gradient(#ffc46b 1.1px, transparent 1.7px); background-size: 16px 20px; opacity: .45;
+  clip-path: polygon(10% 12%, 22% 12%, 22% 100%, 10% 100%, 10% 12%, 34% 22%, 46% 22%, 46% 100%, 34% 100%, 34% 22%, 56% 40%, 56% 100%, 70% 100%, 70% 16%, 84% 16%, 84% 100%, 70% 100%, 56% 100%, 46% 100%, 46% 6%, 56% 6%); }
+.L3 { pointer-events: none; }
+.L3::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(#120a20, #07050c); }
+.L3::after { content: ""; position: absolute; left: 0; right: 0; bottom: 20%; height: 3px; background: repeating-linear-gradient(90deg, #ffc46b88 0 30px, transparent 30px 70px); }
+.cam-fog { position: absolute; inset: -30%; pointer-events: none; background: radial-gradient(30% 20% at 30% 70%, #9b6bff22, transparent 70%), radial-gradient(34% 18% at 72% 76%, #7c3aed26, transparent 70%); will-change: transform; }
+.poi { position: absolute; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 6px; border: 0; background: none; padding: 6px; color: var(--text); min-width: 44px; min-height: 44px; }
+.poi .pin { width: 16px; height: 16px; border-radius: 50%; background: var(--v400); box-shadow: 0 0 0 5px #9b6bff33; transition: transform 200ms var(--ease-out); }
+.poi .lbl { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 8px; border-radius: 8px; background: #0d0819e6; border: 1px solid #3a2d5c; white-space: nowrap; }
+.poi[aria-pressed="true"] .pin { transform: scale(1.4); background: var(--amber); box-shadow: 0 0 0 6px #ffc46b33; }
+.cam-cap { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 6; padding: 14px 16px; border-radius: 14px; background: #0d0819ee; border: 1px solid #3a2d5c; transform: translateY(calc(100% + 20px)); transition: transform 320ms var(--ease-drawer); }
+.cam-cap.on { transform: none; }
+.cam-cap.leave { transition-duration: 200ms; transition-timing-function: var(--ease-out); }
+.cam-cap h3 { font-size: 30px; }
+.cam-cap p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.cam-cursor { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #fff; z-index: 7; pointer-events: none; opacity: 0; will-change: transform; transition: opacity 200ms var(--ease-out); }
+.cam-cursor.ghost { width: 8px; height: 8px; margin: -4px 0 0 -4px; border: 0; background: #b69cff; }
+.cam-stage.live .cam-cursor.on { opacity: 1; }
+.cam-stage.live .cam-cursor.ghost.on { opacity: .45; }
+.cam-hint { position: absolute; left: 14px; top: 14px; z-index: 6; font: 500 11px/1.3 var(--mono); color: var(--v200); letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border-radius: 10px; background: #0d0819cc; }
+
+/* ================= 20 · Onboarding tráiler ================= */
+.ob-frame { position: relative; height: min(78vh, 740px); aspect-ratio: 9 / 16; max-width: 100%; margin-inline: auto; border-radius: 24px; overflow: hidden; background: #050309; isolation: isolate; }
+.ob-shot { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); }
+.ob-shot.first { clip-path: inset(0 0 0 0); }
+.ob-bg { position: absolute; inset: -6%; will-change: transform; }
+.s1 .ob-bg { background: radial-gradient(70% 40% at 50% 100%, #7c3aed88, transparent 70%), repeating-linear-gradient(90deg, #0b0716 0 22px, #130b24 22px 26px), linear-gradient(#050309, #1a0f2e); }
+.s1 .ob-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 20%; height: 2px; background: repeating-linear-gradient(90deg, #ffc46b 0 40px, transparent 40px 90px); opacity: .8; }
+.s2 .ob-bg { background: conic-gradient(from 200deg at 50% 60%, #3b1e63, #0b0716 30%, #5a2a9a 55%, #0b0716 80%, #3b1e63); }
+.s3 .ob-bg { background: radial-gradient(60% 40% at 50% 46%, #7c3aed, #271543 55%, #07050c 80%); }
+.ob-copy { position: absolute; inset: 0; display: grid; align-content: end; padding: 28px 24px 48px; gap: 6px; }
+.ob-copy .k { font: 500 12px/1 var(--mono); letter-spacing: .14em; color: var(--v200); text-transform: uppercase; }
+.ob-line { display: block; overflow: hidden; font: 400 clamp(52px, 15vw, 76px)/.86 var(--display); text-transform: uppercase; }
+.ob-line > span { display: inline-block; }
+.ob-line.it { font: italic 400 clamp(30px, 8vw, 40px)/1.05 var(--serif); text-transform: none; color: var(--v200); }
+.s3 .ob-copy { align-content: center; justify-items: center; text-align: center; padding-bottom: 28px; }
+.ob-cta { margin-top: 18px; position: relative; z-index: 3; }
+.ob-how { margin: 14px 0 0; max-width: 300px; font-size: 15px; color: var(--text); background: #0d0819e6; border: 1px solid #3a2d5c; border-radius: 14px; padding: 12px 14px; text-align: left; transform-origin: 50% 0; }
+.ob-seg { position: absolute; left: 12px; right: 12px; top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; z-index: 5; }
+.ob-seg i { height: 3px; border-radius: 3px; background: #ffffff33; overflow: hidden; }
+.ob-seg i b { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+.ob-skip { position: absolute; right: 10px; top: 22px; z-index: 6; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #ffffff44; background: #07050c99; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; transition: transform 140ms var(--ease-out); }
+.ob-skip:active { transform: scale(.97); }
+.ob-tap { position: absolute; top: 70px; bottom: 0; z-index: 2; border: 0; background: transparent; padding: 0; }
+.ob-tap.prev { left: 0; width: 30%; } .ob-tap.next { right: 0; width: 70%; }
+.ob-frame.end .ob-tap.next { display: none; } .ob-frame.end .ob-tap.prev { width: 14%; }
+.ob-sweep { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(105deg, transparent 40%, #ffffff1c 50%, transparent 60%); transform: translateX(-100%); will-change: transform; }
+.ob-pause { position: absolute; left: 50%; top: 50%; z-index: 6; translate: -50% -50%; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px; border-radius: 999px; background: #07050ccc; opacity: 0; transition: opacity 200ms var(--ease-out); pointer-events: none; }
+.ob-frame.paused .ob-pause { opacity: 1; }
+.ob-script { display: none; }
+
+/* ---------- Cierre ---------- */
+.learn { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.learn h2 { font-size: clamp(40px, 8vw, 72px); }
+.learn ul { padding-left: 20px; max-width: 760px; }
+.learn li { margin: 10px 0; color: var(--muted); }
+.learn li b { color: var(--text); }
+.tbl { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font: 500 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tblw { overflow-x: auto; }
+.foot { margin-top: 28px; color: var(--muted); font-size: 14px; }
+
+/* ---------- Sin GSAP: todo en su estado final ---------- */
+.nogsap .tl-rules, .nogsap .tl-beta { position: static; margin-top: 14px; }
+
+/* ---------- Movimiento reducido ---------- */
+[data-rm] .tl-grain, [data-rm] .cam-fog, [data-rm] .ob-sweep { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tl-grain, .cam-fog, .ob-sweep { display: none; }
+  .cam-cap, .hud, .toc a, .btn { transition-duration: 1ms !important; }
+}
+.rm .ob-script { display: block; margin: 0 auto 14px; width: min(100%, 420px); padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+.rm .ob-script ol { margin: 6px 0 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#ex18">Saltar a los ejercicios</a>
+
+<div class="hud" id="hud" role="toolbar" aria-label="Controles de la pieza">
+  <span class="fps" id="fps" aria-live="off">reposo</span>
+  <button id="slow" aria-pressed="false" title="Ralentizar la física propia ×4">×4</button>
+  <button id="lastre" aria-pressed="false" title="Añade 14 ms de trabajo por fotograma, como un Android lento">Lastre</button>
+  <button id="rm" aria-pressed="false" title="Forzar movimiento reducido">Reducido</button>
+</div>
+
+<header class="hero wrap">
+  <p class="mono">CINEMA//MOTION LAB · Semana 5 · Ejercicios · Caso Natural Life RP</p>
+  <h1>Coreografía<span class="l2">de <em class="s">estados</em></span></h1>
+  <p class="lede">Tres recetas que no mueven cosas: mueven <em>estados</em>. Una línea de tiempo que sabe dónde está cada plano, una cámara que mira lo que miras (con ratón, con el dedo o con el tabulador) y un tráiler de bienvenida que se puede saltar, pausar y rebobinar a mitad.</p>
+  <div class="rule">
+    <div class="big">60</div>
+    <div>
+      <p class="mono">Restricción S5</p>
+      <h2>60 fps o nada</h2>
+      <p>Cada ejercicio lleva un <b>gobernador</b>: mide los últimos 30 fotogramas y, si la media pasa de 18 ms, quita la capa más prescindible y lo dice. No se recupera sola: lo que no llega a 60 no vuelve. Pulsa <b>Lastre</b> en la barra inferior para simular un Android lento (14 ms de trabajo extra por fotograma) y ver qué se cae primero.</p>
+    </div>
+  </div>
+  <nav class="toc" aria-label="Ejercicios">
+    <a href="#ex18">18 · Timeline maestra</a>
+    <a href="#ex19">19 · Cursor cámara</a>
+    <a href="#ex20">20 · Onboarding tráiler</a>
+    <a href="#cierre">Aprendizajes</a>
+  </nav>
+</header>
+
+<main class="wrap">
+<!-- ================= 18 ================= -->
+<section class="ex" id="ex18" aria-labelledby="h18">
+  <p class="mono">Ejercicio 18 · receta 18 · timeline maestra</p>
+  <h2 id="h18">Tres estados, <em class="s">una película</em></h2>
+  <p class="what">La portada del servidor tiene tres estados: <b>Portada</b>, <b>Normas</b> y <b>Beta</b>. No son tres animaciones: son tres marcas de una sola timeline. Pulsar un estado no reproduce nada: <em>viaja</em> por la película hasta esa marca, hacia delante o hacia atrás, y se puede cambiar de idea a mitad.</p>
+  <div class="meta">
+    <div><b>Se mueven:</b> imagen (máscara) · título · lema · normas · plazas · cabezal de la pista</div>
+    <div><b>Causa:</b> el botón de estado, la barra de arrastre o las flechas</div>
+    <div><b>Capas prescindibles:</b> grano · brillo de la píldora</div>
+  </div>
+
+  <div class="tl-stage" id="tl-stage">
+    <div class="tl-media" id="tl-media"><div class="tl-city"></div></div>
+    <div class="tl-copy" id="tl-copy"><div id="tl-block">
+      <p class="tl-kick">Servidor FiveM · rol serio</p>
+      <h3 class="tl-title" id="tl-title" aria-label="Natural Life RP"><span class="w"><span>Natural</span></span><span class="w"><span>Life</span></span><span class="w"><span>RP</span></span></h3>
+      <p class="tl-sub" id="tl-sub">Rol serio. Caos controlado.</p>
+    </div></div>
+    <div class="tl-rules" id="tl-rules" aria-label="Normas básicas">
+      <div class="tl-rule"><b>01</b><span>Gratis y sin pay to win: las donaciones son opcionales y estéticas.</span></div>
+      <div class="tl-rule"><b>02</b><span>Rol serio, con toques de caos controlado.</span></div>
+      <div class="tl-rule"><b>03</b><span>Sin whitelist: se entra por el Discord oficial.</span></div>
+    </div>
+    <div class="tl-beta" id="tl-beta">
+      <div class="n">18<small>plazas en la beta</small></div>
+      <div class="pill"><span class="tl-glow" id="tl-glow"></span>Beta abierta · gratis</div>
+    </div>
+    <div class="tl-grain" id="tl-grain" aria-hidden="true"></div>
+  </div>
+
+  <div class="tracks" id="tracks" aria-hidden="true">
+    <div id="lanes"></div>
+    <div class="ruler"><span></span><div class="marks" id="marks"></div></div>
+    <div class="head" id="head"></div>
+  </div>
+  <label class="sr" for="scrub">Posición en la película</label>
+  <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0">
+
+  <div class="ctrl">
+    <div class="statebar" role="group" aria-label="Estado de la portada">
+      <button class="btn" data-go="portada" aria-pressed="false">Portada</button>
+      <button class="btn" data-go="normas" aria-pressed="false">Normas</button>
+      <button class="btn" data-go="beta" aria-pressed="false">Beta</button>
+    </div>
+    <button class="btn pri" id="tl-play">Ver de corrido</button>
+  </div>
+  <p class="sr" id="tl-live" aria-live="polite"></p>
+  <div class="gov" id="gov18"></div>
+
+  <div class="note"><b>Cómo viaja.</b> Cada botón llama a <code>tl.tweenTo(marca)</code> con una duración que sale de la distancia: 0,35 s si la marca está al lado, hasta 0,9 s si cruza toda la película, siempre con <code>power2.inOut</code>. Si pulsas otro estado a mitad, el viaje anterior se mata y el nuevo sale desde donde está el cabezal: nada se apila. Las barras de la pista no son un dibujo: se leen de la propia timeline con <code>getChildren()</code>, así que si cambias un tiempo, la pista cambia sola.</div>
+</section>
+
+<!-- ================= 19 ================= -->
+<section class="ex" id="ex19" aria-labelledby="h19">
+  <p class="mono">Ejercicio 19 · receta 19 · cursor cámara</p>
+  <h2 id="h19">La cámara <em class="s">mira lo que miras</em></h2>
+  <p class="what">La receta original solo existe con ratón. Aquí el cursor es una cámara con tres entradas: con <b>ratón</b> la ciudad se inclina hacia donde apuntas; con el <b>dedo</b> la arrastras y conserva la inercia al soltar; con el <b>tabulador</b> la cámara encuadra el lugar que tiene el foco. Toca un lugar para acercarte; «Plano general» o Escape para salir.</p>
+  <div class="meta">
+    <div><b>Se mueven:</b> cuatro capas a distinta profundidad · la cámara (encuadre y zoom) · el cursor y su estela · la ficha</div>
+    <div><b>Causa:</b> el puntero, el dedo o el foco del teclado</div>
+    <div><b>Capas prescindibles:</b> niebla · estela del cursor</div>
+  </div>
+
+  <div class="cam-stage" id="cam-stage">
+    <div class="cam-world" id="cam-world">
+      <div class="cam-layer L0" data-d="0.15"></div>
+      <div class="cam-layer L1" data-d="0.45"></div>
+      <div class="cam-layer L2" data-d="0.75"></div>
+      <div class="cam-fog" id="cam-fog" data-d="0.9" aria-hidden="true"></div>
+      <button class="poi" data-poi="comisaria" style="left:24%;top:58%" aria-pressed="false"><span class="lbl">Comisaría</span><span class="pin"></span></button>
+      <button class="poi" data-poi="hospital" style="left:56%;top:44%" aria-pressed="false"><span class="lbl">Hospital</span><span class="pin"></span></button>
+      <button class="poi" data-poi="taller" style="left:80%;top:62%" aria-pressed="false"><span class="lbl">Taller</span><span class="pin"></span></button>
+      <div class="cam-layer L3" data-d="1"></div>
+    </div>
+    <p class="cam-hint" id="cam-hint">Arrastra la ciudad · toca un lugar</p>
+    <div class="cam-cap" id="cam-cap" role="region" aria-live="polite" aria-label="Lugar encuadrado">
+      <h3 id="cam-cap-h">Comisaría</h3>
+      <p id="cam-cap-p"></p>
+    </div>
+    <div class="cam-cursor ghost" aria-hidden="true"></div>
+    <div class="cam-cursor ghost" aria-hidden="true"></div>
+    <div class="cam-cursor ghost" aria-hidden="true"></div>
+    <div class="cam-cursor" id="cam-cursor" aria-hidden="true"></div>
+  </div>
+  <div class="ctrl">
+    <button class="btn" id="cam-wide">Plano general</button>
+  </div>
+  <div class="gov" id="gov19"></div>
+  <div class="note"><b>Física.</b> La cámara sigue a su objetivo con un muelle críticamente amortiguado integrado por milisegundo (no un <code>lerp</code> por fotograma, que corre el doble a 120 Hz). Al soltar el dedo, la velocidad de los últimos 80 ms sigue empujando y se frena con fricción 0,994 por ms. Las capas cercanas se desplazan más que las lejanas: la profundidad sale de un solo número por capa. Fuera de pantalla o en reposo, el bucle se duerme.</div>
+</section>
+
+<!-- ================= 20 ================= -->
+<section class="ex" id="ex20" aria-labelledby="h20">
+  <p class="mono">Ejercicio 20 · receta 20 · onboarding</p>
+  <h2 id="h20">Tráiler de <em class="s">bienvenida</em></h2>
+  <p class="what">Tres planos verticales, como una historia de Instagram, y el último se queda. Toca la derecha para avanzar, la izquierda para volver, mantén el dedo para pausar, o «Saltar» para ir al final. Con teclado: flechas y espacio. Ningún plano entra con fundido: cada uno corta con una cortina que sube.</p>
+  <div class="meta">
+    <div><b>Se mueven:</b> cortina de cada plano · empuje de cámara del fondo · titulares por líneas · barras de progreso · barrido de luz</div>
+    <div><b>Causa:</b> el reloj del tráiler, el toque, el teclado o «Saltar»</div>
+    <div><b>Capas prescindibles:</b> barrido de luz · empuje de cámara</div>
+  </div>
+
+  <div class="ob-script" id="ob-script"><p class="mono">Guion del tráiler</p><ol><li>Los Santos no espera.</li><li>Rol serio. Caos controlado.</li><li>Beta abierta · 18 plazas · gratis.</li></ol></div>
+  <div class="ob-frame" id="ob" tabindex="0" role="region" aria-roledescription="tráiler" aria-label="Tráiler de bienvenida. Flechas para cambiar de plano, espacio para pausar.">
+    <div class="ob-shot s1 first" data-i="0">
+      <div class="ob-bg"></div>
+      <div class="ob-copy"><span class="k">Plano 1 · noche</span><span class="ob-line"><span>Los Santos</span></span><span class="ob-line"><span>no espera.</span></span></div>
+    </div>
+    <div class="ob-shot s2" data-i="1">
+      <div class="ob-bg"></div>
+      <div class="ob-copy"><span class="k">Plano 2 · la regla</span><span class="ob-line"><span>Rol serio.</span></span><span class="ob-line it"><span>Caos controlado.</span></span></div>
+    </div>
+    <div class="ob-shot s3" data-i="2">
+      <div class="ob-bg"></div>
+      <div class="ob-copy"><span class="k">Plano 3 · la puerta</span><span class="ob-line"><span>Beta abierta</span></span><span class="ob-line it"><span>18 plazas · gratis · sin pay to win</span></span>
+        <button class="btn pri ob-cta" id="ob-cta" aria-expanded="false" aria-controls="ob-how">Cómo entrar</button>
+        <p class="ob-how" id="ob-how" hidden>Sin whitelist: se entra por el Discord oficial del servidor. El progreso de la beta se mantiene en la apertura.</p>
+      </div>
+    </div>
+    <div class="ob-sweep" id="ob-sweep" aria-hidden="true"></div>
+    <div class="ob-seg" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <button class="ob-tap prev" id="ob-prev" aria-label="Plano anterior"></button>
+    <button class="ob-tap next" id="ob-next" aria-label="Plano siguiente"></button>
+    <button class="ob-skip" id="ob-skip">Saltar</button>
+    <span class="ob-pause" aria-hidden="true">En pausa</span>
+  </div>
+  <p class="sr" id="ob-live" aria-live="polite"></p>
+  <div class="ctrl"><button class="btn" id="ob-replay">Repetir</button></div>
+  <div class="gov" id="gov20"></div>
+  <div class="note"><b>Ritmo.</b> Cada plano dura 2,6 s: 0,55 s de cortina, 2,05 s de lectura. Los titulares entran 120 ms detrás de la cortina y la segunda línea 90 ms detrás de la primera (desfases que se acortan). Volver atrás corta en seco: retroceder no es un momento de la historia, es una corrección. La pausa congela la timeline y el progreso, no los botones. Fuera de pantalla o con la pestaña oculta, el tráiler se pausa solo.</div>
+</section>
+
+<!-- ================= Cierre ================= -->
+<section class="learn" id="cierre" aria-labelledby="hcierre">
+  <p class="mono">Cierre de la sesión</p>
+  <h2 id="hcierre">Aprendizajes</h2>
+  <ul>
+    <li><b>Un estado es un sitio, no una animación.</b> Cuando Portada, Normas y Beta son marcas de una timeline, ir de Beta a Portada es rebobinar la misma película: la vuelta sale gratis, es coherente con la ida y se puede interrumpir en cualquier fotograma.</li>
+    <li><b>El cursor como cámara tiene que existir sin cursor.</b> En Android no hay hover: el dedo arrastra la cámara y el foco del teclado la apunta. La receta solo para ratón dejaba fuera a casi todo el público del servidor.</li>
+    <li><b>«60 fps o nada» se diseña como una lista de renuncias.</b> Antes de escribir cada ejercicio se decide qué capa se va primero si no llega (grano, niebla, barrido) y qué no se toca nunca (el mensaje, la máscara del plano). Así el recorte es una decisión de dirección, no un fallo.</li>
+  </ul>
+  <h2 style="font-size:clamp(34px,6vw,56px);margin-top:28px">Qué mejorar</h2>
+  <ul>
+    <li>El gobernador solo quita: no vuelve a subir. Para el Laboratorio, probar la regla «empezar barato y subir» completa (dar la capa de vuelta tras 120 fotogramas por debajo de 14 ms) y ver si produce parpadeo de capas.</li>
+    <li>Una máscara grande animada (<code>clip-path</code>) costó 5 fps a 1440 px; en el Laboratorio, toda transición de plano a pantalla completa se prueba primero con escala y opacidad. Y sigue sin medirse en un Android real. El Lastre imita un móvil lento en la CPU, pero no el compositor ni la GPU de un gama media.</li>
+  </ul>
+
+  <h2 style="font-size:clamp(34px,6vw,56px);margin-top:28px">Línea de tiempo · 18</h2>
+  <div class="tblw"><table class="tbl">
+    <thead><tr><th>Elemento</th><th>Papel</th><th>Empieza</th><th>Duración</th><th>Movimiento</th><th>Relación</th></tr></thead>
+    <tbody>
+      <tr><td>Imagen</td><td>Protagonista</td><td>0 s</td><td>1,1 s</td><td>Máscara que se abre desde el centro</td><td>Abre la película</td></tr>
+      <tr><td>Título</td><td>Protagonista</td><td>0,55 s</td><td>0,9 s</td><td>Palabras suben desde su máscara</td><td>Solape: 0,1 / 0,08 s</td></tr>
+      <tr><td>Lema</td><td>Apoyo</td><td>1,05 s</td><td>0,6 s</td><td>Sube 14 px</td><td>Solape con el título</td></tr>
+      <tr><td>Normas</td><td>Protagonista del estado 2</td><td>marca «normas»</td><td>0,7 s</td><td>Suben desde abajo, 3 filas</td><td>El título se encoge a la vez</td></tr>
+      <tr><td>Plazas</td><td>Protagonista del estado 3</td><td>marca «beta»</td><td>0,8 s</td><td>Escala 0,86 → 1 y sube 18 %</td><td>Las normas salen a la vez, más rápido</td></tr>
+      <tr><td>Grano · brillo</td><td>Decoración</td><td>—</td><td>—</td><td>Solo opacidad</td><td>Lo primero que se quita</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>Lo que no se mueve.</b> La ciudad de la imagen (ya hay una máscara que se mueve: dos movimientos en el mismo plano pelearían), la etiqueta «Servidor FiveM» (es contexto, no noticia), los botones de estado (se usan muchas veces: su respuesta es inmediata) y el texto de las normas dentro de cada fila (entra la fila entera, no letra a letra).</p>
+
+  <p class="note"><b>Reglas aplicadas.</b> S1 · nada de sacudidas sin impacto (aquí no hay ninguna). S2 · reloj acotado a [0, 50] ms en todos los bucles propios. S3 · nada bloquea al dedo: los tres ejercicios se pueden redirigir a mitad, la salida dura menos que la entrada y el HUD se aparta cuando debajo hay controles. S4 · empezar barato (cada capa prescindible se puede quitar en caliente), el mensaje se lee limpio (el grano no pasa por encima de «18 plazas»: va debajo del texto en el plano 3 y se apaga en reducido) y la versión 2D cuenta lo mismo: si GSAP no carga, la portada aparece en su estado final con los tres bloques visibles.</p>
+  <p class="note" id="measured"><b>Medido</b> (Chromium, CPU frenada ×4, 2 s tras cada acción). A 390 px: timeline 60 fps, cámara 60, tráiler 59 (peor fotograma 50 ms, uno). A 1440 px: timeline 59, cámara 60 (ratón 60), tráiler 59. La primera versión de la timeline daba <b>55 fps a 1440 px</b>: el encuadre de «Beta» animaba un <code>clip-path</code> con esquinas redondeadas y la cifra entraba con otra máscara, y las dos repintan en cada fotograma. Se cambiaron por escala y opacidad, y las cinco piezas que viajan reciben <code>will-change</code> solo mientras dura el viaje. Con <b>Lastre</b> el gobernador quitó, por orden, el grano, el barrido de luz y el empuje de cámara, y luego avisó de que no quedaba nada más que quitar. Sigue sin ser un Android real.</p>
+
+  <p class="foot"><b>Estudio:</b> lidera Motion y 3D (timeline con marcas, cámara con muelle por milisegundo y tres entradas, tráiler interrumpible); Diseño UI acompaña (Special Gothic Condensed One de Alistair McCready, que Adobe Fonts vuelve a proponer para pantalla y vídeo, con Instrument Serif en cursiva; morado del servidor sobre negro); Calidad acompaña (gobernador de 60 fps, capturas a 390 y 1440 px, ruta reducida, teclado).</p>
+  <p class="foot"><b>Fuentes de la búsqueda:</b> <a href="https://www.npmjs.com/package/gsap?activeTab=versions">npm · versiones de GSAP</a> (3.15.1 del 4-11-2026, la que usa la pieza; 4.0.0-beta.6 del 11-12-2026, todavía beta, no se usa) · <a href="https://codepen.io/challenges/2026/november">CodePen · reto de noviembre de 2026, «New in CSS»</a> · <a href="https://tympanus.net/codrops/2026/10/">Codrops · octubre de 2026</a> («Knowing When to Do Less», sobre quitar en vez de añadir) · <a href="https://www.awwwards.com/inspiration/cursor-interaction-cynx-portfolio-2026">Awwwards · cursor de Cynx Portfolio 2026</a> (cursor líquido en WebGL; solo vídeo y etiquetas).</p>
+  <p class="foot mono">Siguiente · miércoles 16-12 · Laboratorio «Onboarding de 20 s como tráiler» · restricción: 60 fps o nada</p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script>
+(() => {
+'use strict';
+const root = document.documentElement;
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let forcedRM = false, slow = 1, lastre = false;
+const isRM = () => forcedRM || mq.matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const G = window.gsap || null;
+if (!G) root.classList.add('nogsap');
+
+/* ---------- Ticker propio: corre solo si algún bloque visible está activo ---------- */
+const loops = [];
+let rafId = 0, last = 0;
+const perf = window.__perf = { frames: [], running: false, log: [] };
+function loop(el, tick, gov) {
+  const L = { el, tick, gov, visible: false, awake: false };
+  loops.push(L);
+  new IntersectionObserver(([e]) => { L.visible = e.isIntersecting; if (L.visible) L.wake(); }, { rootMargin: '60px' }).observe(el);
+  L.wake = () => { L.awake = true; start(); };
+  return L;
+}
+function start() { if (!rafId) { last = performance.now(); rafId = requestAnimationFrame(frame); perf.running = true; } }
+function frame(now) {
+  const raw = clamp(now - last, 0, 50); last = now;
+  if (lastre) { const t = performance.now(); while (performance.now() - t < 14) {} }
+  perf.frames.push(raw); if (perf.frames.length > 240) perf.frames.shift();
+  const dt = raw / slow;
+  let any = false;
+  for (const L of loops) {
+    if (!L.visible || !L.awake) continue;
+    L.awake = L.tick(dt, now) !== false;
+    if (L.gov) L.gov.sample(raw);
+    any = any || L.awake;
+  }
+  meter(now);
+  if (any) rafId = requestAnimationFrame(frame);
+  else { rafId = 0; perf.running = false; fpsEl.textContent = 'reposo'; fpsEl.classList.remove('low'); }
+}
+const fpsEl = document.getElementById('fps');
+let mT = 0;
+function meter(now) {
+  if (now - mT < 500) return; mT = now;
+  const f = perf.frames.slice(-30); if (f.length < 5) return;
+  const avg = f.reduce((a, b) => a + b, 0) / f.length;
+  const fps = Math.round(1000 / Math.max(1, avg));
+  fpsEl.textContent = fps + ' fps'; fpsEl.classList.toggle('low', fps < 55);
+}
+
+/* ---------- Gobernador «60 fps o nada» ---------- */
+function Governor(host, layers) {
+  host.innerHTML = '<span>Presupuesto 16,7 ms</span><span class="bud" title="Media de los últimos 30 fotogramas"><i></i></span><span class="chip" aria-live="polite">Todo dentro</span><button type="button">Devolver capas</button>';
+  const bud = host.querySelector('.bud'), fill = bud.querySelector('i'), chip = host.querySelector('.chip');
+  const back = host.querySelector('button');
+  let buf = [], cool = 0, cut = 0, shown = 0;
+  const g = {
+    sample(ms) {
+      buf.push(ms); if (buf.length > 30) buf.shift();
+      if (cool > 0) { cool--; }
+      const now = performance.now();
+      if (buf.length < 30) return;
+      const avg = buf.reduce((a, b) => a + b, 0) / buf.length;
+      if (now - shown > 250) { shown = now; fill.style.transform = `scaleX(${clamp(avg / 33.4, 0, 1)})`; bud.classList.toggle('over', avg > 18); }
+      if (avg > 18 && cool === 0) {
+        if (cut < layers.length) {
+          layers[cut].off(); cut++;
+          chip.textContent = 'Quitado: ' + layers.slice(0, cut).map(l => l.name).join(' · ');
+          chip.classList.add('cut'); perf.log.push(host.id + ':' + layers[cut - 1].name);
+        } else {
+          chip.textContent = 'Nada más que quitar: el lastre es del dispositivo';
+        }
+        cool = 30; buf = [];
+      }
+    },
+    reset() { layers.forEach(l => l.on()); cut = 0; buf = []; cool = 0; chip.textContent = 'Todo dentro'; chip.classList.remove('cut'); }
+  };
+  back.onclick = g.reset;
+  return g;
+}
+/* Activador: mantiene despierto el ticker mientras una timeline de GSAP trabaja */
+function keepAwake(L, ms) { L.until = Math.max(L.until || 0, performance.now() + ms); L.wake(); }
+
+/* ---------- HUD ---------- */
+const hud = document.getElementById('hud');
+const slowB = document.getElementById('slow'), rmB = document.getElementById('rm'), lastreB = document.getElementById('lastre');
+slowB.onclick = () => { slow = slow === 1 ? 4 : 1; slowB.setAttribute('aria-pressed', slow === 4); if (G) G.globalTimeline.timeScale(1 / slow); };
+lastreB.onclick = () => { lastre = !lastre; lastreB.setAttribute('aria-pressed', lastre); loops.forEach(L => L.visible && keepAwake(L, 4000)); };
+const rmHooks = [];
+function applyRM() {
+  rmB.setAttribute('aria-pressed', isRM());
+  if (forcedRM) root.setAttribute('data-rm', ''); else root.removeAttribute('data-rm');
+  root.classList.toggle('rm', isRM());
+  rmHooks.forEach(f => f(isRM()));
+}
+rmB.onclick = () => { forcedRM = !forcedRM; applyRM(); };
+mq.addEventListener('change', applyRM);
+let bandIO, hits = new Set();
+function band() {
+  if (bandIO) bandIO.disconnect(); hits.clear();
+  bandIO = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? hits.add(e.target) : hits.delete(e.target));
+    hud.classList.toggle('up', hits.size > 0);
+  }, { rootMargin: `-${Math.max(0, innerHeight - 110)}px 0px 0px 0px` });
+  document.querySelectorAll('.ctrl, .toc, .gov, .scrub').forEach(n => bandIO.observe(n));
+}
+band(); addEventListener('resize', () => { clearTimeout(band.t); band.t = setTimeout(band, 150); });
+
+/* ================= 18 · Timeline maestra ================= */
+{
+  const stage = document.getElementById('tl-stage');
+  const grain = document.getElementById('tl-grain'), glow = document.getElementById('tl-glow');
+  const live = document.getElementById('tl-live');
+  const scrub = document.getElementById('scrub'), head = document.getElementById('head');
+  const lanesEl = document.getElementById('lanes'), marksEl = document.getElementById('marks');
+  const stateBtns = [...document.querySelectorAll('[data-go]')];
+  let glowTw = null;
+  const gov = Governor(document.getElementById('gov18'), [
+    { name: 'grano', off: () => grain.classList.add('off'), on: () => grain.classList.remove('off') },
+    { name: 'brillo', off: () => { glowTw && glowTw.pause(0); glow.classList.add('off'); }, on: () => { glow.classList.remove('off'); glowTw && glowTw.play(); } }
+  ]);
+  const L = loop(stage, () => performance.now() < (L.until || 0), gov);
+
+  if (!G) {
+    stateBtns.forEach(b => b.disabled = true); document.getElementById('tl-play').disabled = true; scrub.disabled = true;
+    document.getElementById('tracks').hidden = true;
+  } else {
+    const rows = { Imagen: 'd', 'Título': '', Lema: 'r', Normas: 'r', Plazas: 'b' };
+    const rec = [];
+    const tl = G.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+    const add = (row, tw, pos) => { tl.add(tw, pos); rec.push({ row, tw }); };
+    tl.addLabel('inicio', 0);
+    add('Imagen', G.fromTo('#tl-media', { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power4.inOut' }), 0);
+    add('Título', G.fromTo('#tl-title .w > span', { yPercent: 112 }, { yPercent: 0, duration: .9, stagger: { each: .1, ease: 'power1.in' } }), .55);
+    add('Lema', G.fromTo('#tl-sub', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6 }), 1.05);
+    add('Lema', G.fromTo('.tl-kick', { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, ease: 'none' }), .9);
+    tl.addLabel('portada', 1.75);
+    // Estado 2: el título se encoge arriba y entran las normas
+    add('Título', G.to('#tl-block', { y: () => -(document.getElementById('tl-block').offsetTop - 22), scale: .58, duration: .7, ease: 'power3.inOut' }), 'portada+=.15');
+    add('Normas', G.fromTo('.tl-rule', { yPercent: 140, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .7, stagger: .08 }), 'portada+=.3');
+    tl.addLabel('normas', '>');
+    // Estado 3: las normas salen hacia abajo (más rápido) y la cifra entra con máscara
+    add('Normas', G.to('.tl-rule', { yPercent: 160, autoAlpha: 0, duration: .4, ease: 'power2.in', stagger: { each: .04, from: 'end' } }), 'normas+=.15');
+    add('Título', G.to('#tl-copy', { autoAlpha: 0, duration: .35, ease: 'power1.in' }), 'normas+=.2');
+    add('Imagen', G.to('#tl-media', { scale: .9, yPercent: 3, duration: .8, ease: 'power3.inOut' }), 'normas+=.2');
+    add('Plazas', G.fromTo('.tl-beta .n', { scale: .86, yPercent: 18, autoAlpha: 0 }, { scale: 1, yPercent: 0, autoAlpha: 1, duration: .8 }), 'normas+=.42');
+    add('Plazas', G.fromTo('.tl-beta .pill', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .55 }), 'normas+=.7');
+    tl.addLabel('beta', '>');
+    G.set('.tl-beta .pill', { autoAlpha: 0 });
+    // Brillo: bucle de atención (primera vez tras llegar a Beta, repetición rara)
+    glowTw = G.to(glow, { opacity: .55, duration: .9, yoyo: true, repeat: -1, repeatDelay: 5, ease: 'sine.inOut', paused: true });
+
+    // Pista dibujada desde la propia timeline
+    const total = tl.duration();
+    const pct = t => (t / total * 100).toFixed(2) + '%';
+    const byRow = {};
+    rec.forEach(({ row, tw }) => {
+      const st = tw.startTime(); let du = tw.totalDuration();
+      (byRow[row] = byRow[row] || []).push([st, du]);
+    });
+    lanesEl.innerHTML = Object.keys(rows).map(r => `<div class="row"><span>${r}</span><div class="lane">${(byRow[r] || []).map(([s, d]) => `<i class="bar ${rows[r]}" style="left:${pct(s)};width:${pct(d)}"></i>`).join('')}</div></div>`).join('');
+    ['portada', 'normas', 'beta'].forEach(l => { const i = document.createElement('i'); i.textContent = l; i.style.left = pct(tl.labels[l]); marksEl.append(i); });
+    let laneX = 0, laneW = 1;
+    const measure = () => { const lane = lanesEl.querySelector('.lane'); const r = lane.getBoundingClientRect(), p = document.getElementById('tracks').getBoundingClientRect(); laneX = r.left - p.left; laneW = r.width; draw(); };
+    function draw() {
+      const p = tl.progress();
+      head.style.transform = `translateX(${laneX + p * laneW}px)`;
+      if (!scrubbing) scrub.value = Math.round(p * 1000);
+    }
+    new ResizeObserver(measure).observe(document.getElementById('tracks'));
+    let scrubbing = false, current = null, travel = null;
+    tl.eventCallback('onUpdate', () => { draw(); keepAwake(L, 200); });
+
+    const names = { portada: 'Portada', normas: 'Normas', beta: 'Beta' };
+    function mark(label) {
+      current = label;
+      stateBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.go === label));
+      if (label) live.textContent = 'Estado: ' + names[label];
+      stage.classList.toggle('live', !isRM());
+      if (label === 'beta' && !isRM() && !glow.classList.contains('off')) glowTw.restart(true); else glowTw.pause(0);
+    }
+    function go(label) {
+      if (travel) travel.kill();
+      if (isRM()) { tl.pause().seek(label); mark(label); draw(); return; }
+      const dist = Math.abs(tl.labels[label] - tl.time());
+      const dur = clamp(dist / total * 1.1, .35, .9);
+      if (dist < .001) { mark(label); return; }
+      keepAwake(L, dur * 1000 + 300);
+      stage.classList.add('warm');
+      travel = tl.tweenTo(label, { duration: dur, ease: 'power2.inOut', onComplete: () => { mark(label); stage.classList.remove('warm'); } });
+      stateBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.go === label));
+    }
+    stateBtns.forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+    document.getElementById('tl-play').addEventListener('click', () => {
+      if (travel) travel.kill();
+      if (isRM()) { go('beta'); return; }
+      tl.pause(0); mark(null); stateBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+      keepAwake(L, total * 1000 * slow + 400);
+      travel = tl.tweenFromTo(0, 'beta', { duration: total, ease: 'none', onComplete: () => mark('beta') });
+    });
+    scrub.addEventListener('input', () => {
+      if (travel) travel.kill();
+      scrubbing = true; tl.pause().progress(scrub.value / 1000); scrubbing = false;
+      const t = tl.time(); const near = ['portada', 'normas', 'beta'].find(l => Math.abs(tl.labels[l] - t) < .05);
+      stateBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.go === near));
+      keepAwake(L, 300);
+    });
+    scrub.addEventListener('change', () => { const t = tl.time(); const near = ['portada', 'normas', 'beta'].reduce((a, l) => Math.abs(tl.labels[l] - t) < Math.abs(tl.labels[a] - t) ? l : a, 'portada'); go(near); });
+    // Entrada: al verse por primera vez, viaja hasta «portada»
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); go('portada'); }, { threshold: .35 }).observe(stage);
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) glowTw.pause(); else if (current === 'beta' && !isRM()) glowTw.play(); }).observe(stage);
+    rmHooks.push(rm => { stage.classList.toggle('live', !rm); if (current) go(current); });
+    window.__tl = tl;
+  }
+}
+
+/* ================= 19 · Cursor cámara ================= */
+{
+  const stage = document.getElementById('cam-stage'), world = document.getElementById('cam-world');
+  const layers = [...world.querySelectorAll('[data-d]')].map(el => ({ el, d: +el.dataset.d }));
+  const fog = document.getElementById('cam-fog');
+  const cur = document.getElementById('cam-cursor'), ghosts = [...stage.querySelectorAll('.cam-cursor.ghost')];
+  const cap = document.getElementById('cam-cap'), capH = document.getElementById('cam-cap-h'), capP = document.getElementById('cam-cap-p');
+  const hint = document.getElementById('cam-hint');
+  const pois = [...stage.querySelectorAll('.poi')];
+  const fine = matchMedia('(pointer: fine)').matches;
+  hint.textContent = fine ? 'Mueve el ratón · clic en un lugar · Tab' : 'Arrastra la ciudad · toca un lugar';
+  const info = {
+    comisaria: ['Comisaría', 'Donde empieza el rol de cuerpos de seguridad: patrullas, detenciones y papeleo con consecuencias.'],
+    hospital: ['Hospital', 'Servicios médicos: el rol serio también es curar, trasladar y dar partes.'],
+    taller: ['Taller', 'Mecánica y piezas: el trabajo de la calle que mueve la economía del servidor.']
+  };
+  let trail = true, fogOn = true;
+  const gov = Governor(document.getElementById('gov19'), [
+    { name: 'niebla', off: () => { fogOn = false; fog.classList.add('off'); }, on: () => { fogOn = true; fog.classList.remove('off'); } },
+    { name: 'estela', off: () => { trail = false; ghosts.forEach(g => g.classList.remove('on')); }, on: () => { trail = true; } }
+  ]);
+  let W = 1, H = 1;
+  new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight; L.wake(); }).observe(stage);
+  // Cámara: foco (fx, fy) en px del escenario y zoom z, con muelle crítico por ms
+  const cam = { x: 0, y: 0, z: 1, vx: 0, vy: 0, vz: 0 };   // x/y = desplazamiento del foco respecto al centro
+  const tgt = { x: 0, y: 0, z: 1 };
+  let framed = null, dragging = false, px = 0, py = 0, lastPT = 0, velX = 0, velY = 0, coast = false;
+  const PAN = () => Math.min(W, H) * .16;
+  const spring = (k, w, dt) => { // muelle críticamente amortiguado, w en rad/ms
+    const a = w * w * (tgt[k] - cam[k]) - 2 * w * cam['v' + k]; cam['v' + k] += a * dt; cam[k] += cam['v' + k] * dt; };
+  // Cursor
+  const cp = { x: 0, y: 0, tx: 0, ty: 0, s: 1, ts: 1 }; const gp = ghosts.map(() => ({ x: 0, y: 0 }));
+  let fogT = 0;
+  function tick(dt) {
+    const rm = isRM();
+    if (coast && !dragging) {
+      tgt.x = clamp(tgt.x - velX * dt, -PAN() * 1.4, PAN() * 1.4); tgt.y = clamp(tgt.y - velY * dt, -PAN() * .6, PAN() * .6);
+      const f = Math.pow(.994, dt); velX *= f; velY *= f;
+      if (Math.hypot(velX, velY) < .005) coast = false;
+    }
+    if (rm) { cam.x = tgt.x; cam.y = tgt.y; cam.z = tgt.z; cam.vx = cam.vy = cam.vz = 0; }
+    else { const w = framed ? .011 : .014; spring('x', w, dt); spring('y', w, dt); spring('z', .012, dt); }
+    const fx = W / 2 + cam.x, fy = H / 2 + cam.y, z = cam.z;
+    const tx = W / 2 - fx * z, ty = H / 2 - fy * z;
+    world.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${z.toFixed(4)})`;
+    for (const l of layers) {
+      const k = (1 - l.d) * .7; // las capas lejanas siguen a la cámara: se mueven menos en pantalla
+      l.el.style.transform = `translate3d(${(cam.x * k).toFixed(2)}px, ${(cam.y * k * .5).toFixed(2)}px, 0)`;
+    }
+    if (fogOn && !rm) { fogT += dt; fog.style.transform = `translate3d(${(cam.x * .1 + Math.sin(fogT / 4000) * 30).toFixed(1)}px, 0, 0)`; }
+    // Cursor con inercia (solo ratón)
+    let busy = false;
+    if (fine && !rm) {
+      const k = 1 - Math.pow(1 - .2, dt / 16.67), ks = 1 - Math.pow(1 - .16, dt / 16.67);
+      cp.x += (cp.tx - cp.x) * k; cp.y += (cp.ty - cp.y) * k; cp.s += (cp.ts - cp.s) * ks;
+      cur.style.transform = `translate3d(${cp.x.toFixed(1)}px, ${cp.y.toFixed(1)}px, 0) scale(${cp.s.toFixed(3)})`;
+      if (trail) gp.forEach((g, i) => { const src = i ? gp[i - 1] : cp; const kk = 1 - Math.pow(1 - (.32 - i * .06), dt / 16.67); g.x += (src.x - g.x) * kk; g.y += (src.y - g.y) * kk; ghosts[i].style.transform = `translate3d(${g.x.toFixed(1)}px, ${g.y.toFixed(1)}px, 0)`; });
+      busy = Math.abs(cp.tx - cp.x) + Math.abs(cp.ty - cp.y) + Math.abs(cp.ts - cp.s) * 20 > .3;
+    }
+    const moving = Math.abs(tgt.x - cam.x) + Math.abs(tgt.y - cam.y) + Math.abs(tgt.z - cam.z) * 200 + Math.abs(cam.vx) + Math.abs(cam.vy) > .05;
+    return moving || dragging || coast || busy || (fogOn && !rm && stage.matches(':hover'));
+  }
+  const L = loop(stage, tick, gov);
+  function frame(poi) {
+    framed = poi; pois.forEach(p => p.setAttribute('aria-pressed', p === poi));
+    if (poi) {
+      const r = poi.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      // coordenadas del lugar en el mundo sin transformar
+      const wx = (parseFloat(poi.style.left) / 100) * W, wy = (parseFloat(poi.style.top) / 100) * H - 40;
+      tgt.x = wx - W / 2; tgt.y = wy - H / 2; tgt.z = 1.55;
+      const [h, p] = info[poi.dataset.poi]; capH.textContent = h; capP.textContent = p;
+      cap.classList.remove('leave'); cap.classList.add('on');
+    } else {
+      tgt.x = 0; tgt.y = 0; tgt.z = 1; cap.classList.add('leave'); cap.classList.remove('on');
+    }
+    coast = false; L.wake();
+  }
+  pois.forEach(p => {
+    p.addEventListener('click', e => { e.stopPropagation(); frame(framed === p ? null : p); });
+    p.addEventListener('focus', () => { if (p.matches(':focus-visible')) frame(p); });
+    p.addEventListener('pointerenter', () => { cp.ts = 3.2; L.wake(); });
+    p.addEventListener('pointerleave', () => { cp.ts = 1; L.wake(); });
+  });
+  document.getElementById('cam-wide').addEventListener('click', () => frame(null));
+  stage.addEventListener('keydown', e => { if (e.key === 'Escape' && framed) { const f = framed; frame(null); f.focus({ preventScroll: true }); } });
+  // Ratón: el puntero apunta la cámara
+  stage.addEventListener('pointermove', e => {
+    const s = stage.getBoundingClientRect();
+    if (e.pointerType === 'mouse') {
+      cp.tx = e.clientX - s.left; cp.ty = e.clientY - s.top;
+      if (!framed) { tgt.x = ((e.clientX - s.left) / W - .5) * 2 * PAN(); tgt.y = ((e.clientY - s.top) / H - .5) * 2 * PAN() * .4; }
+      L.wake();
+    } else if (dragging) {
+      const now = performance.now(), dx = e.clientX - px, dy = e.clientY - py, dtm = Math.max(1, now - lastPT);
+      velX = velX * .2 + (dx / dtm) * .8; velY = velY * .2 + (dy / dtm) * .8;
+      tgt.x = clamp(tgt.x - dx, -PAN() * 1.4, PAN() * 1.4); tgt.y = clamp(tgt.y - dy * .5, -PAN() * .6, PAN() * .6);
+      px = e.clientX; py = e.clientY; lastPT = now; L.wake();
+    }
+  });
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stage.classList.add('live'); cur.classList.add('on'); if (trail) ghosts.forEach(g => g.classList.add('on')); const s = stage.getBoundingClientRect(); cp.x = cp.tx = e.clientX - s.left; cp.y = cp.ty = e.clientY - s.top; gp.forEach(g => { g.x = cp.x; g.y = cp.y; }); } });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { cur.classList.remove('on'); ghosts.forEach(g => g.classList.remove('on')); if (!framed) { tgt.x = 0; tgt.y = 0; } L.wake(); } });
+  // Dedo: arrastrar la ciudad (empieza tras 6 px horizontales para no robar el scroll vertical)
+  let downX = 0, downY = 0, maybe = false;
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || e.target.closest('.poi')) return;
+    maybe = true; downX = px = e.clientX; downY = py = e.clientY; lastPT = performance.now(); velX = velY = 0; coast = false;
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!maybe || dragging || e.pointerType === 'mouse') return;
+    const dx = Math.abs(e.clientX - downX), dy = Math.abs(e.clientY - downY);
+    if (dy > 10 && dy > dx) { maybe = false; return; }
+    if (dx > 6) { dragging = true; stage.classList.add('drag'); try { stage.setPointerCapture(e.pointerId); } catch (_) {} if (framed) frame(null); }
+  });
+  const up = () => { if (dragging) { dragging = false; stage.classList.remove('drag'); coast = !isRM() && Math.hypot(velX, velY) > .05; L.wake(); } maybe = false; };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  rmHooks.push(rm => { if (rm) { cur.classList.remove('on'); ghosts.forEach(g => g.classList.remove('on')); } L.wake(); });
+}
+
+/* ================= 20 · Onboarding tráiler ================= */
+{
+  const ob = document.getElementById('ob');
+  const shots = [...ob.querySelectorAll('.ob-shot')];
+  const segs = [...ob.querySelectorAll('.ob-seg b')];
+  const sweep = document.getElementById('ob-sweep');
+  const live = document.getElementById('ob-live');
+  const cta = document.getElementById('ob-cta'), how = document.getElementById('ob-how');
+  let pushOn = true, sweepOn = true;
+  const gov = Governor(document.getElementById('gov20'), [
+    { name: 'barrido de luz', off: () => { sweepOn = false; sweep.classList.add('off'); }, on: () => { sweepOn = true; sweep.classList.remove('off'); } },
+    { name: 'empuje de cámara', off: () => { pushOn = false; if (G) G.set('.ob-bg', { scale: 1 }); }, on: () => { pushOn = true; } }
+  ]);
+  const L = loop(ob, () => performance.now() < (L.until || 0), gov);
+  const SHOT = 2.6;
+  const lines = ['Los Santos no espera.', 'Rol serio. Caos controlado.', 'Beta abierta. 18 plazas, gratis y sin pay to win.'];
+  let idx = 0, tl = null, paused = false, visible = false, done = false;
+
+  function show(i, cut) {
+    // estado estático de un plano: los anteriores cubiertos, el actual visible, los siguientes ocultos
+    shots.forEach((s, k) => { s.style.clipPath = k <= i ? 'inset(0% 0 0 0)' : 'inset(100% 0 0 0)'; s.style.zIndex = k === i ? 2 : 1; });
+    if (G) G.set(shots[i].querySelectorAll('.ob-line > span'), { yPercent: 0 });
+    segs.forEach((b, k) => b.style.transform = `scaleX(${k < i ? 1 : k === i && cut === 'full' ? 1 : 0})`);
+    ob.classList.toggle('end', i === 2);
+  }
+  function build(from) {
+    if (tl) tl.kill();
+    ob.classList.toggle('end', from === 2);
+    idx = from; done = false;
+    tl = G.timeline({ paused: true, onUpdate: () => keepAwake(L, 150) });
+    for (let i = from; i < shots.length; i++) {
+      const s = shots[i], t0 = (i - from) * SHOT;
+      tl.addLabel('s' + i, t0);
+      tl.call(() => { idx = i; ob.classList.toggle('end', i === 2); live.textContent = `Plano ${i + 1} de 3: ${lines[i]}`; shots.forEach((x, k) => x.style.zIndex = k === i ? 2 : 1); }, null, t0);
+      if (i > from) tl.fromTo(s, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .55, ease: 'power3.inOut' }, t0);
+      tl.fromTo(s.querySelectorAll('.ob-line > span'), { yPercent: 108 }, { yPercent: 0, duration: .7, ease: 'expo.out', stagger: .09 }, t0 + (i > from ? .12 : .05));
+      if (pushOn) tl.fromTo(s.querySelector('.ob-bg'), { scale: 1.08 }, { scale: 1, duration: SHOT + .4, ease: 'none' }, t0);
+      if (sweepOn && i > from) tl.fromTo(sweep, { xPercent: -100 }, { xPercent: 100, duration: .8, ease: 'power2.inOut' }, t0 + .2);
+      if (i < shots.length - 1) tl.fromTo(segs[i], { scaleX: 0 }, { scaleX: 1, duration: SHOT, ease: 'none' }, t0);
+      else tl.fromTo(segs[i], { scaleX: 0 }, { scaleX: 1, duration: .6, ease: 'power2.out' }, t0);
+    }
+    tl.call(() => { done = true; live.textContent = 'Fin del tráiler. ' + lines[2]; }, null, '>');
+    segs.forEach((b, k) => { if (k < from) b.style.transform = 'scaleX(1)'; });
+    shots.forEach((x, k) => { if (k < from) x.style.clipPath = 'inset(0% 0 0 0)'; else if (k > from) x.style.clipPath = 'inset(100% 0 0 0)'; });
+    shots[from].style.clipPath = 'inset(0% 0 0 0)';
+  }
+  function play() { if (!tl || paused || !visible || document.hidden) return; keepAwake(L, 300); tl.play(); }
+  function jump(i) {
+    i = clamp(i, 0, shots.length - 1);
+    how.hidden = true; cta.setAttribute('aria-expanded', 'false');
+    if (isRM() || !G) { idx = i; show(i, 'full'); live.textContent = `Plano ${i + 1} de 3: ${lines[i]}`; return; }
+    build(i); play();
+  }
+  function setPause(p) { paused = p; ob.classList.toggle('paused', p && !done); if (!tl) return; if (p) tl.pause(); else play(); }
+
+  document.getElementById('ob-next').addEventListener('click', () => { if (idx < shots.length - 1) jump(idx + 1); });
+  document.getElementById('ob-prev').addEventListener('click', () => {
+    if (isRM() || !G) { jump(idx - 1); return; }
+    // volver: corte seco al plano anterior y su tiempo vuelve a correr
+    const t = tl ? tl.time() - (tl.labels['s' + idx] || 0) : 0;
+    jump(t < .6 ? idx - 1 : idx);
+  });
+  document.getElementById('ob-skip').addEventListener('click', () => { setPause(false); jump(2); setTimeout(() => cta.focus({ preventScroll: true }), isRM() ? 0 : 700); });
+  document.getElementById('ob-replay').addEventListener('click', () => { setPause(false); jump(0); });
+  cta.addEventListener('click', () => {
+    const open = how.hidden; how.hidden = !open; cta.setAttribute('aria-expanded', open);
+    if (open && G && !isRM()) G.fromTo(how, { scaleY: .9, y: -6, autoAlpha: 0 }, { scaleY: 1, y: 0, autoAlpha: 1, duration: .32, ease: 'expo.out' });
+  });
+  // Mantener pulsado = pausa (solo si el dedo se queda más de 180 ms)
+  let holdT = 0, held = false;
+  ob.addEventListener('pointerdown', e => { if (e.target.closest('.ob-skip, .ob-cta')) return; held = false; holdT = setTimeout(() => { held = true; setPause(true); }, 180); });
+  const release = () => { clearTimeout(holdT); if (held) { setPause(false); } };
+  ob.addEventListener('pointerup', release); ob.addEventListener('pointercancel', release); ob.addEventListener('pointerleave', release);
+  ob.addEventListener('click', e => { if (held && e.target.closest('.ob-tap')) { e.stopPropagation(); e.preventDefault(); held = false; } }, true);
+  ob.addEventListener('keydown', e => {
+    if (e.target !== ob) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (idx < 2) jump(idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(idx - 1); }
+    else if (e.key === ' ') { e.preventDefault(); setPause(!paused); live.textContent = paused ? 'En pausa' : 'Reproduciendo'; }
+  });
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (!visible) { if (tl) tl.pause(); return; }
+    if (!tl && G && !isRM()) { build(0); }
+    play();
+  }, { threshold: .4 }).observe(ob);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (tl) tl.pause(); } else play(); });
+  function applyObRM(rm) {
+    if (rm || !G) { if (tl) { tl.kill(); tl = null; } show(2, 'full'); idx = 2; G && G.set('.ob-bg', { scale: 1 }); }
+    else if (!tl && visible) { build(0); play(); }
+  }
+  rmHooks.push(applyObRM);
+  if (isRM() || !G) applyObRM(true);
+}
+
+applyRM();
+})();
+</script>
+</body>
+</html>
