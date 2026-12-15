@@ -14,6 +14,7 @@
 | 2026-12-08 | 10 | Negociación · Sesión 10 — Aversión a la pérdida, plazos y «justo» | https://claude.ai/artifact/EpCfiEFcPYhFrYnB58EsFc |
 | 2026-12-10 | 11 | Negociación · Sesión 11 — Anclas, rangos y no partir la diferencia | https://claude.ai/artifact/VZFbKKcQ8qe1XRTi13ZKVp |
 | 2026-12-12 | 12 | Negociación · Sesión 12 — Regateo Ackerman con números reales (recuperada el 13-12) | https://claude.ai/artifact/188FVCTYWRSMtSNqJzDyH5 |
+| 2026-12-15 | 13 | Negociación · Sesión 13 — Cisnes negros y puntos ciegos | https://claude.ai/artifact/UjXmvZhtRtiTMsEoE9hk3A |
 
 ## Extras (maratón)
 

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 13 — Cisnes negros y puntos ciegos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sesión de entrenamiento de negociación sobre cisnes negros y puntos ciegos: lo que no sabes y cambia el trato. Incluye un detector de causas ocultas, frases para copiar, un simulador de chat con una tienda de informática y un reto para responder. Fondo oscuro con acento verde.">
+<meta name="description" content="Sesión 13 del entrenamiento de negociación: cómo descubrir lo que no sabes que no sabes. Detector, simulador con Nuria y reto del diseñador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#8C9C93;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:12px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{transform:translateY(16px);transition:transform .7s var(--ease)}
+.rv.on{transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{transform:none}
+}
+
+/* escena firma: el cisne que no se ve */
+.hero{padding-top:26px}
+.lake{position:relative;height:min(64vw,330px);margin:0 -16px 22px;overflow:hidden;touch-action:pan-y;cursor:none;--x:46%;--y:46%}
+.lake svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lake .lit{-webkit-mask:radial-gradient(circle 118px at var(--x) var(--y),#000 22%,transparent 100%);mask:radial-gradient(circle 118px at var(--x) var(--y),#000 22%,transparent 100%)}
+.lake .all .lit2{opacity:0}
+.lake.found .lit{-webkit-mask:none;mask:none}
+.lake .cap{position:absolute;left:16px;bottom:8px;right:16px;font-size:13.5px;color:var(--tx2);pointer-events:none}
+.lake::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.lake .cap{z-index:2}
+.av.n{background:linear-gradient(135deg,#C9C2FF,#6A5BD0);color:#120C33}
+.msg .nm{display:block;font-size:12.5px;font-weight:600;color:#CFC8FF;margin-bottom:2px}
+.msg.them{border-color:rgba(201,194,255,.32)}
+.three{display:grid;gap:10px}
+@media(min-width:660px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:17px;margin-bottom:6px;color:var(--tx)}
+.three .card p{font-size:15px}
+.three .card .ask{color:var(--ac);margin-top:10px}
+/* detector */
+.det{padding:18px}
+.det .say{font-family:"Instrument Serif",Georgia,serif;font-size:27px;line-height:1.15;color:var(--tx);margin:8px 0 6px;min-height:2.3em}
+.det .ctx{font-size:15px;min-height:3em}
+.det .ch{display:grid;gap:8px;margin-top:14px}
+.det .ch button{all:unset;box-sizing:border-box;cursor:pointer;padding:13px 15px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15.5px;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.det .ch button:hover{border-color:var(--ac)}.det .ch button:active{transform:scale(.985)}
+.det .ch button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.det .ch button[disabled]{cursor:default;transform:none}
+.det .ch .y{border-color:var(--ac);background:#132019}.det .ch .x{border-color:var(--bad);background:var(--bads)}
+.det .rs{margin-top:12px}.det .rs p{margin-bottom:12px}
+.det .ct{font-size:13.5px;color:var(--tx3)}
+.own{border-left:0;background:linear-gradient(160deg,rgba(245,196,81,.13),transparent 55%),var(--card);border-color:rgba(245,196,81,.38)}
+.own h3{font-size:17px;color:var(--tx);margin-bottom:8px}.own p+p{margin-top:10px}.own a,.src a{color:var(--ac)}
+.opt.lock{cursor:not-allowed;color:var(--tx3);border-style:dashed}
+.opt.lock:hover{border-color:var(--line2)}
+.opt,.phr button{box-sizing:border-box}
+.sw{display:grid;gap:8px;text-align:left;margin:14px 0}
+.sw li{list-style:none;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.sw li b{color:var(--ac)}.sw li.no b{color:var(--bad)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="lake" id="lake" role="img" aria-label="Un lago de noche. Una luz se mueve y descubre un cisne negro que estaba ahí todo el tiempo.">
+    <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0F0D"/><stop offset="1" stop-color="#0E1B16"/></linearGradient>
+        <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F6B4C"/><stop offset="1" stop-color="#0E2A1F"/></linearGradient>
+        <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8C64"/><stop offset="1" stop-color="#46C490"/></linearGradient>
+      </defs>
+      <rect width="400" height="230" fill="url(#sk)"/>
+      <path d="M0 152H400" stroke="#1B2A23"/>
+      <g class="lit">
+        <rect width="400" height="152" fill="url(#ar)"/>
+        <rect y="152" width="400" height="78" fill="url(#wt)"/>
+        <g fill="#05080A">
+          <path d="M96 150C92 128 112 108 142 104C176 99 206 112 226 128C238 120 240 104 232 88C224 72 222 52 238 41C252 32 270 37 275 50C277 56 274 60 268 59C260 57 252 55 248 63C244 72 252 84 256 98C262 122 252 146 226 154C190 162 130 162 96 150Z"/>
+          <path d="M100 148C84 142 72 130 66 116C80 120 90 120 104 114C120 106 140 104 152 108Z"/>
+        </g>
+        <path d="M267 47C276 47 287 52 295 60C285 63 274 62 266 58Z" fill="#E5533F"/>
+        <path d="M286 54L295 60L286 62Z" fill="#F4EDE6"/>
+        <circle cx="260" cy="47" r="1.9" fill="#F4EDE6"/>
+        <g fill="none" stroke="#1F2E29" stroke-width="2" stroke-linecap="round"><path d="M112 136C130 120 160 114 196 126"/><path d="M122 145C142 130 172 126 208 138"/></g>
+        <path d="M100 160C140 172 200 172 246 160C238 176 206 184 172 184C138 184 112 176 100 160Z" fill="#05080A" opacity=".55"/>
+        <g stroke="#7CF0BE" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M60 164H90M262 162H320M40 182H120M240 188H350M130 200H220"/></g>
+      </g>
+    </svg>
+    <p class="cap" id="lcap">Mueve el dedo: siempre estuvo ahí.</p>
+  </div>
+  <div class="eyebrow">Entrenamiento Negociación · Semana 5 · Lo que no sabes</div>
+  <h1>Sesión 13<br>El dato que nadie te ha dicho</h1>
+  <p>Una tienda te contesta «con servidores de juegos no trabajo, nunca». Suena a manía. Puede ser justo lo contrario: una razón muy concreta que todavía no te ha contado. Hoy aprendes a encontrarla.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> tienda y Natural Life RP</span>
+    <span class="pill"><b>Datos:</b> diciembre de 2026</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section class="rv" aria-labelledby="k">
+  <h2 id="k">La idea en tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>Un cisne negro es un dato que no sabes que te falta y que, al salir, cambia el trato entero. Cada parte suele tener alguno.</p></li>
+    <li><span class="n">2</span><p>Cuando el otro te parezca irracional, no discutas. Es la mejor pista de que hay algo que no ves.</p></li>
+    <li><span class="n">3</span><p>No se sacan con un interrogatorio. Salen con espejos, etiquetas, una pregunta abierta y silencio. Y se usan para resolver, nunca para amenazar.</p></li>
+  </ul>
+</section>
+
+<section class="rv" aria-labelledby="tr">
+  <h2 id="tr">Tres razones detrás de un «está loco»</h2>
+  <div class="three">
+    <div class="card"><h3>Le falta información</h3><p>Decide bien con datos equivocados. Si le corriges de frente, se cierra.</p><p class="ask">«¿Cómo lo ves tú desde tu lado?»</p></div>
+    <div class="card"><h3>Tiene un límite</h3><p>Un jefe, un socio, un seguro o un plazo. A veces le da apuro decirlo.</p><p class="ask">«¿Quién más tendría que verlo claro?»</p></div>
+    <div class="card"><h3>Quiere otra cosa</h3><p>Negocia el precio, pero lo que le importa es la prisa, la tranquilidad o quedar bien.</p><p class="ask">«¿Qué es lo más importante para ti aquí?»</p></div>
+  </div>
+  <p class="note">Dónde aparecen: en persona más que por mensaje, justo antes de empezar y justo al despediros, y en esa frase rara que no venía a cuento.</p>
+</section>
+
+<section class="rv" aria-labelledby="d">
+  <h2 id="d">Detector: ¿qué hay detrás?</h2>
+  <p style="margin-bottom:12px">Cuatro frases que parecen absurdas. Elige la causa más probable con las pistas que tienes.</p>
+  <div class="card det" id="det"></div>
+</section>
+
+<section class="rv" aria-labelledby="t">
+  <h2 id="t">La misma frase rara, dos finales</h2>
+  <p style="margin-bottom:14px">Buscas piso. El propietario dice: «A gente con perro, no. Ni hablar». (Caso de práctica.)</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">Pero si es pequeño y no ladra. No tiene sentido.</div>
+      <div class="bubble">He dicho que no.</div>
+      <div class="bubble me">Te pago 30&nbsp;€ más al mes.</div>
+      <div class="bubble">No es por dinero.</div>
+      <small>Discutes la norma y ofreces dinero a ciegas. Él mismo te avisa de que no va por ahí y no lo recoges.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">¿Ni hablar?</div>
+      <div class="bubble">El último me dejó la tarima levantada. Es la que puso mi padre.</div>
+      <div class="bubble me">Parece que esa tarima es más que un suelo.</div>
+      <div class="bubble">Pues sí.</div>
+      <div class="bubble me">¿Cómo podríamos protegerla para que estés tranquilo?</div>
+      <small>El problema nunca fue el perro. Con fotos de entrada, alfombras y una revisión a los tres meses ya hay algo que negociar.</small>
+    </div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="f">
+  <h2 id="f">Frases para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="rv" aria-labelledby="s">
+  <h2 id="s">Simulador: Nuria dice que nunca</h2>
+  <p style="margin-bottom:14px">Caso ficticio. Nuria tiene una tienda de informática. Le escribiste para conseguir dos teclados como premio para los testers de la beta de Natural Life RP y respondió «no, nunca». Te pasas por la tienda. Hay <b>cuatro cisnes</b> escondidos, y uno es tuyo.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av n" aria-hidden="true">N</div>
+      <div class="who"><b>Nuria</b><span>Dueña de la tienda · asertiva</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="counters">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibr.</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-cis"><b>0/4</b><span>cisnes</span></div>
+    </div>
+    <div class="chat" id="chat" role="log" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+  <p class="note">Lo que descubres cambia lo que puedes decir después: si no encuentras un dato, la respuesta que lo necesita sale bloqueada.</p>
+</section>
+
+<section class="rv" aria-labelledby="o">
+  <h2 id="o">Tu propio punto ciego</h2>
+  <div class="card own">
+    <h3>Patrocinios y Natural Life RP: compruébalo antes de ofrecer nada</h3>
+    <p>Preparando esta sesión ha salido uno de verdad. La política de Rockstar para servidores de rol, publicada en 2022, señala como no permitido ganar dinero con patrocinios de empresas o integraciones dentro del juego, y usar marcas reales. Una guía actualizada el 5 de diciembre de 2026 dice que las normas actuales de FiveM lo mantienen.</p>
+    <p>La misma guía añade que los pagos solo pueden ir por Tebex y que Tebex no admite donaciones sin nada a cambio. Si tienes pensado abrir donaciones, míralo primero.</p>
+    <p>No he podido abrir el texto oficial, solo dos fuentes secundarias (están abajo). Léelo tú antes de decidir: <a href="https://support.rockstargames.com/articles/5I66kExWgligszgMCU3XC1/roleplay-rp-servers" target="_blank" rel="noopener">política de Rockstar</a> y <a href="https://fivem.net/terms" target="_blank" rel="noopener">condiciones de FiveM</a>.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="r">
+  <h2 id="r">Reto del día</h2>
+  <div class="card reto">
+    <h3>El diseñador del «todo por adelantado»</h3>
+    <p class="q">Quieres que un diseñador autónomo te haga un logo. Os habéis entendido bien, el precio te encaja y de repente escribe: «Contigo solo trabajo si me pagas el 100&nbsp;% por adelantado. Si no, lo dejamos».</p>
+    <p>Responde aquí, en la conversación, con dos cosas:</p>
+    <ul class="list" style="margin:10px 0"><li><b>Dos hipótesis</b> sobre lo que puede haber detrás.</li><li><b>Un solo mensaje</b> para él: un espejo o una etiqueta, y una pregunta de «¿cómo…?» o «¿qué…?». Sin discutir el 100&nbsp;% ni proponer otra cifra.</li></ul>
+    <p>Haré de diseñador 2–3 rondas, con un cisne escondido, y te pondré nota.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <h3 id="a">Aprendizajes</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>«Es irracional» es el principio de la investigación. Busca qué dato, límite o interés lo explicaría.</li>
+        <li>La frase que no venía a cuento suele valer más que la respuesta a tu pregunta. Repítela y calla.</li>
+        <li>También hay cisnes en tu lado: una norma, un plazo o una persona que no habías mirado.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué mejorar</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 12: allí Andrés solo contaba su prisa si preguntabas. Aquí lo que descubres abre o cierra respuestas.</li>
+        <li>Corregido: en los simuladores anteriores la opción buena solía ser la más larga y se adivinaba. Ahora las longitudes están más igualadas.</li>
+        <li>Para la sesión 14 (Harvard y Voss): trae una negociación real y apunta qué harás si no hay acuerdo.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (las tres causas, el detector y el simulador con Nuria) con Crecimiento (el caso de Natural Life RP y el reto); Calidad revisó la página a 390&nbsp;px, 44 partidas del simulador, el contraste, el movimiento reducido, las fechas de las fuentes y la ética: aquí no se inventan jugadores ni visitas.</p>
+</section>
+
+<section class="rv src" aria-labelledby="fu">
+  <h2 id="fu" style="font-size:28px">Fuentes</h2>
+  <ul class="list">
+    <li><a href="https://www.blackswanltd.com/newsletter/negotiation-in-2026-biggest-lessons-and-what-they-mean-for-2027" rel="noopener" target="_blank">The Black Swan Group (15-11-2026) · Balance de 2026</a>: presionar sale caro porque tapa cambios de presupuesto o personas que no están en la mesa. Es la empresa de Voss: experiencia propia, sin datos. También propone etiquetas equivocadas a propósito para que te corrijan; aquí usamos la versión honesta, una hipótesis sincera.</li>
+    <li><a href="https://blog.depau.es/productos-tecnologicos-navidad-stock-tienda/" rel="noopener" target="_blank">Depau, mayorista de informática (15-12-2026) · Stock de Navidad en tiendas</a>: sitúa los periféricos gaming entre 30 y 100&nbsp;€ y avisa del riesgo de acabar enero con unidades sin vender. Es un proveedor que vende ese stock.</li>
+    <li><a href="https://www.gameserverkings.com/knowledge-base/fivem/server-monetisation/" rel="noopener" target="_blank">GameServerKings (actualizado 05-12-2026) · Qué permiten las normas de FiveM</a></li>
+    <li><a href="https://rockstarintel.com/rockstar-issues-policy-update-on-roleplay-servers-gta-rp-fivem-and-more/" rel="noopener" target="_blank">RockstarINTEL (18-11-2022) · Política para servidores de rol</a></li>
+    <li>Para ampliar: <a href="https://pubmed.ncbi.nlm.nih.gov/42671831/" rel="noopener" target="_blank">estudio sobre preguntas abiertas en negociación</a>. Su título ya dice que ayudan a lograr los objetivos propios; no he podido leer el texto.</li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz, explicado con palabras propias, y el método Harvard.</li>
+  </ul>
+  <p class="note">Los precios y personajes del simulador son de práctica.</p>
+</section>
+
+</div>
+<div class="toast" id="toast" role="status">Copiada</div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)};
+
+  /* Lago */
+  (function(){
+    var L=$('lake'),used=false,t0=null,vis=true,x=46,y=46;
+    function set(a,b){L.style.setProperty('--x',a+'%');L.style.setProperty('--y',b+'%')}
+    function mv(e){used=true;var r=L.getBoundingClientRect();set((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)}
+    L.addEventListener('pointermove',mv);L.addEventListener('pointerdown',mv);
+    if(rm){L.classList.add('found');$('lcap').textContent='Siempre estuvo ahí.';L.style.cursor='auto';return}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis){vis=v;requestAnimationFrame(loop)}vis=v}).observe(L);
+    function loop(t){if(used||!vis)return;if(t0===null)t0=t;var s=(t-t0)/1000;set(50+Math.sin(s*.55)*24,50+Math.cos(s*.8)*14);requestAnimationFrame(loop)}
+    requestAnimationFrame(loop);
+  })();
+
+  /* Frases */
+  var frases=[
+    ["¿Nunca?","espejo"],
+    ["Parece que hay algo de esto que no te convence y que todavía no hemos hablado.","etiqueta"],
+    ["¿Qué tendría que saber yo que no te he preguntado?","calibrada"],
+    ["¿Quién más tendría que verlo claro para que esto salga bien?","quién decide"],
+    ["Da la impresión de que esto ya te ha salido mal alguna vez.","etiqueta"],
+    ["Puede que me equivoque, pero suena a que el problema no es el precio.","hipótesis"],
+    ["¿Qué pasaría por tu lado si no llegamos a un acuerdo?","calibrada"]
+  ],tt;
+  frases.forEach(function(f){
+    var b=document.createElement('button');b.type='button';
+    b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    function fin(ok){b.classList.toggle('ok',ok);b.querySelector('.u').textContent=ok?'copiada':'mantén pulsado';$('toast').textContent=ok?'Copiada':'No se ha podido copiar';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},1400)}
+    b.addEventListener('click',function(){try{navigator.clipboard.writeText(f[0]).then(function(){fin(true)},function(){fin(false)})}catch(e){fin(false)}});
+    $('phr').appendChild(b);
+  });
+
+  /* Detector */
+  var CA=['Le falta información','Tiene un límite que no cuenta','Quiere otra cosa'];
+  var D=[
+    {s:'«Ya te lo pagué. No sé a qué viene esto.»',c:'Un amigo te debe 120 €. Siempre ha sido de fiar y está molesto de verdad.',a:0,e:'Cree que el pago salió. Quizá el Bizum falló o fue a otro contacto. Si le acusas, pierdes al amigo.',q:'¿Qué día te sale a ti el pago? Lo miramos juntos.'},
+    {s:'«De teletrabajo no se habla. Punto.»',c:'Tu jefa, que suele escuchar, corta el tema en seco y mira hacia el despacho de dirección.',a:1,e:'Puede que haya recibido una orden y le incomode decirlo. Discutir las ventajas con ella no mueve nada.',q:'¿Qué tendría que pasar para que se pudiera hablar?'},
+    {s:'«No, 20 € más no. O vienes hoy o nada.»',c:'Le ofreces 20 € más por el móvil a cambio de recogerlo el sábado en vez de hoy.',a:2,e:'Rechaza dinero, así que el dinero no es lo que busca. Quizá se va de viaje o le han dejado plantado antes.',q:'Suena a que hoy es importante para ti.'},
+    {s:'«Con contrato temporal, imposible.»',c:'Ganas de sobra para el alquiler. El propietario se encoge de hombros: «si por mí fuera…».',a:1,e:'«Si por mí fuera» delata a otro que decide: un seguro de impago, un socio o la agencia.',q:'¿Qué necesita ver quien lo aprueba?'}
+  ],di=0,dok=0;
+  function det(){
+    var b=$('det'),d=D[di];
+    if(!d){b.innerHTML='<p class="say">'+dok+' de 4</p><p>'+(dok>=3?'Buen olfato. Recuerda que son hipótesis: la pregunta es la que confirma.':'Fíjate en la pista pequeña de cada caso: un gesto, un «si por mí fuera», un dinero rechazado.')+'</p><p style="margin-top:14px"><button class="btn" type="button" id="dr">Repetir</button></p>';$('dr').onclick=function(){di=0;dok=0;det()};return}
+    b.innerHTML='<div class="ct">Frase '+(di+1)+' de 4</div><p class="say">'+d.s+'</p><p class="ctx">'+d.c+'</p><div class="ch"></div><div class="rs" aria-live="polite"></div>';
+    var ch=b.querySelector('.ch');
+    CA.forEach(function(t,k){var x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=function(){
+      if(k===d.a)dok++;
+      [].forEach.call(ch.children,function(z,j){z.disabled=true;if(j===d.a)z.className='y';else if(j===k)z.className='x'});
+      var r=b.querySelector('.rs');r.innerHTML='<p>'+(k===d.a?'Eso apunta. ':'Más probable: '+CA[d.a].toLowerCase()+'. ')+d.e+'</p><p style="color:var(--ac)">Prueba con: «'+d.q+'»</p><button class="btn" type="button">'+(di<3?'Siguiente':'Ver resultado')+'</button>';
+      var n=r.querySelector('button');n.onclick=function(){di++;det()};n.focus({preventScroll:true});
+    };ch.appendChild(x)});
+  }
+  det();
+
+  /* Simulador. Las líneas pueden depender de S (cisnes encontrados) */
+  var S={},SW={
+    pasado:['Le fallaron una vez','dejó unos cascos para un sorteo que nunca se hizo','turnos 1 y 2'],
+    ivan:['Iván decide también','lleva las cuentas y sin factura no hay trato','turnos 2 y 3'],
+    stock:['Cuatro teclados devueltos','quiere sacarlos antes del inventario','turno 4'],
+    norma:['El tuyo: la norma','un logo de la tienda en el servidor puede ir contra las reglas','turno 6']
+  };
+  var T=[
+   {them:'Ah, tú eres el del correo. Ya te lo dije: con servidores de juegos no trabajo. Nunca.',o:[
+     {t:'¿Nunca?',p:2,k:['esp'],s:['pasado'],r:'Nunca más, mejor dicho. El año pasado le dejé unos cascos a un chaval para un sorteo. Ni sorteo, ni cascos, ni un mensaje.',w:'g',x:'<b>Espejo de una palabra.</b> Repites lo raro y callas. Sale el primer cisne: no es manía, es una mala experiencia.'},
+     {t:'Entiendo, seguro que tienes tus motivos para decirlo.',p:1,k:[],r:'Los tengo, sí.',w:'m',x:'<b>Amable, pero cierra la puerta.</b> Das por hecho que hay motivos y no la invitas a contarlos.'},
+     {t:'Pero el nuestro es gratis y muy serio, no es como los demás.',p:0,k:[],r:'Eso mismo me dijo el último.',w:'b',x:'<b>Discutes su «nunca».</b> Te metes solo en el saco del que le falló, aunque ella acaba de darte una pista: hubo un «último».'}]},
+   {them:function(){return S.pasado?'Así que comprenderás que no me apetezca repetir.':'Mira, tengo la tienda llena. ¿Querías algo más?'},o:[
+     {t:function(){return S.pasado?'Suena a que lo peor fue que nadie diera la cara.':'Da la impresión de que alguien te dejó tirada.'},p:2,k:['eti'],s:['pasado','ivan'],r:function(b){return b.pasado?'Eso. Y quedé fatal con Iván, mi socio, que es quien lleva las cuentas.':'Pues sí. Unos cascos para un sorteo que no se hizo. Y quedé fatal con Iván, mi socio, que lleva las cuentas.'},w:'g',x:'<b>Etiqueta a la emoción.</b> Aparece alguien que no está delante y que cuenta mucho: Iván.'},
+     {t:'¿Y por qué no se lo reclamaste en su momento?',p:0,k:[],r:'Oye, que no te conozco de nada.',w:'b',x:'<b>Un «¿por qué?» suena a reproche.</b> Le pides que se justifique justo donde le duele.'},
+     {t:'Yo no soy así. Te firmo el papel que tú quieras.',p:0.6,k:[],r:'Firmar, firma cualquiera.',w:'m',x:'<b>Buena intención, demasiado pronto.</b> Ofreces una solución antes de saber cuál es el problema.'}]},
+   {them:function(){return S.ivan?'A Iván no le vuelvo a ir yo con otro regalito.':'Además, esto no lo decido yo sola.'},o:[
+     {t:function(){return S.ivan?'¿Qué tendría que ver Iván para quedarse tranquilo?':'¿Quién más tendría que verlo claro, y qué le preocupa?'},p:2,k:['cal'],s:['ivan'],r:function(b){return (b.ivan?'Papeles.':'Iván, mi socio. Quiere papeles.')+' Si sale algo de la tienda sin factura, para él no existe. Y menos ahora.'},w:'g',x:'<b>Pregunta calibrada sobre quien decide.</b> Ya sabes la condición real: factura. Un regalo era justo lo que no podía aceptar.'},
+     {t:'Pues pásame con él y se lo explico yo directamente.',p:0,k:[],r:'No. Iván está a otras cosas.',w:'b',x:'<b>Te la saltas.</b> Le quitas autoridad delante de su socio y pierdes a tu única aliada.'},
+     {t:'¿Entonces sería una locura intentarlo otra vez?',p:1.2,k:[],r:'Como la otra vez, sí. De otra manera… no sé.',w:'m',x:'<b>Buscas el «no» y la puerta se entreabre.</b> Bien, pero sigues sin saber qué le falta a ella o a su socio.'}]},
+   {them:'Perdona, es que con el inventario de fin de mes voy de cabeza.',o:[
+     {t:'¿El inventario de fin de mes?',p:2,k:['esp'],s:['stock'],r:'Sí. Tengo cuatro teclados devueltos con la caja abierta. Van perfectos, nuevos valían 60 €, pero así nadie los quiere y me toca contarlos otra vez.',w:'g',x:'<b>Espejo a la frase que no venía a cuento.</b> Este es el cisne grande: tiene un problema que a ti te viene de maravilla.'},
+     {t:'Claro, es mala época. Me paso mejor en enero.',p:0.5,k:[],r:'Como quieras.',w:'m',x:'<b>Educado, y pierdes la pista.</b> Con lo del inventario te estaba contando algo importante.'},
+     {t:'Si son solo dos teclados, tampoco es para tanto.',p:0,k:[],r:'Para ti no lo será.',w:'b',x:'<b>Quitas peso a lo que le agobia.</b> Además sigues pidiendo lo mismo que al principio.'}]},
+   {them:'A ver, ¿y cuánta gente tenéis en ese servidor?',o:[
+     {t:'Empezamos ahora: beta de 18 plazas. No te prometo clientes. ¿Qué te daría confianza?',p:2,k:['cal'],r:'Vaya. Eres el primero que no me promete miles de visitas. Pues que cumplas, sin más.',w:'g',x:'<b>La verdad, aunque sea pequeña.</b> Para alguien a quien ya engañaron, tu honestidad vale más que una cifra.'},
+     {t:'Crece muy rápido. Te va a salir muy a cuenta, ya verás.',p:0,k:[],r:'Ya. ¿Y cuánto es «muy rápido»?',w:'b',x:'<b>Exageras y se nota.</b> Es la frase del que se llevó los cascos. Además, no es verdad.'},
+     {t:'Dieciocho.',p:1,k:[],r:'¿Dieciocho? Poca cosa me parece.',w:'m',x:'<b>Honesto, pero lo dejas caer sin más.</b> Falta decir que es una beta y preguntarle qué necesita ella.'}]},
+   {them:function(){return (pts>=6?'Mira, me has caído bien. ':'Mira, acabemos antes. ')+'Pon el logo de la tienda dentro del servidor y te regalo dos.'},o:[
+     {t:'Ojalá, pero creo que las normas no dejan meter marcas. ¿Cómo lo hacemos sin logo?',p:2,k:['cal'],s:['norma'],r:'¿Ni un logo? Pues gracias por decírmelo ahora. A ver, ¿qué propones?',w:'g',x:'<b>Destapas tu propio cisne.</b> Renuncias a un regalo, proteges el servidor y ella ve que no te callas los problemas.'},
+     {t:'¡Trato hecho! Te lo pongo en la entrada de la ciudad.',p:0,k:[],r:'Perfecto. Aunque Iván me va a pedir un papel de esto.',w:'b',x:'<b>Dices que sí sin mirar las normas.</b> Los patrocinios y las marcas reales pueden costarte el servidor. Y un regalo no le sirve a Iván.'},
+     {t:'Suena bien. Antes de decirte que sí, déjame mirar las normas.',p:1.3,k:[],r:'Vale, míralo. ¿Y si no se puede?',w:'m',x:'<b>Prudente y honesto.</b> Es la respuesta correcta si no lo sabes. Lo ideal era venir con las normas leídas.'}]},
+   {them:'Entonces, ¿cómo lo hacemos?',o:[
+     {t:'¿Y si te compro dos de los devueltos, con factura? ¿Qué precio te encaja?',need:'stock',lock:'Bloqueada: te falta saber qué le sobra a Nuria.',p:2,k:['cal'],f:'deal',r:'Por 25 € cada uno me los quitas de encima. Con su factura, mi socio contento.',w:'g',x:'<b>Juntas los cisnes.</b> Ella vacía el almacén, su socio tiene la factura y tú pagas 50 € por dos teclados que nuevos costaban 120.'},
+     {t:'¿Cuánto me cobrarías por dos teclados normales?',p:1,k:[],r:'Los que tengo a la venta, a 60. Dos, 110 €.',w:'m',x:'<b>Compra correcta y cara.</b> Es limpia y con factura, pero hay una opción mejor para los dos en el almacén.'},
+     {t:'Regálame aunque sea uno y quedamos en paz.',p:0,k:[],r:'No has entendido nada.',w:'b',x:'<b>Vuelves al regalo.</b> Es lo que le salió mal y lo que Iván no acepta.'}]},
+   {them:function(){return S.deal?'Pues 25 cada uno. ¿Lo dejamos así?':'Bueno, ¿en qué quedamos?'},o:[
+     {t:function(){return n()>=3?'Te fallaron una vez, Iván quiere papeles y tú menos líos. Factura hoy y te aviso al entregarlos. ¿Es así?':'Te resumo: quieres seriedad, papeles y no perder el tiempo. ¿Es así?'},p:function(){return n()>=3?2:1},k:function(){return n()>=3?['eso']:[]},r:function(){return n()>=3?'Eso es. Te los preparo ahora mismo.':'Más o menos.'},w:function(){return n()>=3?'g':'m'},x:function(){return n()>=3?'<b>Resumen con lo que de verdad le importa, y llega el «eso es».</b> Hay día, factura y un aviso final: justo lo que faltó la otra vez. Pide también la garantía por escrito.':'<b>«Más o menos» no es «eso es».</b> Tu resumen es genérico porque te faltan cisnes. Con ellos habría sonado a ella.'}},
+     {t:'Perfecto. Me paso un día de estos a por ello y lo cerramos con calma.',p:0.5,k:[],r:'Ya. Un día de estos.',w:'m',x:'<b>Sin fecha no hay compromiso.</b> A quien ya dejaron tirada, esa frase le suena conocida.'},
+     {t:'Si me bajas un poco más el precio, me lo llevo ahora mismo sin pensarlo.',p:0.3,k:[],r:'No me aprietes, que nos conocemos de hace diez minutos.',w:'b',x:'<b>Aprietas a quien acaba de fiarse.</b> Ganar unos euros no compensa perder la relación con una tienda cercana.'}]}
+  ];
+  function n(){return Object.keys(SW).filter(function(k){return S[k]}).length}
+  function v(a,b){return typeof a==='function'?a(b):a}
+  var i=0,pts=0,run=0,user=false,c={},chat=$('chat'),dock=$('dock'),prog=$('prog'),bar=$('bar');
+  function el(cls,h){var d=document.createElement('div');d.className=cls;d.innerHTML=h;chat.appendChild(d);return d}
+  function scroll(){if(!user)return;var s=$('sim').getBoundingClientRect();if(s.bottom>innerHeight)window.scrollBy({top:Math.min(s.bottom-innerHeight+16,320),behavior:rm?'auto':'smooth'})}
+  function pop(k,txt){var e=$('c-'+k);e.querySelector('b').textContent=txt;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+  function later(f,ms){var r=run;setTimeout(function(){if(r===run)f()},rm?0:ms)}
+  function them(txt,cb){var ty=el('typing','<i></i><i></i><i></i>');later(function(){ty.remove();el('msg them','<span class="nm">Nuria</span>'+txt);scroll();cb&&cb()},650)}
+  function opts(){
+    var box=document.createElement('div');box.className='opts';box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    T[i].o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';
+      if(o.need&&!S[o.need]){b.className+=' lock';b.textContent=o.lock;b.disabled=true}
+      else{b.textContent=v(o.t);b.addEventListener('click',function(){pick(o)})}
+      box.appendChild(b)});
+    dock.innerHTML='';dock.appendChild(box);scroll();
+  }
+  function pick(o){
+    user=true;dock.innerHTML='';
+    var bf={pasado:S.pasado,ivan:S.ivan},r=v(o.r,bf),x=v(o.x),w=v(o.w),k=v(o.k);
+    el('msg me',v(o.t));pts+=v(o.p);k.forEach(function(q){c[q]++;pop(q,c[q])});
+    them(r,function(){
+      if(o.s){var a=n();o.s.forEach(function(q){S[q]=true});if(n()>a)pop('cis',n()+'/4')}
+      if(o.f)S[o.f]=true;
+      el('why '+w,x);scroll();i++;bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;later(function(){them(v(T[i].them),opts)},700)}else later(end,600);
+    });
+  }
+  function es(x){return x.toString().replace('.',',')}
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10,best=nota;
+    try{best=Math.max(nota,parseFloat(localStorage.getItem('neg-s13-best'))||0);localStorage.setItem('neg-s13-best',best)}catch(e){}
+    var m=nota>=9?'Has convertido un «nunca» en un trato que le resuelve un problema a ella.':nota>=6?'Buen camino. Mira qué cisne se te escapó y vuelve a por él.':'Toca repetir. Pista: cuando diga algo raro o que no viene a cuento, repítelo y calla.';
+    dock.innerHTML='<div class="end"><p style="margin-bottom:4px">Nota final</p><div class="score">'+es(nota)+'<small>/10</small></div><p>'+m+'</p><ul class="sw">'+Object.keys(SW).map(function(q){var s=SW[q];return S[q]?'<li><b>'+s[0]+'.</b> Encontrado: '+s[1]+'.</li>':'<li class="no"><b>Se te escapó uno.</b> Búscalo en '+(s[2].indexOf('turnos')===0?'los ':'el ')+s[2]+'.</li>'}).join('')+'</ul><p style="font-size:14px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · «eso es» '+c.eso+'</p><button class="btn" id="again" type="button">Repetir</button><div class="best">Tu mejor nota: '+es(best)+'</div></div>';
+    $('again').onclick=start;scroll();
+  }
+  function start(){
+    run++;i=0;pts=0;S={};c={esp:0,eti:0,cal:0,eso:0};
+    Object.keys(c).forEach(function(k){$('c-'+k).querySelector('b').textContent=0});$('c-cis').querySelector('b').textContent='0/4';
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;them(T[0].them,opts);
+  }
+  start();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(r){io.observe(r)})}
+  else rv.forEach(function(r){r.classList.add('on')});
+})();
+</script>
+</body>
+</html>
