@@ -28,3 +28,4 @@ Propuesta de mejora de skill del Screening S3: `skill-flujo-motion_S3.md` (regla
 
 Propuesta de mejora de skill del Screening S4: `skill-flujo-motion_S4.md` (reglas S1 + S2 + S3 + S4).
 | 2026-12-14 | S5 · Ejercicios | CINEMA · S5 · Ejercicios — Coreografía de estados | https://claude.ai/artifact/2QpudgMawy36F9aNDPPUZ1 | 2026-12-14_S5-ejercicios.html |
+| 2026-12-16 | S5 · Laboratorio | CINEMA · S5 · Laboratorio — Onboarding de 20 s como tráiler | https://claude.ai/artifact/64nWzpNziSdcJgkJwJituG | 2026-12-16_S5-laboratorio.html (+ póster 2026-12-16_S5-laboratorio_poster.webp y script de Blender 2026-12-16_S5-laboratorio_blender.py) |
