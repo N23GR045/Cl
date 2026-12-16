@@ -17,3 +17,4 @@ Copia del HTML de cada sesión (artifact privado en claude.ai). Fotogramas, prev
 | 2026-12-09 | 11 | Diálogo y labios en español | https://claude.ai/artifact/TPmkQgY7ZKbNqkDBfdKQXp |
 | 2026-12-11 | 12 | Sonido, música y ritmo de montaje | https://claude.ai/artifact/2QuqXGN6RiCgL4XNtRToR2 |
 | 2026-12-14 | 13 | Efectos y transformaciones imposibles | https://claude.ai/artifact/CGVUwysCFMTgcATpWe6Er7 |
+| 2026-12-16 | 14 | Anuncio de producto de 15 s | https://claude.ai/artifact/FsGKYuaM3JbwPDtmtFqjfA |
