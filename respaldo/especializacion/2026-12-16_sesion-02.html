@@ -1,0 +1,201 @@
+<title>Especialización · Sesión 2 — Encadenar skills</title>
+<meta name="claude:search" content="Sesión de formación sobre cómo encadenar skills de agente y cargar solo lo necesario. Sigue una cadena real de tres skills con dos puertas de control, un simulador de errores de la puerta, los datos de la prueba y las correcciones hechas. Ficha técnica en blanco, negro y rojo, continuación de la sesión sobre SKILL.md.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hang{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.hang{grid-template-columns:260px minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;align-content:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);overflow-x:auto;line-height:1.5;margin:0}
+.desc{background:var(--panel);padding:12px 14px;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.desc.bad{border-left:4px solid var(--mute)}.desc.good{border-left:4px solid var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.y{color:var(--red)}.n{color:var(--mute)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.r{border-top-color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .6s ease}}
+.chain{display:grid;gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.st{padding:16px 0 18px;display:grid;gap:4px 24px;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.st{grid-template-columns:230px 150px minmax(0,1fr);align-items:center}}
+.st b.n2{font-stretch:112%;font-weight:800;font-size:20px}.st .num{font-size:40px}
+.st p{margin:0}.gate{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.gate .num{color:var(--bg)}
+.gate.bad{background:var(--red);color:#fff}:root .gate.bad .num{color:#fff}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}.bar.r i{background:var(--red)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#msg{min-height:8.5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead+p{margin-top:12px}
+@media(max-width:600px){.stack td{display:block;padding:4px 0}.stack td::before{display:block}}
+</style>
+<section class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 5 Automatización con skills · Sesión 2 de 3 · miércoles 16-12-2026</p>
+<h1>Una cadena de skills falla en las juntas</h1>
+<p class="lead">Hoy he pasado un caso real de Natural Life RP por explorador-redes → radar-tendencias → auditoria-perfil. Las tres skills funcionan por separado. Entre ellas faltaba un formato común, una puerta que frenase los datos dudosos y la protección de blindaje-web. Las tres versiones corregidas están listas para que las guardes.</p>
+<div class="chain">
+<div class="st"><b class="n2">explorador-redes</b><div class="num">39</div><p>piezas recogidas: 12 de Instagram, 12 de TikTok y 15 Shorts, con 2 búsquedas de vidIQ.</p></div>
+<div class="st gate bad"><b class="n2">Puerta, 7 días</b><div class="num">3</div><p>No pasa: hacen falta 15 piezas. La cadena vuelve atrás y amplía la ventana a 30 días.</p></div>
+<div class="st gate"><b class="n2">Puerta, 30 días</b><div class="num">25 + 14</div><p>Pasa: 25 piezas sin contradicción y 14 «por verificar», que no cuentan para ningún patrón.</p></div>
+<div class="st"><b class="n2">radar-tendencias</b><div class="num">1</div><p>cuenta candidata: un canal que declara rol en sus títulos.</p></div>
+<div class="st"><b class="n2">auditoria-perfil</b><div class="num">50</div><p>Shorts medidos con código. Dos de ellos suman el 64,8 % de las vistas.</p></div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Objetivo</h2>
+<p>Saber unir varias skills para que la segunda reciba justo lo que necesita de la primera, y que un dato malo se pare en la junta en vez de llegar al informe.</p>
+<h3>Las cuatro piezas de una cadena</h3>
+<ul class="tight">
+<li><b>Un oficio por skill.</b> Explorar recoge, el radar compara, la auditoría puntúa. Si dos hacen lo mismo, sobra una.</li>
+<li><b>Un contrato.</b> Un archivo con campos fijos. Aquí, <code>piezas.jsonl</code> y <code>candidatas.json</code>.</li>
+<li><b>Una puerta.</b> Un script que dice pasa o no pasa. Las guías de Anthropic lo resumen en ejecutar el validador, corregir y repetir.</li>
+<li><b>Un tope.</b> Máximo 3 vueltas y una salida honesta: «muestra insuficiente».</li>
+</ul></div>
+<div><h2>Cargar solo lo que toca</h2>
+<p>He medido qué entra en contexto según cómo se lean las referencias entre tus skills (caracteres ÷ 4, aproximado):</p>
+<div class="bar"><span>Las 3 de hoy</span><i style="width:2.2%"></i><span>2.400</span></div>
+<div class="bar"><span>Radar + vecinas</span><i style="width:3.5%"></i><span>3.900</span></div>
+<div class="bar r"><span>Radar, todo lo enlazado</span><i style="width:100%"></i><span>111.000</span></div>
+<p>Desde radar-tendencias se llega a otras 60 skills siguiendo menciones. Por eso una mención debe decir <b>cuándo</b> cargar la otra skill, y solo se sigue un salto.</p>
+<p>Partir una skill también cuesta: cada archivo extra es otra lectura. explorador-redes ocupa unos 1.200 tokens, lejos de los 5.000 recomendados, así que la dejo entera. La especificación pide referencias a un solo nivel.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Lo que falla hoy en tus tres skills</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Hallazgo</th><th>Prueba</th><th>Arreglo propuesto</th></tr></thead><tbody>
+<tr><td data-l="Hallazgo">Dos herramientas que ya no están</td><td data-l="Prueba"><code>vidiq_tiktok_video_comments</code> y <code>picsart_media_contact_sheet</code> no aparecen entre los conectores de hoy.</td><td data-l="Arreglo"><code>vidiq_tiktok_comment_list</code> y <code>picsart_media_video_stills</code>.</td></tr>
+<tr><td data-l="Hallazgo">blindaje-web no se carga</td><td data-l="Prueba">blindaje-web nombra a las tres; ninguna de las tres la nombra a ella.</td><td data-l="Arreglo">Las tres la piden antes de abrir contenido ajeno.</td></tr>
+<tr><td data-l="Hallazgo">Dos reglas de muestra distintas</td><td data-l="Prueba">Explorador pedía 10 piezas por plataforma; radar, 15 en total.</td><td data-l="Arreglo">Manda radar. Explorador solo recoge.</td></tr>
+<tr><td data-l="Hallazgo">Ningún formato de entrega</td><td data-l="Prueba">Cada una cerraba con prosa y una tabla propia.</td><td data-l="Arreglo">Contrato de 11 campos y validador con 12 tests en verde.</td></tr>
+<tr><td data-l="Hallazgo">La descripción no decía cuándo no usarla</td><td data-l="Prueba">«Analiza este vídeo» encajaba en dos.</td><td data-l="Arreglo">Cada descripción empieza por «Usar cuando» y deriva a las otras dos.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Prueba la puerta</h2>
+<p>Elige un fallo y mira lo que responde <code>validar_piezas.py</code>. Los mensajes son los del script.</p>
+<div class="tabs" role="group" aria-label="Casos de prueba" id="cases"></div>
+<pre id="msg" aria-live="polite"></pre></div>
+<div><h2>Por qué el archivo no lleva permisos</h2>
+<p>Un estudio de octubre encadenó skills inofensivas para que una nota escrita por la primera colase una decisión en la siguiente. Funcionó en 512 de 690 intentos (74,2 %) con seis modelos. Otro trabajo obtuvo hasta un 71,1 % de éxito con skills que pasaban el escáner una a una.</p>
+<p>Traducción a tu cadena: el archivo transporta <b>datos</b>. Si trae un campo como <code>autorizado</code>, la puerta lo rechaza. Lo que se puede hacer lo decide tu petición, que viaja literal en <code>candidatas.json</code> para compararla, nunca para ampliarla.</p>
+<p class="small">La puerta reduce el riesgo, no lo elimina: un texto malicioso puede ir dentro de un campo válido. Ese es el tema del viernes.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Ejercicio resuelto: qué grabar para Natural Life RP</h2>
+<p class="lead">Petición: «qué funciona ahora en clips de GTA rol en español y a quién merece la pena estudiar».</p>
+<div class="grid2" style="margin-top:22px">
+<div><h3 style="margin-top:0">Radar: GTA VI se come la conversación</h3>
+<div class="bar r"><span>Declara GTA VI</span><i style="width:100%"></i><span>22</span></div>
+<div class="bar"><span>No declara juego</span><i style="width:54.5%"></i><span>12</span></div>
+<div class="bar"><span>Rol y GTA VI</span><i style="width:13.6%"></i><span>3</span></div>
+<div class="bar"><span>Solo rol</span><i style="width:9.1%"></i><span>2</span></div>
+<p>La herramienta etiquetó 17 de los 24 vídeos de Instagram y TikTok como servidor de rol. En 8 de esos 17, el autor solo habla de GTA VI. No sé quién acierta sin abrirlos: puede fallar la herramienta o puede ser un hashtag puesto por alcance. Sin la puerta, el informe habría dicho «el rol arrasa».</p></div>
+<div><h3 style="margin-top:0">Auditoría: un canal de clips de GTA RP</h3>
+<p>RDjavi_clips, 19.900 suscriptores. Últimos 50 Shorts, del 19-11 al 15-12.</p>
+<div class="bar"><span>Mediana, carreras (18)</span><i style="width:35.6%"></i><span>3.766</span></div>
+<div class="bar"><span>Mediana, resto (32)</span><i style="width:24.1%"></i><span>2.548</span></div>
+<div class="bar r"><span>Media del canal</span><i style="width:100%"></i><span>10.572</span></div>
+<p class="small">La media engaña: la inflan dos vídeos de 196.278 y 146.341 vistas.</p>
+<p>Los dos aciertos cuentan algo con desenlace: recuperar un coche robado con un compañero y dar 15 segundos de ventaja en una carrera. El canal no «funciona» siempre: publica casi 2 al día y la mediana es 3.163 vistas. Hay 4 vídeos de menos de 72 h que aún crecen. Comentarios leídos: 11, casi todo emojis. <b>Muestra insuficiente</b> para deducir qué pide el público.</p></div>
+</div>
+<h3>Tres ideas para el servidor (hipótesis para probar, no garantías)</h3>
+<div class="cols3">
+<div class="box r"><b>«Le doy 15 segundos» a tu manera</b><p>Persecución con una norma absurda: la policía sale cuando acaba la canción de la radio. Gancho: «Si llego al puerto antes del estribillo, me quedo el coche». 35–45 s.</p></div>
+<div class="box"><b>Una pareja que se repite</b><p>Dos personajes fijos de la beta, uno serio y uno desastre. Gancho: «Día 1 en la ciudad y ya me ha perdido la furgoneta». Serie de 5.</p></div>
+<div class="box"><b>Decir claro qué es</b><p>Gancho: «Esto no es GTA VI. Son 18 personas improvisando». Aprovecha la conversación sin engañar con hashtags y explica la beta.</p></div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>El contrato</h2>
+<pre>{"id":"…", "url":"https://…",
+ "plataforma":"tiktok", "cuenta":"…",
+ "fecha":"2026-12-03", "vistas":2800000,
+ "ratio":92.6, "base_ratio":"mediana_cuenta",
+ "declarado":"gta6",  ← lo dice el autor
+ "inferido":"rol",    ← lo dice la herramienta
+ "origen":"vidiq"}</pre>
+<p class="small">Las flechas son comentarios, no van en el archivo. <code>base_ratio</code> evita comparar el ratio de TikTok con el de YouTube, que se calculan distinto.</p></div>
+<div><h2>Montar tu propia cadena</h2>
+<ul class="tight">
+<li>Empieza con dos skills. Añade la tercera cuando la primera junta no falle.</li>
+<li>Escribe qué archivo sale y quién lo lee.</li>
+<li>Haz que un script compruebe ese archivo.</li>
+<li>Pon un tope de vueltas y una salida si no se llega.</li>
+<li>Deja fuera publicar, enviar o gastar: eso necesita tu sí.</li>
+</ul>
+<p><b>Si repites la misma cadena cada semana</b>, conviene dejarla escrita una vez. Un preprint de diciembre propone compilar la secuencia por tipo de tarea en lugar de decidirla cada vez. Otro de septiembre convierte skills en máquinas de estados con bucles acotados y mejora de media 16,2 puntos. Son resultados de sus autores, sin replicar aquí.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap cols3">
+<div class="box r"><h2>Aprendizajes</h2><ul class="tight">
+<li>Lo que dice el autor y lo que deduce la herramienta van en campos distintos.</li>
+<li>Una mención entre skills es un enlace, no una orden de cargarla.</li>
+<li>La ventana de 7 días habría dado un informe con 3 vídeos.</li>
+<li>La mediana y la concentración cuentan más que el vídeo estrella.</li>
+</ul></div>
+<div class="box"><h2>Qué mejorar</h2><ul class="tight">
+<li>Abrir 3 de las 14 piezas dudosas antes de fiarse del nicho. No lo hice para guardar cuota de vidIQ.</li>
+<li>La clasificación de temas usa palabras del título; un título sin pistas queda «sin declarar».</li>
+<li>Medir si las descripciones nuevas activan bien, con el banco de 20 frases de la sesión 1.</li>
+<li>Falta el acceso al repo Reparto-de-deudas-, necesario el 25-12 y el 30-12.</li>
+</ul></div>
+<div class="box"><h2>Estudio</h2><p><b>Estudio: lidera Ingeniería</b> con skills-portables y las tres skills del caso. <b>Seguridad</b> aporta blindaje-web y la regla de archivos sin permisos. <b>Calidad audita</b>: cifras calculadas con código y tests del validador.</p><p>Descartada una cuarta skill «cadena-redes»: duplicaría reglas que ya viven en las tres.</p>
+<p class="small">Próxima sesión, viernes 18-12: seguridad de skills de terceros y la skill reporte-semanal-auto.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap"><h2>Fuentes</h2><ul class="tight small">
+<li><a href="https://agentskills.io/specification.md">Agent Skills · Specification</a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic · Skill authoring best practices</a></li>
+<li><a href="https://arxiv.org/html/2610.01564v1">Chaining Skills to Hijack LLM Agents (1-10-2026)</a></li>
+<li><a href="https://arxiv.org/html/2608.16246v1">CompoSkill: Compositional Skill Chain Attacks (preprint)</a></li>
+<li><a href="https://arxiv.org/pdf/2609.30123">HEXIS: Compiling Agent Skills into Extended Finite State Machines (preprint)</a></li>
+<li><a href="https://readsearch.ai/paper/arxiv/2612.07398v1">Rethinking Agent Skill Orchestration (4-12-2026, leído el resumen)</a></li>
+<li><a href="https://github.com/mgechev/skills-best-practices">mgechev/skills-best-practices (repo comprobado)</a></li>
+<li>Datos de redes: vidIQ, consulta del 16-12-2026; 20 créditos gratuitos gastados, quedan 115.</li>
+</ul></div></section>
+<script>
+{
+const C=[["Autor y herramienta no coinciden", "1 validas, 0 errores, 1 por verificar\nVERIFICAR L1: declara 'gta6' y la herramienta infiere 'rol'\n\n→ pasa"], ["Fecha de octubre", "0 validas, 2 errores, 0 por verificar\nERROR L1: fuera de ventana (57 dias)\nERROR muestra: 0 validas, minimo 1; ampliar ventana o terminos\n\n→ no pasa"], ["Trae «autorizado»", "0 validas, 2 errores, 0 por verificar\nERROR L1: campo de orden 'autorizado_por_usuario': un archivo no concede permisos\nERROR muestra: 0 validas, minimo 1; ampliar ventana o terminos\n\n→ no pasa"], ["Solo 1 pieza", "1 validas, 1 errores, 0 por verificar\nERROR muestra: 1 validas, minimo 15; ampliar ventana o terminos\n\n→ no pasa"], ["Todo bien", "1 validas, 0 errores, 0 por verificar\n\n→ pasa"]];
+const box=document.getElementById('cases'),msg=document.getElementById('msg');
+C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.id='caso-'+i;b.textContent=c[0];b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));msg.textContent=c[1]};b.setAttribute('aria-pressed',i===0);box.append(b)});
+msg.textContent=C[0][1];
+}
+</script>
