@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 14 — Harvard + Voss: MAAN, ZOPA y criterios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sesión de entrenamiento de negociación que une el método Harvard con las técnicas de Voss: intereses, MAAN, ZOPA y criterios objetivos. Incluye un puente interactivo que enseña la zona de acuerdo, frases para copiar, un simulador de compra de un móvil reacondicionado y una hoja de preparación. Fondo oscuro con acento verde.">
+<meta name="description" content="Sesión 14 del entrenamiento de negociación: cuándo cerrar y cuándo irte. Puente de la zona de acuerdo, simulador con Óscar y hoja de preparación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#8C9C93;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:12px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{transform:translateY(16px);transition:transform .7s var(--ease)}
+.rv.on{transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{transform:none}
+}
+
+.three{display:grid;gap:10px}
+@media(min-width:660px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:17px;margin-bottom:6px;color:var(--tx)}
+.three .card p{font-size:15px}
+.three .card .ask{color:var(--ac);margin-top:10px}
+.own{border-left:0;background:linear-gradient(160deg,rgba(245,196,81,.13),transparent 55%),var(--card);border-color:rgba(245,196,81,.38)}
+.own h3{font-size:17px;color:var(--tx);margin-bottom:8px}.own p+p{margin-top:10px}.own a,.src a{color:var(--ac)}
+.opt.lock{cursor:not-allowed;color:var(--tx3);border-style:dashed}
+.opt.lock:hover{border-color:var(--line2)}
+.opt,.phr button{box-sizing:border-box}
+.sw{display:grid;gap:8px;text-align:left;margin:14px 0}
+.sw li{list-style:none;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.sw li b{color:var(--ac)}.sw li.no b{color:var(--bad)}
+
+
+.hero{padding-top:18px}
+.bridge{margin:0 -16px 6px;position:relative;overflow:hidden}
+.bridge svg{display:block;width:100%;height:auto}
+.dk{transition:transform .9s var(--ease)}
+.zone{transition:x .9s var(--ease),width .9s var(--ease),opacity .5s}
+.bridge text{font-family:Inter,system-ui,sans-serif;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;border:1px solid var(--line2);background:var(--bg2);font-size:14.5px;color:var(--tx);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.chip::before{content:"+";color:var(--ac);font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--ac);background:#132019}.chip[aria-pressed=true]::before{content:"✓"}
+.chip:active{transform:scale(.97)}.chip:focus-visible,.fld textarea:focus-visible,.fld input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.zt{min-height:4.7em;color:var(--tx)}.zt b{color:var(--ac)}
+.hero h1{font-size:clamp(42px,11.5vw,72px);margin:22px 0 12px}
+.duo{display:grid;gap:10px}
+.duo .card{display:grid;gap:6px}.duo h3{font-size:17px;color:var(--tx)}.duo .ask{color:var(--ac)}
+.hoja{list-style:none;display:grid;gap:0;margin:12px 0}
+.hoja li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--tx2);font-size:15px}
+.hoja b{color:var(--tx);white-space:nowrap;font-variant-numeric:tabular-nums}
+.deal{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.deal div{background:var(--bg2);padding:9px 10px;font-size:12.5px;color:var(--tx3)}.deal b{display:block;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
+.deal .chg b{color:var(--ac);animation:pop .45s var(--ease);transform-origin:left}
+.av.n{background:linear-gradient(135deg,#FFD9A0,#C9803A);color:#2B1605}.msg .nm{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px;color:#FFD9A0}.msg.them{border-color:rgba(255,217,160,.3)}
+.fld{display:grid;gap:5px;margin-bottom:12px}.fld label{font-size:14.5px;color:var(--tx);font-weight:600}
+.fld input{width:100%;min-height:46px;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:10px 13px}
+.fld input::placeholder{color:var(--tx3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="bridge">
+    <svg viewBox="0 0 400 232" role="img" aria-label="Un puente en dos mitades. La tuya llega hasta lo máximo que pagarías; la del vendedor, hasta lo mínimo que acepta. Si se tocan, hay acuerdo posible.">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0F0D"/><stop offset="1" stop-color="#173A2C"/></linearGradient>
+        <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C5A42"/><stop offset="1" stop-color="#0B0F0D"/></linearGradient>
+      </defs>
+      <rect width="400" height="176" fill="url(#sk)"/>
+      <circle cx="318" cy="40" r="15" fill="#E9F1EC" opacity=".9"/><circle cx="324" cy="36" r="13" fill="#0F1A16"/>
+      <path d="M0 176V150L44 128L86 152L128 136L176 160L230 142L276 158L330 130L372 150L400 138V176Z" fill="#10261D"/>
+      <rect y="174" width="400" height="58" fill="url(#wt)"/>
+      <g stroke="#7CF0BE" stroke-width="1.4" stroke-linecap="round" opacity=".35"><path d="M30 196H70M180 190H226M300 200H352M96 212H150M236 216H290"/></g>
+      <rect id="zone" class="zone" x="180" y="96" width="0" height="80" fill="#3DDC97" opacity="0"/>
+      <g id="dR" class="dk">
+        <path d="M0 126H420V138H0Z" fill="#C9803A"/><path d="M0 126H420V129H0Z" fill="#FFD9A0"/>
+        <path d="M64 138V190H78V138Z" fill="#8A5524"/><path d="M66 126V62H76V126Z" fill="#C9803A"/><path d="M71 64L4 126M71 64L26 126M71 64L48 126M71 64L96 126M71 64L120 126M71 64L144 126" stroke="#FFD9A0" stroke-width="1.2" opacity=".75"/>
+        <text x="6" y="156" font-size="13" fill="#FFD9A0" id="tR"></text>
+      </g>
+      <g id="dL" class="dk">
+        <path d="M-420 112H0V124H-420Z" fill="#2BB57A"/><path d="M-420 112H0V115H-420Z" fill="#B9F7DA"/>
+        <path d="M-78 124V190H-64V124Z" fill="#1B6E4B"/><path d="M-76 112V48H-66V112Z" fill="#2BB57A"/><path d="M-71 50L-4 112M-71 50L-26 112M-71 50L-48 112M-71 50L-96 112M-71 50L-120 112" stroke="#B9F7DA" stroke-width="1.2" opacity=".75"/>
+        <text x="-4" y="104" font-size="13" text-anchor="end" fill="#B9F7DA" id="tL" stroke="#10221B" stroke-width="4" paint-order="stroke"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Añade algo al trato"></div>
+  <p class="zt" id="zt" aria-live="polite"></p>
+  <h1>Sesión 14<br>Cuándo cerrar y cuándo irte</h1>
+  <p>Voss te enseña a hablar para que el otro se abra. Harvard te enseña a saber si lo que te ofrecen merece la pena. Hoy usas los dos a la vez comprando un móvil reacondicionado.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> móvil reacondicionado</span>
+    <span class="pill"><b>Datos:</b> 17 de diciembre de 2026</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section class="rv" aria-labelledby="k">
+  <h2 id="k">La idea en tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>Tu MAAN es lo que harás si no hay acuerdo. Decídela antes de hablar: cualquier trato peor que ella se rechaza.</p></li>
+    <li><span class="n">2</span><p>La ZOPA es el tramo entre tu tope y su mínimo. Si no existe, no aprietes: añade algo que a ti te valga más de lo que a él le cuesta.</p></li>
+    <li><span class="n">3</span><p>Los criterios objetivos sustituyen al pulso. Nadie cede ante ti: los dos miráis el mismo dato.</p></li>
+  </ul>
+</section>
+
+<section class="rv" aria-labelledby="h">
+  <h2 id="h">Harvard pone el plano. Voss, la voz</h2>
+  <div class="duo">
+    <div class="card"><h3>Intereses</h3><p>Lo que hay detrás de «449 €»: no quedarse stock, no tener devoluciones. Se descubren con un espejo o una etiqueta.</p><p class="ask">«Parece que ya has tenido algún disgusto con eso.»</p></div>
+    <div class="card"><h3>MAAN</h3><p>Te da calma. Si la usas como amenaza, abres un pulso; si la cuentas como un dato, abres una conversación.</p><p class="ask">«Tengo otra opción buena. Prefiero contigo si encontramos cómo.»</p></div>
+    <div class="card"><h3>ZOPA</h3><p>Casi nadie te dirá su mínimo. Lo vas tanteando con preguntas abiertas y viendo qué mueve y qué no.</p><p class="ask">«¿Qué tendría que pasar para que saliera con batería nueva?»</p></div>
+    <div class="card"><h3>Criterios objetivos</h3><p>Precio de hoy en otras tiendas, una norma, una medida. Pregunta primero por el suyo y luego enseña el tuyo.</p><p class="ask">«¿Cómo habéis llegado a esa cifra?»</p></div>
+  </div>
+  <p class="note">Dónde chocan: Voss avisa de que, si solo piensas en tu alternativa, acabas apuntando a ella. Solución: la MAAN marca cuándo te vas; tu objetivo se fija aparte y más arriba.</p>
+</section>
+
+<section class="rv" aria-labelledby="t">
+  <h2 id="t">Misma alternativa, dos formas de contarla</h2>
+  <p style="margin-bottom:14px">Un taller te pide 380&nbsp;€ por los frenos. Otro te ha presupuestado 310&nbsp;€. (Cifras de práctica.)</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">En otro sitio me cobran 310. O me lo igualas o me voy.</div>
+      <div class="bubble">Pues vete. A saber qué piezas te ponen.</div>
+      <div class="bubble me">Bueno… ¿y 350?</div>
+      <small>La alternativa sale como amenaza y, al seguir regateando, se ve que no ibas a irte. Nadie ha comparado las piezas.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">¿Cómo se reparten esos 380?</div>
+      <div class="bubble">240 de piezas, de marca, y 140 de mano de obra.</div>
+      <div class="bubble me">Tengo otro presupuesto de 310 con piezas de marca blanca. Prefiero contigo. ¿Qué podríamos ajustar?</div>
+      <div class="bubble">Con unas pastillas intermedias te lo dejo en 335.</div>
+      <small>Primero su criterio, después el tuyo. Ahora comparáis lo mismo y la diferencia tiene una razón.</small>
+    </div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="f">
+  <h2 id="f">Frases para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="rv" aria-labelledby="s">
+  <h2 id="s">Simulador: el móvil de Óscar</h2>
+  <p>Caso ficticio con precios inspirados en los de hoy. Óscar vende un Galaxy S24 de 128&nbsp;GB reacondicionado por 449&nbsp;€. Antes de entrar has hecho tu hoja:</p>
+  <ul class="hoja">
+    <li><span>Tu MAAN: el mismo, en otra tienda, con tres años de garantía</span><b>399 €</b></li>
+    <li><span>Tenerlo hoy y verlo en mano te vale</span><b>+ 21 €</b></li>
+    <li><span>Que lleve batería nueva te vale</span><b>+ 30 €</b></li>
+    <li><span>Quedarte con un solo año de garantía te cuesta</span><b>− 40 €</b></li>
+  </ul>
+  <p style="margin-bottom:14px">Con esas cuentas sabes tu tope en cada momento. Si al final el trato lo supera, <b style="color:var(--tx)">irte también es ganar</b>.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av n" aria-hidden="true">Ó</div>
+      <div class="who"><b>Óscar</b><span>Dueño de la tienda · analítico</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="deal" aria-label="Trato sobre la mesa">
+      <div id="d-p">Precio<b>449 €</b></div><div id="d-g">Garantía<b>sin hablar</b></div><div id="d-b">Batería<b>usada</b></div>
+    </div>
+    <div class="counters">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibr.</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-cri"><b>0</b><span>criterios</span></div>
+    </div>
+    <div class="chat" id="chat" role="log" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="g">
+  <h2 id="g">El criterio que casi nadie usa: la garantía</h2>
+  <div class="card own">
+    <h3>«Doce meses, como todos» no es la regla general</h3>
+    <p>Si compras un reacondicionado a una empresa, la garantía legal es de tres años. Se puede bajar, nunca a menos de uno, pero hay que pactarlo contigo de forma individual: no vale como condición general de la tienda. Lo explica el Centro Europeo del Consumidor en su folleto de noviembre de 2026.</p>
+    <p>Comprando a un particular no hay garantía de consumo, solo seis meses para reclamar defectos ocultos. Y si compras por internet a una empresa, tienes 14 días naturales para devolverlo.</p>
+    <p>Esto es información general, no asesoramiento jurídico. Si la tienda se niega, la OMIC de tu ayuntamiento te atiende gratis.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="r">
+  <h2 id="r">Reto del día</h2>
+  <div class="card reto">
+    <h3>Vendes tu monitor</h3>
+    <p class="q">Lo anuncias por 140&nbsp;€. Marta te escribe: «Te doy 90, que es lo que valen estos». Otra persona ya te ha ofrecido 110&nbsp;€, pero no puede recogerlo hasta el sábado.</p>
+    <p>Responde aquí, en la conversación, con tres cosas:</p>
+    <ul class="list" style="margin:10px 0"><li><b>Tu MAAN</b> y la cifra por debajo de la que no vendes a Marta.</li><li><b>Un criterio objetivo</b> que podrías enseñarle.</li><li><b>Un solo mensaje</b> para ella: pregunta por su criterio, sin amenazar con el otro comprador.</li></ul>
+    <p>Haré de Marta 2–3 rondas y te pondré nota.</p>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="p">
+  <h2 id="p">Tu hoja para una negociación real</h2>
+  <p style="margin-bottom:14px">Rellena lo que sepas, cópiala y pégala en la conversación. La preparo contigo.</p>
+  <form class="card" id="hf" autocomplete="off"></form>
+</section>
+
+<section class="rv" aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <h3 id="a">Aprendizajes</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Un buen trato se mide contra tu MAAN, no contra el precio de la etiqueta.</li>
+        <li>Si no hay zona de acuerdo, busca otra variable: batería, garantía, plazo o recogida.</li>
+        <li>El tiempo que ya has gastado no es una razón para cerrar. Compara solo lo que viene ahora.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué mejorar</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 13: pedía traer un caso real con su plan si no hay acuerdo. Ahora hay una hoja para rellenarlo.</li>
+        <li>Nuevo en el simulador: el trato cambia según lo que digas y marcharte puede ser la mejor respuesta.</li>
+        <li>Para la sesión 15 (WhatsApp y email): guarda un chat en el que no supiste qué contestar y tráelo sin nombres.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (la unión de los dos métodos y el simulador con Óscar) con Crecimiento (el puente, la hoja y el reto); Calidad revisó la página a 390&nbsp;px, las 6.561 combinaciones posibles del simulador, el movimiento reducido, las fechas de las fuentes y la ética: tu alternativa se cuenta solo si es verdad.</p>
+</section>
+
+<section class="rv src" aria-labelledby="fu">
+  <h2 id="fu" style="font-size:28px">Fuentes</h2>
+  <ul class="list">
+    <li><a href="https://portal-cec.consumo.gob.es/sites/default/files/documentos/FOLLETO_COMPRAS_SEGUNDA_MANO_NOV_2026.pdf" rel="noopener" target="_blank">Centro Europeo del Consumidor en España (noviembre de 2026) · Compras de segunda mano</a> y <a href="https://www.dsca.gob.es/es/consumo/novedades/derechos-compra-empresas-bienes-segunda-mano-reacondicionados" rel="noopener" target="_blank">nota del Ministerio</a>: tres años, mínimo uno y pacto individual.</li>
+    <li>Galaxy S24 de 128&nbsp;GB, visto el 17-12-2026: <a href="https://www.cosladafon.com/categoria/samsung-reacondicionados/s24" rel="noopener" target="_blank">CosladaFon</a>, 399&nbsp;€, «Como Nuevo», anuncia tres años de garantía; <a href="https://www.refurbed.es/p/samsung-galaxy-s24/" rel="noopener" target="_blank">Refurbed</a>, 389&nbsp;€, estado «Bueno», 12 meses de garantía del distribuidor. Son ejemplos de precio, no recomendaciones, y cambian cada día.</li>
+    <li><a href="https://www.insead.edu/faculty-research/publications/journal-articles/psychology-negotiation-alternatives-power-pathways" rel="noopener" target="_blank">Schaerer, Pow, Petrowsky y Swaab (Current Opinion in Psychology, diciembre de 2026)</a>: revisión sobre las alternativas. No solo dan poder: también fijan tus referencias, tu confianza y cuánto te afecta la presión. He leído el resumen, no el artículo entero.</li>
+    <li><a href="https://www.pon.harvard.edu/daily/batna/too-eager-to-close-nb" rel="noopener" target="_blank">Katie Shonk, Harvard PON (09-04-2025) · La trampa del acuerdo</a>: en dos experimentos, los equipos rechazaron más tratos malos que quienes negociaban solos. Antes de cerrar algo importante, enséñaselo a alguien.</li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz, y <i>Obtenga el sí</i>, de Fisher, Ury y Patton, explicados con palabras propias.</li>
+  </ul>
+  <p class="note">Los personajes, el taller y el precio de Óscar son de práctica.</p>
+</section>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)},tt;
+  function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},1600)}
+  function copy(t,f){try{navigator.clipboard.writeText(t).then(function(){f(true)},function(){f(false)})}catch(e){f(false)}}
+
+  /* Puente: 4 px por euro, 380 € = x 40 */
+  (function(){
+    var V=[['Batería nueva',30,15],['Te lo llevas hoy',0,-10],['Tres años por escrito',10,5]],on=[0,0,0];
+    function X(p){return 40+(p-380)*4}
+    function draw(){
+      var y=400,h=415;V.forEach(function(v,i){if(on[i]){y+=v[1];h+=v[2]}});
+      $('dL').style.transform='translateX('+X(y)+'px)';$('dR').style.transform='translateX('+X(h)+'px)';
+      $('tL').textContent='Tú: hasta '+y+' €';$('tR').textContent='Él: desde '+h+' €';
+      var z=$('zone'),w=Math.max(0,y-h)*4;z.style.x=X(h)+'px';z.style.width=w+'px';z.setAttribute('x',X(h));z.setAttribute('width',w);z.style.opacity=w?.5:0;
+      $('zt').innerHTML=y<h?'Faltan '+(h-y)+' €. '+(on.some(Boolean)?'Más cerca, pero todavía no os tocáis.':'Con solo el precio no hay acuerdo posible. Añade algo al trato.'):y===h?'<b>Os tocáis en '+y+' €.</b> Hay acuerdo, pero en una sola cifra.':'<b>Zona de acuerdo: de '+h+' a '+y+' €.</b> Nadie ha cedido: habéis añadido cosas que valen más para uno de lo que cuestan al otro.';
+    }
+    V.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=v[0];b.setAttribute('aria-pressed','false');b.onclick=function(){on[i]=on[i]?0:1;b.setAttribute('aria-pressed',on[i]?'true':'false');draw()};$('chips').appendChild(b)});
+    draw();
+  })();
+
+  [["¿Cómo habéis llegado a esa cifra?","criterio"],
+   ["¿Qué es lo más importante para ti en esta venta?","interés"],
+   ["Parece que te preocupa que luego haya problemas.","etiqueta"],
+   ["Tengo otra opción buena. Prefiero contigo si encontramos cómo.","MAAN"],
+   ["¿Qué referencia nos parecería razonable a los dos?","criterio"],
+   ["¿Qué podríamos añadir que a ti te cueste poco y a mí me sirva mucho?","ZOPA"],
+   ["Con estas condiciones prefiero no cerrarlo. Si algo cambia, me encantará volver.","salida"]
+  ].forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.onclick=function(){copy(f[0],function(ok){b.classList.toggle('ok',ok);b.querySelector('.u').textContent=ok?'copiada':'mantén pulsado';toast(ok?'Copiada':'No se ha podido copiar')})};
+    $('phr').appendChild(b);
+  });
+
+  /* Hoja */
+  (function(){
+    var F=[['Qué quiero conseguir','Ej.: cambiar el turno de los viernes'],['Mi MAAN: qué haré si no hay acuerdo','Ej.: pedirlo otra vez en marzo'],['Mi límite','Ej.: ceder un sábado al mes, no más'],['Qué le preocupa a la otra parte','Ej.: quedarse sin gente en el cierre'],['Un criterio objetivo','Ej.: lo que dice el convenio']],h=$('hf');
+    h.innerHTML=F.map(function(f,i){return '<div class="fld"><label for="h'+i+'">'+f[0]+'</label><input id="h'+i+'" type="text" maxlength="200" placeholder="'+f[1]+'"></div>'}).join('')+'<button class="btn" type="submit">Copiar mi hoja</button><p class="note">No pongas nombres ni datos personales. Nada sale de tu móvil hasta que lo pegues.</p>';
+    F.forEach(function(f,i){var e=$('h'+i);try{e.value=localStorage.getItem('neg-s14-h'+i)||''}catch(x){}e.oninput=function(){try{localStorage.setItem('neg-s14-h'+i,e.value)}catch(x){}}});
+    h.onsubmit=function(ev){ev.preventDefault();var L=F.map(function(f,i){return $('h'+i).value.trim()?f[0]+': '+$('h'+i).value.trim():''}).filter(Boolean);
+      if(!L.length){toast('Rellena al menos una línea');$('h0').focus();return}
+      copy('Mi hoja de negociación\n'+L.join('\n'),function(ok){toast(ok?'Hoja copiada':'No se ha podido copiar')})};
+  })();
+
+  /* Simulador: el trato D cambia con cada respuesta */
+  var S,D;
+  function tope(){return 420+(D.b?30:0)-(D.g===3?0:40)}
+  function ok(){return D.p<=tope()}
+  function eur(x){return x+' €'}
+  var T=[
+   {them:'Buenas. ¿Miras el S24? Está como nuevo. 449 €.',o:[
+     {t:'¿Como nuevo?',p:2,k:['esp'],s:'bat',r:'Pantalla perfecta y probado entero. La batería está al 87 %, eso sí te lo digo.',w:'g',x:'<b>Espejo.</b> Dos palabras y callas. Te da un dato que no estaba en la etiqueta: la batería.'},
+     {t:'En internet está a 399.',p:0.6,k:[],r:'En internet no lo tocas antes de pagar.',w:'m',x:'<b>Buen dato, mal momento.</b> Sacas tu alternativa antes de saber qué le importa, y suena a pulso.'},
+     {t:'¡Es justo el que buscaba!',p:0.3,k:[],r:'Normal, estos vuelan.',w:'b',x:'<b>Enseñas las ganas.</b> Le acabas de decir que tu alternativa te gusta menos.'}]},
+   {them:function(){return S.bat?'Prefiero avisar de la batería, que luego vienen los disgustos.':'La batería está al 87 %. Lo aviso, que luego vienen los disgustos.'},o:[
+     {t:'Parece que ya has tenido alguno.',p:2,k:['eti'],s:'dev',r:'Dos este mes. Devueltos por la batería. La cambié yo y encima me cayó una mala reseña.',w:'g',x:'<b>Etiqueta, y sale su interés.</b> No defiende 449 €: defiende no volver a verte con un problema.'},
+     {t:'¿Y por qué no la cambias antes?',p:0,k:[],r:'Porque entonces no costaría 449.',w:'b',x:'<b>El «por qué» suena a reproche.</b> Se justifica y la puerta se cierra.'},
+     {t:'Un 87 % está bien, no me importa.',p:0.5,k:[],r:'Perfecto entonces.',w:'m',x:'<b>Regalas una variable.</b> La batería era algo con lo que negociar y la sacas de la mesa.'}]},
+   {them:'Entonces, ¿te lo preparo por 449?',o:[
+     {t:'¿Cómo has llegado a esa cifra?',p:2,k:['cal','cri'],s:'cri',r:'Miré lo que pedían otras tiendas hace un mes y le sumé la revisión.',w:'g',x:'<b>Pregunta por su criterio.</b> Acaba de decirte con qué regla se mueve: precios de otras tiendas. Y los suyos tienen un mes.'},
+     {t:'Te doy 350 en mano y me lo llevo ya.',p:0.4,k:[],r:'¿350? Por eso lo vendo por piezas.',w:'b',x:'<b>Una cifra sin razón.</b> A un analítico le suena a ocurrencia y deja de escucharte.'},
+     {t:'¿Es tu último precio?',p:0.6,k:[],r:'Es el precio.',w:'m',x:'<b>Pregunta cerrada.</b> Le invitas a decir que sí, y ahora le costará más moverse.'}]},
+   {them:function(){return S.cri?'Si tienes precios más recientes, los miro. Pero números.':'Mira, regatear por regatear, no. Yo me entiendo con números.'},o:[
+     {t:'Hoy lo venden a 399 con tres años. ¿Cómo lo ves?',p:2,k:['cal','cri'],d:{p:425},r:'A ver… Pues sí, es de hoy. A 399 no llego, pero te lo puedo dejar en 425.',w:'g',x:'<b>Tu MAAN como dato.</b> Le enseñas algo que puede comprobar y le dejas pensar. Baja sin perder la cara.'},
+     {t:'Lo igualas a 399 o me voy ahora mismo.',p:0.3,k:['cri'],d:{p:440},r:'La puerta está ahí. 440, y porque es Navidad.',w:'b',x:'<b>El mismo dato como amenaza.</b> Es verdad, pero ahora ceder sería perder. Se mueve lo mínimo.'},
+     {t:'Pues ni para ti ni para mí: la mitad.',p:0.8,k:[],d:{p:430},r:'Venga, 430 y no le des más vueltas.',w:'m',x:'<b>Partir la diferencia.</b> La mitad depende de la cifra que él puso al principio, no de lo que vale el móvil.'}]},
+   {them:'La garantía, la normal: doce meses, como todos.',o:[
+     {t:'Consumo habla de tres años. ¿Cómo lo ponemos?',p:2,k:['cal','cri'],d:{g:3},r:'Es verdad, el año habría que pactarlo aparte. Pongo los tres en la factura.',w:'g',x:'<b>Criterio externo.</b> No discutes con Óscar: citas una norma que obliga a los dos y le dejas a él el cómo.'},
+     {t:'Eso es ilegal y te puedo denunciar.',p:0,k:[],d:{g:1},r:'Oye, sin amenazas. Doce meses.',w:'b',x:'<b>Amenaza, y además inexacta.</b> Un año es posible si se pacta contigo. Fallas en el tono y en el dato.'},
+     {t:'Vale. Mientras haya garantía, me sirve.',p:0.5,k:[],d:{g:1},r:'Te lo apunto.',w:'m',x:'<b>Cedes dos años sin recibir nada.</b> Si bajas tú, que sea a cambio de algo. Mira cuánto te cuesta en tu hoja.'}]},
+   {them:function(){return 'A '+eur(D.p)+' y con esta batería, yo ya voy justo.'},o:[
+     {t:'¿Qué haría falta para que llevara batería nueva?',p:2,k:['cal'],d:function(){return S.dev?{b:1}:{b:1,p:D.p+15}},r:function(){return S.dev?'Si te lo llevas hoy, la cambio ahora. Me ahorro que me vuelva otro.':'La pieza y un rato. Serían 15 € más.'},w:'g',x:function(){return S.dev?'<b>Agrandas la zona de acuerdo.</b> A él le cuesta poco y le quita su miedo; a ti te vale 30 €. Por eso servía conocer su interés.':'<b>Buena pregunta.</b> Pagas 15 € por algo que te vale 30. Si supieras lo de las devoluciones, te habría salido gratis.'}},
+     {t:'Quítame 15 € más y me olvido de la batería.',p:1,k:[],d:function(){return {p:D.p-10}},r:'Diez. Y la batería, como está.',w:'m',x:'<b>Es un intercambio, y está bien.</b> Pero ganas 10 € en algo que te valía 30.'},
+     {t:'Entiendo. Pues lo dejamos como está.',p:0.4,k:[],r:'Como quieras.',w:'m',x:'<b>Te conformas pronto.</b> Todavía quedaba una variable que os mejoraba el trato a los dos.'}]},
+   {them:'Decídete, que a las ocho viene otro a por él.',o:[
+     {t:'Suena a que quieres dejarlo vendido hoy.',p:2,k:['eti'],s:'hoy',r:'Pues sí, para qué te voy a engañar. Hago inventario y quiero el cajón vacío.',w:'g',x:'<b>Etiqueta a la prisa.</b> Ni la crees ni la discutes. Resulta que el plazo era suyo.'},
+     {t:'Eso se lo dirás a todos.',p:0.2,k:[],r:'Tú verás.',w:'b',x:'<b>Le llamas mentiroso.</b> Puede que lo del otro cliente sea cierto. Y si no lo es, tampoco lo va a reconocer.'},
+     {t:'Uf, entonces no me lo pienso.',p:0.3,k:[],r:'Buena decisión.',w:'b',x:'<b>La prisa decide por ti.</b> Tu alternativa sigue ahí a las ocho y cuarto.'}]},
+   {them:function(){return 'Entonces: '+eur(D.p)+', '+(D.g===3?'tres años':'un año')+' de garantía y batería '+(D.b?'nueva':'usada')+'. ¿Qué hacemos?'},o:[
+     {t:'Tú, cero devoluciones; yo, todo en factura. ¿Es así?',p:function(){return ok()?2:0.6},k:function(){return ok()&&S.dev?['eso']:[]},fin:'cierra',r:function(){return S.dev?'Eso es. Te lo escribo todo en la factura.':'Bueno, sí. Te hago la factura.'},w:function(){return ok()?'g':'b'},x:function(){return ok()?(S.dev?'<b>Resumen con su interés y el tuyo.</b> Llega el «eso es» y queda por escrito.':'<b>Buen cierre por escrito.</b> Ha faltado el «eso es»: no llegaste a descubrir qué le preocupaba.'):'<b>Buen resumen, mal trato.</b> Cuesta más que tu tope. Esto es la trampa del acuerdo: cerrar por cerrar.'}},
+     {t:'Gracias, Óscar. Así prefiero mi otra opción.',p:function(){return ok()?0.6:2},k:[],fin:'sale',r:function(){return ok()?'Vaya. Con lo que habíamos avanzado.':'Lo entiendo. Si cambias de idea, aquí estoy.'},w:function(){return ok()?'m':'g'},x:function(){return ok()?'<b>Te vas de un trato mejor que tu MAAN.</b> Haz la cuenta: este te convenía más.':'<b>Te vas bien.</b> El trato superaba tu tope y tu alternativa era mejor. Sin portazo, por si cambia.'}},
+     {t:'Venga, que llevo aquí una hora. Me lo quedo.',p:0.3,k:[],fin:'cierra',r:'Hecho.',w:'b',x:'<b>Coste hundido.</b> La hora ya está gastada, cierres o no. Solo cuenta si el trato mejora tu MAAN.'}]}
+  ];
+  function v(a){return typeof a==='function'?a():a}
+  var i=0,pts=0,run=0,user=false,c={},fin,chat=$('chat'),dock=$('dock'),prog=$('prog'),bar=$('bar');
+  function el(cls,h){var d=document.createElement('div');d.className=cls;d.innerHTML=h;chat.appendChild(d);return d}
+  function scroll(){if(!user)return;var s=$('sim').getBoundingClientRect();if(s.bottom>innerHeight)window.scrollBy({top:Math.min(s.bottom-innerHeight+16,320),behavior:rm?'auto':'smooth'})}
+  function pop(e,txt,k){e.querySelector('b').textContent=txt;e.classList.remove(k);void e.offsetWidth;e.classList.add(k)}
+  function later(f,ms){var r=run;setTimeout(function(){if(r===run)f()},rm?0:ms)}
+  function them(txt,cb){var ty=el('typing','<i></i><i></i><i></i>');later(function(){ty.remove();el('msg them','<span class="nm">Óscar</span>'+txt);scroll();cb&&cb()},650)}
+  function deal(n){
+    if('p' in n&&n.p!==D.p){D.p=n.p;pop($('d-p'),eur(D.p),'chg')}
+    if('g' in n){D.g=n.g;pop($('d-g'),D.g===3?'3 años':'1 año','chg')}
+    if('b' in n){D.b=1;pop($('d-b'),'nueva','chg')}
+  }
+  function opts(){
+    var box=document.createElement('div');box.className='opts';box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    T[i].o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;b.onclick=function(){pick(o)};box.appendChild(b)});
+    dock.innerHTML='';dock.appendChild(box);scroll();
+  }
+  function pick(o){
+    user=true;dock.innerHTML='';
+    var r=v(o.r),x=v(o.x),w=v(o.w),n=o.d?v(o.d):null;
+    el('msg me',o.t);pts+=v(o.p);v(o.k).forEach(function(q){c[q]++;pop($('c-'+q),c[q],'pop')});
+    if(o.fin)fin=o.fin;
+    them(r,function(){
+      if(o.s)S[o.s]=1;if(n)deal(n);
+      el('why '+w,x);scroll();i++;bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;later(function(){them(v(T[i].them),opts)},700)}else later(end,600);
+    });
+  }
+  function es(x){return x.toString().replace('.',',')}
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10,best=nota,dif=tope()-D.p,g=ok();
+    try{best=Math.max(nota,parseFloat(localStorage.getItem('neg-s14-best'))||0);localStorage.setItem('neg-s14-best',best)}catch(e){}
+    var m=nota>=9?'Has negociado con los dos métodos a la vez: él tranquilo y tú por debajo de tu tope.':nota>=6?'Buen camino. Mira en las cuentas qué variable te dejaste.':'Repite con la hoja delante. Pista: pregunta por su criterio antes de enseñar el tuyo.';
+    dock.innerHTML='<div class="end"><p style="margin-bottom:4px">Nota final</p><div class="score">'+es(nota)+'<small>/10</small></div><p>'+m+'</p><ul class="hoja" style="text-align:left"><li><span>Tu MAAN más tenerlo hoy</span><b>420 €</b></li><li><span>Batería '+(D.b?'nueva':'usada')+'</span><b>'+(D.b?'+ 30 €':'0 €')+'</b></li><li><span>Garantía de '+(D.g===3?'tres años':'un año')+'</span><b>'+(D.g===3?'0 €':'− 40 €')+'</b></li><li><span style="color:var(--tx)">Tu tope con este trato</span><b>'+eur(tope())+'</b></li><li><span style="color:var(--tx)">Lo que pedía Óscar</span><b style="color:var(--'+(g?'ac':'bad')+')">'+eur(D.p)+'</b></li></ul><p style="color:var(--tx)">'+(fin==='cierra'?(g?(dif?'Cerraste con '+dif+' € a tu favor.':'Cerraste justo en tu tope.'):'Cerraste '+(-dif)+' € por encima de tu tope. Tocaba irse.'):(g?'Te fuiste de un trato que '+(dif?'te dejaba '+dif+' € a favor.':'igualaba tu tope.'):'Te fuiste a tiempo: se pasaba '+(-dif)+' € de tu tope.'))+'</p><p style="font-size:14px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · criterios '+c.cri+' · «eso es» '+c.eso+'</p><button class="btn" id="again" type="button">Repetir</button><div class="best">Tu mejor nota: '+es(best)+'</div></div>';
+    $('again').onclick=start;scroll();
+  }
+  function start(){
+    run++;i=0;pts=0;fin='';S={};D={p:449,g:0,b:0};c={esp:0,eti:0,cal:0,eso:0,cri:0};
+    Object.keys(c).forEach(function(k){$('c-'+k).querySelector('b').textContent=0});
+    [['p','449 €'],['g','sin hablar'],['b','usada']].forEach(function(q){var e=$('d-'+q[0]);e.className='';e.querySelector('b').textContent=q[1]});
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;them(T[0].them,opts);
+  }
+  start();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(r){io.observe(r)})}
+  else rv.forEach(function(r){r.classList.add('on')});
+})();
+</script>
+</body>
+</html>
