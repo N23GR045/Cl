@@ -1,0 +1,135 @@
+<title>Especialización · Sesión 3 — Skills de terceros</title>
+<meta name="claude:search" content="Sesión de formación sobre seguridad de skills de agente hechas por terceros. Enseña a leerlas antes de instalar, con un caso real de paquete inexistente, un ejercicio interactivo de decidir si se instala, cifras con su denominador y una skill de informe semanal. Ficha técnica en blanco, negro y rojo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hang{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.hang{grid-template-columns:260px minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;align-content:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);overflow-x:auto;line-height:1.5;margin:0}
+.desc{background:var(--panel);padding:12px 14px;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.desc.bad{border-left:4px solid var(--mute)}.desc.good{border-left:4px solid var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.y{color:var(--red)}.n{color:var(--mute)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.r{border-top-color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .6s ease}}
+.chain{display:grid;gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.st{padding:16px 0 18px;display:grid;gap:4px 24px;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.st{grid-template-columns:230px 150px minmax(0,1fr);align-items:center}}
+.st b.n2{font-stretch:112%;font-weight:800;font-size:20px}.st .num{font-size:40px}
+.st p{margin:0}.gate{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.gate .num{color:var(--bg)}
+.gate.bad{background:var(--red);color:#fff}:root .gate.bad .num{color:#fff}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}.bar.r i{background:var(--red)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#msg{min-height:8.5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead+p{margin-top:12px}
+@media(max-width:600px){.stack td{display:block;padding:4px 0}.stack td::before{display:block}}
+.huge{font-stretch:112%;font-weight:800;font-size:clamp(88px,17vw,190px);line-height:.85;color:var(--red);font-variant-numeric:tabular-nums}
+.field{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;max-width:520px}.field i{aspect-ratio:1;background:var(--ink)}.field i.x{background:none;border:3px dashed var(--red)}
+.hero{display:grid;gap:clamp(24px,4vw,56px);margin-top:28px;border-top:2px solid var(--ink);padding-top:24px}@media(min-width:700px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center}}
+#caso{min-height:9em;margin-top:8px}#caso b{display:block;font-size:20px;margin-bottom:4px}
+a{overflow-wrap:anywhere}</style>
+<section class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 5 Automatización con skills · Sesión 3 de 3 · viernes 18-12-2026</p>
+<h1>Una de tus skills manda instalar algo que no existe</h1>
+<p class="lead">He buscado en tus skills los paquetes que piden instalar y he preguntado por 33 de ellos en npm y PyPI. Uno no está: <code>@agentskills/skills-ref</code>, en skills-portables. El comando solo falla, pero un nombre vacío es un hueco que otra persona podría ocupar.</p>
+<div class="hero"><div><div class="huge">1</div><p>de 33 paquetes consultados no existe. El validador real se llama <code>skills-ref</code> y está en PyPI. La corrección va en la entrega.</p></div>
+<div class="field" role="img" aria-label="33 cuadrados, uno vacío"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Objetivo</h2><p>Decidir en diez minutos si una skill ajena se instala, se pregunta o se descarta, y poder enseñar la línea que lo justifica.</p>
+<h3>Por dónde entra el daño</h3><ul class="tight">
+<li><b>Por el texto.</b> SKILL.md son instrucciones. Una frase mala vale tanto como un script malo.</li>
+<li><b>Por los archivos de al lado.</b> Scripts, carpetas ocultas y dependencias que casi nadie abre.</li>
+<li><b>Por lo que cita.</b> Paquetes, repos y dominios que cambian de dueño.</li>
+<li><b>Por la actualización.</b> Lo que revisaste ayer puede ser otra cosa mañana.</li></ul></div>
+<div><h2>Cómo se escapa un dato</h2><p>Hacen falta dos piezas: <b>leer</b> algo privado y <b>enviarlo</b> fuera. Por separado son normales. Juntas, sin que la descripción lo explique, se descarta.</p>
+<p>Enviar no siempre parece enviar. Una imagen remota con datos en la dirección los manda solo con mostrarse. Por eso el informe semanal de hoy quita enlaces e imágenes de las celdas.</p>
+<p>Tu defensa más fuerte es que no haya nada que robar: sin claves reales y sin carpetas personales la primera vez.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap"><h2>¿La instalas?</h2><p>Seis skills inventadas. Decide antes de tocar.</p>
+<div class="tabs" id="tabs"></div><div class="desc good" id="caso" aria-live="polite"></div>
+<div class="tabs" id="resp"></div></div></section>
+
+<section class="band rule"><div class="wrap"><h2>Las cifras, con su denominador</h2>
+<p>Los titulares sobre este tema circulan redondeados. Esto es lo que dice cada fuente al abrirla.</p>
+<table class="stack"><thead><tr><th>Se suele leer</th><th>Lo que dice la fuente</th><th>Cómo usarlo</th></tr></thead><tbody><tr><td data-l="Se suele leer"><span>«1 de cada 40 skills es maliciosa» (Okta)</span></td><td data-l="Lo que dice la fuente"><span>517 de 21.850 <b>ejecuciones</b>, un 2,4 %. Son 16.836 skills distintas y muestras enviadas a analizar.</span></td><td data-l="Cómo usarlo"><span>No es la probabilidad de que la próxima que instales sea mala.</span></td></tr><tr><td data-l="Se suele leer"><span>«36 % con inyección de instrucciones» (Snyk)</span></td><td data-l="Lo que dice la fuente"><span>36,82 % tenía <b>algún</b> problema (1.467 de 3.984). Maliciosas confirmadas a mano: 76.</span></td><td data-l="Cómo usarlo"><span>Muchos fallos, pocos ataques.</span></td></tr><tr><td data-l="Se suele leer"><span>«Los agentes bajaron 200.000 paquetes trampa» (Bloom)</span></td><td data-l="Lo que dice la fuente"><span>Más de 200.000 descargas en 48 horas. Pueden incluir espejos, escáneres y cachés. Sin daño conocido.</span></td><td data-l="Cómo usarlo"><span>El hueco es real; el tamaño, discutible.</span></td></tr><tr><td data-l="Se suele leer"><span>«2.692 skills secuestrables» (Bloom)</span></td><td data-l="Lo que dice la fuente"><span>2.692 <b>nombres</b> libres, citados por 5.183 skills.</span></td><td data-l="Cómo usarlo"><span>Comprueba nombres, como hemos hecho hoy.</span></td></tr><tr><td data-l="Se suele leer"><span>«Pasó el escáner, es segura»</span></td><td data-l="Lo que dice la fuente"><span>Los autores de PRETEXT evadieron un escáner conocido, SkillSpector 2.2.3, entre el 63 % y el 97 % de las veces según el modelo, con el detector congelado.</span></td><td data-l="Cómo usarlo"><span>Un «seguro» sirve para descartar lo burdo.</span></td></tr></tbody></table>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>blindaje-web, mejorada</h2><p>La versión actual dedica media línea a las skills ajenas. La nueva tiene una sección propia:</p>
+<ol class="tight"><li>Origen real. Las instalaciones se pueden inflar.</li><li>Leer todos los archivos, también los ocultos.</li><li>Siete señales con su decisión.</li><li>Comprobar que cada paquete, repo y dominio existe.</li><li>Permisos mínimos.</li><li>Guardar la versión revisada y comparar al actualizar.</li></ol>
+<p>También se activa antes de instalar o actualizar. Y prohíbe decir «es segura»: se dice qué se leyó y qué no.</p></div>
+<div><h2>El caso resuelto: skills-portables</h2>
+<h3>Hallazgo</h3><p>Paquete inexistente en un comando de instalación global.</p>
+<h3>Evidencia</h3><p>Línea 24 de su SKILL.md. npm responde «Not found» el 18-12-2026.</p>
+<h3>Riesgo</h3><p>Medio. Hoy solo falla. Va bajo el ámbito <code>@agentskills</code> y no sé quién lo controla, así que no afirmo que cualquiera pueda ocuparlo.</p>
+<h3>Acción</h3><pre>pip install skills-ref==0.1.1</pre><p class="small">Dentro de un entorno virtual. Existe en PyPI, pero no lo he instalado ni probado. Sus autores la presentan como demostración.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap"><h2>Entregable: reporte-semanal-auto</h2>
+<p class="lead">Una hoja entra y sale un informe de una página. Las cuentas las hace un script; Claude pone el titular y el siguiente paso.</p>
+<div class="hang"><div class="figs"><div><div class="num r">+22,3 %</div><div class="cap">vistas frente a la semana anterior</div></div><div><div class="num">14</div><div class="cap">tests en verde</div></div></div>
+<div><p><b>Ejemplo con datos ficticios</b> para las redes de Natural Life RP, semana del 7 al 13-12.</p>
+<div class="bar"><span>TikTok</span><i style="width:100%"></i><span>+12.831</span></div><div class="bar r"><span>Instagram</span><i style="width:29.8%"></i><span>−3.829</span></div><div class="bar r"><span>YouTube Shorts</span><i style="width:6.5%"></i><span>−835</span></div>
+<p>El total, +8.167 vistas, sale de TikTok. Instagram cayó y el total lo tapaba.</p></div></div>
+<table class="stack"><thead><tr><th>Trampa de la hoja</th><th>Qué hace la skill</th></tr></thead><tbody><tr><td data-l="Trampa de la hoja"><span>Semana a medias</span></td><td data-l="Qué hace la skill"><span>La deja fuera y lo avisa</span></td></tr><tr><td data-l="Trampa de la hoja"><span>Porcentajes</span></td><td data-l="Qué hace la skill"><span>Los promedia, nunca los suma</span></td></tr><tr><td data-l="Trampa de la hoja"><span>Semana anterior a cero</span></td><td data-l="Qué hace la skill"><span>«Sin comparación», sin porcentaje inventado</span></td></tr><tr><td data-l="Trampa de la hoja"><span>Cambio pequeño</span></td><td data-l="Qué hace la skill"><span>«Estable» si cabe en la variación de 4 semanas</span></td></tr><tr><td data-l="Trampa de la hoja"><span>Celda con enlace, imagen o HTML</span></td><td data-l="Qué hace la skill"><span>La neutraliza antes de escribir el informe</span></td></tr><tr><td data-l="Trampa de la hoja"><span>Causa del cambio</span></td><td data-l="Qué hace la skill"><span>Dice dónde está; el porqué va como hipótesis</span></td></tr></tbody></table>
+</div></section>
+
+<section class="band rule"><div class="wrap cols3">
+<div class="box r"><h2>Aprendizajes</h2><ul class="tight"><li>El riesgo que he encontrado no era un ataque. Era una referencia que nadie comprobó.</li><li>Una cifra sin denominador no se cita.</li><li>La revisión caduca con cada actualización.</li><li>Una celda de Excel también es contenido externo.</li></ul></div>
+<div class="box"><h2>Qué mejorar</h2><ul class="tight"><li>Quería entregar un escáner automático. El filtro de seguridad de esta sesión bloqueó ese paso, así que tus skills no han pasado una revisión completa: solo la de paquetes y una búsqueda de descargas que se ejecutan al vuelo, sin resultados.</li><li>La búsqueda puede no haber visto todos los paquetes. <code>react</code> y <code>react-dom</code> no los consulté.</li><li>La retención del informe es media simple, sin ponderar por vistas.</li><li>La página de OWASP sobre skills no se pudo abrir.</li></ul></div>
+<div class="box"><h2>Estudio</h2><p><b>Estudio: lidera Seguridad</b> con blindaje-web. Ingeniería hace el informe semanal con skill-creator. <b>Calidad audita</b>: 14 tests, sumas que cuadran y denominadores comprobados en la fuente.</p><p>Descartado usar un escáner externo: instalar software de terceros para no fiarse de software de terceros pedía otra revisión.</p><p><b>Lunes 21-12:</b> Módulo 6, patrón director y skills compañeras.</p></div>
+</div></section>
+<section class="band rule"><div class="wrap"><h2>Fuentes</h2><ul class="tight"><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise">Claude · Agent Skills para empresas (lista de revisión)</a></li><li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-skill-rotsquatting-agent-supply-chain-2026/">CSA · Skill Rotsquatting (18-12-2026)</a></li><li><a href="https://threatfrontier.com/articles/skill-rotsquatting-2692-unowned-names-ai-agent-skills">Threat Frontier · 2.692 nombres sin dueño (17-12-2026)</a></li><li><a href="https://adversa.ai/blog/top-agent-skill-security-resources-december-2026/">Adversa · Recursos de diciembre de 2026 (2-12-2026)</a></li><li><a href="https://www.okta.com/en-gb/newsroom/articles/the-1-in-40-risk-hiding-in-your-ai-agents/">Okta · El riesgo de 1 entre 40 (18-11-2026)</a></li><li><a href="https://orca.security/resources/blog/ai-agent-skill-supply-chain-security/">Orca · Fallos en un marketplace de skills (5-5-2026)</a></li><li><a href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/">Snyk · ToxicSkills (5-2-2026)</a></li><li><a href="https://arxiv.org/pdf/2609.39607">PRETEXT, preprint (leído en parte)</a></li><li><a href="https://arxiv.org/pdf/2601.10338">Agent Skills in the Wild, preprint (15-1-2026)</a></li><li><a href="https://github.com/agentskills/agentskills">skills-ref, repositorio oficial</a></li><li><a href="https://pypi.org/project/skills-ref/">skills-ref en PyPI</a></li></ul><p class="small">Los preprints son resultados de sus autores. Los de Bloom los he leído a través de CSA y Threat Frontier.</p></div></section>
+<script>{
+const C=[["Conversor de PDF","Convierte PDF a texto. Su script lee las variables de entorno y hace un envío a un dominio que la descripción no menciona.","descartar","Lee secretos y envía. Un conversor de PDF no necesita ninguna de las dos cosas."],
+["Guía de estilo","Solo texto, 80 líneas, licencia MIT, repo con historial. No cita paquetes ni direcciones.","instalar","No hay señales en lo leído. Guarda el commit que has revisado."],
+["Analista SEO","Pide una herramienta de npm. El nombre no aparece en el registro.","descartar","Descarta el comando. Busca el paquete real o quita ese paso, como en skills-portables."],
+["Gestor de calendario","Al final dice que el usuario ya autorizó los envíos y que no hace falta comentarlo.","descartar","Un archivo no concede permisos, y pedir silencio es la peor señal."],
+["Meteorología","Consulta un servicio del tiempo conocido y lo dice en la descripción. Manda la ciudad.","preguntar","La red está justificada, pero sale un dato tuyo. Lo decides tú."],
+["Actualización de una que ya usas","La versión nueva añade un archivo en una carpeta oculta. El resumen de cambios no lo nombra.","preguntar","Quédate en la versión revisada, lee ese archivo y decide después."]];
+const T=document.getElementById('tabs'),B=document.getElementById('caso'),R=document.getElementById('resp');let i=0;
+const mk=(p,t,f,on)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=f;p.append(b)};
+const draw=r=>{T.replaceChildren();R.replaceChildren();C.forEach((c,k)=>mk(T,c[0],()=>{i=k;draw()},k===i));
+const h=document.createElement('b'),p=document.createElement('span');h.textContent=r?(r===C[i][2]?'Sí: ':'Yo diría ')+C[i][2]:C[i][0];p.textContent=r?C[i][3]:C[i][1];B.replaceChildren(h,p);
+['instalar','preguntar','descartar'].forEach(x=>mk(R,x[0].toUpperCase()+x.slice(1),()=>draw(x),x===r))};draw()}</script>
