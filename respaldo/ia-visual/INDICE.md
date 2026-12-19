@@ -17,6 +17,7 @@
 | 2026-12-12 | IA Visual · Sesión 12 — Multi-panel y storyboard (hecha el 13-12) | https://claude.ai/artifact/Htquu5GEfLJpb4Bz14d6Qq |
 | 2026-12-15 | IA Visual · Sesión 13 — Dramaturgia en 5–10 s | https://claude.ai/artifact/Q5SHWUoCUThFVxqpXriHTN |
 | 2026-12-17 | IA Visual · Sesión 14 — Cámara motivada y esqueleto | https://claude.ai/artifact/CqSXGXn1y15DiCBJj6Ze4z |
+| 2026-12-19 | IA Visual · Sesión 15 — Elegir modelo | https://claude.ai/artifact/6iHD9s2MBcYLsdM4NsD9Ni |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
 Sesión 7: foto base y edición de luz (Canva), versión retocada con máscara y mapa de deriva en `img/s07-*`.
@@ -27,3 +28,4 @@ Sesión 11: las cinco láminas del carrusel de Vera (4:5, con texto), tira de co
 Sesión 12: los seis paneles del storyboard (maqueta de Blender, 16:9), hoja 3x2 montada, planta de cámaras con el eje de 180°, medidas de color y los scripts de escena y montaje en `img/s12-*`. Canva generate-image falló otra vez; Wonder pide plan de pago: sin imágenes generadas con IA.
 Sesión 13: cuatro animatics de 8 s (sin giro, 2,5 s, 5 s y 7,3 s; Blender, 12 fps, con sonido sintetizado), curva de luz, hoja de expresiones de Vera, storyboard de la 12 etalonado (8,95 → 5,8 ΔE) y los tres scripts en `img/s13-*`. Canva generate-image falló otra vez: sin imágenes generadas con IA.
 Sesión 14: la misma escena de 8 s con cinco cámaras (motivada, fija, siguiendo, de adorno y amontonada; Blender, 12 fps, con sonido), velocidad de cámara medida, tres fotogramas finales y los dos scripts en `img/s14-*` (reutilizan los de la 13). `s14-motivada.mp4` sirve como vídeo de referencia de cámara. Canva generate-image falló otra vez: sin imágenes generadas con IA.
+Sesión 15: carta de ajuste para comparar modelos de vídeo (fotogramas inicial y final a 1280×720, cinco maquetas de 6 s en Blender, una correcta y cuatro con fallos), script de escena y medidor de cámara en `img/s15-*`. Propuesta de prompts-video en `skills-propuestas/prompts-video/SKILL.md`. Canva generate-image falló otra vez: sin imágenes generadas con IA.
