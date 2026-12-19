@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 15 — Negociar por WhatsApp y email</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sesión de entrenamiento de negociación sobre acuerdos por WhatsApp y email: qué canal usar, cómo poner el tono en palabras y cómo cerrar por escrito. Incluye una escena que enseña cómo cambia un mensaje según quién lo lee, un simulador con una proveedora que sube su cuota y un revisor de mensajes. Fondo oscuro con acento verde.">
+<meta name="description" content="Sesión 15 del entrenamiento de negociación: negociar por escrito sin malentendidos. Simulador con Nuria y revisor de mensajes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#8C9C93;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:12px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{transform:translateY(16px);transition:transform .7s var(--ease)}
+.rv.on{transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{transform:none}
+}
+
+.three{display:grid;gap:10px}
+@media(min-width:660px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:17px;margin-bottom:6px;color:var(--tx)}
+.three .card p{font-size:15px}
+.three .card .ask{color:var(--ac);margin-top:10px}
+.own{border-left:0;background:linear-gradient(160deg,rgba(245,196,81,.13),transparent 55%),var(--card);border-color:rgba(245,196,81,.38)}
+.own h3{font-size:17px;color:var(--tx);margin-bottom:8px}.own p+p{margin-top:10px}.own a,.src a{color:var(--ac)}
+.opt.lock{cursor:not-allowed;color:var(--tx3);border-style:dashed}
+.opt.lock:hover{border-color:var(--line2)}
+.opt,.phr button{box-sizing:border-box}
+.sw{display:grid;gap:8px;text-align:left;margin:14px 0}
+.sw li{list-style:none;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.sw li b{color:var(--ac)}.sw li.no b{color:var(--bad)}
+
+
+
+.hero{padding-top:14px}.hero h1{font-size:clamp(42px,11.5vw,72px);margin:22px 0 12px}
+.voz{margin:0 -16px 10px;background:linear-gradient(180deg,#0B0F0D,#12261D 62%,#0B0F0D)}
+.voz svg{display:block;width:100%;height:auto}.voz text{font-family:Inter,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;border:1px solid var(--line2);background:var(--bg2);font-size:14.5px;color:var(--tx);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.chip[aria-pressed=true]{border-color:var(--ac);background:#132019;color:#CFF5E3}.chip:active{transform:scale(.97)}
+.chip:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip.sw1{border-style:dashed;border-color:var(--ac)}.chip.sw1[aria-pressed=true]{border-style:solid;background:var(--ac);color:#06110B;font-weight:600}
+.zt{min-height:4.7em;color:var(--tx)}.zt b{color:var(--ac)}
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.deal div{background:var(--bg2);padding:9px 10px;font-size:12.5px;color:var(--tx3)}.deal b{display:block;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
+.deal .chg b{color:var(--ac);animation:pop .45s var(--ease);transform-origin:left}
+.av.n{background:linear-gradient(135deg,#BFD8FF,#5B86D6);color:#0A1730}.msg .nm{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px;color:#BFD8FF}
+.msg .cn{display:block;font-size:12.5px;margin-top:5px;color:var(--tx3)}.msg.me .cn{color:#9FCDB6}
+.msg.mail{max-width:100%;align-self:stretch;border-radius:10px;padding:0;overflow:hidden}.msg.mail .as{display:block;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--tx2)}.msg.mail .bd{padding:10px 13px}
+.sys{align-self:center;text-align:center;font-size:13.5px;color:var(--tx2);background:var(--bg);border:1px dashed var(--line2);border-radius:12px;padding:9px 14px;max-width:92%;animation:in .42s var(--ease) both}
+.opt .cn{display:block;font-size:12.5px;color:var(--ac);margin-bottom:2px}
+.hoja{list-style:none;margin:12px 0}.hoja li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--tx2);font-size:15px}.hoja b{color:var(--tx);text-align:right}
+.can{display:grid;gap:10px}@media(min-width:660px){.can{grid-template-columns:repeat(3,1fr)}}
+.can h3{font-size:17px;margin:10px 0 6px}.can p{font-size:15px}.can .no{color:var(--tx3);margin-top:8px}.can svg{width:34px;height:34px;display:block}
+textarea{display:block;width:100%;min-height:132px;resize:vertical;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-top:8px}
+.lab{font-size:14.5px;font-weight:600;color:var(--tx);display:block;margin-top:6px}
+.chk{list-style:none;display:grid;gap:8px;margin:12px 0}.chk li{display:flex;gap:10px;font-size:15px;color:var(--tx2);padding:10px 12px;border-radius:12px;background:var(--mids)}.chk li.y{background:var(--acs)}.chk li::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--mid);color:#241a00;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}.chk li.y::before{content:"✓";background:var(--ac);color:#06110B}.chk b{color:var(--tx);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}.btn.g:hover{background:var(--bg2)}
+.btn{box-sizing:border-box;min-height:44px}
+.fin{white-space:pre-line;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--tx);margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="voz">
+    <svg viewBox="0 0 400 224" role="img" aria-label="Un mensaje escrito llega sin voz, como una línea plana. Quien lo lee le pone un tono, dibujado como una onda.">
+      <path d="M52 18H348a20 20 0 0 1 20 20V92a20 20 0 0 1-20 20H226L200 134L192 112H52a20 20 0 0 1-20-20V38a20 20 0 0 1 20-20Z" fill="#1F4634"/>
+      <path d="M52 18H348a20 20 0 0 1 20 20v4a20 20 0 0 0-20-20H52a20 20 0 0 0-20 20v-4a20 20 0 0 1 20-20Z" fill="#3DDC97" opacity=".55"/>
+      <text id="m1" x="52" y="62" font-size="21" font-weight="600" fill="#E9F1EC">Vale, como quieras.</text>
+      <text id="m2" x="52" y="88" font-size="16" fill="#B9F7DA"></text>
+      <text x="340" y="100" font-size="13" fill="#9FCDB6" text-anchor="end">21:47</text>
+      <path d="M0 172H186" stroke="#8C9C93" stroke-width="3" stroke-linecap="round"/>
+      <path id="onda" fill="none" stroke="#3DDC97" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="193" cy="172" r="7" fill="#E9F1EC"/>
+      <text x="16" y="212" font-size="13" fill="#A9B8AF">Lo que mandas: sin voz</text>
+      <text x="384" y="212" font-size="13" fill="#A9B8AF" text-anchor="end">Lo que oye quien lee</text>
+    </svg>
+  </div>
+  <div class="chips" id="lect" role="group" aria-label="Cómo llega la persona que lee"></div>
+  <p class="zt" id="zt" aria-live="polite"></p>
+  <h1>Sesión 15<br>Negociar sin voz</h1>
+  <p>Por WhatsApp y por email desaparece tu mejor herramienta: el tono. Hoy aprendes a ponerlo en palabras, a saber cuándo llamar y a cerrar por escrito.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> una proveedora sube su cuota</span>
+    <span class="pill"><b>Datos:</b> 19 de diciembre de 2026</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section aria-labelledby="k">
+  <h2 id="k">La idea en tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p>Quien lee pone la voz que le falta a tu mensaje, y la pone según su día. Di tú el tono con una etiqueta.</p></li>
+    <li><span class="n">2</span><p>Un mensaje, una idea y una sola pregunta. Si mandas tres, te contestarán a la más fácil.</p></li>
+    <li><span class="n">3</span><p>El chat abre, la llamada desatasca y el email cierra. Si algo se tuerce por escrito, deja de escribir y llama.</p></li>
+  </ul>
+</section>
+
+<section aria-labelledby="c">
+  <h2 id="c">Qué canal para qué</h2>
+  <div class="can">
+    <div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 6h24a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z" fill="#3DDC97"/><path d="M9 13h16M9 18h10" stroke="#06110B" stroke-width="2.4" stroke-linecap="round"/></svg><h3>WhatsApp: abrir</h3><p>Preguntas cortas, espejos, quedar para hablar y despertar a quien no contesta.</p><p class="no">No sirve para discutir ni para explicar una cifra difícil.</p></div>
+    <div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 3l5 1 2 7-4 3c2 4 4 6 8 8l3-4 7 2 1 5c0 3-3 6-6 6C13 30 4 20 3 9c0-3 3-6 6-6Z" fill="#F5C451"/></svg><h3>Llamada: desatascar</h3><p>Emociones, malentendidos y dinero. Cinco minutos evitan veinte mensajes.</p><p class="no">Lo hablado se olvida: escríbelo el mismo día.</p></div>
+    <div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="7" width="30" height="21" rx="3" fill="#BFD8FF"/><path d="M3 9l14 11L31 9" fill="none" stroke="#0A1730" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>Email: cerrar</h3><p>Propuestas con varias partes y el resumen del acuerdo: quién, qué, cuánto y cuándo.</p><p class="no">No lo mandes enfadado. Guárdalo en borradores hasta mañana.</p></div>
+  </div>
+  <p class="note">En un estudio de 2026 con 400 personas negociando por parejas, el texto dio peores resultados que la videollamada, el teléfono y el cara a cara.</p>
+</section>
+
+<section aria-labelledby="t">
+  <h2 id="t">El mismo enfado, dos mensajes</h2>
+  <p style="margin-bottom:14px">El pintor quedó en venir el lunes y hoy es miércoles.</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">Llevo dos días esperándote. ¿Por qué no avisas? ¿Vas a venir o no? ¿Y la pintura quién la paga??</div>
+      <div class="bubble">La pintura va incluida.</div>
+      <small>Tres preguntas: contesta a la cómoda. El «por qué» suena a bronca y sigues sin saber cuándo viene.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">Parece que se te ha complicado la semana. ¿Qué día puedes empezar seguro?</div>
+      <div class="bubble">Uf, sí, otra obra se alargó. El viernes a las 9.</div>
+      <div class="bubble me">Viernes a las 9, entonces. Te lo dejo por correo con el precio.</div>
+      <small>Una etiqueta pone el tono, una sola pregunta obtiene un día y el email fija lo acordado.</small>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="f">
+  <h2 id="f">Frases para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section aria-labelledby="s">
+  <h2 id="s">Simulador: la nueva tarifa de Nuria</h2>
+  <p>Caso ficticio. Tienes una tienda pequeña y Nuria te mantiene la web por 60&nbsp;€ al mes más IVA. Trabaja bien y quieres seguir con ella. Es complaciente: evita el conflicto, dice que sí enseguida y deja las cosas en el aire.</p>
+  <ul class="hoja">
+    <li><span>Tu objetivo</span><b>66 € o menos</b></li>
+    <li><span>Subir solo el IPC de noviembre (4 %)</span><b>62,40 €</b></li>
+    <li><span>Lo que más te preocupa</span><b>que la web se caiga y tarde en contestar</b></li>
+  </ul>
+  <p style="margin-bottom:14px">Fíjate en el canal: en dos momentos, <b style="color:var(--tx)">cambiar de canal es la mejor jugada</b>.</p>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av n" aria-hidden="true">N</div>
+      <div class="who"><b>Nuria</b><span id="canal">Email</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="deal" aria-label="Trato sobre la mesa">
+      <div id="d-p">Cuota al mes<b>75 €</b></div><div id="d-h">Si se cae la web<b>sin hablar</b></div><div id="d-e">Por escrito<b>no</b></div>
+    </div>
+    <div class="counters">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibr.</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-can"><b>0</b><span>canal</span></div>
+    </div>
+    <div class="chat" id="chat" role="log" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+</section>
+
+<section aria-labelledby="v">
+  <h2 id="v">Revisa tu mensaje antes de enviarlo</h2>
+  <p style="margin-bottom:14px">Escribe o pega uno tuyo. La revisión se hace en tu móvil: no se envía ni se guarda nada.</p>
+  <div class="card">
+    <div class="chips" id="rc" role="group" aria-label="Canal del mensaje"></div>
+    <label class="lab" for="tx">Tu mensaje (hay un ejemplo con fallos)</label>
+    <textarea id="tx" maxlength="1500" spellcheck="true"></textarea>
+    <ul class="chk" id="chk" aria-live="polite"></ul>
+    <div class="row"><button class="btn" id="cp" type="button">Copiar mensaje</button><button class="btn g" id="ej" type="button">Ver ejemplo corregido</button><button class="btn g" id="lim" type="button">Vaciar</button></div>
+    <p class="note">Busca patrones sencillos, no entiende el contexto. La última palabra es tuya.</p>
+  </div>
+</section>
+
+<section aria-labelledby="g">
+  <h2 id="g">Un «vale» por WhatsApp puede obligarte</h2>
+  <div class="card own">
+    <h3>Escribe como si lo fuera a leer un juez</h3>
+    <p>En España, por regla general, un contrato vale sea cual sea su forma si hay acuerdo sobre lo esencial. Un chat puede bastar. Algunos, como los de inmuebles, tienen además requisitos propios.</p>
+    <p>Un caso reciente: una mujer dejó su empleo tras aceptar por WhatsApp una oferta que retiraron a los cuatro días. Según Economist &amp; Jurist, el TSJ de Murcia condenó a la empresa a pagarle 8.927,48&nbsp;€.</p>
+    <p>Para conservar la prueba: no borres el chat, exporta la conversación entera y no te quedes solo con capturas, que se pueden discutir. Si todavía negocias, dilo: «Es una propuesta, lo confirmo por correo».</p>
+    <p>Es información general, no asesoramiento jurídico. Con mucho dinero en juego, consulta a un abogado.</p>
+  </div>
+</section>
+
+<section aria-labelledby="r">
+  <h2 id="r">Reto del día</h2>
+  <div class="card reto">
+    <h3>El creador que te dejó en visto</h3>
+    <p class="q">Invitas a un creador de contenido a probar Natural Life RP, tu servidor gratuito, en la beta de 18 plazas. Te contesta: «¡Suena genial! Ya te digo algo 👍». Han pasado cinco días y nada.</p>
+    <p>Responde aquí, en la conversación, con dos textos:</p>
+    <ul class="list" style="margin:10px 0"><li><b>Un WhatsApp de 25 palabras como mucho</b> que le invite a decir «no» y reabra la conversación.</li><li><b>El email de cierre</b> para cuando acepte: asunto y tres líneas con qué, cuándo y qué espera cada uno.</li></ul>
+    <p>Haré del creador 2–3 rondas y te pondré nota. Sin prometer visitas ni cifras que no tengas.</p>
+  </div>
+</section>
+
+<section aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <h3 id="a">Aprendizajes</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Por escrito, el tono se dice con palabras o lo inventa quien lee.</li>
+        <li>Una pregunta por mensaje. Lo que no cabe en un chat corto pide una llamada.</li>
+        <li>Un 👍 no es un acuerdo completo. El resumen por correo, confirmado, sí deja claro qué habéis pactado.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué mejorar</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 14: pedía un chat real en el que no supiste qué contestar. Ahora puedes pasarlo por el revisor.</li>
+        <li>Nuevo en el simulador: también eliges el canal, y al final te llevas el correo de cierre hecho.</li>
+        <li>Para la sesión 16 (cobrar a un amigo): piensa en una deuda real y trae la cantidad, la fecha y lo que se dijo, sin nombres.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (el caso de Nuria y las reglas por canal) con Crecimiento (la escena de la voz, el revisor y el reto); Calidad revisó la página a 390&nbsp;px, el mejor camino y 60 partidas al azar del simulador, el movimiento reducido, las fuentes y la ética: nada de promesas que no se puedan cumplir.</p>
+</section>
+
+<section class="src" aria-labelledby="fu">
+  <h2 id="fu" style="font-size:28px">Fuentes</h2>
+  <ul class="list">
+    <li><a href="https://ink.library.smu.edu.sg/sol_research/4831/" rel="noopener" target="_blank">Quek Anderson y Ngo (International Journal of Conflict Management, 2026)</a>: 200 parejas y cuatro canales. El cara a cara generó más confianza; la llamada, más valor que el cara a cara. He leído el resumen, no el artículo entero.</li>
+    <li><a href="https://wwws.law.northwestern.edu/faculty/fulltime/nadler/morris_nadler_schmoozeorlose.pdf" rel="noopener" target="_blank">Morris, Nadler, Kurtzberg y Thompson (2002)</a>: tras una llamada de cinco minutos para conocerse, se rompieron el 40,6&nbsp;% de las negociaciones por email, frente al 60,7&nbsp;% sin llamada. Es una pista, no una prueba: 60 parejas y una diferencia que los autores llaman marginal.</li>
+    <li><a href="https://www.pon.harvard.edu/daily/conflict-resolution/email-more-cons-than-pros/" rel="noopener" target="_blank">Harvard PON (06-08-2026; original de 2012)</a>: por email sobrestimamos lo bien que se entiende nuestro tono.</li>
+    <li><a href="https://www.ine.es/dyngs/Prensa/IPC1126.pdf" rel="noopener" target="_blank">INE (15-12-2026) · IPC de noviembre</a>: 4,0&nbsp;% anual; subyacente, 2,6&nbsp;%.</li>
+    <li><a href="https://www.economistjurist.es/actualidad-juridica/jurisprudencia/el-valor-vinculante-de-un-whatsapp-el-tsj-de-murcia-condena-a-una-empresa-a-reparar-el-dano-causado-por-la-revocacion-de-una-promesa-de-empleo/" rel="noopener" target="_blank">Economist &amp; Jurist (28-10-2026)</a>: la oferta de empleo por WhatsApp. He leído la noticia, no la sentencia.</li>
+    <li><a href="https://noticias.juridicas.com/external/nj_masterunizar/cc.l4t2.html" rel="noopener" target="_blank">Código Civil, artículos 1254 a 1280</a>: acuerdo y forma de los contratos. Sobre la prueba, <a href="https://www.ciberjuris.es/pruebas-whatsapp-juicios-validez-legal/" rel="noopener" target="_blank">CiberJuris (2026)</a>, que vende peritajes.</li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz, explicado con palabras propias.</li>
+  </ul>
+  <p class="note">Nuria, el pintor y sus precios son de práctica.</p>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)},tt;
+  function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},1600)}
+  function copy(t,f){try{navigator.clipboard.writeText(t).then(function(){f(true)},function(){f(false)})}catch(e){f(false)}}
+  function chips(box,L,cb){var B=L.map(function(t,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=function(){set(i);cb(i)};$(box).appendChild(b);return b});function set(i){B.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')})}set(0)}
+
+  /* Escena: la misma frase con tres lectores. [amplitud, picos, color] */
+  (function(){
+    var M=[[13,0,[61,220,151]],[22,.45,[245,196,81]],[33,1,[255,122,107]]],
+        N=['<b>Oye: «me parece bien».</b> Hoy has tenido suerte.','<b>Oye: «haz lo que te dé la gana».</b> Contestará seco, y tú no sabrás por qué.','<b>Oye: «me estás hartando».</b> La pelea empieza con un mensaje que tú escribiste tranquilo.'],
+        Y=['<b>Oye lo que querías decir.</b>','<b>Oye lo mismo, aunque vaya con prisa.</b> El tono ya no depende de su día.','<b>Le cuesta más leerlo como un ataque.</b> Has dicho el tono con palabras.'],
+        k=0,on=false,cur=[13,0,61,220,151],raf,t0=0;
+    function goal(){var m=M[k],g=M[0],q=on?.12:1;return [g[0]+(m[0]-g[0])*q,m[1]*q].concat(m[2].map(function(c,i){return g[2][i]+(c-g[2][i])*q}))}
+    function wave(ph){var d='',a=cur[0],j=cur[1];for(var x=0;x<=200;x+=4){var e=Math.min(1,x/26),s=Math.sin(x*.12+ph),z=2/Math.PI*Math.asin(Math.sin(x*.31+ph*1.7));d+=(x?'L':'M')+(200+x)+' '+(172-e*a*((1-j)*s+j*z)*.82).toFixed(1)}
+      $('onda').setAttribute('d',d);$('onda').setAttribute('stroke','rgb('+cur.slice(2).map(Math.round).join(',')+')')}
+    var vis=true;
+    function tick(t){raf=0;var g=goal();cur=cur.map(function(c,i){return c+(g[i]-c)*.12});wave(t*.0022);if(vis)raf=requestAnimationFrame(tick)}
+    function upd(){$('m2').textContent=on?'Me fío de ti en esto.':'';$('zt').innerHTML=(on?Y:N)[k];if(rm){cur=goal();wave(0)}}
+    chips('lect',['Lee tranquilo','Lee con prisa','Lee enfadado'],function(i){k=i;upd()});
+    var b=document.createElement('button');b.type='button';b.className='chip sw1';b.textContent='Di el tono con palabras';b.setAttribute('aria-pressed','false');b.onclick=function(){on=!on;b.setAttribute('aria-pressed',on?'true':'false');upd()};$('lect').appendChild(b);
+    upd();
+    if(!rm){if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(tick)}).observe($('onda').ownerSVGElement);raf=requestAnimationFrame(tick)}
+  })();
+
+  [["Parece que te ha costado escribirme esto.","etiqueta"],
+   ["¿Qué parte te hace dudar?","calibrada"],
+   ["¿Te parece mala idea hablarlo cinco minutos por teléfono?","cambiar de canal"],
+   ["¿Has descartado cerrarlo este mes?","te dejan en visto"],
+   ["No es un reproche, quiero entenderlo: ¿qué ha pasado con la entrega?","tono"],
+   ["¿Cómo lo dejamos apuntado para que no haya dudas?","concretar"],
+   ["Te resumo lo hablado en este correo. ¿Me dejo algo?","cierre"]
+  ].forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.onclick=function(){copy(f[0],function(ok){b.classList.toggle('ok',ok);b.querySelector('.u').textContent=ok?'copiada':'mantén pulsado';toast(ok?'Copiada':'No se ha podido copiar')})};
+    $('phr').appendChild(b);
+  });
+
+  /* Revisor de mensajes */
+  (function(){
+    var mail=0,t=$('tx'),MAL='Hola, te escribo OTRA VEZ porque no me has contestado. ¿Por qué no me dices nada? Lo necesito ya, pero si no puedes también me lo puedes decir. ¿Vas a venir o no???',BIEN='Parece que esta semana se te ha complicado. ¿Qué día te viene bien para venir?';
+    function rev(){
+      var s=t.value.trim(),L=[],n=s?s.split(/\s+/).length:0,max=mail?120:40,q=(s.match(/\?+/g)||[]).length;
+      function a(y,h){L.push('<li class="'+(y?'y':'n')+'"><span>'+h+'</span></li>')}
+      if(!s){$('chk').innerHTML='<li class="y"><span>Escribe algo y lo reviso al momento.</span></li>';return}
+      if(/\b\d{9}\b|\b\d{8}[A-Za-z]\b|\S+@\S+\.\S+|ES\d{2}[\s\d]{16,}/.test(s))a(0,'<b>Hay datos personales.</b> Quítalos si vas a pegar esto en otro sitio.');
+      n>max?a(0,'<b>'+n+' palabras.</b> Para '+(mail?'un email':'un chat')+' intenta quedarte en '+max+'. Si no cabe, llama.'):a(1,'<b>'+n+(n===1?' palabra':' palabras')+'.</b> Se lee de un vistazo.');
+      q===1?a(1,'<b>Una sola pregunta.</b> Sabrá qué contestar.'):q?a(0,'<b>'+q+' preguntas.</b> Deja la que de verdad necesitas.'):a(0,'<b>Sin pregunta.</b> Puede leerlo y no contestar. Termina con un «¿cómo…?» o un «¿qué…?».');
+      if(/¿[^?]*por qu[eé](?=[\s,?])/i.test(s))a(0,'<b>«¿Por qué…?»</b> suena a reproche. Cámbialo por «¿qué ha pasado con…?».');
+      else if(/¿\s*(?:y\s+)?(?:c[oó]mo|qu[eé])(?=\s)/i.test(s))a(1,'<b>Pregunta abierta.</b> Le haces pensar contigo.');
+      if(/(parece que|suena a|da la impresi[oó]n|no es un reproche)/i.test(s))a(1,'<b>Tono dicho con palabras.</b> No tendrá que imaginarlo.');
+      else a(0,'<b>Falta el tono.</b> Empieza por una etiqueta: «parece que…», «suena a que…».');
+      if(/(^|\s)pero(?=[\s,])/i.test(s))a(0,'<b>«Pero»</b> borra lo que va delante. Prueba con un punto y seguido.');
+      if(/(o si no|o me voy|última oportunidad|ahora mismo|urgente|lo necesito ya)/i.test(s))a(0,'<b>Mete prisa.</b> Da una fecha concreta y el motivo.');
+      if(/[!?]{2,}|(^|\s)[A-ZÁÉÍÓÚÑ]{3,}\s+[A-ZÁÉÍÓÚÑ]{3,}(?=[\s.,!?]|$)/.test(s))a(0,'<b>Mayúsculas o signos repetidos.</b> Por escrito son un grito.');
+      $('chk').innerHTML=L.join('');
+    }
+    chips('rc',['WhatsApp','Email'],function(i){mail=i;rev()});
+    t.value=MAL;t.oninput=rev;
+    $('ej').onclick=function(){var b=t.value===BIEN;t.value=b?MAL:BIEN;$('ej').textContent=b?'Ver ejemplo corregido':'Ver ejemplo con fallos';rev()};
+    $('lim').onclick=function(){t.value='';rev();t.focus()};
+    $('cp').onclick=function(){if(!t.value.trim()){toast('No hay nada que copiar');return}copy(t.value,function(ok){toast(ok?'Mensaje copiado':'No se ha podido copiar')})};
+    rev();
+  })();
+
+  /* Simulador */
+  var S,D,E='Email',W='WhatsApp',C='Llamada';
+  function eur(x){return (x%1?x.toFixed(2).replace('.',','):x)+' €'}
+  var T=[
+   {c:E,as:'Nueva tarifa 2027',them:'Hola: a partir de enero la cuota pasa de 60 a 75 € al mes, por el IPC. Cualquier cosa me dices. Un saludo, Nuria.',o:[
+     {t:'Gracias por avisar con tiempo, Nuria. ¿Por el IPC?',p:2,k:['esp'],s:'hor',r:'Bueno, el IPC y que este año le he dedicado a tu web muchas más horas de las que hablamos.',w:'g',x:'<b>Espejo con un gracias delante.</b> En persona bastan tres palabras. Por escrito, un espejo a secas suena a interrogatorio: el gracias pone el tono.'},
+     {t:'El IPC está en el 4 %, no en el 25 %. Esto no es serio.',p:.5,k:[],r:'Yo no miro esas tablas. Son mis precios nuevos.',w:'b',x:'<b>Tienes razón en el dato y pierdes la conversación.</b> Le acabas de decir que no es seria, y por correo se queda escrito.'},
+     {t:'Ok.',p:.2,k:[],r:'¡Genial! Pues en enero ya te paso la nueva 😊',w:'b',x:'<b>Dos letras que parecen un sí.</b> Tú querías decir «recibido». Ella ha leído «acepto».'}]},
+   {c:W,them:'Te escribo por aquí, que es más rápido. Espero que no te haya sentado mal 🙈',o:[
+     {t:'Parece que te ha costado mandarme ese correo.',p:2,k:['eti'],s:'apu',r:'Uf, llevaba una semana dándole vueltas. Me da mucho apuro hablar de dinero.',w:'g',x:'<b>Etiqueta.</b> Nombras lo que siente y se relaja. Ahora sabes que el correo seco era vergüenza, no dureza.'},
+     {t:'Te explico. Primero, la subida. Segundo, los fallos de marzo. Tercero, lo del logo. Cuarto…',p:.3,k:[],r:'Jo, cuánto texto. Luego lo leo con calma.',w:'b',x:'<b>Un muro de texto.</b> Cuatro temas a la vez. «Luego lo leo» suele querer decir que no.'},
+     {t:'Tranqui 😂😂',p:.5,k:[],r:'¡Ay, qué alivio! Entonces los 75, ¿no?',w:'m',x:'<b>Amable y ambiguo.</b> El emoji quita tensión, pero no dice qué piensas de la subida. Ella lo rellena a su favor.'}]},
+   {c:W,them:'Es que con los cambios de última hora se me van las tardes enteras.',o:[
+     {t:'¿Qué cambios son los que más tiempo te quitan?',p:2,k:['cal'],s:'fot',r:'Las fotos de los productos. Me llegan de una en una y a veces a las once de la noche.',w:'g',x:'<b>Pregunta calibrada, una sola.</b> El problema no era el IPC: eran tus fotos. Eso puedes arreglarlo tú sin pagar más.'},
+     {t:'¿Y por qué no me lo dijiste antes?',p:0,k:[],r:'No sé… Por no molestar. Perdona.',w:'b',x:'<b>«¿Por qué?» sin voz es un reproche.</b> Se disculpa y se cierra. Te quedas sin saber qué cambios eran.'},
+     {t:'Ya, pero todos vamos liados.',p:.2,k:[],r:'Ya. Bueno.',w:'b',x:'<b>El «pero» borra el «ya».</b> Y «Ya. Bueno.», con sus puntos, es una persona molesta.'}]},
+   {c:W,them:'Perdona, que por escrito parezco una borde y no quiero. No sé ni cómo explicártelo.',o:[
+     {t:'¿Te parece mala idea hablarlo cinco minutos?',ch:C,p:2,k:['can'],s:'lla',r:'¡Qué va, mucho mejor! Te llamo ahora.',w:'g',x:'<b>Cambias de canal y le dejas decir que no.</b> Ella misma te avisa de que el texto no le funciona. La voz arregla en cinco minutos lo que el chat enreda.'},
+     {t:'Prefiero que quede todo por escrito.',p:.6,k:[],r:'Vale, como quieras.',w:'m',x:'<b>Buena razón, mal momento.</b> Por escrito se cierra; ahora toca entenderse. ¿Con qué voz has leído ese «como quieras»?'},
+     {t:'[Nota de voz · 4:12]',p:.6,k:[],r:'Ahora no puedo oírla, luego la escucho.',w:'m',x:'<b>Tiene tu voz, pero no tiene la suya.</b> Cuatro minutos son otro muro, y además no puede interrumpirte.'}]},
+   {c:function(){return S.lla?C:W},them:'Con 75 me salen las cuentas. ¿Tú cómo lo ves?',o:[
+     {t:function(){return S.fot?'¿Cómo quedaría si te mando las fotos juntas, el día 1?':'¿Cómo lo hacemos para que te quite menos tiempo?'},p:function(){return S.fot?2:1.6},k:['cal'],d:function(){return {p:S.fot?66:69}},r:function(){return S.fot?'Me ahorraría media tarde cada semana. Así te lo dejo en 66.':'Si me mandas las fotos juntas el día 1, te lo dejo en 69.'},w:'g',x:function(){return S.fot?'<b>Cambias algo que te cuesta poco por algo que a ella le vale mucho.</b> Llegas a tu objetivo sin discutir su precio.':'<b>Buena pregunta: la solución la pone ella.</b> Si hubieras descubierto antes lo de las fotos, la propuesta habría sido tuya y más redonda.'}},
+     {t:'Con el IPC de noviembre salen 62,40. ¿Lo dejamos ahí?',p:1,k:[],d:{p:70},r:'Con eso no cubro las horas, de verdad. 70 es lo mínimo.',w:'m',x:'<b>Criterio correcto para el problema equivocado.</b> El IPC explica 2,40 €. El resto son horas, y de eso no has hablado.'},
+     {t:'Partimos la diferencia: 67,50.',p:.7,k:[],d:{p:67.5},r:'Venga, vale. 67,50.',w:'m',x:'<b>Rápido y a medias.</b> Las fotos seguirán llegando a las once de la noche, así que el año que viene volverá a subir.'}]},
+   {c:W,sys:'Quedó en confirmártelo por mensaje. Han pasado dos días: doble tic azul y silencio.',o:[
+     {t:'¿Has descartado cerrarlo antes de Navidad?',p:2,k:[],s:'rea',r:'¡No, no! Perdona, se me fue el santo al cielo. Lo cerramos hoy.',w:'g',x:'<b>Buscar el «no».</b> Contestar «no» es fácil y la devuelve a la conversación. Ni reprochas ni suplicas.'},
+     {t:'???',p:0,k:[],r:'Perdona, estoy a tope.',w:'b',x:'<b>Tres signos, un bufido.</b> A alguien que evita el conflicto le das un motivo más para no abrir el chat.'},
+     {t:'Hola, Nuria, ¿pudiste verlo?',p:.8,k:[],r:'¡Ay, sí! Luego te digo.',w:'m',x:'<b>Educado y fácil de aplazar.</b> Pregunta si lo vio, no si sigue en pie. Te llevas otro «luego».'}]},
+   {c:W,them:'Por mí, todo perfecto. Y si se cae la web, te atiendo rápido, ya sabes 😊',o:[
+     {t:'¿Rápido? ¿Cómo lo apuntamos para que nos sirva a los dos?',p:2,k:['esp','cal'],d:{h:'24 h'},r:'Pues… respuesta en 24 horas laborables. Así también me organizo yo.',w:'g',x:'<b>Espejo y «¿cómo?».</b> «Rápido» era un sí amable. Veinticuatro horas es un compromiso que se puede cumplir.'},
+     {t:'Perfecto, me fío.',p:.4,k:[],d:{h:'«rápido»'},r:'¡Gracias! 😊',w:'m',x:'<b>Simpático, y te deja igual.</b> Su «rápido» pueden ser tres días. Era justo lo que más te preocupaba.'},
+     {t:'Si tardas más de una hora, ese mes no pago.',p:.2,k:[],d:{h:'sin acuerdo'},r:'Uy, eso no te lo puedo prometer.',w:'b',x:'<b>Una amenaza al final del camino.</b> Pides algo imposible y pierdes lo que te habría dado con una pregunta.'}]},
+   {c:W,them:'Pues creo que ya está todo. ¿Quedamos así?',o:[
+     {t:function(){return 'Te mando el resumen: '+(S.fot?'tus tardes libres de fotos':'la cuota nueva')+', mi web atendida. ¿Me dejo algo?'},ch:E,p:2,k:function(){return S.fot&&S.apu?['can','eso']:['can']},d:{e:1},r:function(){return S.fot&&S.apu?'Eso es. No te dejas nada. Confirmado.':'Está todo. Confirmado.'},w:'g',x:function(){return S.fot&&S.apu?'<b>Email de cierre, con lo que le importa a ella.</b> Llega el «eso es» y queda escrito con su confirmación.':'<b>Buen cierre por email.</b> Ha faltado el «eso es»: para oírlo tenías que haber descubierto lo de las fotos y su apuro.'}},
+     {t:'👍',p:.3,k:[],r:'👍',w:'b',x:'<b>Dos pulgares.</b> En marzo cada uno recordará un precio. Habéis quedado, pero no se sabe bien en qué.'},
+     {t:'Mándame tú un contrato cuando puedas.',p:.9,k:[],r:'Vale… Cuando tenga un rato.',w:'m',x:'<b>Le pasas el trabajo a quien aplaza.</b> Quien escribe el resumen fija los detalles. Escríbelo tú.'}]}
+  ];
+  function v(a){return typeof a==='function'?a():a}
+  var i=0,pts=0,run=0,user=false,c={},chat=$('chat'),dock=$('dock'),prog=$('prog'),bar=$('bar');
+  function el(cls,h){var d=document.createElement('div');d.className=cls;d.innerHTML=h;chat.appendChild(d);return d}
+  function scroll(){if(!user)return;var s=$('sim').getBoundingClientRect();if(s.bottom>innerHeight)window.scrollBy({top:Math.min(s.bottom-innerHeight+16,320),behavior:rm?'auto':'smooth'})}
+  function pop(e,txt,k){e.querySelector('b').textContent=txt;e.classList.remove(k);void e.offsetWidth;e.classList.add(k)}
+  function later(f,ms){var r=run;setTimeout(function(){if(r===run)f()},rm?0:ms)}
+  function them(txt,ca,cb,as){$('canal').textContent=ca;var ty=el('typing','<i></i><i></i><i></i>');later(function(){ty.remove();
+    if(as)el('msg them mail','<span class="as">Asunto: '+as+'</span><div class="bd">'+txt+'</div>');else el('msg them','<span class="nm">Nuria</span>'+txt);scroll();cb&&cb()},650)}
+  function deal(n){
+    if('p' in n){D.p=n.p;pop($('d-p'),eur(D.p),'chg')}
+    if('h' in n){D.h=n.h;pop($('d-h'),D.h,'chg')}
+    if(n.e){D.e=1;pop($('d-e'),'sí','chg')}
+  }
+  function opts(){
+    var ca=v(T[i].c),box=document.createElement('div');box.className='opts';box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    T[i].o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v(o.t);
+      if(i===3||i===7){var s=document.createElement('span');s.className='cn';s.textContent=o.ch===C?'WhatsApp, para pasar a llamada':o.ch?'Por '+o.ch.toLowerCase():'Por '+ca;b.prepend(s)}
+      b.onclick=function(){pick(o)};box.appendChild(b)});
+    dock.innerHTML='';dock.appendChild(box);scroll();
+  }
+  function turn(){var t=T[i];if(t.sys){$('canal').textContent=v(t.c);el('sys',t.sys);scroll();later(opts,500)}else them(v(t.them),v(t.c),opts,t.as)}
+  function pick(o){
+    user=true;dock.innerHTML='';
+    var r=v(o.r),x=v(o.x),w=v(o.w),n=o.d?v(o.d):null,ca=o.ch===E?E:v(T[i].c);
+    el('msg me',v(o.t)+'<span class="cn">'+ca+'</span>');pts+=v(o.p);v(o.k).forEach(function(q){c[q]++;pop($('c-'+q),c[q],'pop')});
+    them(r,ca,function(){
+      if(o.s)S[o.s]=1;if(n)deal(n);
+      el('why '+w,x);scroll();i++;bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;later(turn,700)}else later(end,600);
+    });
+  }
+  function es(x){return x.toString().replace('.',',')}
+  function correo(){
+    return 'Asunto: Web 2027 · lo que hemos acordado\n\nHola, Nuria:\n\nTe resumo lo hablado:\n· Cuota: '+eur(D.p)+' al mes más IVA, desde enero.\n'+(D.h==='24 h'?'· Si se cae la web: respuesta en 24 horas laborables.':'· Si se cae la web: nos falta fijar un plazo. ¿Qué plazo puedes cumplir?')+(D.p===66||D.p===69?'\n· Fotos: te las mando todas juntas el día 1 de cada mes.':'')+'\n\n¿Me dejo algo? Si está bien, contéstame con un «confirmado».\n\nUn saludo';
+  }
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10,best=nota;
+    try{best=Math.max(nota,parseFloat(localStorage.getItem('neg-s15-best'))||0);localStorage.setItem('neg-s15-best',best)}catch(e){}
+    var m=nota>=9?'Has puesto el tono en palabras y has elegido bien el canal. Nuria sigue contigo y todo está claro.':nota>=6?'Buen camino. Mira qué quedó sin concretar y dónde tocaba cambiar de canal.':'Repite fijándote en dos cosas: una sola pregunta por mensaje y llamar cuando el chat se enreda.';
+    var ah=(75-D.p)*12;
+    dock.innerHTML='<div class="end"><p style="margin-bottom:4px">Nota final</p><div class="score">'+es(nota)+'<small>/10</small></div><p>'+m+'</p><ul class="hoja" style="text-align:left"><li><span>Cuota desde enero</span><b style="color:var(--'+(D.p<=66?'ac':'mid')+')">'+eur(D.p)+'</b></li><li><span>Menos que los 75 €, en un año</span><b>'+eur(ah)+'</b></li><li><span>Si se cae la web</span><b>'+(D.h==='24 h'?'respuesta en 24 h laborables':'sin plazo claro')+'</b></li><li><span>Confirmado por escrito</span><b>'+(D.e?'sí':'no')+'</b></li></ul><p style="font-size:14px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · «eso es» '+c.eso+' · cambios de canal '+c.can+'</p><p style="color:var(--tx);margin-bottom:0">'+(D.e?'El correo de cierre, para reutilizarlo:':'Este es el correo que faltó:')+'</p><div class="fin" id="fin"></div><div class="row" style="justify-content:center"><button class="btn" id="again" type="button">Repetir</button><button class="btn g" id="cc" type="button">Copiar correo</button></div><div class="best">Tu mejor nota: '+es(best)+'</div></div>';
+    $('fin').textContent=correo();$('again').onclick=start;$('cc').onclick=function(){copy(correo(),function(ok){toast(ok?'Correo copiado':'No se ha podido copiar')})};scroll();
+  }
+  function start(){
+    run++;i=0;pts=0;S={};D={p:75,h:'',e:0};c={esp:0,eti:0,cal:0,eso:0,can:0};
+    Object.keys(c).forEach(function(k){$('c-'+k).querySelector('b').textContent=0});
+    [['p','75 €'],['h','sin hablar'],['e','no']].forEach(function(q){var e=$('d-'+q[0]);e.className='';e.querySelector('b').textContent=q[1]});
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;turn();
+  }
+  start();
+})();
+
+</script>
+</body>
+</html>

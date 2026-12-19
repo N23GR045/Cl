@@ -48,7 +48,20 @@ Idea central: las personas deciden con la emoción y luego lo justifican; antes 
 16. **Estilos del otro**: analítico (prepara, odia sorpresas, el silencio le sirve para pensar: dale datos y tiempo), complaciente (relación primero, dice sí fácil: verifica la ejecución), asertivo (quiere ser escuchado, el tiempo es dinero: deja que hable y luego resume). Adaptarse a su estilo, no al propio.
 17. **Ficha de una página antes de negociar**: objetivo, resumen de la situación en 2 frases, auditoría de acusaciones (3–5 frases), 3–5 preguntas calibradas, plan de cifras (Ackerman) y elementos no monetarios para intercambiar.
 
+Antes de cerrar, recalcular el tope con las condiciones reales de la mesa (garantía, plazo, extras). Si el trato es peor que la MAAN, irse sin portazo. El tiempo ya gastado no cuenta.
+
 Cómo combinar con Harvard: Harvard da la estructura (intereses, MAAN, criterios objetivos); Voss da la parte emocional y las frases. Prepara con la sección 1 y negocia con 3b.
+
+## 3c. Negociar por escrito (WhatsApp y email)
+Por escrito falta la voz: quien lee pone el tono. El texto es el canal con peores resultados (Quek Anderson y Ngo, 2026, 400 personas), así que se usa para lo que sirve:
+- **Canal**: WhatsApp para abrir, preguntar corto, quedar y reactivar; llamada para emociones, malentendidos y cifras; email para propuestas con varias partes y para cerrar. Si el chat se tuerce, proponer hablar: «¿Te parece mala idea hablarlo cinco minutos?».
+- **Un mensaje = una idea y una sola pregunta.** Orientativo: hasta 40 palabras en chat y 120 en email. Si no cabe, llamada.
+- **Tono con palabras**: empezar por una etiqueta («parece que…») o decirlo («no es un reproche, quiero entenderlo»). Un espejo escrito lleva algo amable delante; a secas suena a interrogatorio.
+- **Evitar**: «¿por qué…?», «pero», «???», mayúsculas, «ok» o 👍 cuando solo se quiere decir «recibido», y notas de voz largas.
+- **Si no contesta**: pregunta orientada al «no» («¿Has descartado cerrarlo este mes?»). Nada de «¿pudiste verlo?» repetido.
+- **Vaguedades** («rápido», «ya te digo»): devolver la palabra y preguntar «¿cómo lo apuntamos?» hasta tener fecha, cifra o plazo.
+- **Enfadado**: borrador y al día siguiente.
+- **Un chat puede obligar**: en España el contrato vale, por regla general, sea cual sea su forma (art. 1278 CC). Si aún se negocia, escribir «es una propuesta, lo confirmo por correo». Conservar el chat entero, no solo capturas.
 
 ## 4. Guion
 Escribir el guion por canal (en persona, llamada, email, WhatsApp): apertura con auditoría de acusaciones, la petición con su justificación, 5 objeciones probables con respuesta (etiqueta + pregunta calibrada, no argumentos), frases para conceder y para decir que no sin cerrar la puerta, y cierre con verificación del «cómo». Mensajes listos para copiar (sin enviarlos nunca por él).
@@ -57,6 +70,7 @@ Escribir el guion por canal (en persona, llamada, email, WhatsApp): apertura con
 Si lo pide, hacer de la otra parte (dura pero realista, con el estilo probable: analítico, complaciente o asertivo), 2–3 rondas, y después nota de 0–10 con lo que mejorar, contando cuántos espejos, etiquetas y preguntas calibradas usó y si consiguió un «eso es». grill-me para poner la estrategia a prueba.
 
 ## 6. Cierre
+- Escribir tú el resumen el mismo día, aunque se haya hablado por teléfono, incluir lo que le importa al otro y acabar con «¿me dejo algo?» y petición de «confirmado».
 - Resumir el acuerdo por escrito (quién, qué, cuánto, cuándo, cómo se paga, qué pasa si no se cumple) y pedir confirmación escrita.
 - Si hay contrato, pasarlo por abogado-espana antes de firmar.
 - Compras entre particulares (coche, moto): revisión por un mecánico y informe del vehículo de la DGT (cargas) antes de la señal; contrato de compraventa con precio, kilómetros y lo que se entrega; el impuesto de transmisiones lo paga el comprador (abogado-espana).

@@ -16,6 +16,7 @@
 | 2026-12-12 | 12 | Negociación · Sesión 12 — Regateo Ackerman con números reales (recuperada el 13-12) | https://claude.ai/artifact/188FVCTYWRSMtSNqJzDyH5 |
 | 2026-12-15 | 13 | Negociación · Sesión 13 — Cisnes negros y puntos ciegos | https://claude.ai/artifact/UjXmvZhtRtiTMsEoE9hk3A |
 | 2026-12-17 | 14 | Negociación · Sesión 14 — Harvard + Voss: MAAN, ZOPA y criterios | https://claude.ai/artifact/EJwcxLc8mTVRuQBzqUM6EN |
+| 2026-12-19 | 15 | Negociación · Sesión 15 — Negociar por WhatsApp y email | https://claude.ai/artifact/AznVcDYVSaMz7fv9GqHzz5 |
 
 ## Extras (maratón)
 
@@ -29,3 +30,4 @@
 | Fecha | Sesión | Skill | Tipo | Estado |
 |---|---|---|---|---|
 | 2026-12-13 | 12 | negociacion (`skills-propuestas/negociacion/SKILL.md`) | mejora: Ackerman con reglas y cierre de compraventa | pendiente de guardar en la app |
+| 2026-12-19 | 15 | negociacion (`skills-propuestas/negociacion/SKILL.md`) | mejora: negociar por escrito y cierre por email; incluye la del 13-12 | pendiente de guardar en la app |
