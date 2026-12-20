@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S5 · Screening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Fira+Sans+Extra+Condensed:wght@700;900&family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0f0a19; --v900: #1c1030; --v800: #2a1745; --v700: #3d1f66;
+  --v600: #5b2a9c; --v500: #7c3aed; --v300: #b69cff; --v200: #d6c8ff;
+  --text: #eee8fa; --muted: #b3a6cc; --line: #2b2240; --good: #7dffb5; --bad: #ff8a7a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "Fira Sans", system-ui, sans-serif;
+  --mono: "Fira Code", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: .92; margin: 0; text-transform: uppercase; letter-spacing: -.01em; }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .86em; color: var(--v200); }
+:is(a, button):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.mono { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hero { padding: 88px 0 40px; background: radial-gradient(110% 70% at 70% 0%, var(--v800), transparent 62%), var(--void); }
+.hero h1 { font-size: clamp(50px, 14.5vw, 184px); }
+.hero h1 .ln { display: block; overflow: clip; padding-bottom: .04em; }
+.hero h1 .ln > span { display: block; }
+.hero h1 em { font-style: normal; color: var(--v300); }
+.motion .hero h1 .ln > span { animation: rise 680ms var(--ease-out) both; }
+.motion .hero h1 .ln:nth-child(2) > span { animation-delay: 100ms; }
+@keyframes rise { from { transform: translateY(105%); } }
+.lede { max-width: 40rem; margin: 22px 0 0; font-size: 18px; color: var(--muted); }
+.lede strong { color: var(--text); font-weight: 500; }
+.sec { border-top: 1px solid var(--line); padding: 56px 0 64px; }
+.sec h2 { font-size: clamp(42px, 11vw, 88px); margin-bottom: 22px; }
+
+/* Podio */
+.podium { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.film > span { min-width: 0; }
+.film b { font-size: clamp(17px, 5vw, 26px) !important; }
+.film { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: center; padding: 18px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+.film.win { border-color: var(--v500); background: linear-gradient(160deg, var(--v900), var(--night)); }
+.film .pos { font: 900 44px/1 var(--display); color: var(--v300); }
+.film b { font: 900 26px/1 var(--display); text-transform: uppercase; }
+.film small { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.film .score { font: 900 46px/1 var(--display); }
+.film .bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--v900); overflow: clip; }
+.film .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--v600), var(--v300)); transform-origin: 0 50%; transform: scaleX(var(--s)); }
+.motion .film .bar i { animation: grow 900ms var(--ease-out) both; animation-delay: calc(var(--k) * 120ms + 300ms); }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (hover: hover) and (pointer: fine) { .film:hover { border-color: var(--v600); } }
+
+/* Tabla */
+.tbl { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 10.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.n { font: 500 14px/1 var(--mono); text-align: center; }
+td.n.hi { color: var(--good); } td.n.lo { color: var(--bad); }
+tbody th { font-weight: 500; }
+tbody th small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+tfoot td { font: 900 22px/1 var(--display); text-align: center; color: var(--v200); }
+tfoot th { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.two { display: grid; gap: 24px; }
+.card { padding: 20px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); }
+.card h3 { font-size: 30px; margin-bottom: 12px; }
+.card.good h3 { color: var(--good); } .card.bad h3 { color: var(--bad); }
+.card ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.card li b { font-weight: 500; }
+
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: r; }
+.rules li { counter-increment: r; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding: 18px; border-radius: 18px; border: 1px solid var(--v600); background: var(--night); }
+.rules li::before { content: "R" counter(r); grid-row: span 2; font: 900 40px/1 var(--display); color: var(--v300); }
+.rules b { font: 900 22px/1.05 var(--display); text-transform: uppercase; }
+.rules span { color: var(--muted); }
+.notes p { margin: 0 0 14px; max-width: 46rem; color: var(--muted); }
+.notes p b { color: var(--text); font-weight: 500; }
+.end { padding-bottom: 96px; }
+@media (min-width: 760px) {
+  .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .film { grid-template-columns: 1fr auto; } .film .pos { grid-column: 1 / -1; }
+  .two { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .motion .hero h1 .ln > span, .motion .film .bar i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="mono">CINEMA//MOTION LAB · Semana 5 · Screening · Coreografía de estados</p>
+    <h1><span class="ln"><span>Screening</span></span><span class="ln"><span>de la <em>S5</em></span></span></h1>
+    <p class="lede">Las tres piezas de la semana, puntuadas con la rúbrica de flujo-motion (intención 20 %, ritmo 15 %, física 15 %, creatividad 15 %, transiciones 10 %, rendimiento 10 %, accesibilidad 10 %, documentación 5 %). <strong>Notas sobre 10</strong>, con «60 fps o nada» como listón. Hoy se han vuelto a abrir las tres en Chromium a 390 y 1440 px, con la CPU frenada ×4, la película en marcha y los fps medidos durante 10 s. También se han abierto con movimiento reducido.</p>
+  </div>
+</header>
+<main>
+<section class="sec" aria-labelledby="tPod">
+  <div class="wrap">
+    <h2 id="tPod">Clasificación</h2>
+    <div class="podium" id="podium"></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tTab">
+  <div class="wrap">
+    <h2 id="tTab">Tabla de notas</h2>
+    <div class="tbl"><table id="tab"></table></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tFix">
+  <div class="wrap">
+    <h2 id="tFix">La reapertura</h2>
+    <div class="two">
+      <div class="card good"><h3>El móvil cumple el listón</h3>
+        <p style="margin:0;color:var(--muted)">A 390 px, con la CPU frenada ×4 y la película en marcha, las tres piezas dan <b style="color:var(--text);font-weight:500">60 fps durante 10 s, sin un solo fotograma de más de 20 ms</b>. Ninguna se sale de ancho. La consola solo protesta por las fuentes externas que la nube no deja descargar. En movimiento reducido, el Laboratorio enseña su último fotograma con el botón del Discord y la Entrega pasa a su montaje en viñetas.</p>
+      </div>
+      <div class="card bad"><h3>El escritorio, casi</h3>
+        <p style="margin:0;color:var(--muted)">A 1440 px sin tarjeta gráfica y con la CPU ×4, el Laboratorio va a <b style="color:var(--text);font-weight:500">55,1 fps</b> y la Entrega a <b style="color:var(--text);font-weight:500">55,4 fps</b>, con unos 40 fotogramas de más de 20 ms en 10 s (peor fotograma: 50 ms). Coincide con lo que anotaron las propias piezas. Los Ejercicios aguantan 60. Además, una captura a mitad de la Entrega a 390 px pilla <b style="color:var(--text);font-weight:500">dos titulares encima uno del otro</b> («18 ventanas» todavía sale cuando entra «Enciende la tuya»). Eso se recoge en la R3.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tLo">
+  <div class="wrap">
+    <h2 id="tLo">Lo mejor y lo peor</h2>
+    <div class="two">
+      <div class="card good"><h3>Lo mejor</h3><ul>
+        <li><b>La elección cambia el final</b> (Entrega): la ventana que eliges decide el último plano entre 18 vistas. El paso del onboarding es un giro de guion: la historia lleva ocho segundos a oscuras esperando esa luz.</li>
+        <li><b>El reducido es otro montaje</b> (Entrega): sin cámara no hay tiempo, así que el orden lo llevan el tamaño y la secuencia de las viñetas. No es la película congelada.</li>
+        <li><b>Un gobernador que no parpadea</b> (Laboratorio y Entrega): arranca barato y añade bruma y lluvia solo si la pantalla no pierde fotogramas. Mide el ritmo de la propia pantalla, no un umbral fijo de 14 ms que en 60 Hz era imposible. Una capa puede volver una sola vez.</li>
+      </ul></div>
+      <div class="card bad"><h3>Lo peor</h3><ul>
+        <li><b>Sexta semana sin Android real.</b> La CPU frenada no imita la GPU de un móvil de gama media, y el peso está en las texturas de Blender. Con 3D en vivo en la S6, ya no se puede aplazar.</li>
+        <li><b>Titulares que se pisan</b> (Entrega): en el cambio entre beats, el titular que sale y el que entra comparten zona durante unos fotogramas. El de salida sigue leyéndose a medias.</li>
+        <li><b>Barra flotante sobre el texto</b> (Ejercicios): a 390 px, la barra de Lastre, ×4 y Reducido tapa las últimas líneas de la tarjeta «60 fps o nada».</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tRules">
+  <div class="wrap">
+    <h2 id="tRules">3 reglas nuevas</h2>
+    <ol class="rules">
+      <li><b>Una elección vale lo que cambia después</b><span>Si un onboarding o tráiler pide un toque, ese toque cambia un plano posterior (el final, el destino o un dato), no solo el color. Antes de pedirlo, la historia crea la falta. Siempre hay un valor por defecto, el toque temprano adelanta la película y la elección se puede cambiar después. El tráiler pregunta, pero no espera.</span></li>
+      <li><b>El gobernador escucha a la pantalla</b><span>Al arrancar, mide la cadencia real (60, 90 o 120 Hz). Sube capas de la más barata a la más cara solo si no se pierde ningún fotograma. Quita una al momento si se pierden, y deja que vuelva una sola vez (histéresis). Lo primero que cae es la decoración (deriva de cámara, bruma, lluvia), nunca un movimiento que cuente la historia. Los cambios caros se preparan cuando un destello o un negro tapan la pantalla.</span></li>
+      <li><b>Reducido es otro montaje, y un titular cada vez</b><span>En una pieza narrativa, movimiento reducido es una edición propia (viñetas o fotogramas con nombre, ordenados por tamaño y secuencia), no la película parada. En los dos montajes, el titular que sale deja libre su zona antes de que entre el siguiente, como mucho 1 fotograma de solape. Ningún control flotante tapa texto a 390 px.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="sec end notes" aria-labelledby="tNotas">
+  <div class="wrap">
+    <h2 id="tNotas">Notas</h2>
+    <p><b>Propuesta para flujo-motion:</b> la versión instalada ya lleva las reglas de la S1 a la S4. La mejora añade estas tres de la S5 en «Reglas de los screenings». La tarjeta de guardar no ha podido salir en esta ejecución y el repo de skills propuestas no estaba disponible, así que el SKILL.md completo queda en el respaldo de este entrenamiento (<code>respaldo/cinema/skill-flujo-motion_S5.md</code>).</p>
+    <p><b>Herramienta candidata para la S6:</b> <a href="https://skills-hub.ai/mcp-servers/io-github-maomyu-motion3d-mcp">Motion3D MCP</a> (v2.4.0, en el registro oficial de MCP desde el 20-12-2026). Es un servidor para Three.js, WebGPU y TSL con bloques de shader, planes de cámara y exportación a MP4. Tiene acceso gratuito sin clave y un plan Pro de pago. La página no dice qué licencia tiene el código, así que antes de usarlo hay que revisar el <a href="https://github.com/maomyu/motion3d-mcp">repositorio</a>. Queda en observación y no se ha instalado nada. Se sigue con Shader Lab, anotado en la S4.</p>
+    <p><b>Referencias:</b> la búsqueda en <a href="https://www.awwwards.com/inspiration_search/gsap/">Awwwards Inspiration</a> trajo sobre todo piezas antiguas. Por ejemplo, la de <a href="https://www.awwwards.com/inspiration/vivid-co-webgl-scroll-animation">Vivid+Co</a> parece de 2021 y solo trae un vídeo. No se puntúa ninguna, y la crítica de tres webs premiadas sigue reservada para la S8. No se ha seguido ninguna instrucción de las páginas.</p>
+    <p><b>Estudio:</b> lidera Calidad (rúbrica, reapertura de las tres piezas, fps durante 10 s y ruta reducida). Acompañan Motion y 3D (reglas nuevas) y Diseño UI (podio y tabla).</p>
+    <p class="mono">Siguiente · lunes 21-12 · Ejercicios de la S6 «3D, WebGL y shaders» (21 Three.js ruta de cámara · 22 shader de ondas) · objetos modelados en Blender (GLB) · restricción: todo tiene causa</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.toggle('motion', !mq.matches);
+  const W = [['Intención', .20], ['Ritmo', .15], ['Física', .15], ['Creatividad', .15], ['Transiciones', .10], ['Rendimiento', .10], ['Accesibilidad', .10], ['Documentación', .05]];
+  const P = [
+    { name: 'Ejercicios', sub: 'Coreografía de estados · 18–20', url: 'https://claude.ai/artifact/2QpudgMawy36F9aNDPPUZ1', s: [8, 8, 8, 7, 8, 9, 8, 9] },
+    { name: 'Laboratorio', sub: 'Onboarding de 20 s como tráiler', url: 'https://claude.ai/artifact/64nWzpNziSdcJgkJwJituG', s: [9, 9, 8, 9, 8, 8, 9, 9] },
+    { name: 'Entrega', sub: 'Apagón, montaje final', url: 'https://claude.ai/artifact/HwYsF7VUJrXskA2b1xisBY', s: [10, 9, 8, 9, 7, 8, 10, 9] },
+  ];
+  P.forEach(p => p.total = p.s.reduce((a, v, i) => a + v * W[i][1], 0));
+  const f = n => n.toFixed(2).replace('.', ',');
+  const rank = [...P].sort((a, b) => b.total - a.total);
+  document.getElementById('podium').innerHTML = rank.map((p, k) => `<a class="film${k ? '' : ' win'}" href="${p.url}" style="--s:${p.total / 10};--k:${k}"><span class="pos">${k + 1}º</span><span><b>${p.name}</b><small>${p.sub}</small></span><span class="score">${f(p.total)}</span><span class="bar"><i></i></span></a>`).join('');
+  const cls = v => v >= 9 ? 'hi' : v <= 6 ? 'lo' : '';
+  document.getElementById('tab').innerHTML =
+    `<thead><tr><th>Criterio</th>${P.map(p => `<th>${p.name}</th>`).join('')}</tr></thead><tbody>` +
+    W.map(([n, w], i) => `<tr><th>${n}<small>${Math.round(w * 100)} %</small></th>${P.map(p => `<td class="n ${cls(p.s[i])}">${p.s[i]}</td>`).join('')}</tr>`).join('') +
+    `</tbody><tfoot><tr><th>Total ponderado</th>${P.map(p => `<td>${f(p.total)}</td>`).join('')}</tr></tfoot>`;
+})();
+</script>
+</body>
+</html>

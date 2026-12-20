@@ -30,3 +30,6 @@ Propuesta de mejora de skill del Screening S4: `skill-flujo-motion_S4.md` (regla
 | 2026-12-14 | S5 · Ejercicios | CINEMA · S5 · Ejercicios — Coreografía de estados | https://claude.ai/artifact/2QpudgMawy36F9aNDPPUZ1 | 2026-12-14_S5-ejercicios.html |
 | 2026-12-16 | S5 · Laboratorio | CINEMA · S5 · Laboratorio — Onboarding de 20 s como tráiler | https://claude.ai/artifact/64nWzpNziSdcJgkJwJituG | 2026-12-16_S5-laboratorio.html (+ póster 2026-12-16_S5-laboratorio_poster.webp y script de Blender 2026-12-16_S5-laboratorio_blender.py) |
 | 2026-12-18 | S5 · Entrega | CINEMA · S5 · Entrega — Apagón, montaje final | https://claude.ai/artifact/HwYsF7VUJrXskA2b1xisBY | 2026-12-18_S5-entrega.html (+ clip vertical 2026-12-18_S5-entrega_vertical.mp4, póster 2026-12-18_S5-entrega_poster.png y script de Blender 2026-12-18_S5-entrega_blender.py) |
+| 2026-12-20 | S5 · Screening | CINEMA · S5 · Screening | https://claude.ai/artifact/SK96XPDWqbdk1UvHZEALmE | 2026-12-20_S5-screening.html |
+
+Propuesta de mejora de skill del Screening S5: `skill-flujo-motion_S5.md` (reglas S1–S5; mejora de flujo-motion, pendiente de guardar en la app; el repo claude-conversaciones no estaba disponible en esta ejecución).
