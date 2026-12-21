@@ -33,3 +33,4 @@ Propuesta de mejora de skill del Screening S4: `skill-flujo-motion_S4.md` (regla
 | 2026-12-20 | S5 · Screening | CINEMA · S5 · Screening | https://claude.ai/artifact/SK96XPDWqbdk1UvHZEALmE | 2026-12-20_S5-screening.html |
 
 Propuesta de mejora de skill del Screening S5: `skill-flujo-motion_S5.md` (reglas S1–S5; mejora de flujo-motion, pendiente de guardar en la app; el repo claude-conversaciones no estaba disponible en esta ejecución).
+| 2026-12-21 | S6 · Ejercicios | CINEMA · S6 · Ejercicios — Todo tiene causa | https://claude.ai/artifact/AM88tYFH4NEqHrV4YNq1pu | 2026-12-21_S6-ejercicios.html (+ script de Blender 2026-12-21_S6-ejercicios_blender.py y póster cenital 2026-12-21_S6-ejercicios_poster.webp) |
