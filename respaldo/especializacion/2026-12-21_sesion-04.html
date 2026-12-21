@@ -1,0 +1,152 @@
+<title>Especialización · Sesión 4 — Patrón director</title>
+<meta name="claude:search" content="Sesión de formación sobre el patrón director para coordinar muchas skills de agente. Enseña a elegir una skill líder, sus compañeras y la puerta de control, con un examen a ciegas de tres versiones, un caso resuelto de una app de deudas y un ejercicio interactivo. Ficha técnica en blanco, negro y rojo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hang{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.hang{grid-template-columns:260px minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;align-content:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);overflow-x:auto;line-height:1.5;margin:0}
+.desc{background:var(--panel);padding:12px 14px;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.desc.bad{border-left:4px solid var(--mute)}.desc.good{border-left:4px solid var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.y{color:var(--red)}.n{color:var(--mute)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.r{border-top-color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .6s ease}}
+.chain{display:grid;gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.st{padding:16px 0 18px;display:grid;gap:4px 24px;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.st{grid-template-columns:230px 150px minmax(0,1fr);align-items:center}}
+.st b.n2{font-stretch:112%;font-weight:800;font-size:20px}.st .num{font-size:40px}
+.st p{margin:0}.gate{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.gate .num{color:var(--bg)}
+.gate.bad{background:var(--red);color:#fff}:root .gate.bad .num{color:#fff}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}.bar.r i{background:var(--red)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#msg{min-height:8.5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead+p{margin-top:12px}
+@media(max-width:600px){.stack td{display:block;padding:4px 0}.stack td::before{display:block}}
+.huge{font-stretch:112%;font-weight:800;font-size:clamp(88px,17vw,190px);line-height:.85;color:var(--red);font-variant-numeric:tabular-nums}
+.field{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;max-width:520px}.field i{aspect-ratio:1;background:var(--ink)}.field i.x{background:none;border:3px dashed var(--red)}
+.hero{display:grid;gap:clamp(24px,4vw,56px);margin-top:28px;border-top:2px solid var(--ink);padding-top:24px}@media(min-width:700px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center}}
+#caso{min-height:9em;margin-top:8px}#caso b{display:block;font-size:20px;margin-bottom:4px}
+a{overflow-wrap:anywhere}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:28px;border-bottom:2px solid var(--ink);max-width:900px}
+.duo .sheet{background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 9px)}.duo .new .sheet{background:repeating-linear-gradient(var(--red) 0 3px,transparent 3px 9px)}
+.duo .num{margin-bottom:4px}.duo .cap{margin-bottom:12px}
+.ver{display:grid;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.ver{grid-template-columns:260px minmax(0,1fr) 90px;align-items:center}}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:22px;height:22px;background:var(--ink)}.dots i.x{background:none;border:3px solid var(--red)}
+.st .pill{justify-self:start}
+.fin{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.fin .dots i{background:var(--bg)}.fin .cap{color:inherit}
+</style>
+<section class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 6 Orquestación multi-skill · Sesión 1 de 3 · lunes 21-12-2026</p>
+<h1>Tu director acierta igual con la mitad de texto</h1>
+<p class="lead">Tienes 140 skills. Hice un examen a ciegas del director que las reparte. Añadirle rutas lo empeoró un poco. Quitarle las que sobraban lo dejó al menos igual de bueno y mucho más ligero.</p>
+<div class="duo"><div><div class="num">13.512</div><div class="cap">caracteres, director actual</div><div class="sheet" style="height:300px"></div></div>
+<div class="new"><div class="num r">7.125</div><div class="cap">caracteres, director propuesto (−47 %)</div><div class="sheet" style="height:158px"></div></div></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Objetivo</h2><p>Que una petición corta active a la skill correcta, con las compañeras justas y alguien que pueda parar la entrega.</p>
+<h3>Las cuatro piezas</h3><ul class="tight">
+<li><b>Líder.</b> Una sola skill, la que hace el entregable.</li>
+<li><b>Compañeras.</b> Cada una recibe una pieza y deja otra. Si no deja nada, sobra.</li>
+<li><b>Puerta.</b> Quién puede parar la entrega y con qué criterio.</li>
+<li><b>Fases.</b> Cada skill se lee cuando le toca. Lo cargado se queda en la conversación.</li></ul></div>
+<div><h2>El fallo de partida</h2><p>Dos skills decían ser «punto de entrada»: director-de-flujos y estudio-agentes. Una tercera, auto-prompt, se activa con cada mensaje. Además se llamaban en círculo: auto-prompt mandaba al director, el director al estudio y el estudio a auto-prompt.</p>
+<p>Ahora hay una sola vuelta. <b>auto-prompt</b> aclara la petición, el <b>director</b> elige la ruta y <b>estudio-agentes</b> entra solo cuando compiten varios enfoques. Ninguna vuelve atrás.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap"><h2>El examen a ciegas</h2>
+<p class="lead">Escribí las respuestas esperadas antes de probar. Luego varios agentes que no sabían qué versión leían repartieron las mismas peticiones. Cada cuadro es una petición; el hueco rojo, un fallo.</p>
+<div style="margin-top:20px"><div class="ver "><div><b>Actual, 1.ª pasada</b><div class="cap">14 peticiones</div></div><div class="dots" role="img" aria-label="13 de 14 correctas"><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" style="font-size:28px">13/14</div></div><div class="ver "><div><b>Ampliada con 13 rutas</b><div class="cap">14 peticiones · descartada</div></div><div class="dots" role="img" aria-label="12 de 14 correctas"><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" style="font-size:28px">12/14</div></div><div class="ver "><div><b>Actual, 2.ª pasada</b><div class="cap">20 peticiones</div></div><div class="dots" role="img" aria-label="18 de 20 correctas"><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" style="font-size:28px">18/20</div></div><div class="ver "><div><b>Corta, 1.ª pasada</b><div class="cap">20 peticiones</div></div><div class="dots" role="img" aria-label="20 de 20 correctas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" style="font-size:28px">20/20</div></div><div class="ver "><div><b>Corta, 2.ª pasada</b><div class="cap">20 peticiones</div></div><div class="dots" role="img" aria-label="19 de 20 correctas"><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" style="font-size:28px">19/20</div></div><div class="ver fin"><div><b>Corta y corregida</b><div class="cap">20 peticiones · la que se entrega</div></div><div class="dots" role="img" aria-label="20 de 20 correctas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" style="font-size:28px">20/20</div></div></div>
+<div class="hang"><h3 style="margin:0">Cómo leerlo</h3><div><p style="margin-top:0">La diferencia entre 18 y 20 es pequeña y cabe en el azar: hay una sola pasada de la versión final. Lo que sí sostiene el examen es que <b>recortar no rompió el reparto</b>.</p>
+<p>La versión final eligió 52 skills en las 20 peticiones; la actual, 66. Entre las dos pasadas de la versión corta anterior hubo 61 y 69, así que ese ahorro también necesita más pruebas.</p>
+<p>Las respuestas correctas las puse yo, que también escribí las versiones. Y se probó el reparto, no el trabajo terminado.</p></div></div>
+</div></section>
+
+<section class="band rule"><div class="wrap"><h2>¿Quién lidera?</h2><p>Seis peticiones del examen. Elige antes de mirar.</p>
+<div class="tabs" id="tabs"></div><div class="desc good" id="caso" aria-live="polite"></div>
+<div class="tabs" id="resp"></div></div></section>
+
+<section class="band rule"><div class="wrap"><h2>Caso resuelto: Reparto de Deudas</h2>
+<p class="lead">«Mete el reparto de la cena con céntimos y sácame el APK.»</p>
+<div class="chain">
+<div class="st"><b class="n2">flujo-ingenieria</b><span class="pill y">Líder</span><p>Recibe la regla. Deja la función y sus tests. 10,00 € entre 3 debe dar 3,34 + 3,33 + 3,33 y sumar 10,00.</p></div>
+<div class="st"><b class="n2">flujo-web-completo</b><span class="pill">Compañera</span><p>Recibe la función con los tests en verde. Deja la pantalla que la usa.</p></div>
+<div class="st"><b class="n2">auditoria-clics</b><span class="pill">Compañera</span><p>Recibe la pantalla. Deja la lista de botones que no guardan lo que dicen.</p></div>
+<div class="st"><b class="n2">web-a-apk</b><span class="pill">Compañera</span><p>Recibe la app corregida. Deja el APK.</p></div>
+<div class="st"><b class="n2">auditor-seguridad</b><span class="pill">Compañera</span><p>Recibe la app y el APK. Deja los hallazgos: son datos de otras personas.</p></div>
+<div class="st gate"><b class="n2">auditoria-produccion</b><span class="pill">Puerta</span><p>No se entrega si un test falla, si la suma no cuadra o si queda un hallazgo crítico.</p></div></div>
+<p class="small">Es la ruta, todavía sin ejecutar: hoy no tuve acceso al repositorio de la app. El reparto con céntimos se programa el 30-12, con los tests primero.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap"><h2>Lo que dicen las fuentes</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Fuente</th><th>Dato</th><th>Qué me llevo</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/pdf/2612.10543">gwSkills</a>, preprint, diciembre de 2026</td><td>Con 307 skills instaladas, el agente cargó las necesarias en 2 de 24 tareas. Con un modelo que elegía por él, en 23 de 24.</td><td>Con muchas skills hace falta alguien que reparta. Ojo: probaron un modelo pequeño y un repartidor externo, no un texto como el tuyo.</td></tr>
+<tr><td><a href="https://arxiv.org/html/2610.11647v1">One Skill Too Many</a>, preprint, 8-10-2026</td><td>Una skill parecida desvía una de cada cinco ejecuciones. La respuesta final casi nunca lo dice: 0,9 % de esos casos.</td><td>Un solo líder, y decir cuál se usó.</td></tr>
+<tr><td><a href="https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them">Anthropic, sistemas multiagente</a>, 23-1-2026</td><td>Usar varios agentes suele gastar entre 3 y 10 veces más tokens.</td><td>El director es texto en el mismo hilo. Los agentes reales, solo con trabajo que se pueda aislar.</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/skills.md">Documentación de skills de Claude Code</a></td><td>Una skill cargada permanece en la conversación en los turnos siguientes.</td><td>Cargar por fases.</td></tr>
+</tbody></table></div></div></section>
+
+<section class="band rule"><div class="wrap"><h2>Entregables</h2><div class="grid2">
+<div class="box r"><h3>director-de-flujos, mejorada</h3><p>Orden de entrada, ficha de ruta y una tabla que solo resuelve choques entre skills parecidas. Para lo demás manda la descripción de cada skill, así que una nueva sirve desde el primer día. Conserva tus reglas de nivel máximo, todo gratis y nada inventado.</p></div>
+<div class="box"><h3>estudio-agentes, mejorada</h3><p>Deja de presentarse como entrada. Entra cuando compiten enfoques y no inventa notas de opciones que nadie comparó. Suma las skills legales, los diagramas y el informe semanal.</p></div></div></div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Aprendizajes</h2><ul class="tight"><li>Mi primera mejora era peor. Sin examen la habría entregado.</li><li>Una ruta escrita a mano sobra si la descripción de la skill ya es clara.</li><li>El director vale para los choques y las cadenas, que es lo que una descripción suelta no puede decidir.</li></ul></div>
+<div><h2>Qué mejorar</h2><ul class="tight"><li>En la paleta de Aurora OS, la versión final dejó fuera accesibilidad, y en la pantalla de Desmulta, también ux-copy. El examen no lo castigó y debería.</li><li>auto-prompt aún pide leer todas las skills al principio. Choca con cargar por fases.</li><li>Falta una regla para añadir una pantalla a una app que ya existe.</li></ul></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Estudio</h2><p>Estudio: lidera <b>Ingeniería</b> con creador-agentes y skill-creator. <b>Seguridad</b> aplica blindaje-web a lo leído fuera. <b>Calidad audita</b> con el examen a ciegas. Gana la versión corta (20/20) frente a la ampliada (12/14).</p></div>
+<div><h2>Miércoles 23-12</h2><p>Análisis en paralelo con subagentes y síntesis: cuándo compensa pagar varios agentes y cómo juntar respuestas que se contradicen.</p></div>
+</div></section>
+<script>{
+const C=[["Multa y Desmulta","Me ha llegado una multa de 100 €. Dime si hay motivos para recurrir y mételo en una pantalla de Desmulta.",["flujo-web-completo","leyes-trafico-dgt","abogado-espana"],1,"Lidera el tema, porque de ahí salen los datos. La pantalla acompaña."],
+["El céntimo","En Reparto de Deudas, si divido 10 € entre 3 falta un céntimo.",["threat-model-fintech","auditoria-clics","flujo-ingenieria"],2,"Es lógica. Un test que falle, el arreglo y el test en verde."],
+["Botón muerto","En mi calendario laboral, el botón de guardar turno no hace nada.",["auditoria-clics","flujo-ingenieria","mejorar-ui"],0,"Primero se sigue la cadena del clic. flujo-ingenieria entra después, con el arreglo."],
+["Skill de GitHub","He visto una skill que hace facturas, instálamela.",["skill-creator","find-skills","docs"],1,"find-skills la busca y blindaje-web la revisa antes de instalar nada."],
+["Servidores de rol","Mira qué hacen en TikTok los servidores que más crecen y dame ideas.",["auditoria-perfil","radar-tendencias","flujo-contenido-redes"],1,"Es un nicho entero, no una cuenta. explorador-redes le recoge las piezas antes."],
+["Solo un texto","Cambia el texto del botón a «Guardar», solo eso.",["ux-copy","flujo-web-completo","Ninguna"],2,"Respuesta directa. Saber cuándo no activarse también es enrutar."]];
+const T=document.getElementById('tabs'),B=document.getElementById('caso'),R=document.getElementById('resp');let i=0;
+const mk=(p,t,f,on)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=f;p.append(b)};
+const draw=r=>{T.replaceChildren();R.replaceChildren();C.forEach((c,k)=>mk(T,c[0],()=>{i=k;draw()},k===i));const c=C[i];
+const h=document.createElement('b'),p=document.createElement('span');h.textContent=r===undefined?c[0]:(r===c[3]?'Sí: ':'Mejor ')+c[2][c[3]];p.textContent=r===undefined?c[1]:c[4];B.replaceChildren(h,p);
+c[2].forEach((x,k)=>mk(R,x,()=>draw(k),k===r))};draw();
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}</script>

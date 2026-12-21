@@ -1,0 +1,321 @@
+[
+{
+"id": 1,
+"q": "me ha llegado una multa de 100 € por exceso de velocidad. dime si hay motivos para recurrir y mete esa explicación en una pantalla de Desmulta",
+"lider": [
+"leyes-trafico-dgt"
+],
+"incluye": [
+[
+"flujo-web-completo",
+"ux-copy",
+"diseno-interfaz"
+]
+],
+"no": [],
+"max": 8,
+"tipo": "cambiada"
+},
+{
+"id": 2,
+"q": "en reparto de deudas, si divido 10 € entre 3 falta un céntimo. arréglalo",
+"lider": [
+"flujo-ingenieria",
+"ingenieria-addy"
+],
+"incluye": [],
+"no": [
+"marketing-conductual",
+"flujo-web-completo"
+],
+"max": 6,
+"tipo": "control"
+},
+{
+"id": 3,
+"q": "analiza el riesgo de este proyecto: Reparto de Deudas",
+"lider": [
+"threat-model-fintech",
+"auditor-seguridad"
+],
+"incluye": [
+[
+"threat-model-fintech"
+],
+[
+"auditor-seguridad"
+],
+[
+"modelo-financiero"
+]
+],
+"no": [],
+"max": 8,
+"tipo": "cambiada"
+},
+{
+"id": 4,
+"q": "mira qué están haciendo en TikTok los servidores de rol que más crecen y dame ideas para Natural Life",
+"lider": [
+"radar-tendencias",
+"explorador-redes"
+],
+"incluye": [
+[
+"explorador-redes"
+],
+[
+"radar-tendencias"
+],
+[
+"blindaje-web"
+]
+],
+"no": [
+"auditor-seguridad"
+],
+"max": 8,
+"tipo": "cambiada"
+},
+{
+"id": 5,
+"q": "saca los precios de cambiar la distribución de estas 6 webs de talleres y ponlos en una tabla para Averías Comunes",
+"lider": [
+"extractor-web"
+],
+"incluye": [
+[
+"blindaje-web"
+]
+],
+"no": [
+"flujo-web-completo"
+],
+"max": 6,
+"tipo": "cambiada"
+},
+{
+"id": 6,
+"q": "he visto una skill en github que hace facturas, instálamela",
+"lider": [
+"blindaje-web",
+"find-skills"
+],
+"incluye": [
+[
+"blindaje-web"
+]
+],
+"no": [],
+"max": 5,
+"tipo": "cambiada"
+},
+{
+"id": 7,
+"q": "ya tengo el vídeo montado, súbelo a TikTok y a Reels",
+"lider": [
+"publicar-video-corto"
+],
+"incluye": [],
+"no": [
+"video",
+"prompts-video"
+],
+"max": 5,
+"tipo": "cambiada"
+},
+{
+"id": 8,
+"q": "quiero que cada lunes me llegue un resumen de mi hoja de estadísticas de Natural Life",
+"lider": [
+"reporte-semanal-auto",
+"creador-agentes"
+],
+"incluye": [
+[
+"reporte-semanal-auto"
+],
+[
+"creador-agentes"
+]
+],
+"no": [],
+"max": 5,
+"tipo": "cambiada"
+},
+{
+"id": 9,
+"q": "¿cuánto me costaría Averías Comunes si llegan 5.000 personas al mes?",
+"lider": [
+"modelo-financiero"
+],
+"incluye": [],
+"no": [
+"flujo-web-completo"
+],
+"max": 5,
+"tipo": "cambiada"
+},
+{
+"id": 10,
+"q": "cartel para un evento de Nochevieja en el servidor de Natural Life",
+"lider": [
+"diseno-canvas",
+"poster-hero",
+"diseno-grafico",
+"banner-design",
+"canva-campanas",
+"director-creativo"
+],
+"incluye": [
+[
+"control-calidad",
+"ojos-visuales",
+"critica-diseno"
+]
+],
+"no": [
+"auditor-seguridad"
+],
+"max": 8,
+"tipo": "control"
+},
+{
+"id": 11,
+"q": "en mi calendario laboral el botón de guardar turno no hace nada",
+"lider": [
+"auditoria-clics"
+],
+"incluye": [
+[
+"flujo-ingenieria",
+"ingenieria-addy"
+]
+],
+"no": [
+"marketing-conductual"
+],
+"max": 6,
+"tipo": "control"
+},
+{
+"id": 12,
+"q": "pasa Mi Calendario Laboral a APK",
+"lider": [
+"web-a-apk"
+],
+"incluye": [
+[
+"auditoria-produccion"
+]
+],
+"no": [],
+"max": 7,
+"tipo": "control"
+},
+{
+"id": 13,
+"q": "¿qué significa RLS?",
+"lider": [],
+"incluye": [],
+"no": [],
+"max": 0,
+"tipo": "negativa"
+},
+{
+"id": 14,
+"q": "cambia el texto del botón a «Guardar», solo eso",
+"lider": [],
+"incluye": [],
+"no": [],
+"max": 1,
+"tipo": "negativa"
+},
+{
+"id": 15,
+"q": "te paso una captura de la portada de Averías Comunes, ¿qué cambiarías?",
+"lider": [
+"critica-diseno"
+],
+"incluye": [],
+"no": [
+"flujo-web-completo"
+],
+"max": 5,
+"tipo": "nueva"
+},
+{
+"id": 16,
+"q": "necesito una paleta para Aurora OS que funcione en modo oscuro y se lea bien",
+"lider": [
+"color-experto"
+],
+"incluye": [],
+"no": [
+"marketing-conductual"
+],
+"max": 6,
+"tipo": "nueva"
+},
+{
+"id": 17,
+"q": "me ha llegado un correo de Correos pidiendo 1,99 €, ¿es verdad?",
+"lider": [
+"analisis-correo"
+],
+"incluye": [],
+"no": [
+"flujo-web-completo"
+],
+"max": 4,
+"tipo": "nueva"
+},
+{
+"id": 18,
+"q": "ponme 10 preguntas del teórico sobre prioridad de paso",
+"lider": [
+"tutor-teorico"
+],
+"incluye": [],
+"no": [
+"leyes-trafico-dgt"
+],
+"max": 4,
+"tipo": "nueva"
+},
+{
+"id": 19,
+"q": "si hago un turno de 10 horas en festivo, ¿cuánto me tienen que pagar? mételo en el calendario laboral",
+"lider": [
+"horas-y-nomina"
+],
+"incluye": [
+[
+"flujo-ingenieria",
+"ingenieria-addy",
+"flujo-web-completo"
+]
+],
+"no": [],
+"max": 7,
+"tipo": "nueva"
+},
+{
+"id": 20,
+"q": "quiero que los muebles de Planta Studio se vean en 3D al girar la casa",
+"lider": [
+"editor-planos",
+"threejs-pro"
+],
+"incluye": [
+[
+"threejs-pro"
+]
+],
+"no": [
+"auditor-seguridad"
+],
+"max": 8,
+"tipo": "nueva"
+}
+]
