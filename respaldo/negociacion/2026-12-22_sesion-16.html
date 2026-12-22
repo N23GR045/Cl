@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 16 — Cobrar una deuda a un amigo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sesión 16 del entrenamiento de negociación: cómo cobrar una deuda a un amigo sin perder la amistad. Escalera de cobro interactiva del mensaje amable al monitorio, simulador con Dani y sus 420 euros, generador de plan de pagos y la parte legal en España como última vía. Fondo oscuro con acento verde.">
+<meta name="description" content="Sesión 16: cobrar a un amigo sin perderlo. Escalera de cobro, simulador con Dani y plan de pagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#8C9C93;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:12px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{transform:translateY(16px);transition:transform .7s var(--ease)}
+.rv.on{transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{transform:none}
+}
+
+.three{display:grid;gap:10px}
+@media(min-width:660px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:17px;margin-bottom:6px;color:var(--tx)}
+.three .card p{font-size:15px}
+.three .card .ask{color:var(--ac);margin-top:10px}
+.own{border-left:0;background:linear-gradient(160deg,rgba(245,196,81,.13),transparent 55%),var(--card);border-color:rgba(245,196,81,.38)}
+.own h3{font-size:17px;color:var(--tx);margin-bottom:8px}.own p+p{margin-top:10px}.own a,.src a{color:var(--ac)}
+.opt.lock{cursor:not-allowed;color:var(--tx3);border-style:dashed}
+.opt.lock:hover{border-color:var(--line2)}
+.opt,.phr button{box-sizing:border-box}
+.sw{display:grid;gap:8px;text-align:left;margin:14px 0}
+.sw li{list-style:none;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.sw li b{color:var(--ac)}.sw li.no b{color:var(--bad)}
+
+
+
+.hero{padding-top:14px}.hero h1{font-size:clamp(42px,11.5vw,72px);margin:22px 0 12px}
+.voz{margin:0 -16px 10px;background:linear-gradient(180deg,#0B0F0D,#12261D 62%,#0B0F0D)}
+.voz svg{display:block;width:100%;height:auto}.voz text{font-family:Inter,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;border:1px solid var(--line2);background:var(--bg2);font-size:14.5px;color:var(--tx);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.chip[aria-pressed=true]{border-color:var(--ac);background:#132019;color:#CFF5E3}.chip:active{transform:scale(.97)}
+.chip:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip.sw1{border-style:dashed;border-color:var(--ac)}.chip.sw1[aria-pressed=true]{border-style:solid;background:var(--ac);color:#06110B;font-weight:600}
+.zt{min-height:4.7em;color:var(--tx)}.zt b{color:var(--ac)}
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.deal div{background:var(--bg2);padding:9px 10px;font-size:12.5px;color:var(--tx3)}.deal b{display:block;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
+.deal .chg b{color:var(--ac);animation:pop .45s var(--ease);transform-origin:left}
+.av.n{background:linear-gradient(135deg,#BFD8FF,#5B86D6);color:#0A1730}.msg .nm{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px;color:#BFD8FF}
+.msg .cn{display:block;font-size:12.5px;margin-top:5px;color:var(--tx3)}.msg.me .cn{color:#9FCDB6}
+.msg.mail{max-width:100%;align-self:stretch;border-radius:10px;padding:0;overflow:hidden}.msg.mail .as{display:block;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--tx2)}.msg.mail .bd{padding:10px 13px}
+.sys{align-self:center;text-align:center;font-size:13.5px;color:var(--tx2);background:var(--bg);border:1px dashed var(--line2);border-radius:12px;padding:9px 14px;max-width:92%;animation:in .42s var(--ease) both}
+.opt .cn{display:block;font-size:12.5px;color:var(--ac);margin-bottom:2px}
+.hoja{list-style:none;margin:12px 0}.hoja li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--tx2);font-size:15px}.hoja b{color:var(--tx);text-align:right}
+.can{display:grid;gap:10px}@media(min-width:660px){.can{grid-template-columns:repeat(3,1fr)}}
+.can h3{font-size:17px;margin:10px 0 6px}.can p{font-size:15px}.can .no{color:var(--tx3);margin-top:8px}.can svg{width:34px;height:34px;display:block}
+textarea{display:block;width:100%;min-height:132px;resize:vertical;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-top:8px}
+.lab{font-size:14.5px;font-weight:600;color:var(--tx);display:block;margin-top:6px}
+.chk{list-style:none;display:grid;gap:8px;margin:12px 0}.chk li{display:flex;gap:10px;font-size:15px;color:var(--tx2);padding:10px 12px;border-radius:12px;background:var(--mids)}.chk li.y{background:var(--acs)}.chk li::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--mid);color:#241a00;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}.chk li.y::before{content:"✓";background:var(--ac);color:#06110B}.chk b{color:var(--tx);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}.btn.g:hover{background:var(--bg2)}
+.btn{box-sizing:border-box;min-height:44px}
+.fin{white-space:pre-line;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--tx);margin:12px 0}
+
+/* S16 · escalera de cobro */
+.esc{margin:0 -16px 6px;background:linear-gradient(180deg,#0B0F0D,#10231A 60%,#0B0F0D);padding:6px 0 0}
+.esc svg{display:block;width:100%;height:auto}
+.esc text{font-family:Inter,system-ui,sans-serif}
+.esc .st{cursor:pointer}
+.esc .st rect{transition:fill .35s var(--ease),stroke .35s var(--ease)}
+.esc .st:focus-visible{outline:none}
+.esc .st:focus-visible rect{stroke:#E9F1EC;stroke-width:2.5}
+.esc .st.on rect{fill:#1F4634;stroke:#3DDC97}
+.esc .st.on text.l{fill:#E9F1EC}
+#marca{transition:transform .6s var(--ease)}
+#amis{transition:width .6s var(--ease),fill .6s var(--ease)}
+.zcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:8px;min-height:118px}
+.zcard h3{color:var(--tx);font-size:16px;margin-bottom:6px}
+.zcard .fr{margin-top:8px;color:#CFF5E3;font-size:14.5px;border-left:3px solid var(--ac);padding-left:10px}
+.zcard.legal{border-color:rgba(245,196,81,.45)}
+.zcard.legal .fr{border-color:var(--mid);color:#F7E6B7}
+.stepnav{display:flex;gap:8px;margin-top:10px}
+.plan .in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.plan label{font-size:13px;color:var(--tx3);display:block}
+.plan input,.plan select{all:unset;box-sizing:border-box;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:16px;font-variant-numeric:tabular-nums}
+.plan input:focus-visible,.plan select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:4px 0 12px}
+.cal div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--tx3);animation:in .4s var(--ease) both}
+.cal b{display:block;color:var(--tx);font-size:15px;font-variant-numeric:tabular-nums}
+.warn{color:#F7E6B7;font-size:14px;margin:-4px 0 10px}
+@media (prefers-reduced-motion: reduce){#marca,#amis,.esc .st rect{transition:none}.cal div{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Negociación · Semana 6 · Casos reales</p>
+  <div class="esc">
+    <svg viewBox="0 0 400 250" role="group" aria-label="Escalera de cobro: seis peldaños, del mensaje amable al proceso monitorio. Cuanto más subes, más sufre la amistad.">
+      <text x="16" y="22" font-size="12.5" fill="#A9B8AF">Amistad</text>
+      <rect x="76" y="12" width="150" height="12" rx="6" fill="#1A231E"/>
+      <rect id="amis" x="76" y="12" width="150" height="12" rx="6" fill="#3DDC97"/>
+      <text id="amisN" x="236" y="22" font-size="12.5" fill="#E9F1EC">100 %</text>
+      <g id="pel"></g>
+      <g id="marca"><circle r="9" fill="#E9F1EC"/><circle r="4" fill="#0B0F0D"/></g>
+    </svg>
+  </div>
+  <div class="zcard" id="zc" aria-live="polite"></div>
+  <div class="stepnav"><button class="chip" id="ant" type="button">← Bajar</button><button class="chip sw1" id="sig" type="button">Subir un peldaño →</button></div>
+  <h1>Sesión 16<br>Cobrar sin <em>perder</em> al amigo</h1>
+  <p>La cantidad no se negocia: te la debe. Lo que se negocia es cómo y cuándo te paga, y que la amistad salga entera. Se empieza por el peldaño de abajo y se sube solo si hace falta.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> 420 € del taller</span>
+    <span class="pill"><b>Datos:</b> 22 de diciembre de 2026</span>
+    <span class="pill"><b>Tiempo:</b> 15 min</span>
+  </div>
+</header>
+
+<section aria-labelledby="k">
+  <h2 id="k">La idea en tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p><b style="color:var(--tx)">Quien debe suele callar por vergüenza, no por cara dura.</b> Si lo tratas como a un moroso, se defiende. Si nombras la vergüenza, te cuenta qué le pasa.</p></li>
+    <li><span class="n">2</span><p><b style="color:var(--tx)">No regateas el importe, pactas el camino:</b> cuánto al mes, qué día y qué pasa si un mes no llega. Un «ya te lo daré» sin fecha no vale como acuerdo.</p></li>
+    <li><span class="n">3</span><p><b style="color:var(--tx)">Lo pactado, por escrito y confirmado por él.</b> Ese mensaje cuida la amistad y, si algún día hace falta, también sirve de prueba.</p></li>
+  </ul>
+</section>
+
+<section aria-labelledby="t">
+  <h2 id="t">El mismo cobro, dos mensajes</h2>
+  <p style="margin-bottom:14px">Hace cuatro meses le dejaste 420 € a Dani para el taller. Dijo «en un par de meses» y no ha vuelto a sacar el tema.</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">Oye, ¿cuándo me vas a devolver los 420? Ya han pasado CUATRO meses.</div>
+      <div class="bubble">Joder, qué agobio. Ya te los daré, tranqui.</div>
+      <small>Acusa, grita con mayúsculas y pregunta «cuándo», que se contesta con una vaguedad. Sales con lo mismo y con un amigo a la defensiva.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">Oye, esto me da un poco de corte. ¿Has descartado lo de devolverme lo del taller?</div>
+      <div class="bubble">¡No, qué va! Me da una vergüenza horrible, ando fatal desde octubre.</div>
+      <div class="bubble me">Vaya. Parece que llevas tiempo dándole vueltas tú también. ¿Cómo lo podemos hacer para que te sea posible?</div>
+      <small>Auditoría de acusaciones («me da corte»), pregunta que invita al «no», etiqueta y pregunta calibrada. Te cuenta qué le pasa y empieza a proponer él.</small>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="f">
+  <h2 id="f">Frases para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section aria-labelledby="s">
+  <h2 id="s">Simulador: los 420 € de Dani</h2>
+  <p>Dani es tu amigo desde el instituto. Es complaciente: dice que sí rápido y le cuesta cumplir. Tu objetivo es salir con un plan de pagos con fechas, confirmado por escrito, y seguir quedando con él.</p>
+  <ul class="hoja">
+    <li><span>Lo que te debe</span><b>420 €</b></li>
+    <li><span>Desde</span><b>agosto (dijo «un par de meses»)</b></li>
+    <li><span>Lo que no quieres</span><b>perder 420 € ni a Dani</b></li>
+  </ul>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av n" aria-hidden="true">D</div>
+      <div class="who"><b>Dani</b><span id="canal">WhatsApp</span></div>
+      <div class="prog" id="prog">1/8</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="deal" aria-label="Trato sobre la mesa">
+      <div id="d-r">Reconoce la deuda<b>sin hablar</b></div><div id="d-p">Plan<b>ninguno</b></div><div id="d-e">Por escrito<b>no</b></div>
+    </div>
+    <div class="counters">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibr.</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-no"><b>0</b><span>al «no»</span></div>
+    </div>
+    <div class="chat" id="chat" role="log" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+</section>
+
+<section aria-labelledby="v">
+  <h2 id="v">Tu plan de pagos, listo para mandar</h2>
+  <p style="margin-bottom:14px">Mete tu deuda real (sin nombres) y sale el calendario y el mensaje de resumen. Lo copias tú; aquí no se envía nada.</p>
+  <div class="card plan">
+    <div class="in">
+      <div><label for="imp">Importe (€)</label><input id="imp" type="number" inputmode="decimal" min="1" max="100000" step="1" value="420"></div>
+      <div><label for="nc">Cuotas</label><select id="nc"></select></div>
+      <div><label for="dia">Día de pago</label><select id="dia"></select></div>
+      <div><label for="mes">Primer mes</label><select id="mes"></select></div>
+    </div>
+    <p class="warn" id="warn" aria-live="polite"></p>
+    <div class="cal" id="calp"></div>
+    <div class="fin" id="msgp"></div>
+    <div class="row"><button class="btn" id="cpp" type="button">Copiar mensaje</button></div>
+    <p class="note">Si la cuota no cuadra en euros redondos, la diferencia va en el último pago. Lo que escribas se queda solo en este móvil.</p>
+  </div>
+</section>
+
+<section aria-labelledby="g">
+  <h2 id="g">Si se tuerce: la parte legal, como última vía</h2>
+  <div class="card own">
+    <h3>Antes de llegar aquí, sube la escalera con calma</h3>
+    <p><b>Guarda la prueba.</b> La transferencia o el Bizum con concepto, y un mensaje en el que él reconozca la deuda, valen más que cualquier captura suelta. No borres el chat.</p>
+    <p><b>El plazo es largo.</b> Para reclamar una deuda personal sin plazo especial, el Código Civil da cinco años desde que se puede exigir el pago (art. 1964). Una reclamación por escrito o que él la reconozca reinicia la cuenta (art. 1973).</p>
+    <p><b>Requerimiento formal.</b> Si no hay manera, un burofax con el importe, de dónde viene y un plazo para pagar. Desde abril de 2025, antes de ir al juzgado hay que intentar un acuerdo (los llamados MASC, Ley Orgánica 1/2025), y ese escrito te sirve para demostrarlo.</p>
+    <p><b>Monitorio.</b> Se pide con un formulario del juzgado, sin abogado ni procurador. Él tiene 20 días para pagar u oponerse. Si se opone y la deuda pasa de 2.000 €, ya hace falta abogado. Con tu documentación en orden, quien debe pagar suele pagar antes de llegar ahí.</p>
+    <p><b>Para la próxima vez que prestes:</b> un papel firmado con importe y plazos, y transferencia con concepto. Hacienda puede tratar un préstamo sin documentar como una donación; quien recibe el dinero lo declara con el modelo 600.</p>
+    <p>Es información general, no asesoramiento jurídico. Para un caso concreto, revisa tu deuda con la skill abogado-espana o con un abogado.</p>
+  </div>
+</section>
+
+<section aria-labelledby="r">
+  <h2 id="r">Reto del día</h2>
+  <div class="card reto">
+    <h3>«¿En serio, en Navidad?»</h3>
+    <p class="q">Álex te debe 180 € de su parte del viaje a Valencia, desde septiembre. Cuando por fin se lo mencionas, contesta: «Tío, ¿en serio me lo vas a reclamar ahora, en Navidad? Pensaba que éramos amigos».</p>
+    <p>Responde aquí, en la conversación, con un WhatsApp de 40 palabras como mucho que:</p>
+    <ul class="list" style="margin:10px 0"><li>Desactive la culpa con una etiqueta, sin pedir perdón por cobrar.</li><li>Termine en una sola pregunta calibrada que le haga proponer el cómo.</li></ul>
+    <p>Haré de Álex 2–3 rondas y te pondré nota. Sin amenazas ni plazos de mentira.</p>
+  </div>
+</section>
+
+<section aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <h3 id="a">Aprendizajes</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Con un amigo no se regatea lo que te debe: se pacta cuánto al mes, qué día y qué pasa si un mes falla.</li>
+        <li>Nombrar su vergüenza abre más que recordarle la fecha. Después llega el «eso es».</li>
+        <li>Escalera de cobro: mensaje, llamada, plan escrito. El burofax y el monitorio, solo como última vía.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué mejorar</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 15: pedía traer una deuda real. Ahora la metes en el plan de pagos y sale el mensaje.</li>
+        <li>Nuevo: el contador «al no» cuenta tus preguntas que invitan a decir que no.</li>
+        <li>Para la sesión 17 (aumento o coche de segunda mano): trae una cifra real que quieras pedir o pagar y un precio de mercado con su fuente.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (el caso de Dani, la escalera y la parte legal con abogado-espana) con Crecimiento (la escena de la escalera, el plan de pagos y el reto); Calidad revisó la página a 390&nbsp;px, el mejor camino y partidas al azar del simulador, el movimiento reducido, las fuentes y la ética: firmeza sí, amenazas no.</p>
+</section>
+
+<section class="src" aria-labelledby="fu">
+  <h2 id="fu" style="font-size:28px">Fuentes</h2>
+  <ul class="list">
+    <li><a href="https://wwwhatsnew.com/2026/12/16/proceso-monitorio-reclamar-deuda-sin-abogado-formulario-juzgado/" rel="noopener" target="_blank">WWWhatsnew (16-12-2026)</a>: el monitorio paso a paso con el formulario oficial, los 20 días para pagar u oponerse y el intento previo de acuerdo que pide la guía del CGPJ. Señala que los tribunales no lo aplican todos igual.</li>
+    <li><a href="https://portal-cec.consumo.gob.es/sites/default/files/documentos/NI_MASC_25_04_2025.pdf" rel="noopener" target="_blank">Ministerio de Consumo · nota sobre los MASC (25-04-2025)</a>: desde la Ley Orgánica 1/2025, intentar un acuerdo es requisito previo general para ir a juicio civil.</li>
+    <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-323" rel="noopener" target="_blank">Ley de Enjuiciamiento Civil, arts. 812 a 818</a> (proceso monitorio) y <a href="https://noticias.juridicas.com/external/nj_masterunizar/cc.l4t2.html" rel="noopener" target="_blank">Código Civil</a>, arts. 1964 y 1973 (plazo de cinco años y cómo se interrumpe).</li>
+    <li><a href="https://www.xataka.com/empresas-y-economia/generacion-z-esta-desarrollando-nuevo-tipo-deuda-dice-mucho-que-no-sabemos-prestar-dinero-a-amigo" rel="noopener" target="_blank">Xataka (06-08-2026)</a>: según una encuesta de Zelle en EE. UU., el 76&nbsp;% de la generación Z que adelantó dinero en gastos de grupo no lo recuperó del todo. Es un dato de EE. UU., no de España.</li>
+    <li><a href="https://www.merca2.es/2026/07/24/prestamo-autonomo-hacienda-donacion-2423096/" rel="noopener" target="_blank">Merca2 (24-07-2026)</a>: préstamos entre particulares sin papel, tratados como donación; contrato y modelo 600. Fuente: un asesor fiscal en redes; compruébalo con la AEAT o tu comunidad.</li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz, explicado con palabras propias.</li>
+  </ul>
+  <p class="note">Dani, Álex y sus deudas son de práctica.</p>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)},tt,NS='http://www.w3.org/2000/svg';
+  function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},1600)}
+  function copy(t,f){try{navigator.clipboard.writeText(t).then(function(){f(true)},function(){f(false)})}catch(e){f(false)}}
+  function sv(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+
+  /* Escena: la escalera de cobro */
+  (function(){
+    var P=[
+      ['Mensaje','Mensaje amable que invita al «no»','Abres tú, con algo de auditoría de acusaciones y una pregunta fácil de contestar.','«Esto me da un poco de corte: ¿has descartado lo de devolverme lo del taller?»',100],
+      ['Etiqueta','Etiqueta y resumen hasta el «eso es»','Antes de hablar de fechas, que sienta que entiendes por qué ha callado.','«Parece que te daba apuro sacarlo. A ver si lo he entendido…»',96],
+      ['Llamada','Cinco minutos de llamada','Si el chat se enreda o hay emociones, la voz lo arregla antes.','«¿Te parece mala idea que lo hablemos cinco minutos esta tarde?»',92],
+      ['Plan','Plan de pagos escrito y confirmado','Importe, cuota, día y qué pasa si un mes no llega. Lo escribes tú y él confirma.','«Te dejo aquí lo hablado para que no se nos olvide a ninguno. ¿Me dejo algo?»',88],
+      ['Burofax','Requerimiento formal por escrito','Si incumple y no responde. Importe, origen y plazo. La amistad lo nota: úsalo solo si de verdad no hay otra.','También sirve como intento de acuerdo previo al juzgado e interrumpe la prescripción.',50,1],
+      ['Monitorio','Proceso monitorio, la última vía','Formulario del juzgado, sin abogado ni procurador para pedirlo. Él tiene 20 días para pagar u oponerse.','Si se opone y son más de 2.000 €, necesitarás abogado.',20,1]
+    ],g=$('pel'),S=[],k=0;
+    P.forEach(function(p,i){
+      var top=214-(i+1)*27,x=14+i*62,st=sv('g',{'class':'st',tabindex:'0',role:'button','aria-label':'Peldaño '+(i+1)+': '+p[1]},g);
+      sv('rect',{x:x,y:top,width:58,height:236-top,rx:7,fill:p[5]?'#2A2216':'#16201B',stroke:p[5]?'#6B5626':'#2F3D35','stroke-width':1.5},st);
+      var n=sv('text',{x:x+10,y:top+20,'font-size':15,'font-weight':700,fill:p[5]?'#F5C451':'#3DDC97'},st);n.textContent=i+1;
+      var l=sv('text',{'class':'l',x:x+29,y:229,'font-size':10.5,'text-anchor':'middle',fill:'#A9B8AF'},st);l.textContent=p[0];
+      st.onclick=function(){go(i)};st.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}};
+      if(!rm){st.style.opacity=0;st.style.transform='translateY(10px)';st.style.transition='opacity .5s '+(i*.08)+'s, transform .6s '+(i*.08)+'s cubic-bezier(.22,1,.36,1)';requestAnimationFrame(function(){requestAnimationFrame(function(){st.style.opacity=1;st.style.transform='none'})})}
+      S.push({el:st,cx:x+40,cy:top-12});
+    });
+    function col(v){return v>80?'#3DDC97':v>40?'#F5C451':'#FF7A6B'}
+    function go(i){k=Math.max(0,Math.min(5,i));var p=P[k];
+      S.forEach(function(s,j){s.el.classList.toggle('on',j===k)});
+      $('marca').setAttribute('transform','translate('+S[k].cx+' '+S[k].cy+')');
+      $('amis').setAttribute('width',150*p[4]/100);$('amis').setAttribute('fill',col(p[4]));$('amisN').textContent=p[4]+' %';
+      $('zc').className='zcard'+(p[5]?' legal':'');
+      $('zc').innerHTML='<h3>'+(k+1)+'. '+p[1]+'</h3><p>'+p[2]+'</p><p class="fr">'+p[3]+'</p>';
+      $('ant').disabled=k===0;$('sig').textContent=k===5?'Volver abajo ↺':'Subir un peldaño →';
+    }
+    $('ant').onclick=function(){go(k-1)};$('sig').onclick=function(){go(k===5?0:k+1)};
+    go(0);
+  })();
+
+  [["Esto me da un poco de corte: ¿has descartado lo de devolverme lo del taller?","abrir"],
+   ["Parece que te daba apuro sacar el tema.","etiqueta"],
+   ["¿Cómo lo podemos hacer para que te sea posible?","calibrada"],
+   ["¿Qué día te viene mejor, cuando cobras?","concretar"],
+   ["Si un mes no llegas, ¿cómo lo hacemos?","plan B"],
+   ["¿Te parece mala idea hablarlo cinco minutos por teléfono?","cambiar de canal"],
+   ["Te dejo por aquí lo hablado para que no se nos olvide a ninguno. ¿Me dejo algo?","cierre"]
+  ].forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.innerHTML='<span>'+f[0]+'</span><span class="u">'+f[1]+'</span>';
+    b.onclick=function(){copy(f[0],function(ok){b.classList.toggle('ok',ok);b.querySelector('.u').textContent=ok?'copiada':'mantén pulsado';toast(ok?'Copiada':'No se ha podido copiar')})};
+    $('phr').appendChild(b);
+  });
+
+  /* Plan de pagos */
+  (function(){
+    var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    function opt(id,L,sel){L.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];if(String(o[0])===String(sel))e.selected=true;$(id).appendChild(e)})}
+    var st={imp:420,nc:6,dia:5,mes:0};
+    try{var sv=JSON.parse(localStorage.getItem('neg-s16-plan')||'null');if(sv&&typeof sv==='object')for(var q in st)if(sv[q]!=null)st[q]=sv[q]}catch(e){}
+    var L=[];for(var n=2;n<=12;n++)L.push([n,n+' pagos']);opt('nc',L,st.nc);
+    L=[];for(var d=1;d<=28;d++)L.push([d,'día '+d]);opt('dia',L,st.dia);
+    L=[];for(var m=0;m<12;m++)L.push([m,M[m]+' 2027']);opt('mes',L,st.mes);
+    $('imp').value=st.imp;
+    function e(x){return (Math.round(x*100)/100).toLocaleString('es-ES',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €'}
+    var txt='';
+    function calc(){
+      var imp=parseFloat(String($('imp').value).replace(',','.')),nc=+$('nc').value,dia=+$('dia').value,m0=+$('mes').value;
+      try{localStorage.setItem('neg-s16-plan',JSON.stringify({imp:$('imp').value,nc:nc,dia:dia,mes:m0}))}catch(er){}
+      if(!(imp>0)||imp>100000){$('warn').textContent='Pon un importe entre 1 y 100.000 €.';$('calp').innerHTML='';$('msgp').textContent='';txt='';return}
+      $('warn').textContent=imp/nc<10?'Cuotas muy pequeñas: quizá baste con menos pagos.':'';
+      var c=Math.floor(imp/nc),last=Math.round((imp-c*(nc-1))*100)/100,h='';
+      for(var i=0;i<nc;i++){var mm=(m0+i)%12,yy=2027+Math.floor((m0+i)/12);h+='<div style="animation-delay:'+(rm?0:i*.04)+'s">'+dia+' '+M[mm].slice(0,3)+' '+String(yy).slice(2)+'<b>'+e(i===nc-1?last:c)+'</b></div>'}
+      $('calp').innerHTML=h;
+      var f=(m0+nc-1),fin=M[f%12]+(f>=12?' de 2028':'');
+      txt='Te dejo por aquí lo que hemos hablado para que no se nos olvide a ninguno: '+e(imp)+' en '+nc+' pagos de '+e(c)+(last!==c?' (el último, de '+e(last)+')':'')+', el día '+dia+' de cada mes, de '+M[m0]+' a '+fin+'. Si un mes no llegas, me avisas antes y lo movemos. ¿Me dejo algo? Si está bien, contéstame con un «confirmado».';
+      $('msgp').textContent=txt;
+    }
+    ['imp','nc','dia','mes'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+    $('cpp').onclick=function(){if(!txt){toast('Revisa el importe');return}copy(txt,function(ok){toast(ok?'Mensaje copiado':'No se ha podido copiar')})};
+    calc();
+  })();
+
+  /* Simulador */
+  var S,D,W='WhatsApp',C='Llamada';
+  var T=[
+   {c:W,sys:'Agosto: le dejaste 420 € para el taller. «En un par de meses te lo devuelvo.» Hoy es 22 de diciembre y no ha vuelto a salir el tema. Abres tú.',o:[
+     {t:'Oye, esto me da un poco de corte: ¿has descartado lo de devolverme lo del taller?',p:2,k:['no'],d:{r:'sí'},r:'¡No, qué va! Lo tengo muy presente, de verdad. Es que ando fatal.',w:'g',x:'<b>Auditoría de acusaciones y pregunta que invita al «no».</b> Contestar «no, no lo he descartado» es fácil y, de paso, reconoce la deuda.'},
+     {t:'¿Cuándo me vas a devolver los 420 €? Ya han pasado cuatro meses.',p:.8,k:[],d:{r:'sí'},r:'Joder, qué directo. Ya te los daré, no me agobies. Es que ando fatal.',w:'m',x:'<b>Claro, pero suena a juicio.</b> «¿Cuándo?» se contesta con una vaguedad y él se pone a la defensiva.'},
+     {t:'Jajaja oye, ¿te acuerdas del día del taller? 😅',p:.3,k:[],r:'Jajaja menudo día, la grúa y todo 😂 Ando fatal desde entonces, por cierto.',w:'b',x:'<b>Tanta broma que no se nota que quieres cobrar.</b> Él habla de la grúa, no del dinero.'}]},
+   {c:W,them:'Ando fatal, en serio.',o:[
+     {t:'Vaya. ¿Fatal?',p:2,k:['esp'],s:'info',r:'Me bajaron las horas en el curro en octubre y encima me han subido el alquiler. Llego a final de mes con lo justo.',w:'g',x:'<b>Espejo con un «vaya» delante.</b> Una palabra y te cuenta lo que necesitas saber: no es que pase de ti, es que no le llega.'},
+     {t:'Todos andamos fatal, Dani. Yo también tengo gastos.',p:.3,k:[],r:'Ya, bueno. Pues no sé qué quieres que haga.',w:'b',x:'<b>Compites con su problema.</b> Aunque sea verdad, cierra la puerta justo cuando iba a abrirse.'},
+     {t:'Vale, no te preocupes, ya cuando puedas.',p:.4,k:[],d:{p:'«cuando pueda»'},r:'Gracias, tío, eres un crack 🙏',w:'b',x:'<b>Regalas el plazo.</b> «Cuando puedas», con alguien que anda justo, suele ser nunca. Y te lo vas a comer por dentro.'}]},
+   {c:W,them:'Me da mucha vergüenza, la verdad. Por eso no te decía nada.',o:[
+     {t:'Parece que llevas tiempo pasándolo mal con esto, y que callar era más fácil que decírmelo.',p:2,k:['eti'],s:'eti',r:'Sí… Cada vez que veía tu nombre en el móvil me ponía malo.',w:'g',x:'<b>Etiqueta.</b> Nombras la vergüenza sin juzgarla y baja la guardia. Ahora se puede hablar del cómo.'},
+     {t:'No pasa nada, olvídalo.',p:0,k:[],d:{r:'perdonada'},r:'¿En serio? Joder, gracias. Te debo una.',w:'b',x:'<b>Perdonas lo que no quieres perdonar.</b> Si de verdad quieres regalárselo, perfecto. Si no, el rencor saldrá en otro momento y será peor para la amistad.'},
+     {t:'Pues vergüenza debería darte no contestar.',p:0,k:[],r:'Mira, paso de discutir por WhatsApp.',w:'b',x:'<b>Confirmas su miedo.</b> Esperaba un reproche y se lo has dado. Ahora se esconde.'}]},
+   {c:W,them:'No sé ni cómo explicártelo.',o:[
+     {t:function(){return S.info?'A ver si lo he entendido: te dejé 420 € para el taller, te bajaron las horas, te subieron el alquiler y no decías nada por vergüenza, no porque pases de mí.':'A ver si lo he entendido: te dejé 420 € para el taller, andas justo y no decías nada por vergüenza, no porque pases de mí.'},p:2,k:function(){return S.info||S.eti?['eso']:[]},r:function(){return S.info||S.eti?'Eso es. Justo eso. Ni de coña paso de ti.':'Bueno, más o menos, sí.'},w:function(){return S.info||S.eti?'g':'m'},x:function(){return S.info||S.eti?'<b>Resumen con hechos y emociones: llega el «eso es».</b> A partir de aquí no estáis enfrentados, estáis resolviendo algo juntos.':'<b>Buen resumen, pero te faltan piezas.</b> Sin saber qué le pasa ni nombrar su vergüenza, te contesta «más o menos», no «eso es».'}},
+     {t:'Vale, entonces me lo devuelves en enero, ¿no?',p:.6,k:[],r:'Sí, sí, en enero sin falta.',w:'m',x:'<b>Un sí falso.</b> Si en octubre no le llegaba, en enero tampoco. Te ha dicho que sí para cerrar el tema.'},
+     {t:'Bueno, pues tú dirás.',p:.3,k:[],r:'Pues… ya veré cómo lo hago.',w:'b',x:'<b>Le pasas todo el problema.</b> «Ya veré» no es un plan.'}]},
+   {c:W,them:'Uf, por aquí me lío. No me salen las palabras.',o:[
+     {t:'¿Te parece mala idea que lo hablemos cinco minutos por teléfono esta tarde?',p:2,k:['no'],s:'lla',r:'Mejor, sí. Te llamo a las siete.',w:'g',x:'<b>Cambias de canal y le dejas decir que no.</b> Él mismo te dice que el chat no le funciona. Cinco minutos de voz desatascan más que veinte mensajes.'},
+     {t:'Te lo pongo fácil: te propongo esto, esto y esto, y si no, lo otro. Y además…',p:.5,k:[],r:'Buf, luego lo leo con calma.',w:'b',x:'<b>Un muro de texto.</b> «Luego lo leo», en alguien que evita el tema, quiere decir «no».'},
+     {t:'[Nota de voz · 3:40]',p:.5,k:[],r:'Ahora no puedo oírla, luego la escucho.',w:'m',x:'<b>Tu voz, pero sin la suya.</b> Casi cuatro minutos en los que él no puede contestar.'}]},
+   {c:function(){return S.lla?C:W},them:'420 de golpe no los tengo. No sé qué decirte.',o:[
+     {t:'¿Cómo lo podemos hacer para que te sea posible sin que yo me quede colgado?',p:2,k:['cal'],d:{p:'6 × 70 €'},s:'plan',r:'Si fueran 70 al mes… En seis meses estaría. ¿Te vale así?',w:'g',x:'<b>Pregunta calibrada.</b> La cifra la pone él, así que es suya y le cuesta menos fallarla. Y cobras los 420 €, no la mitad.'},
+     {t:'Dame 200 y lo dejamos estar.',p:.4,k:[],d:{p:'200 € y olvidado'},r:'¿En serio? Vale, eso igual lo puedo juntar.',w:'b',x:'<b>Partir la diferencia.</b> Pierdes 220 € por las prisas y le enseñas que esperar sale a cuenta.'},
+     {t:'Pues pide un préstamo, que para eso están.',p:0,k:[],r:'¿Un préstamo para pagarte a ti? Tú flipas.',w:'b',x:'<b>Le empujas a endeudarse más.</b> Además de duro, empeora su situación y la tuya: ahora tiene otro acreedor delante.'}]},
+   {c:function(){return S.lla?C:W},them:function(){return S.plan?'Venga, 70 al mes. Hecho.':'Vale, pues así quedamos.'},o:[
+     {t:'Genial. ¿Qué día te viene mejor, cuando cobras? Y si un mes no llegas, ¿cómo lo hacemos?',p:2,k:['cal'],d:function(){return D.r==='perdonada'?{}:{p:S.plan?'6 × 70 €, día 5':D.p==='200 € y olvidado'?'200 €, día 5':'sin cuota, día 5'}},s:'dia',r:'El 5, que cobro el 3. Si un mes no llego, te aviso antes y lo paso al siguiente, sin desaparecer.',w:'g',x:'<b>De un sí de compromiso a un «cómo».</b> Fecha atada a su nómina y plan B pactado. Con un complaciente, esto es lo que convierte el sí en pagos.'},
+     {t:'Perfecto, cuando puedas me haces un Bizum.',p:.5,k:[],r:'¡Hecho! 🙌',w:'m',x:'<b>Sí sin cómo.</b> «Cuando puedas» otra vez. En febrero nadie se acordará de qué día tocaba.'},
+     {t:'Y le sumo un 5 % por el retraso, ¿vale?',p:.2,k:[],r:'¿Ahora con intereses? Pensaba que éramos amigos.',w:'b',x:'<b>Una condición nueva al final.</b> No estaba en el trato de agosto y rompe la confianza que acabas de ganar.'}]},
+   {c:W,sys:'Colgáis. Esa misma noche, por WhatsApp:',o:[
+     {t:function(){return 'Te dejo por aquí lo que hemos hablado para que no se nos olvide a ninguno: 420 € del taller, '+(S.plan?'6 pagos de 70 €':'en pagos')+(S.dia?' el día 5 de cada mes, de enero a junio':'')+'. Si un mes no llegas, me avisas antes. ¿Me dejo algo?'},p:function(){return S.plan&&S.dia?2:1.4},k:[],d:{e:1},r:function(){return S.plan&&S.dia?'Todo bien. Confirmado 👍 Y gracias por cómo lo has llevado, de verdad.':'Confirmado. Aunque lo del día lo vamos viendo, ¿vale?'},w:function(){return S.plan&&S.dia?'g':'m'},x:function(){return S.plan&&S.dia?'<b>Cierre escrito por ti y confirmado por él.</b> Ordena la amistad y, si algún día hiciera falta, también es tu prueba.':'<b>Buen cierre, con huecos.</b> Lo que no se pactó en la llamada sigue en el aire aunque lo escribas.'}},
+     {t:'Pues nada, lo dicho 👍',p:.3,k:[],r:'👍',w:'b',x:'<b>Dos pulgares.</b> En marzo cada uno recordará una cosa distinta.'},
+     {t:'Te mando un burofax con lo acordado, para que quede constancia.',p:.2,k:[],r:'¿Un burofax? ¿A mí? Pues nada…',w:'b',x:'<b>El peldaño 5 sin pasar por el 4.</b> Un burofax es para quien incumple. Para un amigo que acaba de cumplir su parte, basta un mensaje con su «confirmado».'}]}
+  ];
+  function v(a){return typeof a==='function'?a():a}
+  var i=0,pts=0,run=0,user=false,c={},chat=$('chat'),dock=$('dock'),prog=$('prog'),bar=$('bar');
+  function el(cls,h){var d=document.createElement('div');d.className=cls;d.innerHTML=h;chat.appendChild(d);return d}
+  function scroll(){if(!user)return;var s=$('sim').getBoundingClientRect();if(s.bottom>innerHeight)window.scrollBy({top:Math.min(s.bottom-innerHeight+16,320),behavior:rm?'auto':'smooth'})}
+  function pop(e,txt,k){e.querySelector('b').textContent=txt;e.classList.remove(k);void e.offsetWidth;e.classList.add(k)}
+  function later(f,ms){var r=run;setTimeout(function(){if(r===run)f()},rm?0:ms)}
+  function them(txt,ca,cb){$('canal').textContent=ca;var ty=el('typing','<i></i><i></i><i></i>');later(function(){ty.remove();el('msg them','<span class="nm">Dani</span>'+txt);scroll();cb&&cb()},650)}
+  function deal(n){
+    if(n.r&&D.r!=='perdonada'){D.r=n.r;pop($('d-r'),D.r,'chg')}
+    if(n.p){D.p=n.p;pop($('d-p'),D.p,'chg')}
+    if(n.e){D.e=1;pop($('d-e'),'sí','chg')}
+  }
+  function opts(){
+    var box=document.createElement('div');box.className='opts';box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    T[i].o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v(o.t);b.onclick=function(){pick(o)};box.appendChild(b)});
+    dock.innerHTML='';dock.appendChild(box);scroll();
+  }
+  function turn(){var t=T[i];if(t.sys){$('canal').textContent=v(t.c);el('sys',t.sys);scroll();later(opts,500)}else them(v(t.them),v(t.c),opts)}
+  function pick(o){
+    user=true;dock.innerHTML='';
+    var r=v(o.r),x=v(o.x),w=v(o.w),n=o.d?v(o.d):null,ca=v(T[i].c);
+    el('msg me',v(o.t)+'<span class="cn">'+ca+'</span>');pts+=v(o.p);v(o.k).forEach(function(q){c[q]++;pop($('c-'+q),c[q],'pop')});
+    them(r,ca,function(){
+      if(o.s)S[o.s]=1;if(n)deal(n);
+      el('why '+w,x);scroll();i++;bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;later(turn,700)}else later(end,600);
+    });
+  }
+  function es(x){return x.toString().replace('.',',')}
+  function resumen(){
+    return 'Te dejo por aquí lo que hemos hablado para que no se nos olvide a ninguno: 420 € del taller, en 6 pagos de 70 € el día 5 de cada mes, de enero a junio. Si un mes no llegas, me avisas antes y lo movemos. ¿Me dejo algo? Si está bien, contéstame con un «confirmado».';
+  }
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10,best=nota,ok=S.plan&&S.dia&&D.e;
+    try{best=Math.max(nota,parseFloat(localStorage.getItem('neg-s16-best'))||0);localStorage.setItem('neg-s16-best',best)}catch(e){}
+    var m=nota>=9?'Cobras los 420 €, con fechas y por escrito, y Dani te da las gracias. Así se cobra a un amigo.':nota>=6?'Vas bien. Mira en qué turno se te escapó el «cómo» o el «eso es».':'Repite fijándote en dos cosas: nombrar su vergüenza antes de hablar de dinero y no aceptar un «cuando pueda».';
+    var rec=/^200/.test(D.p)?'200 €':D.r==='perdonada'?'0 € (perdonado)':S.plan?'420 €':'sin plan';
+    dock.innerHTML='<div class="end"><p style="margin-bottom:4px">Nota final</p><div class="score">'+es(nota)+'<small>/10</small></div><p>'+m+'</p><ul class="hoja" style="text-align:left"><li><span>Recuperas</span><b style="color:var(--'+(rec==='420 €'?'ac':'mid')+')">'+rec+'</b></li><li><span>Plan</span><b>'+D.p+'</b></li><li><span>Confirmado por escrito</span><b>'+(D.e?'sí':'no')+'</b></li><li><span>La amistad</span><b>'+(nota>=7?'intacta':nota>=4?'tocada':'en riesgo')+'</b></li></ul><p style="font-size:14px">Espejos '+c.esp+' · etiquetas '+c.eti+' · calibradas '+c.cal+' · «eso es» '+c.eso+' · al «no» '+c.no+'</p><p style="color:var(--tx);margin-bottom:0">'+(ok?'Tu mensaje de cierre, para reutilizarlo:':'El mensaje de cierre que faltó:')+'</p><div class="fin" id="fin"></div><div class="row" style="justify-content:center"><button class="btn" id="again" type="button">Repetir</button><button class="btn g" id="cc" type="button">Copiar mensaje</button></div><div class="best">Tu mejor nota: '+es(best)+'</div></div>';
+    $('fin').textContent=resumen();$('again').onclick=start;$('cc').onclick=function(){copy(resumen(),function(ok){toast(ok?'Mensaje copiado':'No se ha podido copiar')})};scroll();
+  }
+  function start(){
+    run++;i=0;pts=0;S={};D={r:'sin hablar',p:'ninguno',e:0};c={esp:0,eti:0,cal:0,eso:0,no:0};
+    Object.keys(c).forEach(function(k){$('c-'+k).querySelector('b').textContent=0});
+    [['r','sin hablar'],['p','ninguno'],['e','no']].forEach(function(q){var e=$('d-'+q[0]);e.className='';e.querySelector('b').textContent=q[1]});
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;turn();
+  }
+  start();
+})();
+</script>
+</body>
+</html>

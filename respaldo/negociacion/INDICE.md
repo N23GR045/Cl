@@ -17,6 +17,7 @@
 | 2026-12-15 | 13 | Negociación · Sesión 13 — Cisnes negros y puntos ciegos | https://claude.ai/artifact/UjXmvZhtRtiTMsEoE9hk3A |
 | 2026-12-17 | 14 | Negociación · Sesión 14 — Harvard + Voss: MAAN, ZOPA y criterios | https://claude.ai/artifact/EJwcxLc8mTVRuQBzqUM6EN |
 | 2026-12-19 | 15 | Negociación · Sesión 15 — Negociar por WhatsApp y email | https://claude.ai/artifact/AznVcDYVSaMz7fv9GqHzz5 |
+| 2026-12-22 | 16 | Negociación · Sesión 16 — Cobrar una deuda a un amigo | https://claude.ai/artifact/YNkCBiVAhwt16weBGs7vDT |
 
 ## Extras (maratón)
 
