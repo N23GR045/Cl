@@ -34,3 +34,4 @@ Propuesta de mejora de skill del Screening S4: `skill-flujo-motion_S4.md` (regla
 
 Propuesta de mejora de skill del Screening S5: `skill-flujo-motion_S5.md` (reglas S1–S5; mejora de flujo-motion, pendiente de guardar en la app; el repo claude-conversaciones no estaba disponible en esta ejecución).
 | 2026-12-21 | S6 · Ejercicios | CINEMA · S6 · Ejercicios — Todo tiene causa | https://claude.ai/artifact/AM88tYFH4NEqHrV4YNq1pu | 2026-12-21_S6-ejercicios.html (+ script de Blender 2026-12-21_S6-ejercicios_blender.py y póster cenital 2026-12-21_S6-ejercicios_poster.webp) |
+| 2026-12-23 | S6 · Laboratorio | CINEMA · S6 · Laboratorio — Portal scroll | https://claude.ai/artifact/F7NwGt56t6shwUSCmNacMb | 2026-12-23_S6-laboratorio.html (+ script de Blender 2026-12-23_S6-laboratorio_blender.py, póster de Cycles 2026-12-23_S6-laboratorio_poster.webp y escenas 2026-12-23_S6-laboratorio_cuarto.glb y _ciudad.glb) |
