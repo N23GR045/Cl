@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Especialización · Sesión 5 — Análisis en paralelo</title>
+<meta name="claude:search" content="Sesión de formación sobre cuándo repartir un análisis entre varios subagentes en paralelo y cómo juntar sus respuestas cuando se contradicen. Incluye un experimento real con cuatro revisores sobre un reparto de gastos ficticio con siete fallos plantados, una matriz interactiva de quién vio qué y las reglas de síntesis. Ficha técnica en blanco, negro y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hang{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.hang{grid-template-columns:260px minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;align-content:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);overflow-x:auto;line-height:1.5;margin:0}
+.desc{background:var(--panel);padding:12px 14px;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.desc.bad{border-left:4px solid var(--mute)}.desc.good{border-left:4px solid var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.y{color:var(--red)}.n{color:var(--mute)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.r{border-top-color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .6s ease}}
+.chain{display:grid;gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.st{padding:16px 0 18px;display:grid;gap:4px 24px;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.st{grid-template-columns:230px 150px minmax(0,1fr);align-items:center}}
+.st b.n2{font-stretch:112%;font-weight:800;font-size:20px}.st .num{font-size:40px}
+.st p{margin:0}.gate{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.gate .num{color:var(--bg)}
+.gate.bad{background:var(--red);color:#fff}:root .gate.bad .num{color:#fff}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}.bar.r i{background:var(--red)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#msg{min-height:8.5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead+p{margin-top:12px}
+@media(max-width:600px){.stack td{display:block;padding:4px 0}.stack td::before{display:block}}
+.huge{font-stretch:112%;font-weight:800;font-size:clamp(88px,17vw,190px);line-height:.85;color:var(--red);font-variant-numeric:tabular-nums}
+.field{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;max-width:520px}.field i{aspect-ratio:1;background:var(--ink)}.field i.x{background:none;border:3px dashed var(--red)}
+.hero{display:grid;gap:clamp(24px,4vw,56px);margin-top:28px;border-top:2px solid var(--ink);padding-top:24px}@media(min-width:700px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center}}
+#caso{min-height:9em;margin-top:8px}#caso b{display:block;font-size:20px;margin-bottom:4px}
+a{overflow-wrap:anywhere}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:28px;border-bottom:2px solid var(--ink);max-width:900px}
+.duo .sheet{background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 9px)}.duo .new .sheet{background:repeating-linear-gradient(var(--red) 0 3px,transparent 3px 9px)}
+.duo .num{margin-bottom:4px}.duo .cap{margin-bottom:12px}
+.ver{display:grid;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.ver{grid-template-columns:260px minmax(0,1fr) 90px;align-items:center}}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:22px;height:22px;background:var(--ink)}.dots i.x{background:none;border:3px solid var(--red)}
+.st .pill{justify-self:start}
+.fin{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.fin .dots i{background:var(--bg)}.fin .cap{color:inherit}
+
+.mx{display:grid;grid-template-columns:minmax(7.5em,1.4fr) repeat(7,minmax(0,1fr)) 3.2em;gap:4px;align-items:center;font-size:14px;max-width:900px}
+.mx b{font-weight:600}.mx .h{font-weight:600;text-align:center}
+.mx button{aspect-ratio:1;min-height:34px;border:0;box-shadow:inset 0 0 0 3px var(--bg);background:var(--ink);cursor:pointer;padding:0}
+.mx button.x{background:none;border:3px dashed var(--red)}
+.mx button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mx .t{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mx .u{border-top:2px solid var(--ink);padding-top:4px}
+#det{min-height:6.5em;margin-top:14px;max-width:900px}
+#det b{display:block;font-size:18px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 6 Orquestación multi-skill · Sesión 2 de 3 · miércoles 23-12-2026</p>
+<h1>Tres revisores en paralelo costaron el triple y no vieron más que uno solo</h1>
+<p class="lead">Escondí 7 fallos en 22 líneas de un reparto de gastos ficticio. Lancé a la vez 3 subagentes especialistas y, aparte, 1 generalista. Juntos los especialistas encontraron los 7. El generalista también, solo y con un tercio del gasto.</p>
+<div class="hero"><div><div class="huge">3×</div><p class="cap">tokens de los tres especialistas (363.172) frente al generalista (121.529)</p></div>
+<div>
+<div class="bar"><span>Corrección</span><i class="grow" style="width:86%"></i><span>6/7</span></div>
+<div class="bar"><span>Seguridad</span><i class="grow" style="width:71%"></i><span>5/7</span></div>
+<div class="bar"><span>Casos límite</span><i class="grow" style="width:71%"></i><span>5/7</span></div>
+<div class="bar r"><span>Unión de los 3</span><i class="grow" style="width:100%"></i><span>7/7</span></div>
+<div class="bar r"><span>Generalista</span><i class="grow" style="width:100%"></i><span>7/7</span></div>
+<p class="small">Fallos plantados encontrados. Mismo modelo (Sonnet) para los cuatro, mismo formato de salida.</p></div></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Objetivo</h2><p>Saber cuándo merece la pena pagar varios agentes a la vez, y juntar lo que devuelven sin perder hallazgos ni fingir un acuerdo que no hay.</p>
+<h3>Regla corta</h3><ul class="tight">
+<li><b>Reparte trabajo, no enfoques.</b> Varias carpetas, fuentes o subsistemas, sí. Varias miradas sobre un archivo pequeño, no.</li>
+<li><b>Cada agente tiene un coste fijo.</b> Aquí unos 120.000 tokens cada uno, casi todo contexto de arranque. Lo que revisa tiene que valer más que eso.</li>
+<li><b>El test decide, no la mayoría.</b> Que tres agentes coincidan no prueba nada: sus errores suelen ir juntos.</li></ul></div>
+<div><h2>Cuándo sí compensa</h2><ul class="tight">
+<li>La tarea toca 10 o más archivos, o tiene 3 o más piezas independientes (umbral de Anthropic).</li>
+<li>Una pieza no necesita el resultado de otra.</li>
+<li>Los resultados intermedios inundarían la conversación principal: logs, búsquedas o archivos que no se van a reutilizar.</li>
+<li>Para revisar código, la heurística de un ingeniero: menos de 100 líneas, 1 agente; 100–500, 2; más de 500 con varios subsistemas, 3. No es un estudio.</li></ul>
+<p class="small">Tiempo real de pared: especialistas en paralelo 10,9 s (el más lento); generalista 12,1 s. La rapidez no justificó el triple de gasto.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Quién vio cada fallo</h2>
+<p>Toca un cuadro. Negro: lo encontró. Rojo discontinuo: se le escapó.</p>
+<div class="mx" id="mx"></div>
+<div id="det" aria-live="polite"><b>F1 · eval sobre el texto del formulario</b>Lo vieron los cuatro.</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Los choques entre revisores, y cómo se cerraron</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Choque</th><th>Quién decía qué</th><th>Cómo se cerró</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Cómo arreglar el eval</td><td>Casos límite: <code>json.loads</code> primero. Generalista: <code>ast.literal_eval</code>, porque el formulario manda comillas simples.</td><td>Test contra el formato real</td><td><b class="y">literal_eval.</b> <code>json.loads</code> falla con comillas simples.</td></tr>
+<tr><td>Gravedad de los participantes repetidos</td><td>Alta (casos límite) frente a media (los otros tres)</td><td>Test: con 30 € entre Ana, Luis y Luis, Luis debe 20 en vez de 10</td><td><b class="y">Alta.</b> Cobra de más a una persona real.</td></tr>
+<tr><td>¿El float importa?</td><td>Generalista: baja, «sin confirmar». Corrección: media.</td><td>Test: diez gastos de 0,10 no suman 1,00</td><td><b class="y">Media.</b> Ya no es «sin confirmar».</td></tr>
+<tr><td>¿Repetir a alguien es a propósito?</td><td>Corrección lo marcó «sin confirmar»</td><td>Ningún test lo decide: es una regla de producto</td><td><b>Duda abierta.</b> Se rechaza por defecto hasta que lo decidas tú.</td></tr>
+</tbody></table></div>
+<p class="small">13 afirmaciones concretas de los revisores ejecutadas: 12 ciertas, 1 falsa (la de <code>json.loads</code>). También salieron dos fallos que no planté y ambos se confirmaron: una lista de texto se reparte letra a letra, y un importe NaN contamina el total.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Ejercicio resuelto · Reparto de Deudas</h2>
+<p class="lead">El código es ficticio. Imita la parte de la app que divide un gasto. Hoy no tuve acceso al repositorio real, así que no he tocado nada suyo.</p>
+<div class="chain">
+<div class="st"><b class="n2">1 · ¿Repartir?</b><span class="pill n">no compensaba</span><p>22 líneas, una sola pieza. La regla dice 1 agente. Lo lancé igual para medir el coste.</p></div>
+<div class="st"><b class="n2">2 · Encargo igual</b><span class="pill">formato fijo</span><p>Para todos: <code>línea | problema | gravedad | arreglo | cómo probarlo</code>, un máximo de 6–8 hallazgos y solo lectura. Así la fusión es mecánica.</p></div>
+<div class="st"><b class="n2">3 · Deduplicar</b><span class="pill">26 → 10</span><p>26 líneas de hallazgos se quedan en 7 fallos plantados, 2 nuevos y 1 menor (entrada sin claves).</p></div>
+<div class="st"><b class="n2">4 · Ejecutar</b><span class="pill y">12 de 13</span><p>Cada cifra que dieron se convierte en un test. La única falsa se cae.</p></div>
+<div class="st gate"><b class="n2">5 · Informe</b><span class="pill">10 hallazgos</span><p>Cada uno con su sitio, su gravedad, quién lo vio y su test. Los choques resueltos y una duda abierta para ti.</p></div>
+</div></div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Lo que dicen las fuentes</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Fuente</th><th>Dato</th><th>Qué me llevo</th></tr></thead><tbody>
+<tr><td><a href="https://claude.com/blog/how-and-when-to-use-subagents-in-claude-code">Anthropic, cuándo usar subagentes</a> (7-4-2026)</td><td>Delegar si hay 10 o más archivos o 3 o más piezas independientes. Cada subagente «consume tokens y añade una capa».</td><td>El umbral para repartir.</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/subagents">Documentación de subagentes de Claude Code</a></td><td>Cuentan para los mismos límites de uso. Recomienda modelos baratos como Haiku para ahorrar.</td><td>Trabajo mecánico, modelo barato.</td></tr>
+<tr><td><a href="https://dev.to/kenimo49/i-asked-3-claude-code-sub-agents-to-review-the-same-pr-they-disagreed-on-41-of-the-comments-2m57">Ken Imoto, 3 subagentes sobre un PR</a></td><td>De 78 comentarios, solo el 18 % lo marcaron los tres y el 41 % solo uno. La fusión le llevó una hora, no los 15 minutos previstos.</td><td>Fusionar es un trabajo en sí. Hay que pedir el formato de antemano.</td></tr>
+<tr><td><a href="https://agentpatterns.ai/code-review/independent-reviewer-aggregation/index.md">agentpatterns.ai, agregación de revisores</a> (revisado 2-12-2026)</td><td>Cita un estudio: los modelos grandes y precisos tienen errores muy correlacionados. Cinco revisores baratos juntos superaron por poco a uno caro.</td><td>La mayoría no es prueba.</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2604.02923">LLM Council</a> (preprint)</td><td>Con 3 candidatos, un analista y un redactor gastó unas tres veces más tokens que la fusión directa y empató con un solo modelo fuerte (+0,47, sin significación). Solo conserva el 51 % de lo que aporta un único candidato.</td><td>No tirar lo que dice uno solo si trae prueba.</td></tr>
+<tr><td><a href="https://daily.dev/posts/why-adding-more-ai-reviewers-doesn-t-fix-agentic-code-review-xqsbjosut.md">daily.dev, más revisores no arreglan la revisión</a> (24-8-2026)</td><td>Resume un paper: la versión básica de varios agentes quedó última (F1 0,457) porque los agentes se daban la razón sin pruebas.</td><td>Es un resumen. No he leído el paper original.</td></tr>
+</tbody></table></div></div></section>
+
+<section class="band rule"><div class="wrap cols3">
+<div class="box r"><h2>Entregable</h2><p><b>sintesis-paralela</b>, skill nueva. Decide si compensa repartir, fija el encargo común y fusiona en seis pasos: deduplicar, ejecutar, conservar lo que dice uno solo si trae prueba, la gravedad más alta con evidencia, probar los arreglos que chocan y no promediar.</p></div>
+<div class="box"><h2>Aprendizajes</h2><ul class="tight">
+<li>El coste fijo de cada agente pesó más que el trabajo. En archivos pequeños, uno con lista de comprobación gana.</li>
+<li>El formato fijo hizo que fusionar costara minutos.</li>
+<li>Un arreglo propuesto por tres no era el bueno. Lo destapó un test, no una votación.</li></ul></div>
+<div class="box"><h2>Qué mejorar</h2><ul class="tight">
+<li>Repetir la prueba sobre algo grande (el repo real de Reparto de Deudas, varias carpetas), donde repartir sí debería ganar.</li>
+<li>Probar Haiku en los especialistas para bajar el coste.</li>
+<li>Un solo archivo y una sola semilla: no es estadística.</li></ul></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Estudio</h2><p>Estudio: lidera Ingeniería con creador-agentes y bucle-doble-revision. Seguridad aplica blindaje-web a las fuentes leídas y revisa el eval. Calidad audita con la verdad plantada y 13 tests. Gana «un generalista y tests», 7/7 por un tercio del gasto, frente a «tres especialistas», también 7/7 pero al triple.</p></div>
+<div><h2>Viernes 25-12</h2><p>Entregable del módulo: el flujo «analiza el riesgo de este proyecto» sobre Reparto de Deudas. Une STRIDE, impacto financiero y RGPD, PSD2 y DORA donde apliquen. Aquí sí hay piezas independientes, así que la regla de hoy dirá si se reparte.</p></div>
+</div></section>
+
+<script>{
+const F=[["F1","eval sobre el texto del formulario","Ejecuta código de quien rellene el formulario. Crítico.",[1,1,1,1]],
+["F2","Dinero en float","Diez gastos de 0,10 no suman 1,00.",[1,0,0,1]],
+["F3","Redondeo por cuota","10 € entre tres: 3,33 × 3 = 9,99. Se pierde un céntimo.",[1,0,1,1]],
+["F4","Sin participantes","Lista vacía: ZeroDivisionError.",[1,1,1,1]],
+["F5","Importe sin validar","Acepta −10 y reparte deudas negativas.",[1,1,1,1]],
+["F6","Participante repetido","Luis aparece dos veces y debe 20 de 30.",[1,1,1,1]],
+["F7","Datos personales al log","El print saca nombres e importes. RGPD, minimización.",[0,1,0,1]]];
+const R=["Corrección","Seguridad","Casos límite","Generalista"];
+const mx=document.getElementById('mx'),det=document.getElementById('det');
+let h='<span></span>'+F.map(f=>'<span class="h">'+f[0]+'</span>').join('')+'<span></span>';
+R.forEach((r,i)=>{h+='<b'+(i==3?' class="u"':'')+'>'+r+'</b>'+F.map((f,j)=>'<button class="'+(f[3][i]?'':'x ')+(i==3?'u':'')+'" data-j="'+j+'" aria-label="'+r+', '+f[0]+': '+(f[3][i]?'encontrado':'no encontrado')+'"></button>').join('')+'<span class="t'+(i==3?' u':'')+'">'+F.filter(f=>f[3][i]).length+'/7</span>'});
+mx.innerHTML=h;
+mx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=F[+b.dataset.j];
+const si=R.filter((r,i)=>f[3][i]),no=R.filter((r,i)=>!f[3][i]);
+det.innerHTML='<b>'+f[0]+' · '+f[1]+'</b>'+f[2]+' Lo vieron: '+si.join(', ')+'.'+(no.length?' Se le escapó a: '+no.join(', ')+'.':'')+' Test: confirmado.'});
+}</script>
+</body></html>

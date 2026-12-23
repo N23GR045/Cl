@@ -1,0 +1,7 @@
+F1 eval() sobre texto del formulario: ejecución de código (seguridad, crítico)
+F2 dinero en float (saldo_total suma floats: 0.1+0.2) (corrección)
+F3 round por cuota: 10/3 -> 3.33*3 = 9.99, falta 1 céntimo (corrección)
+F4 lista de participantes vacía -> ZeroDivisionError (borde)
+F5 importe negativo o cero aceptado sin validar (borde/seguridad)
+F6 participante repetido se suma dos veces (deudas.get acumula) (corrección)
+F7 print con nombres e importes a logs (privacidad RGPD)
