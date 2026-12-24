@@ -1,0 +1,70 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Visual · Maratón 2026-12-24 · Bloque 1 — Luces que no alumbran</title>
+<meta name="claude:search" content="Lección de fotografía con IA sobre luces de Navidad que no iluminan la escena: compara luces reales y pegadas en una calle nocturna, con deslizador, tabla de medidas, prompts para copiar y ejercicio. Página oscura con acento amarillo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!--CSS--></head><body><main>
+<header><div class="eyebrow">IA Visual · Maratón 24-12 · Bloque 1 · De-slop de luces de Navidad</div>
+<h1>Luces que no alumbran</h1>
+<p class="lead">Una bombilla encendida no solo se ve: también tiñe lo que tiene cerca. Cuando una imagen enseña cien luces cálidas sobre una pared fría, es que alguien (o algo) las ha pegado encima.</p>
+<span class="tag">Natural Life RP</span><span class="tag">de-slop</span><span class="tag">Blender · Cycles</span></header>
+
+<section class="reveal"><h2>La idea clave</h2>
+<p>Toda luz que aparece en la foto tiene que <b>dejar rastro</b>: un charco cálido en el yeso, un brillo en el adoquín mojado y una caída de intensidad con la distancia. Los generadores suelen tratar las guirnaldas como adorno: las dibujan brillantes, pero el resto de la escena se ilumina con otra luz, normalmente un azul de «noche de cine». Es la misma idea que usa el análisis forense de iluminación (Hany Farid): comprobar que todo lo que hay en la imagen comparte el mismo entorno de luz.</p>
+<div class="kpis"><div class="kpi"><b>×2,8</b><span>más luz en el muro junto a las guirnaldas reales</span></div><div class="kpi"><b>1,74</b><span>rojo ÷ azul del muro real (cálido)</span></div><div class="kpi"><b>0,63</b><span>rojo ÷ azul con luces pegadas (frío)</span></div><div class="kpi"><b>2,0</b><span>charco junto ÷ entre guirnaldas (real)</span></div></div></section>
+
+<section class="reveal"><h2>La misma calle, dos versiones</h2>
+<p class="mut">Misma maqueta que en «El bokeh que delata», ahora todo enfocado. En la versión «pegadas», las bombillas siguen en la foto con el mismo brillo, pero no alumbran nada (en Cycles: visibles solo para la cámara). Es lo que hace un generador cuando añade luces como adorno.</p>
+<div class="duo"><figure><img src="{{m15-nitido}}" alt="Calle con guirnaldas que dejan charcos cálidos en las paredes"><figcaption>Real: el yeso se calienta debajo de cada guirnalda.</figcaption></figure>
+<figure><img src="{{m15-pegadas}}" alt="La misma calle con las luces pegadas y las paredes frías"><figcaption>Pegadas: las mismas luces, pared azul y plana.</figcaption></figure></div>
+<div class="slider"><img src="{{m15-pegadas}}" alt="Luces pegadas"><img class="top" src="{{m15-nitido}}" alt="Luces reales"><div class="bar"></div><span class="lab" style="left:10px">Real</span><span class="lab" style="right:10px">Pegadas</span><input type="range" min="0" max="100" value="50" aria-label="Comparar luces que alumbran y luces pegadas"></div>
+<h3>El muro izquierdo, de cerca</h3>
+<div class="duo"><figure><img src="{{m15-muro-nitido}}" alt="Muro con manchas cálidas junto a las bombillas"><figcaption>Real: manchas cálidas en forma de abanico junto a cada bombilla.</figcaption></figure>
+<figure><img src="{{m15-muro-pegadas}}" alt="Muro frío sin rastro de las bombillas"><figcaption>Pegadas: el muro solo recibe la farola azul de lejos.</figcaption></figure></div></section>
+
+<section class="reveal"><h2>Lo que dice la medida</h2>
+<p>Parches de 11 × 11 píxeles en el muro izquierdo, a 2 m de altura: tres <b>junto</b> a una guirnalda (7, 10 y 14 m), dos <b>entre</b> guirnaldas (8,5 y 12 m) y tres <b>abajo</b>, a 0,6 m.</p>
+<table><tr><th>Medida</th><th class="num">Real</th><th class="num">Pegadas</th></tr>
+<tr><td>Brillo junto a la guirnalda</td><td class="num">0,344</td><td class="num bad">0,124</td></tr>
+<tr><td>Rojo ÷ azul junto a la guirnalda</td><td class="num">1,74</td><td class="num bad">0,63</td></tr>
+<tr><td>Rojo ÷ azul abajo</td><td class="num">1,95</td><td class="num bad">0,33</td></tr>
+<tr class="win"><td>Charco: junto ÷ entre</td><td class="num">2,00</td><td class="num">1,67</td></tr>
+<tr><td>Caída: arriba ÷ abajo</td><td class="num">2,50</td><td class="num">2,09</td></tr></table>
+<p><b>Lectura:</b> la prueba fuerte es el <b>color</b>, no el brillo. Con luces reales el muro es cálido (rojo ÷ azul 1,74); con luces pegadas es azul (0,63), aunque la foto esté llena de bombillas naranjas. Ese desajuste, luz cálida en el aire y superficies frías, se ve sin medir nada. <span class="mut">Lo que no salió del todo: la versión pegada también tiene «charco» (1,67) y caída (2,09), porque la farola azul de arriba ilumina de forma desigual. Brillo y caída solos engañan; hay que mirarlos junto con el color.</span></p></section>
+
+<section class="reveal"><h2>Técnica: cómo se pide</h2>
+<ul><li><b>Nombra la luz que manda.</b> En vez de «cinematic lighting», «the only warm light comes from the fairy lights; they cast orange pools on the plaster and glints on the wet cobblestones».</li>
+<li><b>Pide el rastro.</b> «Light falls off with distance; walls between the strings are darker and cooler». Sin esta frase, el generador ilumina la pared con otra luz.</li>
+<li><b>Una luz fría, una cálida y una regla.</b> «Cool blue ambient from the sky, warm tungsten only near the bulbs». Mezclar colores sin regla da el aspecto plástico.</li>
+<li><b>Revisa sin color.</b> Pasa la imagen a blanco y negro: si las paredes junto a las luces no son más claras, las luces están pegadas.</li></ul></section>
+
+<section><h2 class="reveal">3 prompts de director</h2>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · generar</div><pre>Christmas Eve night, narrow old-town street, pale lime-plaster walls, dark wet cobblestones, a black iron lamppost with a small evergreen wreath in the foreground. Strings of warm tungsten fairy lights cross the street at regular intervals and are the main light source: each string casts a warm orange fan of light on the walls right below it and bright glints on the wet stones; the wall between strings is darker and cooler. Faint cool blue ambient from the sky. 35 mm, everything in focus, natural grain. No people, no text, no shop signs, no logos.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">GPT Image · editar (Change / Preserve / Constraints)</div><pre>Change: make the fairy lights actually light the scene: add warm orange spill on the plaster walls directly under each string, fading with distance, and small warm reflections on the wet cobblestones below them.
+Preserve: the position, number and brightness of every bulb, the camera angle, the architecture and the blue sky.
+Constraints: no new light sources, no lens flares, no text; areas far from any string keep their current cool colour.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">FLUX.2 [pro] · alternativa con ficha técnica</div><pre>Street photo, 35mm f/5.6, 1/30 s, ISO 3200, tripod. Light plan: key = 2700 K fairy-light strings across the street every 2–3 m (inverse-square falloff on walls), fill = 7500 K sky ambient at one-quarter of the key. Surfaces: matte plaster, wet granite cobbles. Check: every lit area must be explained by a visible bulb. No people, no text, no logos.</pre><button class="copy">Copiar prompt</button></div></section>
+
+<section class="reveal"><h2>Ejercicio (10 minutos)</h2>
+<div class="paso"><div class="n">1</div>Busca en tu galería (o genera con el prompt 1) una foto nocturna con luces de Navidad.</div>
+<div class="paso"><div class="n">2</div>Elige tres bombillas. Para cada una, señala la superficie que tiene más cerca. ¿Está más clara y más cálida que el resto?</div>
+<div class="paso"><div class="n">3</div>Pásala a blanco y negro (cualquier editor del móvil). Si los charcos desaparecen o nunca existieron, corrige con el prompt 2 sin volver a generar.</div></section>
+
+<section class="reveal"><h2>Aprendizajes</h2><ul>
+<li>Cada luz que se ve debe dejar rastro: sin él, está pegada.</li>
+<li>La pista más fiable es el color de las superficies cercanas (1,74 frente a 0,63), no el brillo.</li>
+<li>Otra luz desigual (la farola azul) puede imitar charcos y caída: no fiarse de una sola medida.</li></ul>
+<h2>Qué mejorar</h2><ul><li>Medir también los reflejos en el adoquín mojado, que en la maqueta quedaron demasiado tenues.</li>
+<li>Juntar las dos lecciones de hoy en una sola escena final (bokeh hexagonal y luces que alumbran) para el bloque 4.</li>
+<li>Probar el prompt 2 en una imagen generada en cuanto Canva vuelva a funcionar.</li></ul></section>
+
+<section class="reveal"><h2>Fuentes</h2><ul>
+<li><a href="https://imagera.ai/blog/fix-ai-images-that-look-fake-2026">Imagera — How to fix AI images that look fake (2026)</a>, actualizado el 14-12-2026</li>
+<li><a href="https://contentauthenticity.org/blog/photo-forensics-from-lighting-environments">Content Authenticity Initiative — Photo forensics from lighting environments (Hany Farid)</a>, 06-09-2023</li>
+<li><a href="https://nightjar.so/help-desk/can-ai-photography-create-a-realistic-depth-of-field-or-bokeh-effect">Nightjar — Can AI photography create a realistic depth of field?</a>, revisado el 17-09-2026</li></ul></section>
+<footer>Maratón IA Visual · Bloque 1 de 4 · 24-12-2026 · Escena en Blender 5.3 (Cycles, CPU) y medida con Python. Sin marcas, logos ni personas.</footer></main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(el)});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar prompt',1600)}));
+document.querySelectorAll('.slider').forEach(s=>{const r=s.querySelector('input'),top=s.querySelector('.top'),bar=s.querySelector('.bar');const f=()=>{top.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'};r.addEventListener('input',f);f()});
+</script></body></html>

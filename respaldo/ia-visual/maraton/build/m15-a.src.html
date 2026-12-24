@@ -1,0 +1,73 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Visual · Maratón 2026-12-24 · Bloque 1 — El bokeh que delata</title>
+<meta name="claude:search" content="Lección de fotografía con IA sobre el bokeh de luces de Navidad: compara una escena real renderizada con un montaje de generador, con deslizador, medidas, prompts para copiar y un ejercicio. Página oscura con acento amarillo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!--CSS--></head><body><main>
+<header><div class="eyebrow">IA Visual · Maratón 24-12 · Bloque 1 · De-slop de luces de Navidad</div>
+<h1>El bokeh que delata</h1>
+<p class="lead">Nochebuena en una calle de Natural Life RP: una corona enfocada y una guirnalda de bombillas que se deshace en círculos detrás. Los generadores lo hacen bonito, pero lo hacen mal en un sitio concreto, y no es donde casi todo el mundo mira.</p>
+<span class="tag">Natural Life RP</span><span class="tag">de-slop</span><span class="tag">Blender · Cycles</span></header>
+
+<section class="reveal"><h2>La idea clave</h2>
+<p>Suele decirse que la IA delata porque pone todos los círculos del mismo tamaño. Lo hemos medido y <b>no es buena pista</b>: con el enfoque a 1 m, cualquier bombilla a más de 2 m ya da casi el disco máximo. En la escena real varían solo un 4 %. Lo que sí delata es la <b>forma</b>. Un objetivo de verdad dibuja la silueta de su diafragma (aquí, 6 láminas: un hexágono suave). El montaje típico de generador pega <b>círculos perfectos</b> con el borde difuminado, y además los colorea de naranja cuando una bombilla real se quema a blanco en el centro.</p>
+<div class="kpis"><div class="kpi"><b>0,987</b><span>correlación del tamaño real con la óptica</span></div><div class="kpi"><b>4 %</b><span>lo que varía el disco real entre 1,9 y 5 m</span></div><div class="kpi"><b>1,148</b><span>forma del disco real (hexágono ideal: 1,155)</span></div><div class="kpi"><b>1,071</b><span>forma del disco «IA» (círculo con píxeles)</span></div></div></section>
+
+<section class="reveal"><h2>Real frente a montaje</h2>
+<p class="mut">Canva <i>generate-image</i> volvió a fallar hoy (respuesta sin <code>jobId</code>), así que la foto es una maqueta en Blender 5.3: objetivo de 50 mm a f/1,8 con 6 láminas, enfoque en la corona a 1 m y siete guirnaldas que cruzan la calle entre 1,9 y 14 m. El «IA» es lo que hace un generador: el mismo fondo desenfocado y discos perfectos pegados encima, todos iguales.</p>
+<div class="duo"><figure><img src="{{m15-dof}}" alt="Calle nocturna con corona enfocada y bokeh hexagonal real"><figcaption>Real: discos hexagonales, quemados a blanco en el centro.</figcaption></figure>
+<figure><img src="{{m15-ia}}" alt="La misma calle con discos circulares pegados"><figcaption>Montaje «IA»: círculos perfectos, color naranja plano.</figcaption></figure></div>
+<p>Desliza para comparar:</p>
+<div class="slider"><img src="{{m15-ia}}" alt="Montaje IA"><img class="top" src="{{m15-dof}}" alt="Real"><div class="bar"></div><span class="lab" style="left:10px">Real</span><span class="lab" style="right:10px">«IA»</span><input type="range" min="0" max="100" value="50" aria-label="Comparar bokeh real y montaje"></div>
+<h3>El mismo disco, ampliado ×6</h3>
+<div class="duo"><figure><img src="{{m15-zoom-dof}}" alt="Disco real ampliado con lados rectos"><figcaption>Real (bombilla a 1,9 m): se ven los lados rectos del diafragma.</figcaption></figure>
+<figure><img src="{{m15-zoom-ia}}" alt="Disco pegado ampliado, redondo"><figcaption>«IA»: redondo, borde de desenfoque gaussiano.</figcaption></figure></div></section>
+
+<section class="reveal"><h2>Lo que dice la medida</h2>
+<p>Restamos el fondo sin bombillas, nos quedamos con los 11 discos que no tocan a ningún vecino y medimos su diámetro y su forma (radio máximo ÷ radio mínimo del contorno; un círculo da 1, un hexágono 1,155).</p>
+<table><tr><th>Bombilla a</th><th class="num">Óptica (px)</th><th class="num">Real (px)</th><th class="num">«IA» (px)</th></tr>
+<tr><td>1,9 m</td><td class="num">31,8</td><td class="num">30,8</td><td class="num">29,7</td></tr>
+<tr><td>2,6 m</td><td class="num">30,9</td><td class="num">29,1</td><td class="num">29,6</td></tr>
+<tr><td>3,6 m</td><td class="num">30,2</td><td class="num">27,9</td><td class="num">29,7</td></tr>
+<tr><td>5,0 m</td><td class="num">29,7</td><td class="num">27,1</td><td class="num">29,8</td></tr>
+<tr class="win"><td>Forma (mediana)</td><td class="num">1,155</td><td class="num">1,148</td><td class="num bad">1,071</td></tr></table>
+<p><b>Lectura:</b> el tamaño real sigue a la óptica (correlación 0,987), pero la diferencia es de 3–4 px en 30: a simple vista, iguales. Así que «todos los círculos iguales» <b>no prueba nada</b> si la guirnalda está lejos del plano de enfoque. La forma sí separa: 1,148 frente a 1,071. <span class="mut">Lo que no salió: el tamaño baja con la distancia (y no sube, como dice la teoría del desenfoque) porque la bombilla cercana es más grande en la foto; y el disco real está quemado, así que su forma se lee en el borde, no en el brillo. Con bombillas más tenues el hexágono se vería también por dentro.</span></p></section>
+
+<section class="reveal"><h2>Técnica: cómo se pide</h2>
+<ul><li><b>Di dónde está el enfoque, en palabras.</b> «Focus on the wreath one metre away» sirve más que «f/1.8». Un número de diafragma en un prompt es dirección artística, no prueba de nada (lo recuerda Nightjar).</li>
+<li><b>Pide la forma del diafragma.</b> «Bokeh discs with a soft hexagonal shape from six aperture blades» o, si quieres estilo vintage, «slightly oval cat-eye bokeh near the frame edges».</li>
+<li><b>Pide el centro quemado.</b> «Bulbs clip to warm white in the centre, colour only at the rim». Así evitas las bolitas naranja planas.</li>
+<li><b>Revisa a tamaño completo</b> el borde entre sujeto y fondo: si hay halo, es un recorte pegado sobre un fondo desenfocado de forma uniforme. Imagera aconseja volver a generar, no difuminar más.</li>
+<li><b>Sin personas, marcas ni texto</b> en la escena: así la revisión se centra en la luz.</li></ul></section>
+
+<section><h2 class="reveal">3 prompts de director</h2>
+<div class="prompt reveal"><div class="mod">Nano Banana Pro · generar</div><pre>Night photograph, Christmas Eve, narrow old-town street with pale plaster walls and dark wet cobblestones. Foreground: a small evergreen wreath with a red bauble hanging on a black iron lamppost, one metre from the camera, sharp. Behind it, strings of small warm tungsten bulbs cross the street at many depths. 50 mm lens, wide open, six-blade aperture: the bulbs become soft hexagonal bokeh discs, clipped to warm white in the centre with colour only at the rim, overlapping where strings are dense. Deep blue night sky. Natural sensor grain in shadows. No people, no text, no signs, no logos.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">GPT Image · editar (Change / Preserve / Constraints)</div><pre>Change: reshape every out-of-focus light disc into a soft hexagon (six aperture blades, all hexagons rotated the same way), and make each disc clip to warm white in the centre with orange only at the edge.
+Preserve: the position and size of every disc, the sharp wreath and lamppost, the walls, the sky colour and the framing exactly as they are.
+Constraints: do not add or remove lights, no new objects, no text; the edge between the lamppost and the background must stay clean with no halo.</pre><button class="copy">Copiar prompt</button></div>
+<div class="prompt reveal"><div class="mod">FLUX.2 [pro] · alternativa con ficha técnica</div><pre>Christmas night street photo, 50mm f/1.8, 6-blade aperture, focus distance 1 m, ISO 1600, 1/60 s, handheld. Subject: evergreen wreath on an iron lamppost, sharp. Background: tungsten fairy lights (2700 K) at 2–14 m, rendered as hexagonal bokeh about 4% of frame width, centres blown to white. Ambient: cool blue moonlight. Mild grain, no sharpening halos, no people, no text.</pre><button class="copy">Copiar prompt</button></div></section>
+
+<section class="reveal"><h2>Ejercicio (10 minutos)</h2>
+<div class="paso"><div class="n">1</div>Esta noche, con el móvil en modo retrato o con cualquier cámara, haz una foto a algo cercano con luces de Navidad detrás.</div>
+<div class="paso"><div class="n">2</div>Amplía un disco de luz al máximo. ¿Es redondo, tiene lados, o parece un limón en las esquinas de la foto? Apúntalo.</div>
+<div class="paso"><div class="n">3</div>Genera la misma escena con el prompt 1 y otra vez quitando la frase del diafragma. Compara la forma de los discos con tu foto: esa es la pista que más dura.</div></section>
+
+<section class="reveal"><h2>Aprendizajes</h2><ul>
+<li>Lejos del plano de enfoque los discos casi no cambian de tamaño (4 % entre 1,9 y 5 m): los círculos iguales no delatan a nadie.</li>
+<li>La forma sí: el disco real dibuja el diafragma (1,148 frente a un hexágono ideal de 1,155); el pegado es un círculo (1,071).</li>
+<li>Una bombilla de verdad se quema a blanco en el centro; las naranjas planas son una pista de montaje.</li></ul>
+<h2>Qué mejorar</h2><ul><li>Medir también el efecto «ojo de gato» en las esquinas: Cycles no lo simula y hace falta un objetivo con viñeteo mecánico.</li>
+<li>Repetir con bombillas más tenues para que el hexágono se lea dentro del disco, no solo en el borde.</li>
+<li>Cuando Canva vuelva a generar, pasar esta misma medida a una imagen de Nano Banana Pro.</li></ul></section>
+
+<section class="reveal"><h2>Fuentes</h2><ul>
+<li><a href="https://imagera.ai/blog/fix-ai-images-that-look-fake-2026">Imagera — How to fix AI images that look fake (2026)</a>, actualizado el 14-12-2026</li>
+<li><a href="https://nightjar.so/help-desk/can-ai-photography-create-a-realistic-depth-of-field-or-bokeh-effect">Nightjar — Can AI photography create a realistic depth of field or bokeh?</a>, revisado el 17-09-2026</li>
+<li><a href="https://www.nikonusa.com/learn-and-explore/a/tips-and-techniques/photograph-the-classic-holiday-light-bokeh-effect.html">Nikon — Photograph the classic holiday light bokeh effect</a>, actualizado en noviembre de 2025</li>
+<li><a href="https://techradar.com/how-to/christmas-lights-photography-how-to-capture-nighttime-displays-in-all-their-glory">TechRadar — How to photograph Christmas lights</a> (referencia clásica)</li></ul></section>
+<footer>Maratón IA Visual · Bloque 1 de 4 · 24-12-2026 · Escena en Blender 5.3 (Cycles, CPU) y medida con Python. Sin marcas, logos ni personas.</footer></main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4,3)*60+'ms';io.observe(el)});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}setTimeout(()=>b.textContent='Copiar prompt',1600)}));
+document.querySelectorAll('.slider').forEach(s=>{const r=s.querySelector('input'),top=s.querySelector('.top'),bar=s.querySelector('.bar');const f=()=>{top.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;bar.style.left=r.value+'%'};r.addEventListener('input',f);f()});
+</script></body></html>
