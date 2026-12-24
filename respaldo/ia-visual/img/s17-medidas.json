@@ -1,0 +1,90 @@
+{
+ "limpio": {
+  "fps": 12.0,
+  "salto_color_dE": 0.12,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 0.95,
+  "ritmo_despues": 0.93,
+  "ssim_corte": 0.828,
+  "ssim_espejo": 0.532,
+  "veredicto": "EMPALME LIMPIO",
+  "avisos": []
+ },
+ "repetido": {
+  "fps": 12.0,
+  "salto_color_dE": 0.05,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 0.05,
+  "ritmo_despues": 0.93,
+  "ssim_corte": 0.99,
+  "ssim_espejo": 0.535,
+  "veredicto": "REVISAR",
+  "avisos": [
+   "REPETIDO: el primer fotograma de B es el ultimo de A. Quita un fotograma en el corte o se vera un tiron."
+  ]
+ },
+ "color": {
+  "fps": 12.0,
+  "salto_color_dE": 7.66,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 1.55,
+  "ritmo_despues": 1.03,
+  "ssim_corte": 0.82,
+  "ssim_espejo": 0.525,
+  "veredicto": "REVISAR",
+  "avisos": [
+   "COLOR: el clip B cambia el color medio 7.66 dE de golpe. Usa 'igualar' o etalona los dos juntos."
+  ]
+ },
+ "salto": {
+  "fps": 12.0,
+  "salto_color_dE": 0.91,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 3.77,
+  "ritmo_despues": 0.07,
+  "ssim_corte": 0.673,
+  "ssim_espejo": 0.586,
+  "veredicto": "REVISAR",
+  "avisos": [
+   "SALTO: el corte avanza 3.77 veces lo normal. Falta tiempo entre A y B (o B no arranca del ultimo fotograma de A).",
+   "VELOCIDAD: B va a 0.07x de A: frena en seco."
+  ]
+ },
+ "espejo": {
+  "fps": 12.0,
+  "salto_color_dE": 0.12,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 6.35,
+  "ritmo_despues": 0.93,
+  "ssim_corte": 0.532,
+  "ssim_espejo": 0.828,
+  "veredicto": "REVISAR",
+  "avisos": [
+   "ESPEJO: B encaja mejor dado la vuelta. Se ha cruzado el eje (izquierda y derecha cambiadas)."
+  ]
+ },
+ "velocidad": {
+  "fps": 12.0,
+  "salto_color_dE": 0.12,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 0.95,
+  "ritmo_despues": 1.51,
+  "ssim_corte": 0.828,
+  "ssim_espejo": 0.532,
+  "veredicto": "REVISAR",
+  "avisos": [
+   "VELOCIDAD: B va 1.51x mas rapido que A. Ajusta duracion del clip o el prompt de ritmo."
+  ]
+ },
+ "color_igualado": {
+  "fps": 12.0,
+  "salto_color_dE": 1.61,
+  "color_referencia_dE": 0.28,
+  "paso_en_corte": 1.1,
+  "ritmo_despues": 0.86,
+  "ssim_corte": 0.827,
+  "ssim_espejo": 0.538,
+  "veredicto": "EMPALME LIMPIO",
+  "avisos": []
+ }
+}

@@ -19,6 +19,7 @@
 | 2026-12-17 | IA Visual · Sesión 14 — Cámara motivada y esqueleto | https://claude.ai/artifact/CqSXGXn1y15DiCBJj6Ze4z |
 | 2026-12-19 | IA Visual · Sesión 15 — Elegir modelo | https://claude.ai/artifact/6iHD9s2MBcYLsdM4NsD9Ni |
 | 2026-12-22 | IA Visual · Sesión 16 — De fotograma a vídeo | https://claude.ai/artifact/YShFFHAm6cdyUttnRnnudv |
+| 2026-12-24 | IA Visual · Sesión 17 — Continuidad entre clips | https://claude.ai/artifact/NNvmb63GiWxfXwMRcKbh8x |
 
 Imágenes de la sesión 5 (renders de Blender) y su script en `img/`. Sesión 6: renders etalonados (normal 50 y picado × 4 looks), escena y script de etalonaje en `img/s06-*`.
 Sesión 7: foto base y edición de luz (Canva), versión retocada con máscara y mapa de deriva en `img/s07-*`.
@@ -31,3 +32,4 @@ Sesión 13: cuatro animatics de 8 s (sin giro, 2,5 s, 5 s y 7,3 s; Blender, 12 f
 Sesión 14: la misma escena de 8 s con cinco cámaras (motivada, fija, siguiendo, de adorno y amontonada; Blender, 12 fps, con sonido), velocidad de cámara medida, tres fotogramas finales y los dos scripts en `img/s14-*` (reutilizan los de la 13). `s14-motivada.mp4` sirve como vídeo de referencia de cámara. Canva generate-image falló otra vez: sin imágenes generadas con IA.
 Sesión 15: carta de ajuste para comparar modelos de vídeo (fotogramas inicial y final a 1280×720, cinco maquetas de 6 s en Blender, una correcta y cuatro con fallos), script de escena y medidor de cámara en `img/s15-*`. Propuesta de prompts-video en `skills-propuestas/prompts-video/SKILL.md`. Canva generate-image falló otra vez: sin imágenes generadas con IA.
 Sesión 16: fotogramas de inicio (5,0 s), medio (6,5 s), cierre (7,9 s) y cierre de otro eje a 1280×720 (Blender), cuatro clips del juego de trampas (bien, fundido, prisa, lejano), el medidor `s16-medidor.py` (distancia y clip, OpenCV), sus medidas y los scripts de fotogramas y simulación en `img/s16-*`. Canva generate-image falló otra vez: sin imágenes generadas con IA.
+Sesión 17: seis empalmes de la escena de Vera cortada en 6,4 s (limpio, repetido, color, salto, espejo, velocidad) más el de color igualado, en MP4; tiras del corte, clip A, último fotograma de A, medidas y el medidor de empalmes `s17-empalme.py` (medir, igualar y juego) en `img/s17-*`. Imágenes de IA: plano y contraplano con Nano Banana 2.1 vía Cloudinary (gratis), guardadas en Cloudinary como `ia-visual/s17-plano-a` y `s17-plano-b`; no se pudieron descargar (red del entorno), así que no están en el repo.
