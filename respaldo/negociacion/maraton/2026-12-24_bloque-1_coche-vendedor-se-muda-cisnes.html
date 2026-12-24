@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negociación · Maratón 2026-12-24 · Bloque 1 — El vendedor que se va a Alemania el 3 de enero</title>
+<meta name="claude:search" content="Ficha de entrenamiento de negociación sobre cisnes negros: comprar un coche de segunda mano a un particular. Tiene un radar que se enciende al descubrir información oculta, hoja de preparación, ejemplos, frases modelo y un simulador de conversación de 12 turnos con nota. Fondo oscuro con acento verde.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#0c110f;--bg2:#121a17;--card:#16201c;--line:#24332d;--txt:#e7efeb;--mut:#9fb3aa;
+  --acc:#3DDC97;--acc2:#1f8f60;--bad:#ff7a7a;--mid:#ffd166;
+  --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Inter",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}
+header.hero{position:relative;overflow:hidden;padding:44px 18px 30px;background:radial-gradient(120% 80% at 80% 0%,#173a2b 0%,var(--bg) 60%)}
+.hero .inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:#3ddc9714;border:1px solid #3ddc9733;padding:6px 10px;border-radius:99px}
+h1{font-size:clamp(28px,7.4vw,44px);line-height:1.08;margin:16px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mut);font-size:17px;margin:0 0 18px;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+section{margin-top:34px}
+h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+h2 .n{font-size:12px;color:var(--bg);background:var(--acc);border-radius:8px;padding:2px 7px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card+.card{margin-top:12px}
+.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+.big{font-size:19px;line-height:1.45}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.bad{border-color:#ff7a7a55}.bad h3{color:var(--bad)}
+.good{border-color:#3ddc9766}.good h3{color:var(--acc)}
+h3{margin:0 0 8px;font-size:16px}
+.bubble{background:var(--bg2);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px}
+.bubble.me{background:#173a2b;margin-left:22px}
+.bubble.ot{margin-right:22px}
+.who{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{color:var(--acc);font-weight:600;width:34%}
+ol.frases{counter-reset:f;list-style:none;padding:0;margin:0}
+ol.frases li{counter-increment:f;position:relative;padding:12px 12px 12px 46px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+ol.frases li::before{content:counter(f);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:8px;background:#3ddc9722;color:var(--acc);font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.frases small{display:block;color:var(--mut);margin-top:4px}
+/* radar */
+.radarbox{display:grid;gap:16px;align-items:center}
+@media(min-width:620px){.radarbox{grid-template-columns:240px 1fr}}
+.radar{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;
+ background:radial-gradient(circle,transparent 0 24%,#3ddc9718 24.5% 25%,transparent 25.5% 49%,#3ddc9718 49.5% 50%,transparent 50.5% 74%,#3ddc9718 74.5% 75%,transparent 75.5%),#0f1814;border:1px solid #3ddc9744;overflow:hidden}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#3ddc9755,transparent 22%);animation:sweep 3.6s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px dashed #3ddc9755;background:transparent;z-index:2;cursor:pointer;color:transparent;font-weight:800;transition:all .5s var(--ease)}
+.blip.on{background:var(--acc);border:0;color:var(--bg);box-shadow:0 0 0 0 #3ddc9799;animation:ping 2s var(--ease) infinite}
+@keyframes ping{70%{box-shadow:0 0 0 14px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+.swan{display:none}.swan.on{display:block;animation:rise .5s var(--ease)}
+.swan.lock{display:block;opacity:.55}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+/* simulador */
+.sim{background:linear-gradient(180deg,#14211c,#101714);border:1px solid #3ddc9744;border-radius:22px;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.stat{font-size:12.5px;padding:6px 9px;border-radius:10px;background:#0c110f;border:1px solid var(--line)}
+.stat b{color:var(--acc);font-variant-numeric:tabular-nums}
+.prog{height:6px;background:#0c110f;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s var(--ease)}
+.log{max-height:none}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{all:unset;box-sizing:border-box;display:block;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.4;transition:transform .18s var(--ease),border-color .2s}
+.opt:hover{border-color:#3ddc9788}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fb{border-radius:14px;padding:12px;margin:8px 0;font-size:14.5px;animation:rise .4s var(--ease)}
+.fb.p2{background:#3ddc9718;border:1px solid #3ddc9755}
+.fb.p1{background:#ffd16614;border:1px solid #ffd16655}
+.fb.p0{background:#ff7a7a14;border:1px solid #ff7a7a55}
+.fb .t{font-weight:700;margin-bottom:3px}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:#0c110f;border:1px solid var(--line);margin:4px 4px 0 0;color:var(--mut)}
+.btn{all:unset;cursor:pointer;display:inline-block;background:var(--acc);color:#05140d;font-weight:700;padding:11px 16px;border-radius:12px;transition:transform .18s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid #3ddc9766}
+.end{text-align:center;padding:10px 0}
+.end .nota{font-size:56px;font-weight:800;color:var(--acc);line-height:1;font-variant-numeric:tabular-nums}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin:6px 0}
+.src{font-size:13.5px;color:var(--mut)}
+.src li{margin:4px 0}
+footer{color:var(--mut);font-size:13px;margin-top:40px;text-align:center}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+ <span class="kicker">● Maratón Negociación · Bloque 1/4</span>
+ <h1 id="t"></h1>
+ <p class="lead" id="lead"></p>
+ <div class="chips" id="chips"></div>
+</div></header>
+<main class="wrap">
+ <section class="reveal"><h2><span class="n">1</span>Idea clave</h2><div class="card big" id="idea"></div></section>
+
+ <section class="reveal"><h2><span class="n">2</span>Radar de cisnes negros</h2>
+  <div class="card radarbox">
+   <div class="radar" id="radar" aria-label="Radar con tres cisnes ocultos"></div>
+   <div><p style="margin-top:0;color:var(--mut)">En este caso hay <b style="color:var(--txt)">3 cisnes negros</b> escondidos. Se encienden cuando los destapas en el simulador con espejos, etiquetas o preguntas calibradas. Toca un punto encendido para leerlo.</p><div id="swans"></div></div>
+  </div>
+ </section>
+
+ <section class="reveal"><h2><span class="n">3</span>Hoja de preparación</h2><div class="card"><table id="prep"></table></div></section>
+
+ <section class="reveal"><h2><span class="n">4</span>Ejemplo malo y ejemplo bueno</h2><div class="grid2" id="ej"></div></section>
+
+ <section class="reveal"><h2><span class="n">5</span>Frases modelo</h2><ol class="frases" id="frases"></ol></section>
+
+ <section class="reveal" id="simsec"><h2><span class="n">6</span>Simulador</h2>
+  <div class="sim">
+   <div class="bar" id="stats"></div>
+   <div class="prog"><i id="pg"></i></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="opts" id="opts"></div>
+  </div>
+ </section>
+
+ <section class="reveal"><h2><span class="n">7</span>Aprendizajes</h2><div class="card"><ul class="clean" id="apr"></ul></div></section>
+ <section class="reveal"><h2><span class="n">8</span>Qué mejorar</h2><div class="card"><ul class="clean" id="mej"></ul></div></section>
+ <section class="reveal"><h2><span class="n">9</span>Fuentes</h2><div class="card"><ul class="clean src" id="src"></ul><p class="src" id="nota"></p></div></section>
+ <footer>Firmeza sí, engaño no. Explicado con palabras propias a partir del método de Chris Voss y del método Harvard.</footer>
+</main>
+<script>
+const D={"id": "2026-12-24-b1-coche", "search": "Ficha de entrenamiento de negociación sobre cisnes negros: comprar un coche de segunda mano a un particular. Tiene un radar que se enciende al descubrir información oculta, hoja de preparación, ejemplos, frases modelo y un simulador de conversación de 12 turnos con nota. Fondo oscuro con acento verde.", "titulo": "El vendedor que se va a Alemania el 3 de enero", "lead": "Compras un coche a un particular por Wallapop. El precio parece cerrado… hasta que descubres lo que él no te ha contado y lo que de verdad le preocupa.", "chips": ["Técnica: cisnes negros", "Caso: coche de segunda mano", "Canal: chat + visita", "Estilo del otro: asertivo"], "otro": "Javi (vendedor)", "idea": "<p>Un <b>cisne negro<\/b> es un dato que cambia la negociación entera y que ni siquiera sabías que tenías que buscar. No sale preguntando «¿tiene algo?», sale <b>escuchando<\/b>: espejos, etiquetas y preguntas de «¿qué…?» y «¿cómo…?» hacen que el otro cuente más de lo que pensaba.<\/p><p>Cuando el otro te parece cabezota o raro, casi siempre es que hay algo que no ves: <b>prisa<\/b>, <b>una limitación<\/b> o <b>un miedo<\/b>. Lo honrado no es aprovecharte a lo bruto, sino convertir ese dato en algo que le das (tranquilidad, rapidez, papeleo resuelto) a cambio de precio.<\/p>", "cisnes": [{"t": "Se muda a Alemania el 3 de enero", "d": "Tiene una fecha límite real. No significa «bájalo a la mitad»: significa que valora mucho la rapidez y que no le hagas perder visitas."}, {"t": "El taller le avisó de que el embrague empieza a patinar", "d": "Es un defecto conocido que no estaba en el anuncio. Justifica bajar el precio con un criterio objetivo (presupuesto de un taller), no con un farol."}, {"t": "Le da miedo que el coche siga a su nombre", "d": "Si no se hace bien el cambio de titular, las multas y el seguro le seguirían llegando. Que tú te encargues de la gestoría antes del 3 vale dinero para él."}], "prep": [["Objetivo", "Comprar por debajo del precio pedido con el embrague descontado y todo por escrito."], ["Mínimo aceptable / tope", "Tu tope sale de los comparables que tú mires (mismo modelo, año y km) menos el presupuesto del embrague de un taller."], ["MAAN (tu plan B)", "Otros dos anuncios parecidos que ya tengas localizados. Si no los tienes, búscalos antes de quedar."], ["Su MAAN", "Esperar a otro comprador… con el reloj en contra: se va el 3."], ["ZOPA probable", "Entre lo que vale con el embrague cambiado y lo que vale sin cambiar."], ["Variables además del precio", "Pago en el día por transferencia inmediata, fecha, gestoría del cambio de titular, revisión por mecánico, ruedas o extras."], ["Criterios objetivos", "Comparables del portal, informe de la DGT (cargas), presupuesto escrito del embrague."]], "malo": {"c": [["ot", "Son 11.900 €, está muy ajustado."], ["me", "¿Por qué tan barato? ¿Qué le pasa?"], ["ot", "No le pasa nada. Si no te interesa, hay más gente."], ["me", "Te doy 9.000 y lo recojo mañana."], ["ot", "Ni hablar. Suerte."]], "p": "El «¿por qué?» suena a acusación y la oferta llega sin información. Javi se cierra y tú no descubres ningún cisne."}, "bueno": {"c": [["ot", "Son 11.900 €, está muy ajustado."], ["me", "¿Muy ajustado?"], ["ot", "Sí, porque me voy fuera en enero y no quiero líos."], ["me", "Parece que te agobia irte con el coche sin vender."], ["ot", "Mucho. Y que luego me lleguen multas a Alemania…"]], "p": "Un espejo y una etiqueta: en dos mensajes aparecen dos cisnes (la fecha y el miedo al papeleo)."}, "frases": [["¿Muy ajustado?", "Espejo: repite sus últimas palabras en tono de pregunta y calla."], ["Parece que te preocupa irte con el coche aún sin vender.", "Etiqueta: nombra el miedo y lo desactiva."], ["Seguramente te han escrito mil que regatean por chat y luego no aparecen.", "Auditoría de acusaciones: dices tú lo malo antes que él."], ["¿Qué te comentó el taller en la última revisión que yo debería saber antes de ir?", "Pregunta calibrada que abre la puerta al cisne mecánico."], ["¿Qué es lo que más te preocupa de dejar esto cerrado antes de irte?", "Pregunta calibrada para encontrar la limitación oculta."], ["¿Cómo se supone que llego a esa cifra con un embrague que hay que cambiar?", "El «no» amable: le pasas a él el problema."], ["A ver si lo entiendo: te vas el 3, quieres venderlo sin perder tiempo y que no te quede nada a tu nombre.", "Resumen que busca el «eso es»."], ["¿Es mala idea que lo vea un mecánico el sábado por la mañana antes de cerrar?", "Busca el «no»: le da control y te protege."]], "turnos": [{"o": "Hola, sí, sigue disponible. 11.900 €, el precio está muy ajustado.", "r": [{"t": "¿Muy ajustado?", "p": 2, "tags": ["espejo"], "re": "Sí, mira, lo he puesto por debajo porque me voy fuera el 3 de enero y quiero dejarlo vendido.", "w": "El espejo le invita a ampliar sin sentirse atacado y suelta el primer cisne: la fecha.", "cisne": 0}, {"t": "¿Lo dejarías en 10.000?", "p": 0, "tags": [], "re": "No. Ya te he dicho que está ajustado.", "w": "Ancla sin información ni razón. Lo pones a la defensiva y no aprendes nada.", "cisne": null}, {"t": "Vale, ¿y por qué tan barato? ¿Le pasa algo?", "p": 0, "tags": [], "re": "No le pasa nada. Si no te fías, no lo compres.", "w": "El «¿por qué?» suena a acusación. Se cierra en banda.", "cisne": null}]}, {"o": "Me voy a trabajar a Alemania el 3 y no quiero irme con el coche aquí.", "r": [{"t": "Parece que tienes poco margen y te agobia irte con el coche sin vender.", "p": 2, "tags": ["etiqueta"], "re": "Exacto, eso me agobia bastante. No tengo tiempo para veinte visitas.", "w": "Etiquetar el miedo lo calma y te da información: valora la rapidez.", "cisne": null}, {"t": "Entonces tienes prisa, así que te ofrezco 9.500 y te lo quito de encima.", "p": 0, "tags": [], "re": "Prefiero esperar a otro antes que regalarlo.", "w": "Usar su prisa como arma lo humilla. Firmeza sí, aprovecharse a lo bruto no.", "cisne": null}, {"t": "¿A Alemania?", "p": 1, "tags": ["espejo"], "re": "Sí, a Múnich, me ha salido trabajo allí.", "w": "Espejo correcto, pero sobre un dato poco útil. La emoción (agobio) era lo valioso.", "cisne": null}]}, {"o": "Lo que no quiero es alguien que me haga perder el tiempo y luego nada.", "r": [{"t": "Seguramente te han escrito mil que regatean por chat y no aparecen; vas a pensar que soy otro más.", "p": 2, "tags": ["auditoria"], "re": "Jaja, unos cuantos, sí. Bueno, tú por lo menos preguntas cosas con sentido.", "w": "Auditoría de acusaciones: dices tú lo que él piensa y le quitas fuerza.", "cisne": null}, {"t": "Yo soy serio, te lo prometo.", "p": 0, "tags": [], "re": "Ya, eso dicen todos.", "w": "Prometer no demuestra nada. Mejor nombrar su desconfianza.", "cisne": null}, {"t": "¿Qué tendría que pasar para que una visita no fuera una pérdida de tiempo para ti?", "p": 1, "tags": ["calibrada"], "re": "Pues que venga gente con la decisión casi tomada.", "w": "Buena pregunta, pero sin desactivar antes su desconfianza.", "cisne": null}]}, {"o": "Si vienes, que sea con la decisión casi tomada. Puedes verlo el sábado.", "r": [{"t": "¿Qué te comentó el taller en la última revisión que yo debería saber antes de ir?", "p": 2, "tags": ["calibrada"], "re": "Bueno… en la última revisión me dijeron que el embrague empieza a patinar. Pero va bien.", "w": "Pregunta abierta y concreta: le cuesta menos decir la verdad. Segundo cisne.", "cisne": 1}, {"t": "¿Tiene algún fallo?", "p": 0, "tags": [], "re": "No, va perfecto.", "w": "Pregunta de sí o no: la respuesta fácil es «no». El cisne sigue escondido.", "cisne": null}, {"t": "¿Es mala idea que lo lleve a un mecánico de confianza antes de cerrar?", "p": 1, "tags": ["no"], "re": "No, no es mala idea, pero el sábado igual no abren.", "w": "Buscar el «no» funciona y te protege, pero no destapa lo que él ya sabe.", "cisne": null}]}, {"o": "Lo del embrague es una tontería, un gasto pequeño.", "r": [{"t": "¿Un gasto pequeño?", "p": 2, "tags": ["espejo"], "re": "Bueno… me dijeron que si hay que cambiar también el volante motor sube bastante. No me dieron cifra cerrada.", "w": "El espejo le hace matizar solo. Ahora tienes un criterio objetivo: pide presupuesto.", "cisne": null}, {"t": "Eso son 1.000 € mínimo, me lo tienes que descontar.", "p": 0, "tags": [], "re": "Ni de broma, no es eso.", "w": "Te inventas una cifra y exiges. Él se defiende y discute el número, no el problema.", "cisne": null}, {"t": "Parece que te fastidia que salga ahora y que afecte al precio.", "p": 1, "tags": ["etiqueta"], "re": "Un poco, la verdad.", "w": "Buena etiqueta, pero aún no sabes cuánto pesa el arreglo.", "cisne": null}]}, {"o": "Mira, no lo voy a regalar por un embrague.", "r": [{"t": "Parece que no quieres sentir que lo malvendes por las prisas.", "p": 2, "tags": ["etiqueta"], "re": "Eso. Lo he cuidado mucho y me fastidiaría.", "w": "Nombras su miedo a perder (aversión a la pérdida) y baja la guardia.", "cisne": null}, {"t": "Nadie te pide regalarlo, pero…", "p": 0, "tags": [], "re": "Ya empezamos con los peros.", "w": "El «pero» borra todo lo anterior. Suena a discusión.", "cisne": null}, {"t": "¿Cómo lo hacemos para que lo del embrague no lo pague solo uno de los dos?", "p": 1, "tags": ["calibrada"], "re": "No sé, dime tú.", "w": "Buena pregunta, pero llega antes de que se sienta entendido.", "cisne": null}]}, {"o": "Encima luego está el papeleo. Yo el 3 ya no estoy aquí.", "r": [{"t": "¿Ya no estás aquí?", "p": 2, "tags": ["espejo"], "re": "No. Y me da miedo que se quede a mi nombre y me lleguen multas o el seguro a Alemania.", "w": "Espejo en el sitio justo: aparece el tercer cisne, su miedo de verdad.", "cisne": 2}, {"t": "Eso ya es cosa tuya.", "p": 0, "tags": [], "re": "Pues entonces mejor se lo vendo a un compraventa.", "w": "Desprecias su problema justo cuando era tu mejor moneda de cambio.", "cisne": null}, {"t": "¿Qué te preocupa del papeleo?", "p": 1, "tags": ["calibrada"], "re": "Que no me dé tiempo antes de irme.", "w": "Calibrada correcta, pero se queda en la superficie.", "cisne": null}]}, {"o": "Total, que entre unas cosas y otras estoy hasta arriba.", "r": [{"t": "A ver si lo entiendo: te vas el 3, quieres venderlo sin veinte visitas, que no te lo malvendan por un embrague y, sobre todo, que no quede nada a tu nombre.", "p": 2, "tags": ["esoes"], "re": "Eso es. Justo eso.", "w": "Resumen con sus intereses y emociones: consigues el «eso es» y la confianza.", "cisne": null}, {"t": "Tienes razón, es mucho lío.", "p": 0, "tags": [], "re": "Ya…", "w": "«Tienes razón» no resume nada. La conversación no avanza.", "cisne": null}, {"t": "Pues por eso te lo digo: bájalo y te lo quito de encima.", "p": 0, "tags": [], "re": "Que no es tan fácil.", "w": "Presionas sin haber escuchado. Se vuelve a cerrar.", "cisne": null}]}, {"o": "¿Y tú qué me ofreces?", "r": [{"t": "Te propongo esto: transferencia inmediata el mismo día, la gestoría del cambio de titular corre de mi cuenta y queda hecha antes del 3, y no tienes que enseñarlo a nadie más. Con el embrague descontado (el sábado te enseño el presupuesto escrito de mi taller), mi número es 10.300 €.", "p": 2, "tags": [], "re": "Hmm… lo de la gestoría me quita un peso de encima. 10.300 se me queda corto.", "w": "Conviertes los cisnes en cosas que le das (rapidez, papeleo, certeza) y la bajada en un criterio objetivo.", "cisne": null}, {"t": "9.000 € y lo recojo mañana.", "p": 0, "tags": [], "re": "Ni hablar. Así no.", "w": "Ancla sin justificar y por debajo de lo razonable: aumenta la ruptura.", "cisne": null}, {"t": "Dime tú tu mínimo.", "p": 1, "tags": [], "re": "11.500 y no me muevo mucho.", "w": "Dejas que ancle él cuando ya tenías información para abrir tú.", "cisne": null}]}, {"o": "10.300… no sé. Por menos de 11.000 me cuesta.", "r": [{"t": "¿Cómo se supone que llego a 11.000 con un embrague que hay que cambiar?", "p": 2, "tags": ["calibrada"], "re": "Ya… ¿y si lo dejamos en 10.600 y la gestoría la pagas tú?", "w": "Pregunta calibrada en forma de «no» amable: le pasas el problema y propone él. Él siente que decide.", "cisne": null}, {"t": "Vale, partimos la diferencia: 10.650.", "p": 0, "tags": [], "re": "Hecho.", "w": "Partir la diferencia premia su ancla. Cedes sin recibir nada a cambio.", "cisne": null}, {"t": "(Silencio)", "p": 1, "tags": [], "re": "Bueno… 10.800 y lo dejamos.", "w": "El silencio funciona, pero cede menos que la pregunta calibrada.", "cisne": null}]}, {"o": "10.600 con la gestoría a tu cargo y pago en el día. ¿Trato?", "r": [{"t": "Me encaja. ¿Cómo lo dejamos atado? Señal por escrito hoy, el mecánico lo ve el sábado por la mañana y, si el embrague es lo único, cerramos a 10.600.", "p": 2, "tags": ["calibrada", "cierre"], "re": "Vale, te lo pongo por escrito ahora.", "w": "Un sí sin «cómo» es un sí frágil. Aquí fijas pasos, fecha y condición.", "cisne": null}, {"t": "¡Trato!", "p": 1, "tags": [], "re": "Genial. Nos vemos el sábado.", "w": "Bien, pero sin condiciones ni revisión: si el mecánico encuentra otra cosa, no hay plan.", "cisne": null}, {"t": "¿Y si lo dejamos en 10.400?", "p": 0, "tags": [], "re": "Pues entonces lo dejamos. Me estás toreando.", "w": "Reabrir el precio después de un sí rompe la confianza.", "cisne": null}]}, {"o": "Perfecto. ¿Algo más?", "r": [{"t": "Te mando un resumen: 10.600 €, transferencia inmediata el sábado en cuanto pase la revisión, gestoría mía antes del 3, contrato de compraventa con km y lo que se entrega. ¿Me dejo algo que te preocupe?", "p": 2, "tags": ["cierre"], "re": "No, todo eso. Confirmado. Y gracias por lo del papeleo.", "w": "Cierre por escrito con lo que le importa a él: el «confirmado» vale mucho.", "cisne": null}, {"t": "No, nos vemos el sábado.", "p": 1, "tags": [], "re": "Vale.", "w": "Correcto, pero sin resumen escrito todo queda en el aire.", "cisne": null}, {"t": "Sí, que me dejes también las ruedas de invierno gratis.", "p": 0, "tags": [], "re": "Venga ya. Así no.", "w": "Pedir algo a última hora (la «propinilla») te hace quedar como aprovechado.", "cisne": null}]}], "fin": {"alto": "Muy bien: destapaste los cisnes escuchando y los convertiste en valor para los dos.", "medio": "Vas bien. Repite y fíjate en dónde un espejo o una etiqueta habría sacado más información.", "bajo": "Preguntaste o presionaste demasiado pronto. Repite empezando por espejos y etiquetas."}, "aprendizajes": ["Los cisnes negros no se encuentran con preguntas de sí o no: aparecen con espejos, etiquetas y preguntas de «¿qué…?».", "La prisa del otro es información, no una palanca para humillarle: ofrécele rapidez y certeza a cambio de precio.", "Un defecto conocido (el embrague) se negocia con un criterio objetivo: presupuesto escrito de un taller, no una cifra inventada.", "Lo que más le preocupa al vendedor (que el coche siga a su nombre) puede valer más que cien euros: resuélvelo tú.", "Compra a particular: informe de la DGT (cargas), revisión por mecánico antes de pagar señal y contrato de compraventa; el impuesto de transmisiones lo paga el comprador (el tipo depende de tu comunidad autónoma).", "Para quitarle el miedo al vendedor: además del cambio de titular, él puede notificar la venta a la DGT con el contrato firmado, y así deja de responder del coche desde ese día."], "mejorar": ["Escribe tus tres comparables y tu tope ANTES de abrir el chat; sin ellos, cualquier cifra es un farol.", "Haz al menos dos espejos antes de dar cualquier número.", "Si una respuesta te parece rara («está muy ajustado»), no la discutas: repítela en pregunta.", "Cierra siempre con un resumen escrito y «¿me dejo algo?»."], "fuentes": [["coches.com · Radiografía del mercado de segunda mano 2026 (informe Carfax)", "https://noticias.coches.com/noticias-motor/radiografia-mercado-segunda-mano-2026/573814", "19-09-2026: el usado que cambia de manos tiene de media 12 años y 169.128 km; el 56 % tiene alguna alerta en su historial y el 39 %, daños o accidentes."], ["motor.es · Los coches de segunda mano dominan la movilidad", "https://www.motor.es/noticias/coche-segunda-mano-movilidad-espana-2026117154.html", "23-10-2026: 1.640.051 usados vendidos de enero a septiembre de 2026 (+2,6 %); 1,8 usados por cada nuevo."]], "notaCifras": "Las cifras del coche (11.900 €, 10.600 €…) son un ejemplo para practicar, no un precio de mercado: el tope real lo sacas de comparables del mismo modelo, año y kilómetros."};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#t").textContent=D.titulo;$("#lead").textContent=D.lead;
+$("#chips").innerHTML=D.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+$("#idea").innerHTML=D.idea;
+$("#prep").innerHTML=D.prep.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
+const conv=(arr)=>arr.map(b=>`<div class="bubble ${b[0]}"><span class="who">${b[0]=="me"?"Tú":esc(D.otro)}</span>${esc(b[1])}</div>`).join("");
+$("#ej").innerHTML=`<div class="card bad"><h3>✗ Así no</h3>${conv(D.malo.c)}<p class="src">${esc(D.malo.p)}</p></div><div class="card good"><h3>✓ Así sí</h3>${conv(D.bueno.c)}<p class="src">${esc(D.bueno.p)}</p></div>`;
+$("#frases").innerHTML=D.frases.map(f=>`<li>${esc(f[0])}<small>${esc(f[1])}</small></li>`).join("");
+$("#apr").innerHTML=D.aprendizajes.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#mej").innerHTML=D.mejorar.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#src").innerHTML=D.fuentes.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> — ${esc(f[2])}</li>`).join("");
+$("#nota").textContent=D.notaCifras;
+// radar
+const pos=[[30,34],[70,40],[46,72]];
+$("#radar").innerHTML=D.cisnes.map((c,i)=>`<button class="blip" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" aria-label="Cisne ${i+1}: sin descubrir">${i+1}</button>`).join("");
+$("#swans").innerHTML=D.cisnes.map((c,i)=>`<div class="card swan lock" id="sw${i}" style="padding:12px;margin-top:8px"><b>Cisne ${i+1}:</b> <span>??? — aún oculto</span></div>`).join("");
+let found=new Set();
+function lightSwan(i){found.add(i);const b=document.querySelector(`.blip[data-i="${i}"]`);b.classList.add("on");b.setAttribute("aria-label","Cisne "+(i+1)+": "+D.cisnes[i].t);
+ const s=$("#sw"+i);s.classList.remove("lock");s.classList.add("on");s.innerHTML=`<b>Cisne ${i+1}: ${esc(D.cisnes[i].t)}</b><br><span style="color:var(--mut)">${esc(D.cisnes[i].d)}</span>`;}
+document.querySelectorAll(".blip").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;if(found.has(i))$("#sw"+i).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})}));
+// simulador
+const K="neg-maraton-"+D.id;let best=null;try{best=JSON.parse(localStorage.getItem(K))}catch(e){}
+let st;function reset(){st={i:0,pts:0,c:{espejo:0,etiqueta:0,calibrada:0,esoes:0},hist:[]};found.clear();
+ document.querySelectorAll(".blip").forEach((b,i)=>{b.classList.remove("on");b.setAttribute("aria-label","Cisne "+(i+1)+": sin descubrir")});
+ D.cisnes.forEach((c,i)=>{const s=$("#sw"+i);s.className="card swan lock";s.innerHTML=`<b>Cisne ${i+1}:</b> <span>??? — aún oculto</span>`});
+ $("#log").innerHTML="";turn();}
+const NAMES={espejo:"Espejo",etiqueta:"Etiqueta",calibrada:"Pregunta calibrada",esoes:"«Eso es»",no:"Busca el «no»",auditoria:"Auditoría de acusaciones",cierre:"Cierre con «cómo»"};
+function stats(){const n=D.turnos.length;$("#stats").innerHTML=`<span class="stat">Turno <b>${Math.min(st.i+1,n)}/${n}</b></span><span class="stat">Espejos <b>${st.c.espejo}</b></span><span class="stat">Etiquetas <b>${st.c.etiqueta}</b></span><span class="stat">Calibradas <b>${st.c.calibrada}</b></span><span class="stat">«Eso es» <b>${st.c.esoes}</b></span><span class="stat">Cisnes <b>${found.size}/3</b></span>`;$("#pg").style.width=(st.i/n*100)+"%";}
+function turn(){stats();const T=D.turnos[st.i];if(!T)return fin();
+ $("#log").insertAdjacentHTML("beforeend",`<div class="bubble ot"><span class="who">${esc(D.otro)}</span>${esc(T.o)}</div>`);
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ $("#opts").innerHTML=order.map(k=>`<button class="opt" data-k="${k}">${esc(T.r[k].t)}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));}
+function pick(k){const T=D.turnos[st.i],R=T.r[k];st.pts+=R.p;(R.tags||[]).forEach(t=>{if(t in st.c)st.c[t]++});
+ $("#opts").innerHTML="";
+ const lab=R.p==2?"Muy bien":R.p==1?"Regular":"Falla";
+ $("#log").insertAdjacentHTML("beforeend",`<div class="bubble me"><span class="who">Tú</span>${esc(R.t)}</div><div class="bubble ot"><span class="who">${esc(D.otro)}</span>${esc(R.re)}</div><div class="fb p${R.p}"><div class="t">${lab} · ${R.p}/2</div>${esc(R.w)}<div>${(R.tags||[]).map(t=>`<span class="tag">${NAMES[t]||t}</span>`).join("")}</div></div>`);
+ if(R.cisne!=null)lightSwan(R.cisne);
+ st.hist.push(R.p);st.i++;
+ setTimeout(turn,matchMedia("(prefers-reduced-motion:reduce)").matches?0:350);}
+function fin(){stats();$("#pg").style.width="100%";const n=D.turnos.length;const nota=Math.round(st.pts/(n*2)*100)/10;
+ if(!best||nota>best.nota){best={nota,c:st.c,cisnes:found.size};try{localStorage.setItem(K,JSON.stringify(best))}catch(e){}}
+ const msg=nota>=8.5?D.fin.alto:nota>=6?D.fin.medio:D.fin.bajo;
+ $("#opts").innerHTML=`<div class="card end"><div class="nota">${nota.toFixed(1).replace(".",",")}</div><p>Nota sobre 10 · ${found.size}/3 cisnes destapados · espejos: ${st.c.espejo} · etiquetas: ${st.c.etiqueta} · calibradas: ${st.c.calibrada} · «eso es»: ${st.c.esoes}</p><p>${esc(msg)}</p><p class="src">Mejor nota guardada en este navegador: ${best?best.nota.toFixed(1).replace(".",","):"—"}</p><button class="btn" id="again">Repetir con el orden barajado</button></div>`;
+ $("#again").addEventListener("click",()=>{reset();$("#simsec").scrollIntoView({block:"start"})});}
+reset();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

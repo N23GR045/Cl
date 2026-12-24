@@ -26,3 +26,5 @@
 - 2026-12-13 · Bloque 3 — «¿Cuánto me cobras por la web del bar?» (anclas y rangos): https://claude.ai/artifact/9qJuLAYmA9nGW9kfnRMHuX · `2026-12-13_bloque-3_presupuesto-web-bar-rangos.html`
 - 2026-12-13 · Bloque 3 — El gimnasio que sube la cuota en enero («justo» y aversión a la pérdida): https://claude.ai/artifact/7e3Y7bh572uYrgbx6dz5yZ · `2026-12-13_bloque-3_gimnasio-cuota-justo.html`
 - 2026-12-13 · Bloque 3 — «Lo justo es a partes iguales»: el viaje con amigos («justo» y aversión a la pérdida): https://claude.ai/artifact/7hEvJnesn7dKDWPKNEcVRg · `2026-12-13_bloque-3_viaje-amigos-partes-iguales.html`
+- 2026-12-24 · Bloque 1 — El vendedor que se va a Alemania el 3 de enero (cisnes negros): https://claude.ai/artifact/TA6K2dXuRWTzR6xmHmkjpR · `2026-12-24_bloque-1_coche-vendedor-se-muda-cisnes.html`
+- 2026-12-24 · Bloque 1 — La mudanza de fin de mes y el camión medio vacío (cisnes negros): https://claude.ai/artifact/CTozoTmincbvsHFdB9FLbS · `2026-12-24_bloque-1_mudanza-camion-medio-vacio-cisnes.html`

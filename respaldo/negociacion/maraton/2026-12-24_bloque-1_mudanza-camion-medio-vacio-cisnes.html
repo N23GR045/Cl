@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negociación · Maratón 2026-12-24 · Bloque 1 — La mudanza de fin de mes y el camión medio vacío</title>
+<meta name="claude:search" content="Ficha de entrenamiento de negociación sobre cisnes negros: negociar el precio de una mudanza con una empresa. Incluye radar de información oculta, hoja de preparación, ejemplos, frases modelo y un simulador de conversación de 12 turnos con nota. Fondo oscuro con acento verde.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#0c110f;--bg2:#121a17;--card:#16201c;--line:#24332d;--txt:#e7efeb;--mut:#9fb3aa;
+  --acc:#3DDC97;--acc2:#1f8f60;--bad:#ff7a7a;--mid:#ffd166;
+  --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Inter",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}
+header.hero{position:relative;overflow:hidden;padding:44px 18px 30px;background:radial-gradient(120% 80% at 80% 0%,#173a2b 0%,var(--bg) 60%)}
+.hero .inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:#3ddc9714;border:1px solid #3ddc9733;padding:6px 10px;border-radius:99px}
+h1{font-size:clamp(28px,7.4vw,44px);line-height:1.08;margin:16px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mut);font-size:17px;margin:0 0 18px;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+section{margin-top:34px}
+h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+h2 .n{font-size:12px;color:var(--bg);background:var(--acc);border-radius:8px;padding:2px 7px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card+.card{margin-top:12px}
+.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+.big{font-size:19px;line-height:1.45}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.bad{border-color:#ff7a7a55}.bad h3{color:var(--bad)}
+.good{border-color:#3ddc9766}.good h3{color:var(--acc)}
+h3{margin:0 0 8px;font-size:16px}
+.bubble{background:var(--bg2);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px}
+.bubble.me{background:#173a2b;margin-left:22px}
+.bubble.ot{margin-right:22px}
+.who{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{color:var(--acc);font-weight:600;width:34%}
+ol.frases{counter-reset:f;list-style:none;padding:0;margin:0}
+ol.frases li{counter-increment:f;position:relative;padding:12px 12px 12px 46px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+ol.frases li::before{content:counter(f);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:8px;background:#3ddc9722;color:var(--acc);font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.frases small{display:block;color:var(--mut);margin-top:4px}
+/* radar */
+.radarbox{display:grid;gap:16px;align-items:center}
+@media(min-width:620px){.radarbox{grid-template-columns:240px 1fr}}
+.radar{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;
+ background:radial-gradient(circle,transparent 0 24%,#3ddc9718 24.5% 25%,transparent 25.5% 49%,#3ddc9718 49.5% 50%,transparent 50.5% 74%,#3ddc9718 74.5% 75%,transparent 75.5%),#0f1814;border:1px solid #3ddc9744;overflow:hidden}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#3ddc9755,transparent 22%);animation:sweep 3.6s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px dashed #3ddc9755;background:transparent;z-index:2;cursor:pointer;color:transparent;font-weight:800;transition:all .5s var(--ease)}
+.blip.on{background:var(--acc);border:0;color:var(--bg);box-shadow:0 0 0 0 #3ddc9799;animation:ping 2s var(--ease) infinite}
+@keyframes ping{70%{box-shadow:0 0 0 14px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+.swan{display:none}.swan.on{display:block;animation:rise .5s var(--ease)}
+.swan.lock{display:block;opacity:.55}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+/* simulador */
+.sim{background:linear-gradient(180deg,#14211c,#101714);border:1px solid #3ddc9744;border-radius:22px;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.stat{font-size:12.5px;padding:6px 9px;border-radius:10px;background:#0c110f;border:1px solid var(--line)}
+.stat b{color:var(--acc);font-variant-numeric:tabular-nums}
+.prog{height:6px;background:#0c110f;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s var(--ease)}
+.log{max-height:none}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{all:unset;box-sizing:border-box;display:block;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.4;transition:transform .18s var(--ease),border-color .2s}
+.opt:hover{border-color:#3ddc9788}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fb{border-radius:14px;padding:12px;margin:8px 0;font-size:14.5px;animation:rise .4s var(--ease)}
+.fb.p2{background:#3ddc9718;border:1px solid #3ddc9755}
+.fb.p1{background:#ffd16614;border:1px solid #ffd16655}
+.fb.p0{background:#ff7a7a14;border:1px solid #ff7a7a55}
+.fb .t{font-weight:700;margin-bottom:3px}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:#0c110f;border:1px solid var(--line);margin:4px 4px 0 0;color:var(--mut)}
+.btn{all:unset;cursor:pointer;display:inline-block;background:var(--acc);color:#05140d;font-weight:700;padding:11px 16px;border-radius:12px;transition:transform .18s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid #3ddc9766}
+.end{text-align:center;padding:10px 0}
+.end .nota{font-size:56px;font-weight:800;color:var(--acc);line-height:1;font-variant-numeric:tabular-nums}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin:6px 0}
+.src{font-size:13.5px;color:var(--mut)}
+.src li{margin:4px 0}
+footer{color:var(--mut);font-size:13px;margin-top:40px;text-align:center}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+ <span class="kicker">● Maratón Negociación · Bloque 1/4</span>
+ <h1 id="t"></h1>
+ <p class="lead" id="lead"></p>
+ <div class="chips" id="chips"></div>
+</div></header>
+<main class="wrap">
+ <section class="reveal"><h2><span class="n">1</span>Idea clave</h2><div class="card big" id="idea"></div></section>
+
+ <section class="reveal"><h2><span class="n">2</span>Radar de cisnes negros</h2>
+  <div class="card radarbox">
+   <div class="radar" id="radar" aria-label="Radar con tres cisnes ocultos"></div>
+   <div><p style="margin-top:0;color:var(--mut)">En este caso hay <b style="color:var(--txt)">3 cisnes negros</b> escondidos. Se encienden cuando los destapas en el simulador con espejos, etiquetas o preguntas calibradas. Toca un punto encendido para leerlo.</p><div id="swans"></div></div>
+  </div>
+ </section>
+
+ <section class="reveal"><h2><span class="n">3</span>Hoja de preparación</h2><div class="card"><table id="prep"></table></div></section>
+
+ <section class="reveal"><h2><span class="n">4</span>Ejemplo malo y ejemplo bueno</h2><div class="grid2" id="ej"></div></section>
+
+ <section class="reveal"><h2><span class="n">5</span>Frases modelo</h2><ol class="frases" id="frases"></ol></section>
+
+ <section class="reveal" id="simsec"><h2><span class="n">6</span>Simulador</h2>
+  <div class="sim">
+   <div class="bar" id="stats"></div>
+   <div class="prog"><i id="pg"></i></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="opts" id="opts"></div>
+  </div>
+ </section>
+
+ <section class="reveal"><h2><span class="n">7</span>Aprendizajes</h2><div class="card"><ul class="clean" id="apr"></ul></div></section>
+ <section class="reveal"><h2><span class="n">8</span>Qué mejorar</h2><div class="card"><ul class="clean" id="mej"></ul></div></section>
+ <section class="reveal"><h2><span class="n">9</span>Fuentes</h2><div class="card"><ul class="clean src" id="src"></ul><p class="src" id="nota"></p></div></section>
+ <footer>Firmeza sí, engaño no. Explicado con palabras propias a partir del método de Chris Voss y del método Harvard.</footer>
+</main>
+<script>
+const D={"id": "2026-12-24-b1-mudanza", "search": "Ficha de entrenamiento de negociación sobre cisnes negros: negociar el precio de una mudanza con una empresa. Incluye radar de información oculta, hoja de preparación, ejemplos, frases modelo y un simulador de conversación de 12 turnos con nota. Fondo oscuro con acento verde.", "titulo": "La mudanza de fin de mes y el camión que va medio vacío", "lead": "Te mudas de Madrid a Valencia y la empresa te presupuesta 1.150 € para el día 30. El precio no baja… hasta que descubres cómo gana dinero la empresa y qué le encarece tu mudanza.", "chips": ["Técnica: cisnes negros", "Caso: proveedor (mudanza)", "Canal: llamada + email", "Estilo del otro: analítico"], "otro": "Marta (comercial)", "idea": "<p>Con un proveedor, el cisne negro suele estar en <b>cómo gana dinero<\/b> y en <b>qué le cuesta de verdad<\/b> tu encargo. Si lo descubres, puedes darle justo lo que le ahorra costes (fecha flexible, aparcamiento, confirmación rápida) y bajar el precio sin pelear.<\/p><p>Con alguien <b>analítico<\/b>: datos, calma y tiempo para pensar. Nada de sorpresas ni amenazas. Y nada de inventar «otra empresa me da 800»: firmeza sí, engaño no.<\/p>", "cisnes": [{"t": "Tienen un camión a Valencia el día 21 a media carga", "d": "Si tu fecha es flexible, puedes ir en grupaje (mudanza compartida). A ellos les llena el camión; a ti te abarata."}, {"t": "Lo que más encarece es cargar sin aparcamiento", "d": "Un 4.º sin ascensor y el camión a 100 metros son horas extra. Si pides tú la reserva de carga y descarga al ayuntamiento, desaparece buena parte del coste."}, {"t": "Quien decide es el jefe, y le interesa llenar el viaje hoy", "d": "La comercial no puede bajar sola. Su jefe necesita una confirmación firme hoy para cuadrar el camión: tu rapidez vale dinero."}], "prep": [["Objetivo", "Bajar el precio sin perder seguro ni garantías y con precio cerrado por escrito."], ["Mínimo aceptable / tope", "Tope: el precio de tu mejor presupuesto alternativo con la misma lista de muebles; por encima de eso, no firmas."], ["MAAN (tu plan B)", "Pedir 2–3 presupuestos más con la misma lista de muebles, o alquilar furgoneta con ayuda."], ["Su MAAN", "Dejar el camión del 21 a media carga o venderlo a otro cliente."], ["ZOPA probable", "Entre su coste real (camión que ya viaja) y el precio de fin de mes."], ["Variables además del precio", "Fecha, grupaje, reserva de aparcamiento, embalaje tú o ellos, seguro, precio cerrado o por horas, forma de pago."], ["Criterios objetivos", "Rangos públicos: piso de 2 dormitorios 600–1.200 €; Madrid–Valencia 700–1.200 €; fin de mes y fines de semana más caros."]], "malo": {"c": [["ot", "Son 1.150 € para el día 30."], ["me", "Es carísimo. Otra empresa me da 800."], ["ot", "Pues contrata con ellos. Nuestro precio es ese."]], "p": "Queja más farol inventado. Si te pide el otro presupuesto, te quedas sin credibilidad. Y no descubres nada."}, "bueno": {"c": [["ot", "Son 1.150 € para el día 30."], ["me", "¿El día 30?"], ["ot", "Sí, fin de mes vamos llenos."], ["me", "¿Qué cambiaría si mi fecha fuera flexible?"], ["ot", "Pues… el 21 tenemos un camión a Valencia a media carga."]], "p": "Un espejo y una pregunta calibrada: aparece el camión medio vacío, el primer cisne."}, "frases": [["¿El día 30?", "Espejo sobre el dato que más pesa en el precio."], ["¿Qué cambiaría si mi fecha fuera flexible?", "Calibrada que abre la puerta al grupaje."], ["Parece que te preocupa que piense que mis cosas irán mezcladas o mal protegidas.", "Etiqueta del miedo típico del grupaje."], ["¿Qué es lo que más os encarece una mudanza como la mía?", "Calibrada para encontrar el coste oculto."], ["¿Cómo cambiaría el precio si yo consigo la reserva de carga y descarga?", "Le ofreces ahorrarle coste a cambio de precio."], ["¿Qué necesita ver tu jefe para decir que sí?", "Para llegar a quien decide sin saltarte a quien tienes delante."], ["Entonces: os viene bien llenar el camión del 21, lo que más encarece es cargar sin aparcamiento y tu jefe necesita una confirmación hoy.", "Resumen para el «eso es»."], ["¿Qué hacemos si el ayuntamiento me deniega la reserva?", "Garantizar la ejecución: plan para cuando se tuerza."]], "turnos": [{"o": "Te paso el presupuesto: 1.150 € con IVA, salida el día 30.", "r": [{"t": "¿El día 30?", "p": 2, "tags": ["espejo"], "re": "Sí, es lo que pediste. Fin de mes es la fecha más pedida, por eso va así.", "w": "El espejo apunta al dato que más pesa y ella misma te explica por qué es caro.", "cisne": null}, {"t": "Es carísimo.", "p": 0, "tags": [], "re": "Es el precio de mercado, lo siento.", "w": "Queja sin pregunta: ella defiende su número y se acabó.", "cisne": null}, {"t": "Parece que el día 30 es un día complicado para vosotros.", "p": 1, "tags": ["etiqueta"], "re": "Bastante, vamos llenos.", "w": "Buena etiqueta, aunque el espejo le habría hecho explicarse más.", "cisne": null}]}, {"o": "A fin de mes tenemos todos los camiones fuera.", "r": [{"t": "¿Qué cambiaría si mi fecha fuera flexible?", "p": 2, "tags": ["calibrada"], "re": "Pues… el día 21 tenemos un camión que va a Valencia a media carga. Ahí sí podría mejorar.", "w": "Pregunta calibrada que le hace pensar en soluciones. Primer cisne: el camión medio vacío.", "cisne": 0}, {"t": "Pues me busco otra empresa.", "p": 0, "tags": [], "re": "Como veas.", "w": "Usar tu plan B como amenaza cierra la puerta. Tu MAAN es para ti, no para soltarla.", "cisne": null}, {"t": "Entonces no hay forma de bajar nada, ¿no?", "p": 1, "tags": ["no"], "re": "Hombre, imposible no es. Déjame mirar.", "w": "Buscar el «no» abre algo, pero no apunta a la fecha, que es la clave.", "cisne": null}]}, {"o": "El 21 irías en grupaje, compartiendo camión con otra carga.", "r": [{"t": "Parece que te preocupa que piense que mis cosas irán mezcladas o mal protegidas.", "p": 2, "tags": ["etiqueta"], "re": "Sí, la gente se asusta. Vamos con mantas, film y cada cliente separado y etiquetado.", "w": "Etiquetas su miedo antes de que lo diga y te da garantías concretas.", "cisne": null}, {"t": "¿Y si se rompe algo?", "p": 1, "tags": [], "re": "Va con seguro, como siempre.", "w": "Pregunta legítima, pero cerrada: obtienes poco.", "cisne": null}, {"t": "Vale, el 21. ¿Cuánto?", "p": 0, "tags": [], "re": "Unos 1.050.", "w": "Aceptas tan rápido que ella apenas mueve el precio.", "cisne": null}]}, {"o": "En grupaje, el 21, saldría alrededor de 950 €.", "r": [{"t": "¿Alrededor?", "p": 2, "tags": ["espejo"], "re": "Bueno, depende del tiempo de carga. Lo que más encarece tu mudanza es que es un cuarto sin ascensor y no hay sitio para el camión.", "w": "Un espejo sobre la palabra vaga y aparece el segundo cisne: el coste oculto.", "cisne": 1}, {"t": "950 está bien, cerramos.", "p": 1, "tags": [], "re": "Perfecto, te lo preparo.", "w": "No está mal, pero dejas dinero encima de la mesa sin saber qué lo encarece.", "cisne": null}, {"t": "Otra empresa me da 800.", "p": 0, "tags": [], "re": "¿Me puedes pasar ese presupuesto?", "w": "Inventar una oferta es engaño, y aquí te pilla. Firmeza sí, mentir no.", "cisne": null}]}, {"o": "Sin reserva de aparcamiento, los mozos cargan a 100 metros. Son dos horas más.", "r": [{"t": "¿Cómo cambiaría el precio si consigo yo la reserva de carga y descarga en el ayuntamiento?", "p": 2, "tags": ["calibrada"], "re": "Mucho: nos quitas horas. Mucha gente no sabe que se puede pedir.", "w": "Le ofreces quitarle un coste a cambio de precio. Así ganáis los dos.", "cisne": null}, {"t": "Eso es problema vuestro.", "p": 0, "tags": [], "re": "Pues entonces se cobran las horas.", "w": "Desprecias justo el dato que te daba ventaja.", "cisne": null}, {"t": "Parece que el aparcamiento os complica la vida.", "p": 1, "tags": ["etiqueta"], "re": "Mucho, en esa zona siempre.", "w": "Bien etiquetado, pero sin proponer nada.", "cisne": null}]}, {"o": "La reserva la tendrías que pedir tú y con tiempo.", "r": [{"t": "¿Es mala idea que la pida esta semana y te mande el justificante?", "p": 2, "tags": ["no"], "re": "No, no es mala idea. Al revés, así lo cierro con más tranquilidad.", "w": "Buscar el «no» le da control a alguien analítico y te compromete con un plazo.", "cisne": null}, {"t": "No tengo tiempo para eso.", "p": 0, "tags": [], "re": "Pues va por horas.", "w": "Rechazas la variable que más precio baja.", "cisne": null}, {"t": "Vale.", "p": 1, "tags": [], "re": "Bien, cuando la tengas me dices.", "w": "Correcto pero vago: sin fecha ni prueba.", "cisne": null}]}, {"o": "Con grupaje y reserva podría quedar en 850, pero lo tiene que aprobar mi jefe.", "r": [{"t": "¿Qué necesita ver tu jefe para decir que sí?", "p": 2, "tags": ["calibrada"], "re": "Que le confirmes hoy. A fin de mes cuadramos los viajes y le interesa llenar ese camión.", "w": "Llegas a quien decide sin saltarte a Marta. Tercer cisne: la confirmación de hoy vale dinero.", "cisne": 2}, {"t": "Pues pásame con él directamente.", "p": 0, "tags": [], "re": "Él no atiende a clientes, lo siento.", "w": "Saltarte a tu interlocutora la deja en mal lugar y la pone en tu contra.", "cisne": null}, {"t": "Parece que no eres tú quien decide.", "p": 1, "tags": ["etiqueta"], "re": "Bueno, yo propongo y él firma.", "w": "Etiqueta verdadera, pero puede sonar a menosprecio.", "cisne": null}]}, {"o": "Si me lo confirmas hoy, se lo planteo ahora mismo.", "r": [{"t": "Entonces: os viene bien llenar el camión del 21, lo que más encarece es cargar sin aparcamiento y tu jefe necesita una confirmación firme hoy.", "p": 2, "tags": ["esoes"], "re": "Eso es, tal cual.", "w": "Resumen de sus intereses: «eso es». Ella ya trabaja contigo, no contra ti.", "cisne": null}, {"t": "Tienes razón.", "p": 0, "tags": [], "re": "Bueno, ¿entonces?", "w": "«Tienes razón» no confirma nada ni la acerca a ti.", "cisne": null}, {"t": "Te confirmo, pero solo con 850.", "p": 1, "tags": [], "re": "Vale, lo intento.", "w": "Funciona, pero sin el resumen ella no siente que la entiendes.", "cisne": null}]}, {"o": "Mi jefe dice que sí. ¿Te confirmo por 850 €?", "r": [{"t": "Me encaja si lo dejamos por escrito: día 21, grupaje, seguro incluido y precio cerrado aunque se alargue la carga. ¿Cómo lo ponemos en el presupuesto?", "p": 2, "tags": ["calibrada", "cierre"], "re": "Lo de precio cerrado tendría que verlo…", "w": "Pides el «cómo» y condiciones claras antes de decir que sí.", "cisne": null}, {"t": "Sí, sí, perfecto.", "p": 1, "tags": [], "re": "Genial, te lo mando.", "w": "Un sí sin condiciones: si la carga se alarga, pagarás horas.", "cisne": null}, {"t": "¿Y 750?", "p": 0, "tags": [], "re": "No, eso ya no. Lo dejamos en 950 entonces.", "w": "Reabrir tras un sí de su jefe la quema delante de él.", "cisne": null}]}, {"o": "Lo de precio cerrado aunque se alargue… normalmente va por horas.", "r": [{"t": "¿Por horas?", "p": 2, "tags": ["espejo"], "re": "Sí, pero si tienes la reserva el riesgo es bajo. Te lo puedo cerrar con esa condición.", "w": "El espejo le deja razonar sola y llega a la solución.", "cisne": null}, {"t": "Entonces no me interesa.", "p": 0, "tags": [], "re": "Pues lo siento.", "w": "Portazo innecesario: había salida.", "cisne": null}, {"t": "Parece que te preocupa comerte horas que no cobras.", "p": 1, "tags": ["etiqueta"], "re": "Exacto.", "w": "Bien etiquetado, pero no la ayuda a encontrar la salida.", "cisne": null}]}, {"o": "Precio cerrado con reserva. Si al final no hay reserva, las horas extra se cobran.", "r": [{"t": "Me parece razonable. ¿Qué hacemos si el ayuntamiento me la deniega? ¿Cómo lo dejamos?", "p": 2, "tags": ["calibrada", "cierre"], "re": "Me avisas antes del 18 y vamos por horas al precio de tarifa, sin penalización.", "w": "Garantizas la ejecución con un plan para cuando se tuerza.", "cisne": null}, {"t": "Vale.", "p": 1, "tags": [], "re": "Perfecto.", "w": "Bien, pero el riesgo de la reserva queda en el aire.", "cisne": null}, {"t": "No, cerrado pase lo que pase.", "p": 0, "tags": [], "re": "Así no puedo.", "w": "Pides que ella cargue con un riesgo que depende de ti.", "cisne": null}]}, {"o": "Te mando el presupuesto nuevo por correo.", "r": [{"t": "Genial. Te contesto con un resumen: día 21, grupaje, 850 € cerrado con reserva, seguro incluido y plan B por horas si no hay reserva. ¿Me dejo algo?", "p": 2, "tags": ["cierre"], "re": "No, es todo eso. Confirmado.", "w": "Cierre por escrito con lo que le importa a ella y su «confirmado».", "cisne": null}, {"t": "Ok 👍", "p": 0, "tags": [], "re": "(No contesta nada más)", "w": "Por escrito, «ok» no fija nada. Si luego hay dudas, no tienes resumen.", "cisne": null}, {"t": "Perfecto, gracias.", "p": 1, "tags": [], "re": "De nada.", "w": "Educado, pero sin resumen de lo acordado.", "cisne": null}]}], "fin": {"alto": "Muy bien: encontraste cómo gana dinero el proveedor y le diste justo lo que le ahorra costes.", "medio": "Vas bien. Repite buscando qué le cuesta a la empresa tu encargo antes de hablar de cifras.", "bajo": "Fuiste al precio demasiado pronto o con faroles. Repite empezando por espejos sobre la fecha y el «alrededor»."}, "aprendizajes": ["Con un proveedor, el cisne negro suele estar en sus costes: fechas vacías, horas de carga, capacidad sin usar.", "Darle lo que le ahorra dinero (fecha flexible, aparcamiento, confirmación rápida) baja el precio sin pelear.", "Inventar una oferta de la competencia es engaño y además te pueden pillar: usa rangos públicos como criterio.", "Llega a quien decide preguntando «¿qué necesita ver tu jefe?», no saltándote a quien tienes delante.", "Precio cerrado y plan B por escrito: el sí sin «cómo» no protege."], "mejorar": ["Antes de llamar, escribe la lista de muebles y pide 2–3 presupuestos con la misma lista para comparar de verdad.", "Con alguien analítico, deja silencios: necesita tiempo para pensar la solución.", "Pregunta siempre «¿qué os encarece esto?» antes de hablar de tu cifra.", "Cierra por correo con resumen y «¿me dejo algo?»."], "fuentes": [["idealista · ¿Cuánto cuesta una mudanza en 2026?", "https://www.idealista.com/news/node/847236", "Actualizado 03-03-2026: 35–60 €/m³; acceso difícil 40–80 €/hora; suben en verano, fines de semana y fin de mes; el grupaje (mudanza compartida) abarata a cambio de menos flexibilidad de fechas."], ["habitissimo · Precios de mudanzas en 2026", "https://www.habitissimo.es/presupuestos/mudanzas-viviendas", "Actualizado 10-06-2026: piso de 2 dormitorios entre 600 y 1.200 € (media 900 €); interprovincial 500–1.500 € en la mayoría de casos; Madrid–Valencia 700–1.200 €."]], "notaCifras": "Las cifras de Marta (1.150, 950, 850 €) son un ejemplo para practicar. Los rangos de la hoja de preparación sí vienen de las fuentes citadas."};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#t").textContent=D.titulo;$("#lead").textContent=D.lead;
+$("#chips").innerHTML=D.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+$("#idea").innerHTML=D.idea;
+$("#prep").innerHTML=D.prep.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
+const conv=(arr)=>arr.map(b=>`<div class="bubble ${b[0]}"><span class="who">${b[0]=="me"?"Tú":esc(D.otro)}</span>${esc(b[1])}</div>`).join("");
+$("#ej").innerHTML=`<div class="card bad"><h3>✗ Así no</h3>${conv(D.malo.c)}<p class="src">${esc(D.malo.p)}</p></div><div class="card good"><h3>✓ Así sí</h3>${conv(D.bueno.c)}<p class="src">${esc(D.bueno.p)}</p></div>`;
+$("#frases").innerHTML=D.frases.map(f=>`<li>${esc(f[0])}<small>${esc(f[1])}</small></li>`).join("");
+$("#apr").innerHTML=D.aprendizajes.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#mej").innerHTML=D.mejorar.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#src").innerHTML=D.fuentes.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a> — ${esc(f[2])}</li>`).join("");
+$("#nota").textContent=D.notaCifras;
+// radar
+const pos=[[30,34],[70,40],[46,72]];
+$("#radar").innerHTML=D.cisnes.map((c,i)=>`<button class="blip" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" aria-label="Cisne ${i+1}: sin descubrir">${i+1}</button>`).join("");
+$("#swans").innerHTML=D.cisnes.map((c,i)=>`<div class="card swan lock" id="sw${i}" style="padding:12px;margin-top:8px"><b>Cisne ${i+1}:</b> <span>??? — aún oculto</span></div>`).join("");
+let found=new Set();
+function lightSwan(i){found.add(i);const b=document.querySelector(`.blip[data-i="${i}"]`);b.classList.add("on");b.setAttribute("aria-label","Cisne "+(i+1)+": "+D.cisnes[i].t);
+ const s=$("#sw"+i);s.classList.remove("lock");s.classList.add("on");s.innerHTML=`<b>Cisne ${i+1}: ${esc(D.cisnes[i].t)}</b><br><span style="color:var(--mut)">${esc(D.cisnes[i].d)}</span>`;}
+document.querySelectorAll(".blip").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;if(found.has(i))$("#sw"+i).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})}));
+// simulador
+const K="neg-maraton-"+D.id;let best=null;try{best=JSON.parse(localStorage.getItem(K))}catch(e){}
+let st;function reset(){st={i:0,pts:0,c:{espejo:0,etiqueta:0,calibrada:0,esoes:0},hist:[]};found.clear();
+ document.querySelectorAll(".blip").forEach((b,i)=>{b.classList.remove("on");b.setAttribute("aria-label","Cisne "+(i+1)+": sin descubrir")});
+ D.cisnes.forEach((c,i)=>{const s=$("#sw"+i);s.className="card swan lock";s.innerHTML=`<b>Cisne ${i+1}:</b> <span>??? — aún oculto</span>`});
+ $("#log").innerHTML="";turn();}
+const NAMES={espejo:"Espejo",etiqueta:"Etiqueta",calibrada:"Pregunta calibrada",esoes:"«Eso es»",no:"Busca el «no»",auditoria:"Auditoría de acusaciones",cierre:"Cierre con «cómo»"};
+function stats(){const n=D.turnos.length;$("#stats").innerHTML=`<span class="stat">Turno <b>${Math.min(st.i+1,n)}/${n}</b></span><span class="stat">Espejos <b>${st.c.espejo}</b></span><span class="stat">Etiquetas <b>${st.c.etiqueta}</b></span><span class="stat">Calibradas <b>${st.c.calibrada}</b></span><span class="stat">«Eso es» <b>${st.c.esoes}</b></span><span class="stat">Cisnes <b>${found.size}/3</b></span>`;$("#pg").style.width=(st.i/n*100)+"%";}
+function turn(){stats();const T=D.turnos[st.i];if(!T)return fin();
+ $("#log").insertAdjacentHTML("beforeend",`<div class="bubble ot"><span class="who">${esc(D.otro)}</span>${esc(T.o)}</div>`);
+ const order=[0,1,2].sort(()=>Math.random()-.5);
+ $("#opts").innerHTML=order.map(k=>`<button class="opt" data-k="${k}">${esc(T.r[k].t)}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));}
+function pick(k){const T=D.turnos[st.i],R=T.r[k];st.pts+=R.p;(R.tags||[]).forEach(t=>{if(t in st.c)st.c[t]++});
+ $("#opts").innerHTML="";
+ const lab=R.p==2?"Muy bien":R.p==1?"Regular":"Falla";
+ $("#log").insertAdjacentHTML("beforeend",`<div class="bubble me"><span class="who">Tú</span>${esc(R.t)}</div><div class="bubble ot"><span class="who">${esc(D.otro)}</span>${esc(R.re)}</div><div class="fb p${R.p}"><div class="t">${lab} · ${R.p}/2</div>${esc(R.w)}<div>${(R.tags||[]).map(t=>`<span class="tag">${NAMES[t]||t}</span>`).join("")}</div></div>`);
+ if(R.cisne!=null)lightSwan(R.cisne);
+ st.hist.push(R.p);st.i++;
+ setTimeout(turn,matchMedia("(prefers-reduced-motion:reduce)").matches?0:350);}
+function fin(){stats();$("#pg").style.width="100%";const n=D.turnos.length;const nota=Math.round(st.pts/(n*2)*100)/10;
+ if(!best||nota>best.nota){best={nota,c:st.c,cisnes:found.size};try{localStorage.setItem(K,JSON.stringify(best))}catch(e){}}
+ const msg=nota>=8.5?D.fin.alto:nota>=6?D.fin.medio:D.fin.bajo;
+ $("#opts").innerHTML=`<div class="card end"><div class="nota">${nota.toFixed(1).replace(".",",")}</div><p>Nota sobre 10 · ${found.size}/3 cisnes destapados · espejos: ${st.c.espejo} · etiquetas: ${st.c.etiqueta} · calibradas: ${st.c.calibrada} · «eso es»: ${st.c.esoes}</p><p>${esc(msg)}</p><p class="src">Mejor nota guardada en este navegador: ${best?best.nota.toFixed(1).replace(".",","):"—"}</p><button class="btn" id="again">Repetir con el orden barajado</button></div>`;
+ $("#again").addEventListener("click",()=>{reset();$("#simsec").scrollIntoView({block:"start"})});}
+reset();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
