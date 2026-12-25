@@ -21,3 +21,4 @@ Copia del HTML de cada sesión (artifact privado en claude.ai). Fotogramas, prev
 | 2026-12-18 | 15 | Reel con gancho en 1 s | https://claude.ai/artifact/DeX9u8vNpGn8JXdndTYWWt |
 | 2026-12-21 | 16 | Videoclip con canción libre | https://claude.ai/artifact/PGAWEsEuhn1NS7FfdQTX31 |
 | 2026-12-23 | 17 | Tráiler de Natural Life RP | https://claude.ai/artifact/W3u7tVZMqBCzysqQQ7PHH8 |
+| 2026-12-25 | 18 | Explicativo para Averías Comunes («Cuatro humos») | https://claude.ai/artifact/S8ZX5sC5kGoEhodh4AseCh |

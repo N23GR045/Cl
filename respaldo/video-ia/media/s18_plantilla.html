@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vídeo IA · Sesión 18 — Explicativo para Averías Comunes</title>
+<meta name="claude:search" content="Sesión 18 de un laboratorio de vídeo con IA: un explicativo vertical de 27 segundos sobre qué significa el color del humo del escape, con una tuerca amarilla como presentador. Incluye el animatic hecho en Blender, un comparador de los cuatro colores, storyboard, prompts para Veo y Kling, auditoría, fotogramas clave y un ejercicio. Fondo negro con acento amarillo.">
+<style>@@CSS@@</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">Laboratorio de Vídeo IA · Sesión 18 de 24 · viernes 25-12-2026</p>
+<h1>Cuatro humos: un explicativo que se entiende sin sonido</h1>
+<p class="lead">Para Averías Comunes, un vertical de 27 s que responde a una pregunta que el conductor ya se hace: ¿de qué color sale el humo y qué hago? El mismo plano cuatro veces, cambiando solo el color, y un semáforo con el veredicto.</p>
+<div class="hero">
+  <figure>
+    <video id="v" controls playsinline preload="metadata" poster="@@POSTER@@" src="@@VIDEO@@"></video>
+    <figcaption>Animatic hecho en Blender a 12 imágenes por segundo, con los rótulos en zona segura y el sonido guía sintetizado. La voz no va mezclada, porque desde aquí no se puede descargar; <a href="@@VO@@">escúchala aquí</a> (voz de stock de vidIQ, castellano) mientras miras el vídeo sin sonido.</figcaption>
+  </figure>
+  <div>
+    <h2>Compara los cuatro</h2>
+    <p class="nota">Toca un color y el vídeo salta a su plano.</p>
+    <div class="casos">@@BOTONES@@</div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+    <div class="barra" aria-label="Partitura de los 8 planos">@@BARRA@@</div>
+    <div class="cifras">
+      <div><p class="big">27,3 s</p><p>9:16 · 24 fps · 90 ppm</p></div>
+      <div><p class="big">4</p><p>casos con el mismo encuadre</p></div>
+      <div><p class="big">1,3 s</p><p>de silencio antes del cierre</p></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#idea">Idea</a><a href="#nicho">Nicho</a><a href="#tecnica">Técnica</a><a href="#storyboard">Storyboard</a><a href="#prompts">Prompts</a><a href="#auditoria">Auditoría</a><a href="#fotogramas">Fotogramas</a><a href="#ejercicio">Ejercicio</a><a href="#cierre">Aprendizajes</a>
+</nav>
+
+<section id="idea">
+<h2>La comparación hace el trabajo de la explicación</h2>
+<p>Un explicativo malo enseña un motor por dentro y habla de segmentos y retenes. El espectador se pierde en el segundo plano. Aquí la cámara no se mueve de sitio en los cuatro casos, la luz tampoco, y cada caso dura lo mismo. Lo único que cambia es el color del humo, así que el ojo compara solo y entiende la diferencia antes de oír la palabra técnica.</p>
+<p>Las cinco anclas. La emoción es la duda que se resuelve: ¿es grave o no? El motivo visual es el humo saliendo del mismo tubo. El objeto es Tuerca, el presentador de la serie, que reacciona a cada humo con los ojos. La ruptura es el humo espeso, el único caso en que la cámara se acerca y Tuerca tose. La imagen final son las cuatro fichas en fila, lista para hacer captura.</p>
+<p>Atiende la nota de la sesión 17: los rótulos están en zona segura desde el primer fotograma, y el plano 3 se puede cambiar por un clip real de tu coche sin tocar nada más.</p>
+</section>
+
+<section id="nicho">
+<h2>En el nicho ganan los explicativos cortos</h2>
+<p>Busqué con vidIQ los Shorts en español que más superan la media de su canal con «humo del escape color qué significa». El tema funciona ahora mismo. El que más destaca dura 12 segundos y da los cuatro colores seguidos.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Short</th><th>Duración</th><th>Rendimiento</th><th>Qué funciona</th></tr></thead><tbody>@@OUTLIERS@@</tbody></table></div>
+<p>La conclusión para Averías Comunes: el corte de 27 s sirve para la web y para YouTube, donde se busca la respuesta completa. Para Shorts y TikTok hace falta un segundo corte de unos 12 s, un caso cada 2,5 s, sin la entrada de Tuerca. Es el ejercicio de hoy.</p>
+</section>
+
+<section id="tecnica">
+<h2>Siete reglas para un explicativo vertical con IA</h2>
+<div class="reglas">
+<div><h3>La pregunta del espectador</h3><p>El gancho es la pregunta que el espectador ya tiene, con 7 palabras como mucho, y la imagen que la provoca ya en marcha en el fotograma 0.</p><p class="mal">Hoy te explico los tipos de humo</p><p class="bien">¿De qué color sale tu humo?</p></div>
+<div><h3>Mismo plano, una variable</h3><p>Cada caso se rueda igual: encuadre, luz, duración y sonido de base. Si cambias dos cosas a la vez, el espectador no sabe cuál importa.</p></div>
+<div><h3>La voz manda el montaje</h3><p>Primero se genera la voz y se mide cada frase. Cada bloque dura un número entero de tiempos que la contiene con aire: aquí, 7 tiempos (4,67 s) para frases de 4,13 s. La frase entra 4–6 fotogramas después del cambio de humo.</p></div>
+<div><h3>Semáforo con palabras</h3><p>Verde «normal», ámbar «revísalo pronto», rojo «al taller ya». Siempre color y palabra juntos, para quien no distingue bien el rojo del verde.</p></div>
+<div><h3>Zona segura de 9:16</h3><p>En un lienzo de 1280 px, libres los 200 de arriba y los 380 de abajo. El veredicto va arriba de la franja central, el subtítulo justo encima de la franja de abajo y el aviso de recreación dentro de la zona, no debajo.</p></div>
+<div><h3>Un plano para lo real</h3><p>El plano 3 dura lo mismo y tiene el mismo encuadre que los otros. Si grabas tu escape una mañana fría, lo cambias y el resto del vídeo sigue funcionando.</p></div>
+<div><h3>Cada dato, con fuente</h3><p>Los veredictos salen de tres fuentes que coinciden. No hay cifras que las fuentes no den, y cuando el caso puede ser peligroso, el aviso de seguridad sale en pantalla.</p><p class="mal">El humo azul es la junta de culata</p><p class="bien">Azul: quema aceite (segmentos, retenes o turbo)</p></div>
+</div>
+</section>
+
+<section id="storyboard">
+<h2>Storyboard plano a plano</h2>
+<p>Escalera de ritmo: 2 · 4 · 7 · 7 · 7 · 7 · 2 · 5 tiempos. El gancho corto, cuatro bloques iguales para que la comparación sea justa, la pausa y el cierre.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Plano</th><th>Tiempo</th><th>Cámara</th><th>Acción</th><th>Sonido</th><th>Voz</th><th>Rótulo</th></tr></thead><tbody>@@STORYBOARD@@</tbody></table></div>
+<h3>Arco sonoro</h3>
+<p>Una sola cama de motor al ralentí pasa por debajo de todo, para que los cortes no se oigan. Cada bloque cambia el carácter de los soplos: agudos y cortos en el blanco fino, graves y largos en el espeso, medios en el azul y ásperos en el negro. En el plano 7 se va todo, hasta el motor, y el golpe grave del cierre cae dos fotogramas después del corte. El escape suena siempre a la izquierda, que es donde está en la imagen. La mezcla final va a −16 LUFS, con la voz 8–10 dB por encima de la cama.</p>
+</section>
+
+<section id="prompts">
+<h2>Prompts para dos modelos</h2>
+<p><b>Veo 3.1 Lite en Google Flow</b> es la vía gratis: 10 créditos por clip, fotograma inicial y final, clips de 4, 6 u 8 s. Se generan los cuatro casos por separado a 6 s, partiendo de los fotogramas de Blender, y se recortan a 4,67 s. <b>Kling 4.0</b> hace los seis planos de una pasada con la hoja de giro de Tuerca como elemento, pero es de pago. Kling 4.5 Preview no admite imágenes de referencia, así que no sirve para mantener a Tuerca.</p>
+@@PROMPTS@@
+<p class="nota">Los otros dos clips de Veo (blanco fino y negro) son iguales que el del azul: cambia el fotograma inicial, la frase de acción y los soplos. La voz nunca va en el prompt, porque Tuerca no tiene boca.</p>
+</section>
+
+<section id="auditoria">
+<h2>Lo que Calidad encontró en los prompts</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Control</th><th>Primer borrador</th><th>Versión final</th></tr></thead><tbody>@@AUDITORIA@@</tbody></table></div>
+<p>Comprobación de dramaturgia antes de enviar: cada plano tiene presión del entorno (el frío del amanecer, la nube que crece), una microacción (Tuerca cierra los ojos, gira, parpadea) y un sonido ancla (el soplo de cada color). Solo dos movimientos de cámara, los dos con motivo: el empuje del plano 4 porque crece la preocupación y el alejamiento del cierre porque la explicación termina.</p>
+</section>
+
+<section id="fotogramas">
+<h2>Ocho fotogramas clave, hechos en Blender</h2>
+<p>Son los fotogramas iniciales para imagen a vídeo, a 720 × 1280. Los revisé uno a uno. En la primera prueba el humo salía por la izquierda y se perdía fuera del cuadro, y Tuerca miraba de lado y no se le veían los ojos. Cambié el viento hacia la derecha, giré el prisma para que la cara con los ojos dé a cámara y aclaré el cielo para que el humo negro se lea.</p>
+<div class="claves">@@CLAVES@@</div>
+<p class="nota">El humo son esferas semitransparentes con ruido, no una simulación de fluidos. Sirve para fijar dónde va, cuánto ocupa y cuánto dura, no como imagen final.</p>
+</section>
+
+<section id="ejercicio">
+<h2>Ejercicio: el corte de 12 segundos</h2>
+<ol>
+<li>Quita el plano 2 (la entrada de Tuerca) y el silencio. Empieza directamente con el humo azul y la pregunta.</li>
+<li>Deja cada color en 2,5 s exactos: 4 casos son 10 s, más 2 s de cierre con las fichas.</li>
+<li>Reescribe cada frase para que quepa en 2,5 s, unas 12 sílabas a 5 por segundo. Por ejemplo: «Blanco y fino: agua. Normal.»</li>
+<li>Graba tu escape una mañana fría desde la altura del parachoques, 4 s, con el móvil quieto. Ponlo en el hueco del blanco fino.</li>
+<li>Compara los dos cortes con alguien que no sepa de coches. Pregúntale qué haría si viera humo azul. Si lo sabe, el vídeo funciona.</li>
+</ol>
+<p>Para generarlo con Canva, di «genera el vídeo de la sesión 18» y lo lanzo.</p>
+</section>
+
+<section id="cierre">
+<h2>Lo que queda de hoy</h2>
+<h3>Aprendizajes</h3>
+<ul>
+<li>En un explicativo, la comparación explica mejor que la narración. Mismo plano y una sola variable.</li>
+<li>La voz se genera y se mide antes de montar. Los bloques salen de sus duraciones, no al revés.</li>
+<li>El semáforo con palabra da el veredicto en medio segundo y se entiende sin sonido.</li>
+<li>Un presentador sin boca ahorra el problema de los labios. Habla con los ojos y una voz en off.</li>
+<li>Los datos de salud del coche se contrastan en tres fuentes. Una de las tres se contradecía en su propia entradilla.</li>
+<li>En Shorts de averías ganan las piezas de 11 a 31 s. El corte largo es para la web y el corto para las redes.</li>
+</ul>
+<h3>Qué mejorar</h3>
+<ul>
+<li>La voz no está mezclada. vidIQ la generó (14 créditos), pero su servidor no es accesible desde aquí. Para la próxima, pedirla también como audio dentro del resultado o mezclarla en vidIQ con el vídeo.</li>
+<li>El animatic va a 12 imágenes por segundo y sin desenfoque de movimiento desde el segundo 4, porque el humo transparente hacía cada fotograma diez veces más lento. Para la sesión 20 (acabado): interpolar a 24 fps y comparar.</li>
+<li>Comprueba con cascos si las campanitas del semáforo molestan al repetirse, y si el silencio del plano 7 se nota.</li>
+<li>Canva volvió a fallar al generar el fotograma, y van ocho sesiones. Los fotogramas siguen saliendo de Blender.</li>
+<li>Sesión 19 (montaje, subtítulos y versiones por red): partir de este explicativo y sacar las versiones de 27 s y de 12 s, con subtítulos palabra a palabra.</li>
+<li>Saldos: vidIQ 71 de 150 (gasté 14 en la voz y 5 en la búsqueda), Picsart 5, Orshot 100 sin usar.</li>
+</ul>
+<h3>Estudio: lidera IA visual</h3>
+<p>Creativo trajo tres ideas, Calidad las puntuó e IA visual produjo la ganadora con prompts-video, estudio-ia-visual, video-motion, blender-pro, seo-programatico (para que encaje con las fichas de avería de la web), neuro-social y blindaje-web al leer fuentes externas. Las referencias de Serge Shima usadas son dramaturgy.md, universal-rules.md, retention.md, veo.md y kling.md.</p>
+<div class="scroll"><table><thead><tr><th>Idea</th><th>Impacto</th><th>Claridad</th><th>Encaje</th><th>Coste</th><th>Media</th></tr></thead><tbody>
+<tr class="win"><td>Cuatro humos con el mismo plano</td><td>8</td><td>10</td><td>9</td><td>8</td><td>8,8</td></tr>
+<tr><td>Los testigos del cuadro que no puedes ignorar</td><td>8</td><td>7</td><td>9</td><td>7</td><td>7,8</td></tr>
+<tr><td>Escucha tu coche: cuatro ruidos</td><td>7</td><td>6</td><td>8</td><td>8</td><td>7,3</td></tr>
+</tbody></table></div>
+<p>Los ruidos pierden en claridad porque muchos ven los Shorts sin sonido. Los testigos pierden en coste porque los iconos reales del cuadro son de cada marca y habría que redibujarlos.</p>
+<p><b>Herramientas:</b> no hay conectores nuevos desde la sesión 17. Hoy usé vidIQ (búsqueda de Shorts y voz en off), Blender por script y ffmpeg. Canva falló. Adobe arrancó, pero no tenía material propio que retocar. Busqué skills gratuitas de vídeo para proponer, y todas las que vi piden una clave de pago, así que no propongo ninguna.</p>
+<p><b>Mejora de skill (viernes):</b> nueva versión de prompts-video con las reglas de las sesiones 16 a 18: la voz manda el montaje, el silencio antes del cierre, la zona segura de 9:16, el aviso de recreación, el plano intercambiable, una sección de explicativos y la tabla de modelos al 25-12.</p>
+</section>
+
+<footer>
+<p><b>Fuentes</b> · Humo: <a href="https://www.slashgear.com/1550878/white-black-blue-car-exhaust-smoke-explained">SlashGear</a>, <a href="https://www.autoexpress.co.uk/car-news/102502/car-exhaust-smoke-what-do-the-different-kinds-and-colours-of-smoke-mean">Auto Express</a> y <a href="https://www.edmunds.com/how-to/fix-white-smoke-from-exhaust.html">Edmunds</a>. Modelos: <a href="https://kextcache.com/best-ai-video-generator/">Kextcache (21-12-2026)</a>, <a href="https://futuretweets.com/kling-4-5-vs-seedance-2-6-vs-pixverse-v7-2026/">FutureTweets (24-12-2026)</a> e <a href="https://www.itechguides.com/30-second-ai-clips-with-sound/">iTechGuides (20-12-2026)</a>. Explicativos: <a href="https://ltx.io/blog/how-to-make-explainer-videos-with-ai">LTX</a> y <a href="https://kling.ai/blog/ai-explainer-video-kling-ai-guide">Kling</a>. Shorts de referencia encontrados con vidIQ, enlazados arriba. <a href="https://github.com/smixs/visual-skills">smixs/visual-skills</a>, de Serge Shima (CC BY 4.0).</p>
+<p>Tuerca es un personaje propio de la serie. El coche es genérico, sin marca. Esto no sustituye la revisión de un mecánico. Respaldo: N23GR045/cl, carpeta respaldo/video-ia, sesión 18.</p>
+</footer>
+</main>
+<script>
+{
+const P = @@PARTITURA@@, C = @@CASOS@@, v = document.getElementById('v'), fi = document.getElementById('ficha');
+const pinta = k => {
+  const c = C[k];
+  fi.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = c.t;
+  const p = document.createElement('span'); p.className = 'pill'; p.style.background = c.v; p.textContent = c.p;
+  const q = document.createElement('p'); q.textContent = c.que;
+  const z = document.createElement('p'); z.innerHTML = '<b>Qué hacer:</b> '; z.append(document.createTextNode(c.haz));
+  fi.append(h, p, q, z);
+  document.querySelectorAll('.caso').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+};
+document.querySelectorAll('.caso').forEach(b => b.addEventListener('click', () => {
+  const k = +b.dataset.i; pinta(k);
+  try { v.currentTime = (C[k].f - 2) / P.fps; v.play().catch(() => {}); } catch (e) {}
+}));
+v.addEventListener('timeupdate', () => {
+  const f = v.currentTime * P.fps;
+  C.forEach((c, k) => { const fin = k < C.length - 1 ? C[k + 1].f - 6 : c.f + 106; if (f >= c.f - 6 && f < fin && document.querySelectorAll('.caso')[k].getAttribute('aria-pressed') !== 'true') pinta(k); });
+});
+pinta(0);
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent); b.textContent = 'Copiado'; b.setAttribute('aria-pressed', 'true'); }
+  catch (e) { b.textContent = 'Selecciona y copia'; }
+  setTimeout(() => { b.textContent = 'Copiar'; b.setAttribute('aria-pressed', 'false'); }, 1800);
+}));
+}
+</script>
+</body>
+</html>
