@@ -1,0 +1,501 @@
+{
+ "valor_hora": 25,
+ "escenarios": {
+  "E0 · Hoy (local, APK por Releases)": {
+   "inherente": 232,
+   "residual": 71,
+   "cumplimiento": 0,
+   "personas_max": 1197,
+   "normativa": {
+    "RGPD": [
+     "no aplica",
+     "Cada usuario apunta en su móvil: actividad doméstica (art. 2.2.c); tú no accedes a los datos"
+    ],
+    "PSD2": [
+     "no aplica",
+     "La app solo apunta deudas: no hay operación de pago"
+    ],
+    "PSD3/PSR": [
+     "vigilar",
+     "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"
+    ],
+    "DORA": [
+     "no aplica",
+     "No eres entidad financiera del art. 2.1; Supabase o GitHub no te meten en DORA"
+    ]
+   },
+   "riesgos": {
+    "R01": {
+     "inh": {
+      "media": 20.95,
+      "p90": 0.0,
+      "p99": 371.328,
+      "prob": 0.067
+     },
+     "res": {
+      "media": 6.331,
+      "p90": 0.0,
+      "p99": 297.256,
+      "prob": 0.021
+     }
+    },
+    "R02": {
+     "inh": {
+      "media": 13.066,
+      "p90": 0.0,
+      "p99": 370.182,
+      "prob": 0.04
+     },
+     "res": {
+      "media": 4.009,
+      "p90": 0.0,
+      "p99": 257.532,
+      "prob": 0.012
+     }
+    },
+    "R03": {
+     "inh": {
+      "media": 99.761,
+      "p90": 287.199,
+      "p99": 507.469,
+      "prob": 0.484
+     },
+     "res": {
+      "media": 48.375,
+      "p90": 166.844,
+      "p99": 344.418,
+      "prob": 0.28
+     }
+    },
+    "R04": {
+     "inh": {
+      "media": 24.728,
+      "p90": 139.495,
+      "p99": 258.309,
+      "prob": 0.147
+     },
+     "res": {
+      "media": 4.57,
+      "p90": 0.0,
+      "p99": 170.246,
+      "prob": 0.029
+     }
+    },
+    "R05": {
+     "inh": {
+      "media": 73.01,
+      "p90": 205.966,
+      "p99": 372.724,
+      "prob": 0.488
+     },
+     "res": {
+      "media": 7.55,
+      "p90": 0.0,
+      "p99": 143.467,
+      "prob": 0.068
+     }
+    }
+   }
+  },
+  "E1 · Con sync en Supabase": {
+   "inherente": 388,
+   "residual": 104,
+   "cumplimiento": 0,
+   "personas_max": 1197,
+   "normativa": {
+    "RGPD": [
+     "aplica",
+     "Tratas datos de terceros en tu infraestructura: responsable (arts. 5, 25, 32, 33 y 34)"
+    ],
+    "PSD2": [
+     "no aplica",
+     "La app solo apunta deudas: no hay operación de pago"
+    ],
+    "PSD3/PSR": [
+     "vigilar",
+     "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"
+    ],
+    "DORA": [
+     "no aplica",
+     "No eres entidad financiera del art. 2.1; Supabase o GitHub no te meten en DORA"
+    ]
+   },
+   "riesgos": {
+    "R01": {
+     "inh": {
+      "media": 20.95,
+      "p90": 0.0,
+      "p99": 371.328,
+      "prob": 0.067
+     },
+     "res": {
+      "media": 6.331,
+      "p90": 0.0,
+      "p99": 297.256,
+      "prob": 0.021
+     }
+    },
+    "R02": {
+     "inh": {
+      "media": 13.066,
+      "p90": 0.0,
+      "p99": 370.182,
+      "prob": 0.04
+     },
+     "res": {
+      "media": 4.009,
+      "p90": 0.0,
+      "p99": 257.532,
+      "prob": 0.012
+     }
+    },
+    "R03": {
+     "inh": {
+      "media": 99.761,
+      "p90": 287.199,
+      "p99": 507.469,
+      "prob": 0.484
+     },
+     "res": {
+      "media": 48.375,
+      "p90": 166.844,
+      "p99": 344.418,
+      "prob": 0.28
+     }
+    },
+    "R04": {
+     "inh": {
+      "media": 24.728,
+      "p90": 139.495,
+      "p99": 258.309,
+      "prob": 0.147
+     },
+     "res": {
+      "media": 4.57,
+      "p90": 0.0,
+      "p99": 170.246,
+      "prob": 0.029
+     }
+    },
+    "R05": {
+     "inh": {
+      "media": 73.01,
+      "p90": 205.966,
+      "p99": 372.724,
+      "prob": 0.488
+     },
+     "res": {
+      "media": 7.55,
+      "p90": 0.0,
+      "p99": 143.467,
+      "prob": 0.068
+     }
+    },
+    "R06": {
+     "inh": {
+      "media": 113.956,
+      "p90": 494.646,
+      "p99": 1002.45,
+      "prob": 0.21
+     },
+     "res": {
+      "media": 11.191,
+      "p90": 0.0,
+      "p99": 482.86,
+      "prob": 0.023
+     }
+    },
+    "R07": {
+     "inh": {
+      "media": 42.582,
+      "p90": 79.928,
+      "p99": 121.956,
+      "prob": 0.938
+     },
+     "res": {
+      "media": 21.559,
+      "p90": 46.75,
+      "p99": 76.411,
+      "prob": 0.779
+     }
+    }
+   }
+  },
+  "E2 · Botón «Pagar con Bizum»": {
+   "inherente": 401,
+   "residual": 106,
+   "cumplimiento": 0,
+   "personas_max": 1197,
+   "normativa": {
+    "RGPD": [
+     "aplica",
+     "Tratas datos de terceros en tu infraestructura: responsable (arts. 5, 25, 32, 33 y 34)"
+    ],
+    "PSD2": [
+     "no aplica",
+     "Abres la app de pago de otro (Bizum, banco): el servicio de pago lo presta él; tú no tocas fondos"
+    ],
+    "PSD3/PSR": [
+     "vigilar",
+     "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"
+    ],
+    "DORA": [
+     "no aplica",
+     "No eres entidad financiera del art. 2.1; Supabase o GitHub no te meten en DORA"
+    ]
+   },
+   "riesgos": {
+    "R01": {
+     "inh": {
+      "media": 20.95,
+      "p90": 0.0,
+      "p99": 371.328,
+      "prob": 0.067
+     },
+     "res": {
+      "media": 6.331,
+      "p90": 0.0,
+      "p99": 297.256,
+      "prob": 0.021
+     }
+    },
+    "R02": {
+     "inh": {
+      "media": 13.066,
+      "p90": 0.0,
+      "p99": 370.182,
+      "prob": 0.04
+     },
+     "res": {
+      "media": 4.009,
+      "p90": 0.0,
+      "p99": 257.532,
+      "prob": 0.012
+     }
+    },
+    "R03": {
+     "inh": {
+      "media": 99.761,
+      "p90": 287.199,
+      "p99": 507.469,
+      "prob": 0.484
+     },
+     "res": {
+      "media": 48.375,
+      "p90": 166.844,
+      "p99": 344.418,
+      "prob": 0.28
+     }
+    },
+    "R04": {
+     "inh": {
+      "media": 24.728,
+      "p90": 139.495,
+      "p99": 258.309,
+      "prob": 0.147
+     },
+     "res": {
+      "media": 4.57,
+      "p90": 0.0,
+      "p99": 170.246,
+      "prob": 0.029
+     }
+    },
+    "R05": {
+     "inh": {
+      "media": 73.01,
+      "p90": 205.966,
+      "p99": 372.724,
+      "prob": 0.488
+     },
+     "res": {
+      "media": 7.55,
+      "p90": 0.0,
+      "p99": 143.467,
+      "prob": 0.068
+     }
+    },
+    "R06": {
+     "inh": {
+      "media": 113.956,
+      "p90": 494.646,
+      "p99": 1002.45,
+      "prob": 0.21
+     },
+     "res": {
+      "media": 11.191,
+      "p90": 0.0,
+      "p99": 482.86,
+      "prob": 0.023
+     }
+    },
+    "R07": {
+     "inh": {
+      "media": 42.582,
+      "p90": 79.928,
+      "p99": 121.956,
+      "prob": 0.938
+     },
+     "res": {
+      "media": 21.559,
+      "p90": 46.75,
+      "p99": 76.411,
+      "prob": 0.779
+     }
+    },
+    "R08": {
+     "inh": {
+      "media": 13.234,
+      "p90": 0.0,
+      "p99": 258.394,
+      "prob": 0.067
+     },
+     "res": {
+      "media": 2.26,
+      "p90": 0.0,
+      "p99": 131.835,
+      "prob": 0.012
+     }
+    }
+   }
+  },
+  "E3 · La app inicia el pago": {
+   "inherente": 11235,
+   "residual": 10939,
+   "cumplimiento": 10833,
+   "personas_max": 1197,
+   "normativa": {
+    "RGPD": [
+     "aplica",
+     "Tratas datos de terceros en tu infraestructura: responsable (arts. 5, 25, 32, 33 y 34)"
+    ],
+    "PSD2": [
+     "aplica",
+     "Servicio de pago del anexo I (incluidos iniciación PIS e información AIS): hace falta autorización y SCA"
+    ],
+    "PSD3/PSR": [
+     "vigilar",
+     "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"
+    ],
+    "DORA": [
+     "aplica",
+     "Serías entidad de pago o proveedor AIS (art. 2.1.b y c): marco TIC, incidentes y terceros"
+    ]
+   },
+   "riesgos": {
+    "R01": {
+     "inh": {
+      "media": 20.95,
+      "p90": 0.0,
+      "p99": 371.328,
+      "prob": 0.067
+     },
+     "res": {
+      "media": 6.331,
+      "p90": 0.0,
+      "p99": 297.256,
+      "prob": 0.021
+     }
+    },
+    "R02": {
+     "inh": {
+      "media": 13.066,
+      "p90": 0.0,
+      "p99": 370.182,
+      "prob": 0.04
+     },
+     "res": {
+      "media": 4.009,
+      "p90": 0.0,
+      "p99": 257.532,
+      "prob": 0.012
+     }
+    },
+    "R03": {
+     "inh": {
+      "media": 99.761,
+      "p90": 287.199,
+      "p99": 507.469,
+      "prob": 0.484
+     },
+     "res": {
+      "media": 48.375,
+      "p90": 166.844,
+      "p99": 344.418,
+      "prob": 0.28
+     }
+    },
+    "R04": {
+     "inh": {
+      "media": 24.728,
+      "p90": 139.495,
+      "p99": 258.309,
+      "prob": 0.147
+     },
+     "res": {
+      "media": 4.57,
+      "p90": 0.0,
+      "p99": 170.246,
+      "prob": 0.029
+     }
+    },
+    "R05": {
+     "inh": {
+      "media": 73.01,
+      "p90": 205.966,
+      "p99": 372.724,
+      "prob": 0.488
+     },
+     "res": {
+      "media": 7.55,
+      "p90": 0.0,
+      "p99": 143.467,
+      "prob": 0.068
+     }
+    },
+    "R06": {
+     "inh": {
+      "media": 113.956,
+      "p90": 494.646,
+      "p99": 1002.45,
+      "prob": 0.21
+     },
+     "res": {
+      "media": 11.191,
+      "p90": 0.0,
+      "p99": 482.86,
+      "prob": 0.023
+     }
+    },
+    "R07": {
+     "inh": {
+      "media": 42.582,
+      "p90": 79.928,
+      "p99": 121.956,
+      "prob": 0.938
+     },
+     "res": {
+      "media": 21.559,
+      "p90": 46.75,
+      "p99": 76.411,
+      "prob": 0.779
+     }
+    },
+    "R08": {
+     "inh": {
+      "media": 13.234,
+      "p90": 0.0,
+      "p99": 258.394,
+      "prob": 0.067
+     },
+     "res": {
+      "media": 2.26,
+      "p90": 0.0,
+      "p99": 131.835,
+      "prob": 0.012
+     }
+    }
+   }
+  }
+ }
+}

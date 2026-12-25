@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Especialización · Sesión 6 — Analiza el riesgo</title>
+<meta name="claude:search" content="Sesión de formación que junta en un solo flujo el modelado de amenazas STRIDE, el impacto en horas y euros con simulación Monte Carlo y si aplican RGPD, PSD2 y DORA. Se aplica a una app de reparto de deudas en cuatro escenarios, con un gráfico interactivo de riesgos por euros y personas expuestas y un registro de riesgos. Ficha técnica en blanco, negro y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hang{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:900px){.hang{grid-template-columns:260px minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;align-content:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);overflow-x:auto;line-height:1.5;margin:0}
+.desc{background:var(--panel);padding:12px 14px;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.desc.bad{border-left:4px solid var(--mute)}.desc.good{border-left:4px solid var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.y{color:var(--red)}.n{color:var(--mute)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.r{border-top-color:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .6s ease}}
+.chain{display:grid;gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.st{padding:16px 0 18px;display:grid;gap:4px 24px;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.st{grid-template-columns:230px 150px minmax(0,1fr);align-items:center}}
+.st b.n2{font-stretch:112%;font-weight:800;font-size:20px}.st .num{font-size:40px}
+.st p{margin:0}.gate{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.gate .num{color:var(--bg)}
+.gate.bad{background:var(--red);color:#fff}:root .gate.bad .num{color:#fff}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}.bar.r i{background:var(--red)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#msg{min-height:8.5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead+p{margin-top:12px}
+@media(max-width:600px){.stack td{display:block;padding:4px 0}.stack td::before{display:block}}
+.huge{font-stretch:112%;font-weight:800;font-size:clamp(88px,17vw,190px);line-height:.85;color:var(--red);font-variant-numeric:tabular-nums}
+.field{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;max-width:520px}.field i{aspect-ratio:1;background:var(--ink)}.field i.x{background:none;border:3px dashed var(--red)}
+.hero{display:grid;gap:clamp(24px,4vw,56px);margin-top:28px;border-top:2px solid var(--ink);padding-top:24px}@media(min-width:700px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center}}
+#caso{min-height:9em;margin-top:8px}#caso b{display:block;font-size:20px;margin-bottom:4px}
+a{overflow-wrap:anywhere}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:28px;border-bottom:2px solid var(--ink);max-width:900px}
+.duo .sheet{background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 9px)}.duo .new .sheet{background:repeating-linear-gradient(var(--red) 0 3px,transparent 3px 9px)}
+.duo .num{margin-bottom:4px}.duo .cap{margin-bottom:12px}
+.ver{display:grid;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.ver{grid-template-columns:260px minmax(0,1fr) 90px;align-items:center}}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:22px;height:22px;background:var(--ink)}.dots i.x{background:none;border:3px solid var(--red)}
+.st .pill{justify-self:start}
+.fin{background:var(--ink);color:var(--bg);margin-inline:-12px;padding-inline:12px}.fin .dots i{background:var(--bg)}.fin .cap{color:inherit}
+
+.mx{display:grid;grid-template-columns:minmax(7.5em,1.4fr) repeat(7,minmax(0,1fr)) 3.2em;gap:4px;align-items:center;font-size:14px;max-width:900px}
+.mx b{font-weight:600}.mx .h{font-weight:600;text-align:center}
+.mx button{aspect-ratio:1;min-height:34px;border:0;box-shadow:inset 0 0 0 3px var(--bg);background:var(--ink);cursor:pointer;padding:0}
+.mx button.x{background:none;border:3px dashed var(--red)}
+.mx button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mx .t{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mx .u{border-top:2px solid var(--ink);padding-top:4px}
+#det{min-height:6.5em;margin-top:14px;max-width:900px}
+#det b{display:block;font-size:18px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.sc{display:grid;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.sc{grid-template-columns:220px minmax(0,1fr) 150px;align-items:center}}
+.sc .bar{margin:0;grid-template-columns:minmax(0,1fr) 5.5em}
+.norm{display:flex;flex-wrap:wrap;gap:6px}
+.pill.a{background:var(--red);color:#fff;border-color:var(--red)}
+.pill.v{border-style:dashed}
+#plot{position:relative;height:380px;border-top:2px solid var(--ink);margin-top:14px}
+#plot svg{position:absolute;inset:0;width:100%;height:100%}
+#ficha{min-height:7em;margin-top:12px;max-width:900px}#ficha b{display:block;font-size:18px}
+.verd{font-stretch:112%;font-weight:800;font-size:18px}
+.tg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+</style>
+</head><body>
+
+<section class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 6 Orquestación multi-skill · Sesión 3 de 3 · viernes 25-12-2026</p>
+<h1>El mayor riesgo de Reparto de Deudas no es un ataque: es el día en que la app empiece a mover dinero</h1>
+<p class="lead">Junté en un solo flujo el threat model STRIDE, el impacto en horas y euros y si aplican el RGPD, la PSD2 y DORA. Lo pasé por cuatro escenarios y ocho riesgos, con 20.000 simulaciones por riesgo. Hoy el riesgo te cuesta unas 9 horas al año y, con los controles, unas 3. Si la app iniciara los pagos, la cuenta subiría a unas 450 horas, y casi todas serían para cumplir la ley, no para apagar incidentes.</p>
+<div class="hero"><div><div class="huge">28×</div><p class="cap">Pérdida anual esperada si la app inicia el pago (11.235 €) frente a solo abrir Bizum (401 €). Cada hora tuya cuenta 25 € (hipótesis).</p></div>
+<div id="esc"></div></div>
+<p class="small">Ninguna cifra viene de datos reales. Los escenarios y supuestos salen de los días 15 a 24 del Entrenamiento 30 días. El repo de la app no estaba disponible desde esta tarea.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Objetivo</h2><p>Que la frase «analiza el riesgo de este proyecto» dispare siempre el mismo flujo y devuelva lo mismo: un veredicto por escenario, cuánto cuesta cada riesgo, a cuánta gente alcanza y qué ley entra en juego. Sin ir de memoria y sin mezclar datos con hipótesis.</p></div>
+<div><h2>Veredicto</h2>
+<p><span class="verd">Hoy y con sync: seguir con puerta.</span> Abrir Bizum desde la app: seguir. <span class="verd y">Iniciar el pago desde la app: no dar el paso.</span> Ofrece al usuario lo mismo que el botón de Bizum y te convierte en entidad de pago, con PSD2, autenticación reforzada (SCA) y DORA.</p></div>
+</div></section>
+
+<section class="band rule" id="flujo"><div class="wrap">
+<h2>El flujo, en seis pasos</h2>
+<p class="lead">Lo encadena el director, igual que en la sesión 4. Cada rama devuelve filas con el mismo formato, así que fusionarlas es mecánico, como en la sesión 5.</p>
+<div class="chain" id="pasos"></div>
+</div></section>
+
+<section class="band rule" id="ejercicio"><div class="wrap">
+<h2>Ejercicio resuelto · Reparto de Deudas</h2>
+<p class="lead">Elige un escenario. Cada punto es un riesgo: cuanto más a la derecha, más euros al año; cuanto más arriba, más personas expuestas. Toca un punto para ver su ficha.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Escenario"></div>
+<div class="tg"><span class="small">Vista:</span><div class="tabs" id="modo" role="group" aria-label="Vista" style="margin:0"><button aria-pressed="true" data-m="inh">Sin controles</button><button aria-pressed="false" data-m="res">Con controles</button></div></div>
+<div id="plot"><svg id="svg" role="img" aria-label="Riesgos por euros al año y personas expuestas"></svg></div>
+<div id="ficha" aria-live="polite"></div>
+<h3>Qué ley entra en este escenario</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Norma</th><th>Estado</th><th>Por qué</th></tr></thead><tbody id="ley"></tbody></table></div>
+<h3>Registro de riesgos</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Riesgo</th><th>STRIDE</th><th>€/año</th><th>P99</th><th>Prob. ≥1</th><th>Personas</th><th>Control</th></tr></thead><tbody id="reg"></tbody></table></div>
+<p class="small">€/año es la media de 20.000 años simulados. P99 es el peor de cada cien años. «Prob. ≥1» es la probabilidad de que pase al menos una vez en el año. Personas expuestas en el escenario Base (342 activos), contando a los terceros nombrados.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Tres cosas que el flujo destapó</h2>
+<div class="cols3">
+<div class="box r"><h3>El euro ordena mal</h3><p>En euros, el riesgo que más pesa hoy es la copia JSON filtrada: unos 100 € al año, pero expone a 6 personas. El APK falso sale en 21 €, con un P90 de 0 €, y llega a 1.197 personas. Por eso el registro se ordena por dos ejes. En un riesgo raro hay que mirar el P99, no el P90.</p></div>
+<div class="box"><h3>Bizum no te convierte en banco</h3><p>La PSD2 regula los servicios de pago. Si tu app solo abre la app de pago de otro, el servicio lo presta él. Tampoco entra quien da soporte técnico sin tocar nunca los fondos (<a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32015L2366">art. 3.j</a>). DORA solo obliga a las entidades financieras de su <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022R2554">art. 2.1</a>: usar Supabase no te mete. Las dos cambian el día en que la app inicie pagos o lea cuentas.</p></div>
+<div class="box r"><h3>Riesgo nuevo para 2027</h3><p>Google extiende a todo el mundo en 2027 la verificación de desarrolladores para instalar apps en Android certificado. Desde el 30-9-2026 ya se exige en Brasil, Indonesia, Singapur y Tailandia. Tiene una cuenta gratuita para compartir con pocos dispositivos: el blog dice 20 y la ayuda dice 50. En euros es el segundo riesgo de hoy. Se arregla registrando esa cuenta gratuita antes del cambio.</p></div>
+</div></div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Lo que ha cambiado este mes en la normativa</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Norma</th><th>Qué pasó</th><th>Qué hago con ello</th></tr></thead><tbody>
+<tr><td>RGPD · Digital Omnibus</td><td>El Parlamento aprobó el acuerdo el 24-11-2026 y el Consejo adoptó el reglamento el 11-12-2026 (<a href="https://digitalpolicyalert.org/event/47015-council-of-the-european-union-adopted-regulation-amending-the-general-data-protection-regulation-gdpr-as-part-of-the-simplification-omnibus-iv">Digital Policy Alert</a>).</td><td>No he podido leer qué cambia en brechas ni en la definición de dato personal. Sigo con los 72 h del art. 33 hasta leer el texto en el DOUE.</td></tr>
+<tr><td>PSD3 y PSR</td><td>El Parlamento los adoptó el 15-12-2026. Aplicarán 21 meses después de entrar en vigor, hacia finales de 2028 (<a href="https://chambers.com/articles/a-new-era-for-eu-payments-psd3-and-psr-have-now-been-formally-adopted">Chambers</a>). Worldline hablaba de 18 meses: las fuentes no coinciden.</td><td>Quedan en «vigilar». Solo te afectan si llegas al escenario E3.</td></tr>
+<tr><td>DORA</td><td>Las autoridades europeas designaron el 16-12-2026 a 19 proveedores TIC críticos para 2027, entre ellos AWS, Google Cloud y Microsoft (<a href="https://eba.europa.eu/publications-and-media/press-releases/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation">EBA</a>).</td><td>Esto supervisa a los proveedores, no a quien los usa. No cambia nada para la app.</td></tr>
+<tr><td>Brechas en España</td><td>En noviembre de 2026 la AEPD recibió 1.771 notificaciones, y 1.284 citan acceso no autorizado (<a href="https://www.aepd.es/documento/informe-brechas-noviembre-2026.pdf">informe AEPD</a>). Su nota del 15-12-2026 habla de más de 7.500 en 12 meses, mientras el informe suma 9.129.</td><td>El acceso no autorizado es justo el R06 (tablas sin RLS). Refuerza la puerta P3.</td></tr>
+</tbody></table></div>
+<p class="small">Es un criterio de trabajo, no un dictamen. Antes de dar el paso E3 habría que consultar a un abogado.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Entregable</h2>
+<p><b>analisis-riesgo</b>, skill nueva. Se activa con «analiza el riesgo de este proyecto», un registro de riesgos o «¿qué me cae si añado X?». Sigue los seis pasos de arriba: ficha de seis rasgos, la decisión de repartir o no, un contrato común para las tres ramas, Monte Carlo con semilla fija, la fusión con las reglas de sintesis-paralela y una revisión en frío con doble-revisor. Trae el árbol normativo con los tests que lo prueban.</p>
+<p><b>auditor-seguridad</b>, mejora. Manda las preguntas de riesgo de proyecto a la skill nueva y deja escrito cuándo aplican DORA y la PSD2.</p>
+<p><b>threat-model-fintech</b>, mejora. Decide la normativa por rasgos y numera las amenazas con <code>riesgo_id</code> para poder fundirlas.</p>
+<p class="small">Hoy no hubo tarjeta para guardarlas: la herramienta de propuestas no estaba en esta sesión. Los tres SKILL.md completos están en el respaldo del repo cl. El repo claude-conversaciones no estaba dado a esta tarea.</p></div>
+<div><h2>Cómo se comprobó</h2>
+<ul class="tight"><li>13 tests en verde: el árbol normativo tiene un caso por rama, la simulación es reproducible, cada control baja la pérdida, los escenarios crecen en orden, y PERT y Poisson caen donde deben.</li>
+<li>Los artículos se leyeron en EUR-Lex con el conector Legal Data Hunter: RGPD art. 2.2.c, PSD2 art. 3.j y DORA art. 2.1.</li>
+<li>Repartí la lectura, no el juicio. Tres lectores web en paralelo sobre fuentes distintas y un solo agente para decidir, como pedía la regla de la sesión 5.</li></ul></div>
+</div></section>
+
+<section class="band rule"><div class="wrap cols3">
+<div><h2>Aprendizajes</h2><ul class="tight">
+<li>Un riesgo necesita dos ejes. Con euros solos, el APK falso que llega a todos acaba abajo.</li>
+<li>La normativa se decide con seis preguntas de sí o no. Así no se cuela «hay dinero, luego PSD2».</li>
+<li>Cuando un paso cambia tu categoría legal, cumplir cuesta más que todos los incidentes juntos.</li></ul></div>
+<div><h2>Qué mejorar</h2><ul class="tight">
+<li>Pasar el flujo por el repo real de Reparto de Deudas en cuanto la tarea tenga acceso, y convertir cada «por verificar» en evidencia con archivo y línea.</li>
+<li>Las frecuencias son hipótesis. Habría que calibrarlas con los incidentes reales que vayan saliendo.</li>
+<li>Leer el Digital Omnibus en el DOUE y actualizar el plazo de notificación si cambia.</li></ul></div>
+<div><h2>Estudio</h2><p>Estudio: lidera Seguridad, con threat-model-fintech y auditor-seguridad, junto a Ingeniería, que hizo el modelo en Python y los 13 tests. Legal (abogado-espana, leyes-espana y Legal Data Hunter) fija la tabla normativa. Finanzas (modelo-financiero) pone frecuencias y horas. Calidad audita. Gana «euros y personas por escenario» (9/10) frente a «matriz cualitativa 5×5» (6/10) y «solo euros» (5/10).</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Lunes 28-12</h2><p>Empieza el Módulo 7, desarrollo guiado por specs. El ciclo completo es clarificar, spec, plan, TDD, depurar y revisión en frío, con ingenieria-addy y bucle-doble-revision. El miércoles toca el reparto con céntimos y redondeo justo, con los tests escritos antes que el código.</p></div>
+<div><h2>Fuentes</h2><ul class="tight small">
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679">RGPD, art. 2</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2366">PSD2, art. 3</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2554">DORA, art. 2</a> (EUR-Lex, vía Legal Data Hunter, 25-12-2026)</li>
+<li><a href="https://digitalpolicyalert.org/event/47015-council-of-the-european-union-adopted-regulation-amending-the-general-data-protection-regulation-gdpr-as-part-of-the-simplification-omnibus-iv">Digital Policy Alert: el Consejo adopta el Omnibus del RGPD</a> (11-12-2026)</li>
+<li><a href="https://chambers.com/articles/a-new-era-for-eu-payments-psd3-and-psr-have-now-been-formally-adopted">Chambers: PSD3 y PSR adoptados</a> (17-12-2026) · <a href="https://worldline.com/en/home/main-navigation/resources/blogs/2026/the-scope-and-timeline-are-locked-in-for-psd3-and-psr-what-should-psps-know">Worldline</a> (10-3-2026)</li>
+<li><a href="https://eba.europa.eu/publications-and-media/press-releases/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation">EBA: 19 proveedores TIC críticos</a> (16-12-2026)</li>
+<li><a href="https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console?hl=en">Android Developers: verificación de desarrolladores</a> · <a href="https://support.google.com/android-developer-console/answer/16561738?hl=en">Ayuda de Google</a></li>
+<li><a href="https://www.aepd.es/documento/informe-brechas-noviembre-2026.pdf">AEPD: informe de brechas de noviembre de 2026</a> · <a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-recuerda-necesidad-reforzar-medidas-seguridad-ante-incremento-brechas-datos-personales">nota del 15-12-2026</a></li>
+</ul></div>
+</div></section>
+
+<script>{
+const D={"esc": {"E0 · Hoy (local, APK por Releases)": {"inherente": 232, "residual": 71, "cumplimiento": 0, "normativa": {"RGPD": ["no aplica", "Cada usuario apunta en su móvil: actividad doméstica (art. 2.2.c); tú no accedes a los datos"], "PSD2": ["no aplica", "La app solo apunta deudas: no hay operación de pago"], "PSD3/PSR": ["vigilar", "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"], "DORA": ["no aplica", "No eres entidad financiera del art. 2.1; Supabase o GitHub no te meten en DORA"]}, "riesgos": [{"id": "R01", "riesgo": "APK falso reenviado por chat", "stride": "S", "personas": 1197, "control": "Solo Releases + huella SHA-256", "inh": {"media": 20.95, "p90": 0.0, "p99": 371.328, "prob": 0.067}, "res": {"media": 6.331, "p90": 0.0, "p99": 297.256, "prob": 0.021}}, {"id": "R02", "riesgo": "Cuenta de GitHub o workflow comprometido", "stride": "E", "personas": 1197, "control": "2FA, acciones por lockfile, main protegida", "inh": {"media": 13.066, "p90": 0.0, "p99": 370.182, "prob": 0.04}, "res": {"media": 4.009, "p90": 0.0, "p99": 257.532, "prob": 0.012}}, {"id": "R03", "riesgo": "Copia JSON en claro filtrada", "stride": "I", "personas": 6, "control": "Copia cifrada opcional, nombre sin personas", "inh": {"media": 99.761, "p90": 287.199, "p99": 507.469, "prob": 0.484}, "res": {"media": 48.375, "p90": 166.844, "p99": 344.418, "prob": 0.28}}, {"id": "R04", "riesgo": "Copia importada con importes falsos o XSS", "stride": "T", "personas": 6, "control": "Esquema estricto + textContent + CSP", "inh": {"media": 24.728, "p90": 139.495, "p99": 258.309, "prob": 0.147}, "res": {"media": 4.57, "p90": 0.0, "p99": 170.246, "prob": 0.029}}, {"id": "R05", "riesgo": "Verificación de desarrolladores Android (2027) bloquea instalaciones", "stride": "D", "personas": 0, "control": "Registrar la cuenta gratuita de distribución limitada antes del cambio", "inh": {"media": 73.01, "p90": 205.966, "p99": 372.724, "prob": 0.488}, "res": {"media": 7.55, "p90": 0.0, "p99": 143.467, "prob": 0.068}}]}, "E1 · Con sync en Supabase": {"inherente": 388, "residual": 104, "cumplimiento": 0, "normativa": {"RGPD": ["aplica", "Tratas datos de terceros en tu infraestructura: responsable (arts. 5, 25, 32, 33 y 34)"], "PSD2": ["no aplica", "La app solo apunta deudas: no hay operación de pago"], "PSD3/PSR": ["vigilar", "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"], "DORA": ["no aplica", "No eres entidad financiera del art. 2.1; Supabase o GitHub no te meten en DORA"]}, "riesgos": [{"id": "R01", "riesgo": "APK falso reenviado por chat", "stride": "S", "personas": 1197, "control": "Solo Releases + huella SHA-256", "inh": {"media": 20.95, "p90": 0.0, "p99": 371.328, "prob": 0.067}, "res": {"media": 6.331, "p90": 0.0, "p99": 297.256, "prob": 0.021}}, {"id": "R02", "riesgo": "Cuenta de GitHub o workflow comprometido", "stride": "E", "personas": 1197, "control": "2FA, acciones por lockfile, main protegida", "inh": {"media": 13.066, "p90": 0.0, "p99": 370.182, "prob": 0.04}, "res": {"media": 4.009, "p90": 0.0, "p99": 257.532, "prob": 0.012}}, {"id": "R03", "riesgo": "Copia JSON en claro filtrada", "stride": "I", "personas": 6, "control": "Copia cifrada opcional, nombre sin personas", "inh": {"media": 99.761, "p90": 287.199, "p99": 507.469, "prob": 0.484}, "res": {"media": 48.375, "p90": 166.844, "p99": 344.418, "prob": 0.28}}, {"id": "R04", "riesgo": "Copia importada con importes falsos o XSS", "stride": "T", "personas": 6, "control": "Esquema estricto + textContent + CSP", "inh": {"media": 24.728, "p90": 139.495, "p99": 258.309, "prob": 0.147}, "res": {"media": 4.57, "p90": 0.0, "p99": 170.246, "prob": 0.029}}, {"id": "R05", "riesgo": "Verificación de desarrolladores Android (2027) bloquea instalaciones", "stride": "D", "personas": 0, "control": "Registrar la cuenta gratuita de distribución limitada antes del cambio", "inh": {"media": 73.01, "p90": 205.966, "p99": 372.724, "prob": 0.488}, "res": {"media": 7.55, "p90": 0.0, "p99": 143.467, "prob": 0.068}}, {"id": "R06", "riesgo": "Tablas sin RLS o clave service_role en el APK", "stride": "I", "personas": 1149, "control": "RLS en todas las tablas + 10 pruebas en CI", "inh": {"media": 113.956, "p90": 494.646, "p99": 1002.45, "prob": 0.21}, "res": {"media": 11.191, "p90": 0.0, "p99": 482.86, "prob": 0.023}}, {"id": "R07", "riesgo": "Supabase Free pausa el proyecto tras 7 días sin uso", "stride": "D", "personas": 0, "control": "Aviso y reactivación; datos siguen en el móvil", "inh": {"media": 42.582, "p90": 79.928, "p99": 121.956, "prob": 0.938}, "res": {"media": 21.559, "p90": 46.75, "p99": 76.411, "prob": 0.779}}]}, "E2 · Botón «Pagar con Bizum»": {"inherente": 401, "residual": 106, "cumplimiento": 0, "normativa": {"RGPD": ["aplica", "Tratas datos de terceros en tu infraestructura: responsable (arts. 5, 25, 32, 33 y 34)"], "PSD2": ["no aplica", "Abres la app de pago de otro (Bizum, banco): el servicio de pago lo presta él; tú no tocas fondos"], "PSD3/PSR": ["vigilar", "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"], "DORA": ["no aplica", "No eres entidad financiera del art. 2.1; Supabase o GitHub no te meten en DORA"]}, "riesgos": [{"id": "R01", "riesgo": "APK falso reenviado por chat", "stride": "S", "personas": 1197, "control": "Solo Releases + huella SHA-256", "inh": {"media": 20.95, "p90": 0.0, "p99": 371.328, "prob": 0.067}, "res": {"media": 6.331, "p90": 0.0, "p99": 297.256, "prob": 0.021}}, {"id": "R02", "riesgo": "Cuenta de GitHub o workflow comprometido", "stride": "E", "personas": 1197, "control": "2FA, acciones por lockfile, main protegida", "inh": {"media": 13.066, "p90": 0.0, "p99": 370.182, "prob": 0.04}, "res": {"media": 4.009, "p90": 0.0, "p99": 257.532, "prob": 0.012}}, {"id": "R03", "riesgo": "Copia JSON en claro filtrada", "stride": "I", "personas": 6, "control": "Copia cifrada opcional, nombre sin personas", "inh": {"media": 99.761, "p90": 287.199, "p99": 507.469, "prob": 0.484}, "res": {"media": 48.375, "p90": 166.844, "p99": 344.418, "prob": 0.28}}, {"id": "R04", "riesgo": "Copia importada con importes falsos o XSS", "stride": "T", "personas": 6, "control": "Esquema estricto + textContent + CSP", "inh": {"media": 24.728, "p90": 139.495, "p99": 258.309, "prob": 0.147}, "res": {"media": 4.57, "p90": 0.0, "p99": 170.246, "prob": 0.029}}, {"id": "R05", "riesgo": "Verificación de desarrolladores Android (2027) bloquea instalaciones", "stride": "D", "personas": 0, "control": "Registrar la cuenta gratuita de distribución limitada antes del cambio", "inh": {"media": 73.01, "p90": 205.966, "p99": 372.724, "prob": 0.488}, "res": {"media": 7.55, "p90": 0.0, "p99": 143.467, "prob": 0.068}}, {"id": "R06", "riesgo": "Tablas sin RLS o clave service_role en el APK", "stride": "I", "personas": 1149, "control": "RLS en todas las tablas + 10 pruebas en CI", "inh": {"media": 113.956, "p90": 494.646, "p99": 1002.45, "prob": 0.21}, "res": {"media": 11.191, "p90": 0.0, "p99": 482.86, "prob": 0.023}}, {"id": "R07", "riesgo": "Supabase Free pausa el proyecto tras 7 días sin uso", "stride": "D", "personas": 0, "control": "Aviso y reactivación; datos siguen en el móvil", "inh": {"media": 42.582, "p90": 79.928, "p99": 121.956, "prob": 0.938}, "res": {"media": 21.559, "p90": 46.75, "p99": 76.411, "prob": 0.779}}, {"id": "R08", "riesgo": "Enlace de pago con destinatario cambiado en una copia", "stride": "T", "personas": 2, "control": "El enlace se genera en el móvil del acreedor, nunca se importa", "inh": {"media": 13.234, "p90": 0.0, "p99": 258.394, "prob": 0.067}, "res": {"media": 2.26, "p90": 0.0, "p99": 131.835, "prob": 0.012}}]}, "E3 · La app inicia el pago": {"inherente": 11235, "residual": 10939, "cumplimiento": 10833, "normativa": {"RGPD": ["aplica", "Tratas datos de terceros en tu infraestructura: responsable (arts. 5, 25, 32, 33 y 34)"], "PSD2": ["aplica", "Servicio de pago del anexo I (incluidos iniciación PIS e información AIS): hace falta autorización y SCA"], "PSD3/PSR": ["vigilar", "Adoptados por el Parlamento el 15-12-2026; aplicación prevista hacia finales de 2028"], "DORA": ["aplica", "Serías entidad de pago o proveedor AIS (art. 2.1.b y c): marco TIC, incidentes y terceros"]}, "riesgos": [{"id": "R01", "riesgo": "APK falso reenviado por chat", "stride": "S", "personas": 1197, "control": "Solo Releases + huella SHA-256", "inh": {"media": 20.95, "p90": 0.0, "p99": 371.328, "prob": 0.067}, "res": {"media": 6.331, "p90": 0.0, "p99": 297.256, "prob": 0.021}}, {"id": "R02", "riesgo": "Cuenta de GitHub o workflow comprometido", "stride": "E", "personas": 1197, "control": "2FA, acciones por lockfile, main protegida", "inh": {"media": 13.066, "p90": 0.0, "p99": 370.182, "prob": 0.04}, "res": {"media": 4.009, "p90": 0.0, "p99": 257.532, "prob": 0.012}}, {"id": "R03", "riesgo": "Copia JSON en claro filtrada", "stride": "I", "personas": 6, "control": "Copia cifrada opcional, nombre sin personas", "inh": {"media": 99.761, "p90": 287.199, "p99": 507.469, "prob": 0.484}, "res": {"media": 48.375, "p90": 166.844, "p99": 344.418, "prob": 0.28}}, {"id": "R04", "riesgo": "Copia importada con importes falsos o XSS", "stride": "T", "personas": 6, "control": "Esquema estricto + textContent + CSP", "inh": {"media": 24.728, "p90": 139.495, "p99": 258.309, "prob": 0.147}, "res": {"media": 4.57, "p90": 0.0, "p99": 170.246, "prob": 0.029}}, {"id": "R05", "riesgo": "Verificación de desarrolladores Android (2027) bloquea instalaciones", "stride": "D", "personas": 0, "control": "Registrar la cuenta gratuita de distribución limitada antes del cambio", "inh": {"media": 73.01, "p90": 205.966, "p99": 372.724, "prob": 0.488}, "res": {"media": 7.55, "p90": 0.0, "p99": 143.467, "prob": 0.068}}, {"id": "R06", "riesgo": "Tablas sin RLS o clave service_role en el APK", "stride": "I", "personas": 1149, "control": "RLS en todas las tablas + 10 pruebas en CI", "inh": {"media": 113.956, "p90": 494.646, "p99": 1002.45, "prob": 0.21}, "res": {"media": 11.191, "p90": 0.0, "p99": 482.86, "prob": 0.023}}, {"id": "R07", "riesgo": "Supabase Free pausa el proyecto tras 7 días sin uso", "stride": "D", "personas": 0, "control": "Aviso y reactivación; datos siguen en el móvil", "inh": {"media": 42.582, "p90": 79.928, "p99": 121.956, "prob": 0.938}, "res": {"media": 21.559, "p90": 46.75, "p99": 76.411, "prob": 0.779}}, {"id": "R08", "riesgo": "Enlace de pago con destinatario cambiado en una copia", "stride": "T", "personas": 2, "control": "El enlace se genera en el móvil del acreedor, nunca se importa", "inh": {"media": 13.234, "p90": 0.0, "p99": 258.394, "prob": 0.067}, "res": {"media": 2.26, "p90": 0.0, "p99": 131.835, "prob": 0.012}}]}}, "vh": 25};
+const PASOS=[["Ficha","6 rasgos","¿Servidor propio, analítica, custodia de fondos, inicias pagos, lees cuentas o solo abres la app de pago de otro? Con eso se decide la normativa."],
+["¿Repartir?","regla S5","En paralelo, solo si hay más de 10 archivos o 3 piezas que leer en fuentes distintas. Hoy se repartió la lectura de fuentes y se decidió con un solo agente."],
+["Tres ramas","un contrato","STRIDE (threat-model-fintech), impacto (modelo-financiero) y normativa (abogado-espana y Legal Data Hunter). Todas devuelven filas con riesgo_id."],
+["Cuantificar","20.000 años","Frecuencia PERT, sucesos Poisson y pérdida igual a horas × 25 € más los euros directos. Semilla fija. Sin controles y con ellos."],
+["Fusionar","dos ejes","Por riesgo_id, con las reglas de sintesis-paralela. Se ordena por euros y por personas expuestas, y se da un veredicto por escenario."],
+["Revisión en frío","doble-revisor","Un revisor sin contexto recibe la ficha y las fuentes, no las conclusiones, y reproduce el veredicto y la tabla normativa."]];
+document.getElementById('pasos').innerHTML=PASOS.map((p,i)=>'<div class="st'+(i==4?' gate':'')+'"><b class="n2">'+p[0]+'</b><span class="pill">'+p[1]+'</span><p>'+p[2]+'</p></div>').join('');
+const E=Object.keys(D.esc),fmt=n=>Math.round(n).toLocaleString('es-ES'),
+CL={"aplica":"pill a","no aplica":"pill","vigilar":"pill v"},
+VER=["Seguir con puerta P1","Seguir con puerta P3","Seguir","No dar el paso"],
+max=Math.max(...E.map(k=>D.esc[k].inherente));
+document.getElementById('esc').innerHTML=E.map((k,i)=>{const e=D.esc[k];return '<div class="sc"><b>'+k+'</b><div class="bar'+(i==3?' r':'')+'"><i class="grow" style="width:'+Math.max(1.5,e.inherente/max*100)+'%"></i><span>'+fmt(e.inherente)+' €</span></div><div class="norm">'+["RGPD","PSD2","DORA"].map(n=>'<span class="'+CL[e.normativa[n][0]]+'">'+n+'</span>').join('')+'</div></div>'}).join('')+'<p class="small">€ al año sin controles. En rojo, la norma que aplica en ese escenario.</p>';
+let cur=0,modo='inh',sel=null;
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=E.map((k,i)=>'<button data-i="'+i+'" aria-pressed="'+(i==0)+'">'+k.split(' · ')[0]+' · '+k.split(' · ')[1]+'</button>').join('');
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=+b.dataset.i;sel=null;[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x==b));pintar()});
+const md=document.getElementById('modo');
+md.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;modo=b.dataset.m;[...md.children].forEach(x=>x.setAttribute('aria-pressed',x==b));pintar()});
+const svg=document.getElementById('svg'),fi=document.getElementById('ficha');
+function ficha(r){const x=r[modo];fi.innerHTML='<b>'+r.id+' · '+r.riesgo+'</b>'+fmt(x.media)+' € al año de media, P99 '+fmt(x.p99)+' €, '+Math.round(x.prob*100)+' % de que pase al menos una vez. '+(r.personas?'Expone a '+fmt(r.personas)+' personas.':'No expone datos de nadie.')+' Control: '+r.control+'.'}
+function dibujar(){const e=D.esc[E[cur]],W=svg.clientWidth,H=svg.clientHeight,ml=54,mb=40,mt=16,mr=20;
+const xs=v=>ml+(Math.log10(v+1)/Math.log10(1201))*(W-ml-mr),ys=p=>H-mb-(Math.log10(p+1)/Math.log10(1500))*(H-mb-mt);
+let s='';[0,10,100,1000].forEach(t=>{s+='<line x1="'+xs(t)+'" x2="'+xs(t)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+xs(t)+'" y="'+(H-mb+20)+'" text-anchor="middle" font-size="13" fill="var(--mute)">'+fmt(t)+' €</text>'});
+[0,10,100,1000].forEach(t=>{s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+ys(t)+'" y2="'+ys(t)+'" stroke="var(--line)"/><text x="'+(ml-8)+'" y="'+(ys(t)+4)+'" text-anchor="end" font-size="13" fill="var(--mute)">'+fmt(t)+'</text>'});
+s+='<text x="'+(W-mr)+'" y="'+(H-4)+'" text-anchor="end" font-size="13" fill="var(--mute)">€ al año (media)</text><text x="'+ml+'" y="12" font-size="13" fill="var(--mute)">personas expuestas</text>';
+const seen={};e.riesgos.forEach((r,j)=>{const x=xs(r[modo].media),y=ys(r.personas),big=r.personas>1000,c=seen[r.personas]=(seen[r.personas]||0)+1,dy=c%2?5:-14;
+s+='<g data-j="'+j+'" tabindex="0" role="button" aria-label="'+r.id+' '+r.riesgo+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="'+(sel===j?13:10)+'" fill="'+(big?'var(--red)':'var(--ink)')+'"/><text x="'+(x+15)+'" y="'+(y+dy)+'" font-size="14" font-weight="600" fill="var(--ink)">'+r.id+'</text></g>'});
+svg.innerHTML=s}
+svg.addEventListener('click',ev=>{const g=ev.target.closest('g[data-j]');if(!g)return;sel=+g.dataset.j;ficha(D.esc[E[cur]].riesgos[sel]);dibujar()});
+svg.addEventListener('keydown',ev=>{if(ev.key=='Enter'||ev.key==' '){const g=ev.target.closest('g[data-j]');if(g){ev.preventDefault();sel=+g.dataset.j;ficha(D.esc[E[cur]].riesgos[sel]);dibujar()}}});
+function pintar(){const e=D.esc[E[cur]];
+document.getElementById('ley').innerHTML=Object.entries(e.normativa).map(([n,v])=>'<tr><td>'+n+'</td><td><span class="'+CL[v[0]]+'">'+v[0]+'</span></td><td>'+v[1]+'</td></tr>').join('');
+const rs=[...e.riesgos].sort((a,b)=>b.personas-a.personas||b[modo].media-a[modo].media);
+document.getElementById('reg').innerHTML=rs.map(r=>'<tr><td>'+r.id+' · '+r.riesgo+'</td><td>'+r.stride+'</td><td>'+fmt(r[modo].media)+' €</td><td>'+fmt(r[modo].p99)+' €</td><td>'+Math.round(r[modo].prob*100)+' %</td><td>'+fmt(r.personas)+'</td><td>'+r.control+'</td></tr>').join('')+
+(e.cumplimiento?'<tr><td>Cumplir PSD2, SCA y DORA</td><td>·</td><td>'+fmt(e.cumplimiento)+' €</td><td>·</td><td>100 %</td><td>·</td><td>No dar el paso. El botón de Bizum cubre lo mismo</td></tr>':'');
+const tot=modo=='inh'?e.inherente:e.residual;
+fi.innerHTML='<b>'+E[cur]+' · '+VER[cur]+'</b>'+fmt(tot)+' € al año '+(modo=='inh'?'sin controles':'con controles')+(e.cumplimiento?', de los que '+fmt(e.cumplimiento)+' € son cumplimiento (unas '+fmt(e.cumplimiento/D.vh)+' h).':' (unas '+fmt(tot/D.vh)+' h).')+' Toca un punto para ver su ficha.';
+if(sel!==null)ficha(e.riesgos[sel]);dibujar()}
+const ro=new ResizeObserver(dibujar);ro.observe(svg);pintar();
+}</script>
+</body></html>
