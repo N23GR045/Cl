@@ -1,0 +1,93 @@
+{
+ "bien": {
+  "video": "s18-bien.mp4",
+  "roi": [
+   247,
+   176,
+   97,
+   76
+  ],
+  "desfase_ms": 30,
+  "cierres_en_habla": 2,
+  "silabas_s": 4.84,
+  "picos_voz": 12,
+  "veredicto": "limpio",
+  "avisos": []
+ },
+ "tarde": {
+  "video": "s18-tarde.mp4",
+  "roi": [
+   247,
+   176,
+   97,
+   76
+  ],
+  "desfase_ms": 230,
+  "cierres_en_habla": 2,
+  "silabas_s": 4.84,
+  "picos_voz": 12,
+  "veredicto": "revisar",
+  "avisos": [
+   "sonido tarde: inaceptable"
+  ]
+ },
+ "pronto": {
+  "video": "s18-pronto.mp4",
+  "roi": [
+   247,
+   176,
+   97,
+   76
+  ],
+  "desfase_ms": -130,
+  "cierres_en_habla": 2,
+  "silabas_s": 4.84,
+  "picos_voz": 12,
+  "veredicto": "revisar",
+  "avisos": [
+   "sonido antes que la boca: inaceptable"
+  ]
+ },
+ "muneco": {
+  "video": "s18-muneco.mp4",
+  "roi": [
+   248,
+   176,
+   96,
+   75
+  ],
+  "desfase_ms": 10,
+  "cierres_en_habla": 0,
+  "silabas_s": 4.84,
+  "picos_voz": 12,
+  "veredicto": "revisar",
+  "avisos": [
+   "la boca no cierra en ninguna m, b o p"
+  ]
+ },
+ "rapido": {
+  "video": "s18-rapido.mp4",
+  "roi": [
+   246,
+   175,
+   100,
+   76
+  ],
+  "desfase_ms": 40,
+  "cierres_en_habla": 3,
+  "silabas_s": 6.74,
+  "picos_voz": 12,
+  "veredicto": "revisar",
+  "avisos": [
+   "demasiado rápido para el castellano (más de 6,5 sílabas/s)"
+  ]
+ },
+ "_aciertos": {
+  "bien": true,
+  "tarde": true,
+  "pronto": true,
+  "muneco": true,
+  "rapido": true
+ },
+ "_nota": "El medidor acierta 5 de 5. Primera versión: buscaba la boca y encontró los ojos (el parpadeo). Segunda: medía el desfase con los cambios sílaba a sílaba y daba +270 ms en el clip bueno, el pico de la sílaba de al lado. Tercera: el clip rápido daba +210 ms por un cabeceo en mitad de la frase; se movió el gesto fuera de la frase. Ahora ignora parpadeos y mide con los niveles de boca y voz."
+}
