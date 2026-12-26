@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negociación · Sesión 18 — Examen final: pedir un aumento</title>
+<meta name="claude:search" content="Sesión 18 y examen final del entrenamiento de negociación: pedir un aumento de sueldo de principio a fin. Mapa interactivo de las 18 sesiones, ficha de negociación de una página que se puntúa sola, simulador de diez turnos con la jefa y boletín con nota por semana. Fondo oscuro con acento verde.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sesión 18: examen final. Ficha de una página, negociación de sueldo completa y boletín con nota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F0D; --bg2:#111714; --card:#151C18; --line:#24302A; --line2:#2F3D35;
+  --tx:#E9F1EC; --tx2:#A9B8AF; --tx3:#8C9C93;
+  --ac:#3DDC97; --ac2:#2BB57A; --acs:rgba(61,220,151,.12);
+  --bad:#FF7A6B; --bads:rgba(255,122,107,.12); --mid:#F5C451; --mids:rgba(245,196,81,.12);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0F0D;--tx:#E9F1EC}}
+:root[data-theme="dark"]{--bg:#0B0F0D;--tx:#E9F1EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;letter-spacing:.02em}
+p{color:var(--tx2)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+section{padding:44px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 28px;isolation:isolate}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:12px 0 14px}
+.hero h1 em{color:var(--ac);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12.5px;border:1px solid var(--line2);border-radius:99px;padding:5px 11px;color:var(--tx2);background:var(--bg2)}
+.pill b{color:var(--tx);font-weight:600}
+
+.key{display:grid;gap:10px;margin-top:8px}
+.key li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.key li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:13px}
+.key li p{color:var(--tx)}
+
+/* compare */
+.cmp{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.cmp{grid-template-columns:1fr 1fr}}
+.ex{border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.ex.bad{background:linear-gradient(180deg,var(--bads),transparent 70%)}
+.ex.good{background:linear-gradient(180deg,var(--acs),transparent 70%);border-color:rgba(61,220,151,.35)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.bad .tag{background:var(--bads);color:var(--bad)}
+.good .tag{background:var(--acs);color:var(--ac)}
+.bubble{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:6px 0;color:var(--tx);font-size:15px}
+.bubble.me{border-radius:14px 14px 4px 14px;background:#17241D;margin-left:18px}
+.ex small{display:block;color:var(--tx3);margin-top:8px;font-size:13.5px}
+
+/* frases */
+.phr{display:grid;gap:8px}
+.phr button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--tx);font-size:15.5px;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.phr button:hover{border-color:var(--line2)}
+.phr button:active{transform:scale(.985)}
+.phr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.phr button .u{font-size:12px;color:var(--tx3);flex:none}
+.phr button.ok{border-color:var(--ac);background:#132019}
+.phr button.ok .u{color:var(--ac)}
+
+/* SIM */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.simhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3DDC97,#1E7A54);display:grid;place-items:center;font-weight:700;color:#06110B}
+.simhead .who b{display:block;font-size:15px}
+.simhead .who span{font-size:12.5px;color:var(--tx3)}
+.prog{margin-left:auto;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s var(--ease)}
+.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr{text-align:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ctr b{display:block;font-size:18px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr span{font-size:12px;color:var(--tx3);letter-spacing:.02em}
+.ctr.pop b{color:var(--ac);animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:in .42s var(--ease) both}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:#1A3226;border:1px solid rgba(61,220,151,.3);border-bottom-right-radius:5px}
+.why{align-self:stretch;font-size:13.5px;padding:10px 12px;border-radius:12px;border-left:3px solid;animation:in .42s .08s var(--ease) both}
+.why.g{background:var(--acs);border-color:var(--ac);color:#CFF5E3}
+.why.m{background:var(--mids);border-color:var(--mid);color:#F7E6B7}
+.why.b{background:var(--bads);border-color:var(--bad);color:#FFD3CD}
+.why b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.opts{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.opts .lbl{font-size:12px;color:var(--tx3);padding:0 2px}
+.opt{all:unset;cursor:pointer;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s var(--ease);animation:in .35s var(--ease) both}
+.opt:nth-child(3){animation-delay:.05s}.opt:nth-child(4){animation-delay:.1s}
+.opt:hover{border-color:var(--ac)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.end{padding:20px 16px;text-align:center}
+.score{font-family:"Instrument Serif",serif;font-size:76px;line-height:1;color:var(--ac)}
+.score small{font-size:28px;color:var(--tx3)}
+.end p{margin:8px auto 14px;max-width:46ch}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ac);color:#06110B;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#5BE6A9}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.best{font-size:12.5px;color:var(--tx3);margin-top:10px}
+
+.reto{border:1px solid rgba(61,220,151,.4);background:radial-gradient(120% 120% at 100% 0%,rgba(61,220,151,.16),transparent 60%),var(--card)}
+.reto .q{color:var(--tx);font-size:17px;margin:10px 0}
+.list{display:grid;gap:8px;margin-top:6px}
+.list li{list-style:none;padding-left:22px;position:relative;color:var(--tx2)}
+.list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.grid2{display:grid;gap:12px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.studio{font-size:13.5px;color:var(--tx3);border-top:1px dashed var(--line2);padding-top:14px;margin-top:18px}
+.src a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(61,220,151,.35)}
+.src li{font-size:13.5px}
+.note{font-size:13px;color:var(--tx3);margin-top:10px}
+
+.rv{transform:translateY(16px);transition:transform .7s var(--ease)}
+.rv.on{transform:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ac);color:#06110B;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{transform:none}
+}
+
+.three{display:grid;gap:10px}
+@media(min-width:660px){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card h3{font-size:17px;margin-bottom:6px;color:var(--tx)}
+.three .card p{font-size:15px}
+.three .card .ask{color:var(--ac);margin-top:10px}
+.own{border-left:0;background:linear-gradient(160deg,rgba(245,196,81,.13),transparent 55%),var(--card);border-color:rgba(245,196,81,.38)}
+.own h3{font-size:17px;color:var(--tx);margin-bottom:8px}.own p+p{margin-top:10px}.own a,.src a{color:var(--ac)}
+.opt.lock{cursor:not-allowed;color:var(--tx3);border-style:dashed}
+.opt.lock:hover{border-color:var(--line2)}
+.opt,.phr button{box-sizing:border-box}
+.sw{display:grid;gap:8px;text-align:left;margin:14px 0}
+.sw li{list-style:none;font-size:14.5px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.sw li b{color:var(--ac)}.sw li.no b{color:var(--bad)}
+
+
+
+.hero{padding-top:14px}.hero h1{font-size:clamp(42px,11.5vw,72px);margin:22px 0 12px}
+.voz{margin:0 -16px 10px;background:linear-gradient(180deg,#0B0F0D,#12261D 62%,#0B0F0D)}
+.voz svg{display:block;width:100%;height:auto}.voz text{font-family:Inter,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;border:1px solid var(--line2);background:var(--bg2);font-size:14.5px;color:var(--tx);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.chip[aria-pressed=true]{border-color:var(--ac);background:#132019;color:#CFF5E3}.chip:active{transform:scale(.97)}
+.chip:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip.sw1{border-style:dashed;border-color:var(--ac)}.chip.sw1[aria-pressed=true]{border-style:solid;background:var(--ac);color:#06110B;font-weight:600}
+.zt{min-height:4.7em;color:var(--tx)}.zt b{color:var(--ac)}
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.deal div{background:var(--bg2);padding:9px 10px;font-size:12.5px;color:var(--tx3)}.deal b{display:block;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
+.deal .chg b{color:var(--ac);animation:pop .45s var(--ease);transform-origin:left}
+.av.n{background:linear-gradient(135deg,#BFD8FF,#5B86D6);color:#0A1730}.msg .nm{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px;color:#BFD8FF}
+.msg .cn{display:block;font-size:12.5px;margin-top:5px;color:var(--tx3)}.msg.me .cn{color:#9FCDB6}
+.msg.mail{max-width:100%;align-self:stretch;border-radius:10px;padding:0;overflow:hidden}.msg.mail .as{display:block;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--tx2)}.msg.mail .bd{padding:10px 13px}
+.sys{align-self:center;text-align:center;font-size:13.5px;color:var(--tx2);background:var(--bg);border:1px dashed var(--line2);border-radius:12px;padding:9px 14px;max-width:92%;animation:in .42s var(--ease) both}
+.opt .cn{display:block;font-size:12.5px;color:var(--ac);margin-bottom:2px}
+.hoja{list-style:none;margin:12px 0}.hoja li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--tx2);font-size:15px}.hoja b{color:var(--tx);text-align:right}
+.can{display:grid;gap:10px}@media(min-width:660px){.can{grid-template-columns:repeat(3,1fr)}}
+.can h3{font-size:17px;margin:10px 0 6px}.can p{font-size:15px}.can .no{color:var(--tx3);margin-top:8px}.can svg{width:34px;height:34px;display:block}
+textarea{display:block;width:100%;min-height:132px;resize:vertical;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-top:8px}
+.lab{font-size:14.5px;font-weight:600;color:var(--tx);display:block;margin-top:6px}
+.chk{list-style:none;display:grid;gap:8px;margin:12px 0}.chk li{display:flex;gap:10px;font-size:15px;color:var(--tx2);padding:10px 12px;border-radius:12px;background:var(--mids)}.chk li.y{background:var(--acs)}.chk li::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--mid);color:#241a00;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}.chk li.y::before{content:"✓";background:var(--ac);color:#06110B}.chk b{color:var(--tx);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}.btn.g:hover{background:var(--bg2)}
+.btn{box-sizing:border-box;min-height:44px}
+.fin{white-space:pre-line;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--tx);margin:12px 0}
+
+.mapa{margin:0 -16px 6px;background:linear-gradient(180deg,#0B0F0D,#10231A 60%,#0B0F0D);padding:8px 0 0}
+.mapa svg{display:block;width:100%;height:auto}.mapa text{font-family:Inter,system-ui,sans-serif}
+.nd{cursor:pointer}.nd:focus-visible{outline:none}.nd:focus-visible circle{stroke:#E9F1EC;stroke-width:2.5}
+.nd circle{transition:fill .4s var(--ease),stroke .4s var(--ease)}
+.nd.on circle{fill:#1F4634;stroke:#3DDC97}.nd.on text{fill:#E9F1EC}
+.nd.sel circle{stroke:#E9F1EC;stroke-width:2.5}
+.zcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:8px;min-height:96px}
+.zcard h3{color:var(--tx);font-size:16px;margin-bottom:6px}.zcard .fr{margin-top:8px;color:#CFF5E3;font-size:14.5px;border-left:3px solid var(--ac);padding-left:10px}
+.ficha-in .lab{margin-top:12px;font-size:14px}.ficha-in .lab:first-child{margin-top:0}
+.ficha-in textarea{min-height:66px}
+.fi{all:unset;box-sizing:border-box;width:100%;min-height:44px;margin-top:6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-size:16px}
+.fi:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fhoja{margin-top:14px;background:#F4F7F5;color:#14201A;border-radius:var(--r);padding:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.fhoja .eyebrow{color:#1E7A54}.fh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #14201A;padding-bottom:10px}
+.fh-sit{color:#14201A;font-family:"Instrument Serif",Georgia,serif;font-size:22px;line-height:1.15;margin-top:4px}
+.fh-n{flex:none;text-align:center;background:#14201A;color:#3DDC97;border-radius:12px;padding:6px 10px}.fh-n b{font-size:26px;display:block;line-height:1}.fh-n span{font-size:12px;color:#A9B8AF}
+.fh-grid{display:grid;gap:0;grid-template-columns:1fr}@media(min-width:560px){.fh-grid{grid-template-columns:1fr 1fr}}
+.fh-grid div{padding:9px 0;border-bottom:1px solid #D5DED8}.fh-grid span{font-size:12px;font-weight:700;color:#1E7A54}.fh-grid p{color:#14201A;font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}.fh-grid i{color:#8C9C93}
+.fhoja .chk{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.fhoja .chk li{background:#FBEFD0;color:#3a3010;font-size:13.5px;padding:8px 10px}.fhoja .chk li.y{background:#D9F5E8;color:#14201A}.fhoja .chk b{color:inherit}
+.bl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.bl-row div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.bl-row span{font-size:12.5px;color:var(--tx3)}
+.bl-row b{display:block;font-family:"Instrument Serif",serif;font-size:40px;line-height:1.05;color:var(--tx);font-weight:400}.bl-row .tot{border-color:rgba(61,220,151,.5)}.bl-row .tot b{color:var(--ac)}
+.sem{list-style:none;display:grid;gap:6px;margin:0 0 12px}.sem li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;color:var(--tx2);background:var(--card);border:1px solid var(--line)}
+.sem b{flex:none}.sem .y b{color:var(--ac)}.sem .m b{color:var(--mid)}.sem .n b{color:var(--bad)}
+@media (prefers-reduced-motion: reduce){.nd circle{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Negociación · Semana 6 · Examen final</p>
+  <div class="mapa">
+    <svg viewBox="0 0 400 292" role="group" aria-label="Mapa de las 18 sesiones del curso. Toca una para repasar su técnica. Se encienden las que uses bien en el examen.">
+      <g id="nodos"></g>
+    </svg>
+  </div>
+  <div class="zcard" id="zc" aria-live="polite"></div>
+  <h1>Sesión 18<br>El examen: <em>pedir un aumento</em></h1>
+  <p>Una negociación completa, de la primera frase al correo de cierre, con todo lo de estas seis semanas. Primero preparas tu ficha de una página; luego la defiendes delante de Laura. La nota sale de las dos cosas.</p>
+  <div class="meta">
+    <span class="pill"><b>Caso:</b> tu sueldo de 2027</span>
+    <span class="pill"><b>Datos:</b> diciembre de 2026</span>
+    <span class="pill"><b>Tiempo:</b> 25 min</span>
+  </div>
+</header>
+
+<section aria-labelledby="k">
+  <h2 id="k">La idea en tres líneas</h2>
+  <ul class="key">
+    <li><span class="n">1</span><p><b style="color:var(--tx)">Una negociación se gana en la ficha.</b> Objetivo, tope, alternativa, criterios y preguntas, en una página. Si no cabe, no lo tienes claro.</p></li>
+    <li><span class="n">2</span><p><b style="color:var(--tx)">En la mesa, primero la persona y luego la cifra.</b> Etiqueta, espejo y resumen hasta el «eso es»; después, ancla con razones y calibradas.</p></li>
+    <li><span class="n">3</span><p><b style="color:var(--tx)">Un sí no es un trato hasta que tiene cómo, quién y cuándo, y queda por escrito.</b></p></li>
+  </ul>
+</section>
+
+<section aria-labelledby="t">
+  <h2 id="t">La misma petición, dos maneras</h2>
+  <p style="margin-bottom:14px">Hasta noviembre, la subida media pactada en convenio fue del 3,08 %, con el IPC en el 4,1 % (Qué!, 11-12-2026). Ese es el marco con el que llega tu jefa.</p>
+  <div class="cmp">
+    <div class="ex bad">
+      <span class="tag">Mal</span>
+      <div class="bubble me">Necesito un aumento. Si no, me lo voy a tener que plantear.</div>
+      <div class="bubble">Pues este año hay un 3 % para todos. Es lo que hay.</div>
+      <small>Ultimátum sin datos ni alternativa real. La jefa se protege con la regla general y la conversación se acaba.</small>
+    </div>
+    <div class="ex good">
+      <span class="tag">Bien</span>
+      <div class="bubble me">Seguramente pienses que vengo a pedirte dinero en el peor momento del año. Te traigo datos para verlo con calma.</div>
+      <div class="bubble">Pues algo de eso pensaba, sí. A ver, cuéntame.</div>
+      <small>Auditoría de acusaciones y un criterio por delante. Ya no es «quiero más», es un problema que resolvéis los dos.</small>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="f">
+  <h2 id="f">Frases para copiar</h2>
+  <p style="margin-bottom:12px">Toca una para copiarla.</p>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section aria-labelledby="fi">
+  <h2 id="fi">Paso 1 · Tu ficha de una página</h2>
+  <p style="margin-bottom:14px">Viene rellena con el caso del examen como ejemplo. Cámbiala por tu caso real si quieres (sin nombres): la nota de la ficha se recalcula mientras escribes y se queda solo en este móvil.</p>
+  <div class="card plan ficha-in" id="fform"></div>
+  <div class="fhoja" id="fhoja" aria-live="polite"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="cpf" type="button">Copiar ficha</button><button class="btn g" id="rsf" type="button">Volver al ejemplo</button></div>
+</section>
+
+<section aria-labelledby="s">
+  <h2 id="s">Paso 2 · El examen con Laura</h2>
+  <p>Laura es tu jefa: asertiva, va al grano y no le gusta perder el tiempo. Tienes 20 minutos en su despacho. Cada turno pone a prueba una semana del curso.</p>
+  <ul class="hoja">
+    <li><span>Tu sueldo (ejemplo)</span><b>24.000 € brutos</b></li>
+    <li><span>Tu objetivo</span><b>+6 % o equivalente</b></li>
+    <li><span>Tu MAAN</span><b>oferta de otra empresa por 25.000 €, más lejos de casa</b></li>
+  </ul>
+  <div class="sim" id="sim">
+    <div class="simhead">
+      <div class="av n" aria-hidden="true">L</div>
+      <div class="who"><b>Laura · tu jefa</b><span id="canal">Despacho</span></div>
+      <div class="prog" id="prog">1/10</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="deal" aria-label="Trato sobre la mesa">
+      <div id="d-pide">Sobre la mesa<b>nada</b></div><div id="d-quien">Quién decide<b>?</b></div><div id="d-escrito">Por escrito<b>no</b></div>
+    </div>
+    <div class="counters">
+      <div class="ctr" id="c-esp"><b>0</b><span>espejos</span></div>
+      <div class="ctr" id="c-eti"><b>0</b><span>etiquetas</span></div>
+      <div class="ctr" id="c-cal"><b>0</b><span>calibr.</span></div>
+      <div class="ctr" id="c-eso"><b>0</b><span>«eso es»</span></div>
+      <div class="ctr" id="c-no"><b>0</b><span>al «no»</span></div>
+    </div>
+    <div class="chat" id="chat" role="log" aria-live="polite"></div>
+    <div id="dock"></div>
+  </div>
+</section>
+
+<section aria-labelledby="bo">
+  <h2 id="bo">Tu boletín</h2>
+  <div class="card bol" id="bol" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="g">
+  <h2 id="g">Antes de la reunión real</h2>
+  <div class="card own">
+    <h3>Lo que conviene saber</h3>
+    <p><b>Tu convenio manda.</b> El sueldo no puede bajar de lo que diga tu convenio colectivo, y muchos tienen cláusula de garantía salarial si el IPC sube más de lo pactado: la tienen 3,92 millones de trabajadores (Qué!, 11-12-2026). Mira el tuyo antes de entrar.</p>
+    <p><b>Lo pactado, por escrito.</b> Un correo de resumen con lo acordado, fechas y condiciones de los objetivos. Si la subida se aprueba, debería verse en la nómina y, si cambia algo del contrato, en un anexo.</p>
+    <p><b>Una alternativa de verdad.</b> Solo menciona otra oferta si existe y estás dispuesto a aceptarla. Un farol que te pillan cuesta más que el aumento.</p>
+    <p>Es información general, no asesoramiento jurídico ni laboral. Para un caso concreto, revisa tu convenio con la skill abogado-espana o con tu sindicato o un abogado laboralista.</p>
+  </div>
+</section>
+
+<section aria-labelledby="r">
+  <h2 id="r">Reto final</h2>
+  <div class="card reto">
+    <h3>Tu caso real, con nota</h3>
+    <p class="q">Elige una negociación que tengas pendiente de verdad (sueldo, alquiler, una compra, un cobro). Pega aquí, en la conversación, tu ficha copiada con el botón «Copiar ficha».</p>
+    <p>Haré de la otra parte 2–3 rondas con lo que pongas en tu ficha y te pondré una nota final del curso, con lo que mejor dominas y lo que te queda por pulir. Sin mentiras ni amenazas: firmeza sí, engaño no.</p>
+  </div>
+</section>
+
+<section aria-labelledby="a">
+  <div class="grid2">
+    <div class="card">
+      <h3 id="a">Aprendizajes</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>La ficha de una página es la mitad de la nota y de la negociación: sin tope ni alternativa, cualquier cifra parece buena.</li>
+        <li>Antes de anclar, averigua quién decide de verdad y qué necesita esa persona para decir que sí.</li>
+        <li>Cuando el dinero no da más, sube lo que no cuesta dinero: teletrabajo, formación, objetivos medibles, fechas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué mejorar</h3>
+      <ul class="list" style="margin-top:10px">
+        <li>Aplicado de la sesión 17: pedía traer tu sueldo y la subida que quieres. La ficha la usa y la puntúa.</li>
+        <li>Nuevo: el boletín junta la nota del simulador y la de la ficha, y el mapa enciende las semanas que dominas.</li>
+        <li>Después del curso: repite el examen una vez al mes con un caso real distinto y compara notas.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="studio"><b>Estudio:</b> lidera Contenido (el examen con Laura, la ficha y la parte laboral con abogado-espana) con Crecimiento (el mapa de las 18 sesiones, el boletín y el reto final); Calidad revisó la página a 390&nbsp;px, el mejor camino y partidas al azar, la nota de la ficha con campos vacíos, el movimiento reducido, las fuentes y la ética.</p>
+</section>
+
+<section class="src" aria-labelledby="fu">
+  <h2 id="fu" style="font-size:28px">Fuentes</h2>
+  <ul class="list">
+    <li><a href="https://www.que.es/2026/12/11/subida-salarial-convenio-ipc-2026/" rel="noopener" target="_blank">Qué! (11-12-2026)</a>, con datos del registro de convenios del Ministerio de Trabajo: subida media del 3,08 % hasta noviembre, IPC del 4,1 %, seis de cada diez trabajadores con convenio pierden poder adquisitivo y 3,92 millones tienen cláusula de garantía salarial.</li>
+    <li><a href="https://www.mites.gob.es/estadisticas/cct/cct26novav/Resumen_resultados_CCT_noviembre-26.pdf" rel="noopener" target="_blank">Ministerio de Trabajo · Estadística de convenios, avance de noviembre de 2026</a>: la fuente oficial de esas cifras.</li>
+    <li>Base del método: <i>Rompe la barrera del no</i>, de Chris Voss y Tahl Raz, y <i>Obtenga el sí</i> (método Harvard), explicados con palabras propias.</li>
+  </ul>
+  <p class="note">Laura, Ramón, el sueldo de 24.000 € y la otra oferta son de práctica.</p>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Motor de simulador reutilizable · Negociación (S17–S18) */
+function Simulador(cfg){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)};
+  var T=cfg.T,S,D,i=0,pts=0,run=0,user=false,c={},hist=[];
+  var chat=$('chat'),dock=$('dock'),prog=$('prog'),bar=$('bar');
+  function v(a){return typeof a==='function'?a(S,D):a}
+  function el(cls,h){var d=document.createElement('div');d.className=cls;d.innerHTML=h;chat.appendChild(d);return d}
+  function scroll(){if(!user)return;var s=$('sim').getBoundingClientRect();if(s.bottom>innerHeight)window.scrollBy({top:Math.min(s.bottom-innerHeight+16,320),behavior:rm?'auto':'smooth'})}
+  function pop(e,txt,k){e.querySelector('b').textContent=txt;e.classList.remove(k);void e.offsetWidth;e.classList.add(k)}
+  function later(f,ms){var r=run;setTimeout(function(){if(r===run)f()},rm?0:ms)}
+  function them(txt,ca,cb){$('canal').textContent=ca;var ty=el('typing','<i></i><i></i><i></i>');later(function(){ty.remove();el('msg them','<span class="nm">'+cfg.who+'</span>'+txt);scroll();cb&&cb()},650)}
+  function deal(n){for(var q in n){D[q]=n[q];var e=$('d-'+q);if(e)pop(e,n[q],'chg')}}
+  function opts(){
+    var box=document.createElement('div');box.className='opts';box.innerHTML='<div class="lbl">Tu respuesta</div>';
+    T[i].o.slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';
+      var cn=o.cn?'<span class="cn">'+o.cn+'</span>':'';b.innerHTML=cn;b.appendChild(document.createTextNode(v(o.t)));
+      b.onclick=function(){pick(o)};box.appendChild(b)});
+    dock.innerHTML='';dock.appendChild(box);scroll();
+  }
+  function turn(){var t=T[i];if(t.sys){$('canal').textContent=v(t.c);el('sys',v(t.sys));scroll();later(opts,500)}else them(v(t.them),v(t.c),opts)}
+  function pick(o){
+    user=true;dock.innerHTML='';
+    var r=v(o.r),x=v(o.x),w=v(o.w),n=o.d?v(o.d):null,ca=v(T[i].c),p=v(o.p),ks=v(o.k)||[];
+    var me=document.createElement('div');me.className='msg me';me.textContent=v(o.t);me.insertAdjacentHTML('beforeend','<span class="cn">'+ca+'</span>');chat.appendChild(me);
+    pts+=p;hist.push({turno:i+1,p:p,tec:o.tec||''});ks.forEach(function(q){c[q]=(c[q]||0)+1;var e=$('c-'+q);if(e)pop(e,c[q],'pop')});
+    them(r,ca,function(){
+      if(o.s)S[o.s]=1;if(n)deal(n);
+      el('why '+w,x);scroll();i++;bar.style.width=(i/T.length*100)+'%';
+      if(i<T.length){prog.textContent=(i+1)+'/'+T.length;later(turn,700)}else later(end,600);
+    });
+  }
+  function es(x){return x.toString().replace('.',',')}
+  function end(){
+    var nota=Math.round(pts/(T.length*2)*100)/10,best=nota;
+    try{best=Math.max(nota,parseFloat(localStorage.getItem(cfg.key))||0);localStorage.setItem(cfg.key,best)}catch(e){}
+    var r=cfg.end(nota,S,D,c,hist);
+    dock.innerHTML='<div class="end"><p style="margin-bottom:4px">Nota final</p><div class="score">'+es(nota)+'<small>/10</small></div><p>'+r.msg+'</p>'+(r.extra||'')+
+      '<p style="font-size:14px">Espejos '+(c.esp||0)+' · etiquetas '+(c.eti||0)+' · calibradas '+(c.cal||0)+' · «eso es» '+(c.eso||0)+' · al «no» '+(c.no||0)+'</p>'+
+      (r.fin?'<p style="color:var(--tx);margin-bottom:0">'+r.finT+'</p><div class="fin" id="fin"></div>':'')+
+      '<div class="row" style="justify-content:center"><button class="btn" id="again" type="button">Repetir</button>'+(r.fin?'<button class="btn g" id="cc" type="button">Copiar mensaje</button>':'')+'</div><div class="best">Tu mejor nota: '+es(best)+'</div></div>';
+    if(r.fin){$('fin').textContent=r.fin;$('cc').onclick=function(){cfg.copy(r.fin)}}
+    $('again').onclick=start;scroll();
+    cfg.onEnd&&cfg.onEnd(nota,hist,c,S);
+  }
+  function start(){
+    run++;i=0;pts=0;S={};hist=[];D=JSON.parse(JSON.stringify(cfg.D0));c={esp:0,eti:0,cal:0,eso:0,no:0};
+    Object.keys(c).forEach(function(k){var e=$('c-'+k);if(e)e.querySelector('b').textContent=0});
+    Object.keys(D).forEach(function(q){var e=$('d-'+q);if(e){e.className='';e.querySelector('b').textContent=D[q]}});
+    chat.innerHTML='';dock.innerHTML='';bar.style.width='0';prog.textContent='1/'+T.length;turn();
+  }
+  start();
+  return {start:start};
+}
+
+</script>
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)},tt,NS='http://www.w3.org/2000/svg';
+  function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(function(){$('toast').classList.remove('on')},1600)}
+  function copy(t,f){try{navigator.clipboard.writeText(t).then(function(){f(true)},function(){f(false)})}catch(e){f(false)}}
+  function sv(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function es(x){return x.toString().replace('.',',')}
+
+  /* Mapa de las 18 sesiones */
+  var SES=[
+    ['Mentalidad y voz','La voz de locutor nocturno baja la tensión; el tono decide antes que las palabras.'],
+    ['Espejos','Repite sus últimas palabras con tono de pregunta y te cuenta más.'],
+    ['Etiquetas y auditoría','«Parece que…» nombra su emoción; adelanta tú lo peor que pueda pensar de ti.'],
+    ['Buscar el «no»','«¿Te parece mala idea…?» da seguridad: decir no protege y abre la conversación.'],
+    ['«Eso es» y resúmenes','Resume hechos y emociones hasta que diga «eso es».'],
+    ['Preguntas calibradas','«¿Cómo…?» y «¿Qué…?» hacen que resuelva tu problema.'],
+    ['Sí de compromiso','Un sí vale si tiene cómo; pide el sí tres veces de formas distintas.'],
+    ['Señales y quién decide','Tono, palabras y cuerpo; averigua quién decide de verdad.'],
+    ['Estilos','Analítico, complaciente o asertivo: adapta ritmo y forma.'],
+    ['Pérdida, plazos y «justo»','Se teme más perder que ganar; cuidado con los plazos y la palabra «justo».'],
+    ['Anclas y rangos','Ancla con razones, usa rangos y no partas la diferencia.'],
+    ['Ackerman','Ofertas que suben cada vez menos y un final no redondo.'],
+    ['Cisnes negros','Lo que no sabes que no sabes cambia el trato: pregunta y escucha.'],
+    ['Harvard + Voss','Intereses, MAAN, zona de acuerdo y criterios objetivos.'],
+    ['WhatsApp y email','Por escrito: mensajes cortos, una pregunta y resumen al cerrar.'],
+    ['Cobrar a un amigo','Se pacta el cómo, no el importe; escalera de cobro.'],
+    ['Coche de segunda mano','Cada euro de rebaja con su papel; ofertas con criterio.'],
+    ['Examen final','Todo junto: ficha, mesa y cierre por escrito.']
+  ];
+  var P=[],nod=$('nodos'),RL=[];
+  SES.forEach(function(s,i){P.push([118+(i%3)*112,22+Math.floor(i/3)*46])});
+  for(var w=0;w<6;w++){var y=22+w*46;var wl=sv('text',{x:14,y:y+4,'font-size':11,fill:'#8C9C93','font-weight':600},nod);wl.textContent='Sem. '+(w+1);RL.push(sv('line',{x1:118,x2:342,y1:y,y2:y,stroke:'#24302A','stroke-width':2},nod))}
+  var N=[];
+  SES.forEach(function(s,i){
+    var g=sv('g',{'class':'nd',tabindex:0,role:'button','aria-label':'Sesión '+(i+1)+': '+s[0]},nod);
+    sv('circle',{cx:P[i][0],cy:P[i][1],r:11,fill:'#151C18',stroke:'#2F3D35','stroke-width':1.5},g);
+    var t=sv('text',{x:P[i][0],y:P[i][1]+4,'font-size':10.5,'text-anchor':'middle',fill:'#A9B8AF','font-weight':600},g);t.textContent=i+1;
+    var l=sv('text',{x:P[i][0],y:P[i][1]+24,'font-size':9.5,'text-anchor':'middle',fill:'#8C9C93'},g);l.textContent=s[0].length>16?s[0].slice(0,15)+'…':s[0];
+    g.onclick=function(){show(i)};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}};N.push(g)});
+  var lit={};
+  function show(i){N.forEach(function(g,j){g.classList.toggle('sel',j===i)});$('zc').innerHTML='<h3>Sesión '+(i+1)+' · '+esc(SES[i][0])+'</h3><p>'+esc(SES[i][1])+'</p>'+(lit[i]?'<p class="fr">La usaste bien en el examen.</p>':'')}
+  function light(set){lit={};set.forEach(function(i){lit[i]=1});N.forEach(function(g,j){g.classList.toggle('on',!!lit[j])});
+    RL.forEach(function(l,w){var all=lit[w*3]&&lit[w*3+1]&&lit[w*3+2];l.style.transition=rm?'none':'stroke .6s';l.setAttribute('stroke',all?'#3DDC97':'#24302A')})}
+  show(17);
+  if(!rm)requestAnimationFrame(function(){N.forEach(function(g,i){g.style.opacity=0;g.style.transition='opacity .4s '+(i*.04)+'s';requestAnimationFrame(function(){g.style.opacity=1})})});
+
+  /* Ficha de una página */
+  var F=[
+    ['sit','La negociación','Pedir a Laura, mi jefa, la subida de 2027. Ella tiene un 3 % general para la plantilla.',1],
+    ['obj','Mi objetivo','+6 % o equivalente (fijo, variable y teletrabajo).'],
+    ['tope','Mi mínimo (por debajo, me levanto)','+4 % en total o un día de teletrabajo más.'],
+    ['maan','Mi MAAN (si no hay acuerdo)','Oferta de otra empresa por 25.000 €, pero más lejos de casa.'],
+    ['sumaan','Su MAAN (si me voy)','Buscar y formar a otra persona: meses y la migración a medias.'],
+    ['ancla','Mi ancla y su razón','8 %: no perder frente al IPC (4,1 %) y reconocer la migración que llevé yo solo.'],
+    ['crit','Criterios objetivos','Subida media en convenio 3,08 %; IPC 4,1 %; migración y 98 % de incidencias en plazo.'],
+    ['acu','Auditoría de acusaciones','Pensarás que vengo a pedir dinero en el peor momento. Que te pongo en un compromiso.',1],
+    ['eti','Etiquetas que llevo','Parece que el presupuesto te ata las manos. Parece que quieres reconocerlo, pero necesitas justificarlo.',1],
+    ['cal','Preguntas calibradas','¿Quién más decide y qué necesitas para defenderlo? ¿Cómo hago para no perder poder adquisitivo? ¿Qué tendría que pasar para llegar al 4 %?',1],
+    ['cis','Cisnes negros que averiguar','Si la subida extra depende de otra persona. Si hay objetivos ya definidos para 2027.',1],
+    ['nodin','Lo que no es dinero','Un día más de teletrabajo, curso de certificación, objetivos medibles con fecha.'],
+    ['cierre','Cierre por escrito','Correo de resumen ese mismo día con cifras, condiciones, fechas y quién responde.']
+  ];
+  var DEF={};F.forEach(function(f){DEF[f[0]]=f[2]});
+  var V={};try{var sv0=JSON.parse(localStorage.getItem('neg-s18-ficha')||'null');if(sv0)V=sv0}catch(e){}
+  $('fform').innerHTML=F.map(function(f){return '<label class="lab" for="f-'+f[0]+'">'+f[1]+'</label>'+(f[3]?'<textarea id="f-'+f[0]+'" rows="2"></textarea>':'<input class="fi" id="f-'+f[0]+'" type="text" autocomplete="off">')}).join('');
+  F.forEach(function(f){$('f-'+f[0]).value=V[f[0]]!=null?V[f[0]]:f[2]});
+  var fnota=0,ftxt='';
+  function grade(v){
+    var c=[],n=0;
+    function chk(ok,t){c.push([ok,t]);if(ok)n++}
+    chk(v.obj.length>5&&/\d/.test(v.obj),'Objetivo con cifra');
+    chk(v.tope.length>3,'Mínimo definido');
+    chk(v.maan.length>10,'MAAN real');
+    chk(v.sumaan.length>10,'Su MAAN pensado');
+    chk(/\d/.test(v.ancla)&&v.ancla.length>12,'Ancla con número y razón');
+    chk(v.crit.length>12,'Criterios objetivos');
+    chk(v.acu.length>12,'Auditoría de acusaciones');
+    chk(/parece|suena|da la sensación/i.test(v.eti),'Etiquetas con «parece…»');
+    var q=(v.cal.match(/¿\s*(c[oó]mo|qu[eé]|cu[aá]l|qui[eé]n)/gi)||[]).length,bad=/¿\s*por qu[eé]/i.test(v.cal);
+    chk(q>=2&&!bad,'Dos calibradas o más'+(bad?' (quita los «¿por qué?»)':''));
+    chk(v.cierre.length>10&&(v.nodin.length>5||v.cis.length>10),'Cierre escrito y plan B');
+    return {n:n,c:c};
+  }
+  function ficha(){
+    var v={};F.forEach(function(f){v[f[0]]=$('f-'+f[0]).value.trim()});
+    try{localStorage.setItem('neg-s18-ficha',JSON.stringify(v))}catch(e){}
+    var g=grade(v);fnota=g.n;
+    $('fhoja').innerHTML='<div class="fh-top"><div><p class="eyebrow">Ficha de negociación</p><p class="fh-sit">'+esc(v.sit||'Sin describir')+'</p></div><div class="fh-n"><b>'+g.n+'</b><span>/10</span></div></div>'+
+      '<div class="fh-grid">'+F.slice(1).map(function(f){return '<div><span>'+f[1]+'</span><p>'+(esc(v[f[0]])||'<i>vacío</i>')+'</p></div>'}).join('')+'</div>'+
+      '<ul class="chk">'+g.c.map(function(x){return '<li class="'+(x[0]?'y':'')+'"><b>'+x[1]+'</b></li>'}).join('')+'</ul>';
+    ftxt='FICHA DE NEGOCIACIÓN\n'+F.map(function(f){return f[1]+': '+(v[f[0]]||'—')}).join('\n')+'\nNota de la ficha: '+g.n+'/10';
+    bol();
+  }
+  F.forEach(function(f){$('f-'+f[0]).addEventListener('input',ficha)});
+  $('cpf').onclick=function(){copy(ftxt,function(ok){toast(ok?'Ficha copiada':'No se ha podido copiar')})};
+  $('rsf').onclick=function(){F.forEach(function(f){$('f-'+f[0]).value=f[2]});ficha();toast('Ejemplo restaurado')};
+
+  /* Boletín */
+  var snota=null,shist=[],sc={};
+  function bol(){
+    var h='<div class="bl-row"><div><span>Ficha</span><b>'+fnota+'</b></div><div><span>Simulador</span><b>'+(snota==null?'—':es(snota))+'</b></div><div class="tot"><span>Examen</span><b>'+(snota==null?'—':es(Math.round((snota*.6+fnota*.4)*10)/10))+'</b></div></div>';
+    if(snota==null)h+='<p>Haz el examen con Laura para tener la nota final. Cuenta un 60 % el simulador y un 40 % la ficha.</p>';
+    else{
+      var W={};shist.forEach(function(x){if(!x.tec)return;W[x.tec]=W[x.tec]||[];W[x.tec].push(x.p)});
+      h+='<ul class="sem">'+Object.keys(W).sort().map(function(k){var a=W[k],m=a.reduce(function(s,x){return s+x},0)/a.length;var cl=m>=1.8?'y':m>=1?'m':'n';return '<li class="'+cl+'"><span>'+k+'</span><b>'+(cl==='y'?'dominada':cl==='m'?'a medias':'por repasar')+'</b></li>'}).join('')+'</ul>';
+      var tot=snota*.6+fnota*.4;h+='<p>'+(tot>=9?'Sobresaliente. Has pasado de «pedir» a negociar: datos, personas y cierre. Ahora, a usarlo con un caso real.':tot>=7?'Notable. Repasa las semanas que salen «a medias» y repite el examen con tu caso real.':tot>=5?'Aprobado. Vuelve a las sesiones de las semanas «por repasar» y repite el examen.':'Todavía no. Repasa la ficha (objetivo, mínimo y MAAN) y las calibradas, y vuelve a intentarlo.')+'</p>';
+    }
+    $('bol').innerHTML=h;
+  }
+
+  [["Seguramente pienses que vengo a pedirte dinero en el peor momento del año.","auditoría"],
+   ["¿Muy apretados?","espejo"],
+   ["¿Quién más participa en la decisión y qué necesitarías para defenderlo?","quién decide"],
+   ["Pienso en un 8 %, para no perder frente a los precios. ¿Te parece una barbaridad?","ancla + no"],
+   ["¿Cómo se supone que voy a quedarme con menos poder adquisitivo que el año pasado?","calibrada"],
+   ["A ver si lo he entendido: el presupuesto es un 3 % y para ir más allá necesitas algo que se pueda justificar.","resumen"],
+   ["¿Qué le vas a contar a Ramón y cómo te ayudo para que te resulte fácil?","sí de compromiso"],
+   ["Te mando un correo con lo hablado y me respondes el viernes. ¿Me dejo algo?","cierre"]
+  ].forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.innerHTML='<span></span><span class="u">'+f[1]+'</span>';b.firstChild.textContent=f[0];
+    b.onclick=function(){copy(f[0],function(ok){b.classList.toggle('ok',ok);b.querySelector('.u').textContent=ok?'copiada':'mantén pulsado';toast(ok?'Copiada':'No se ha podido copiar')})};
+    $('phr')&&$('phr').appendChild(b);
+  });
+
+  /* Examen */
+  var C='Despacho',S1='Semana 1 · Voz, espejos y etiquetas',S2='Semana 2 · «No», «eso es» y calibradas',S3='Semana 3 · Sí de compromiso y quién decide',S4='Semana 4 · Cifras y anclas',S5='Semana 5 · Criterios y MAAN',S6='Semana 6 · Cierre por escrito';
+  var MAP={};MAP[S1]=[0,1,2];MAP[S2]=[3,4,5];MAP[S3]=[6,7,8];MAP[S4]=[9,10,11];MAP[S5]=[12,13,14];MAP[S6]=[15,16,17];
+  var T=[
+   {c:C,sys:'Reunión anual con Laura. Le pediste 20 minutos para hablar de 2027. Cierra la puerta y te mira: «Tú dirás».',o:[
+     {t:'Gracias por el rato. Seguramente pienses que vengo a pedirte dinero en el peor momento del año, y que te voy a poner en un compromiso.',p:2,k:['eti'],tec:S1,r:'Pues algo de eso hay, sí. Los presupuestos de 2027 están muy apretados.',w:'g',x:'<b>Auditoría de acusaciones, con voz tranquila.</b> Dices tú lo que ella pensaba y deja de prepararse para defenderse.'},
+     {t:'Quería hablar de mi sueldo para el año que viene.',p:1,k:[],tec:S1,r:'Ya me lo imaginaba. Los presupuestos de 2027 están muy apretados.',w:'m',x:'<b>Correcto, pero frío.</b> No desactivas lo que ella ya está pensando.'},
+     {t:'Necesito un aumento o me lo voy a tener que plantear.',p:.2,k:[],tec:S1,r:'Empezamos fuerte. Los presupuestos de 2027 están muy apretados, te aviso.',w:'b',x:'<b>Ultimátum en la primera frase.</b> Con una asertiva, provoca un pulso. Y no has dado ni un dato.'}]},
+   {c:C,them:'Están muy apretados, de verdad.',o:[
+     {t:'¿Muy apretados?',p:2,k:['esp'],s:'info',tec:S1,r:'Nos han dado un 3 % para toda la plantilla. Y dirección quiere que lo que pase de ahí vaya ligado a objetivos.',w:'g',x:'<b>Espejo.</b> Dos palabras y te da la regla del juego: hay margen por encima del 3 % si va ligado a objetivos. Es un cisne negro.'},
+     {t:'Ya, como todos los años.',p:.5,k:[],tec:S1,r:'Este año más.',w:'m',x:'<b>Ironía.</b> No le invitas a contarte nada y te pierdes la regla de los objetivos.'},
+     {t:'Eso no es mi problema.',p:.1,k:[],tec:S1,r:'Es el problema de todos.',w:'b',x:'<b>Te enfrentas a su restricción.</b> Ella se pone del lado del presupuesto, no del tuyo.'}]},
+   {c:C,them:'Así que lo tenemos difícil.',o:[
+     {t:'Te entiendo. Te traigo datos para verlo con calma: este año llevé yo la migración de clientes y cerramos el 98 % de incidencias en plazo. Y los precios han subido un 4,1 % hasta noviembre.',p:2,k:[],s:'crit',tec:S5,r:'La migración sin ti no habría salido, eso lo sé. Pero no depende solo de mí.',w:'g',x:'<b>Criterios objetivos.</b> Tu trabajo medido y un dato público. Ya no discutís si lo mereces, sino cómo se paga.'},
+     {t:'Llevo tres años aquí y creo que me lo merezco.',p:.8,k:[],tec:S5,r:'Como muchos. Y además no depende solo de mí.',w:'m',x:'<b>Antigüedad y opinión.</b> No es un criterio: todos llevan años y todos creen merecerlo.'},
+     {t:'Un amigo mío en otra empresa cobra 4.000 más que yo.',p:.4,k:[],tec:S5,r:'Otra empresa, otro puesto. Y no depende solo de mí.',w:'b',x:'<b>Comparación que no se puede comprobar.</b> Lo descarta en un segundo.'}]},
+   {c:C,them:'No depende solo de mí, ¿sabes?',o:[
+     {t:'¿Quién más participa en la decisión y qué necesitarías tú para defenderlo ante esa persona?',p:2,k:['cal'],s:'dec',d:{quien:'Ramón (finanzas)'},tec:S3,r:'Lo firma Ramón, el director financiero. Si le llevo números y objetivos, le cuesta decir que no.',w:'g',x:'<b>Quién decide de verdad, con una calibrada.</b> Ahora sabes a quién hay que convencer y qué le convence: números y objetivos.'},
+     {t:'Pues habla con quien dependa, ¿no?',p:.6,k:[],tec:S3,r:'Ya, ya. Lo hablaré.',w:'m',x:'<b>Le pasas la pelota sin saber a quién.</b> «Lo hablaré» puede ser un sí falso.'},
+     {t:'Siempre igual: aquí nadie decide nada.',p:.1,k:[],tec:S3,r:'Eso es injusto.',w:'b',x:'<b>Reproche.</b> Ella se siente atacada justo cuando podía ser tu aliada.'}]},
+   {c:C,them:'¿Y cuánto tenías en mente?',o:[
+     {t:'Para no perder frente a los precios y reconocer la migración, pienso en un 8 %: de 24.000 a 25.920 €. Sé que es más que el 3 % general. ¿Te parece una barbaridad?',p:2,k:['no'],s:'anc',d:{pide:'+8 % (25.920 €)'},tec:S4,r:'Una barbaridad no… pero un 8 % es imposible. Como mucho, el 3 % de todos.',w:'g',x:'<b>Ancla alta con razón y pregunta al «no».</b> Pones el listón por encima de tu objetivo (+6 %) y le dejas decir que no sin cortar la conversación.'},
+     {t:'Lo que tú veas justo.',p:.3,k:[],d:{pide:'«lo justo»'},tec:S4,r:'Pues lo justo es el 3 %, como todos.',w:'b',x:'<b>Regalas el ancla y usas «justo».</b> Ella pone la cifra: la regla general.'},
+     {t:'Un 4 %, lo que haya.',p:.5,k:[],d:{pide:'+4 %'},tec:S4,r:'Un 4… Te lo intento, pero mejor el 3 % de todos.',w:'m',x:'<b>Ancla por debajo de tu objetivo.</b> El tope de lo que te den ya lo has puesto tú, y bajo.'}]},
+   {c:C,them:'Un 8 % es imposible. Como mucho, el 3 % de todos.',o:[
+     {t:'Entiendo que el 3 % es lo que te dan para todos. ¿Cómo se supone que voy a quedarme con menos poder adquisitivo que el año pasado, habiendo llevado la migración yo solo?',p:2,k:['cal'],tec:S2,r:function(S){return S.info?'Ya… Lo que podría intentar es un 3 % fijo y un 2 % más si cumples objetivos en el primer semestre.':'Ya… No sé. Déjame pensarlo.'},w:function(S){return S.info?'g':'m'},x:function(S){return S.info?'<b>El «¿cómo se supone…?».</b> Ella busca la salida, y la encuentra en la regla que te contó: objetivos.':'<b>Buena calibrada, pero sin pistas.</b> Si no sabes que hay margen ligado a objetivos, ella tampoco ve por dónde salir.'}},
+     {t:'Vale, pues partimos la diferencia: un 5,5 %.',p:.4,k:[],d:{pide:'+5,5 %'},tec:S4,r:'Partir no es cómo funciona esto. El 3 %.',w:'b',x:'<b>Partir la diferencia.</b> Cedes la mitad sin razón y ella ni se mueve.'},
+     {t:'Pues tendré que mirar otras cosas.',p:.6,k:[],tec:S5,r:'Estás en tu derecho. Pero esto no es un mercadillo.',w:'m',x:'<b>Tu MAAN existe, pero usado como amenaza.</b> Tensa la conversación. Mejor tenerlo claro en la ficha que soltarlo aquí.'}]},
+   {c:C,them:function(S){return S.info?'3 % fijo y 2 % más por objetivos. ¿Qué me dices?':'Es lo que puedo hacer de momento.'},o:[
+     {t:function(S){return 'A ver si lo he entendido: el presupuesto general es un 3 %, quieres reconocer la migración'+(S.dec?', y para ir más allá necesitas algo que Ramón pueda justificar con números y objetivos.':' y necesitas poder justificarlo.')},p:2,k:function(S){return S.dec||S.info?['eso']:[]},tec:S2,r:function(S){return S.dec||S.info?'Eso es. Exactamente eso.':'Más o menos.'},w:function(S){return S.dec||S.info?'g':'m'},x:function(S){return S.dec||S.info?'<b>Resumen hasta el «eso es».</b> Ahora estáis los dos frente al problema de Ramón, no tú frente a ella.':'<b>Resumen incompleto.</b> Sin saber quién decide ni la regla de objetivos, se queda en «más o menos».'}},
+     {t:'Bueno, algo es algo.',p:.7,k:[],tec:S2,r:'Pues cerrado, entonces.',w:'m',x:'<b>Te conformas demasiado pronto.</b> Ella lo toma como un sí.'},
+     {t:'Me parece poco y lo sabes.',p:.2,k:[],tec:S2,r:'Lo que sé es lo que tengo.',w:'b',x:'<b>Acusación.</b> Se cierra.'}]},
+   {c:C,them:'¿Entonces?',o:[
+     {t:'Podría encajarme así: 4 % fijo, el 2 % por objetivos con dos objetivos medibles que pactemos hoy, y un día más de teletrabajo, que a vosotros no os cuesta dinero. ¿Sería una locura?',p:2,k:['no'],s:'pack',d:{pide:'4 % + 2 % obj. + teletrabajo'},tec:S4,r:'El 4 % fijo lo tengo que pelear con Ramón… pero el día de teletrabajo te lo puedo dar yo. Vale, lo intento.',w:'g',x:'<b>Paquete con algo que no es dinero.</b> Subes poco en fijo, añades lo que a ella no le cuesta y le dejas decir que no. Te lo compra.'},
+     {t:'Vale, acepto el 3 % y el 2 % por objetivos.',p:.9,k:[],d:{pide:'3 % + 2 % obj.'},tec:S4,r:'Perfecto.',w:'m',x:'<b>Aceptas su primera propuesta.</b> No es malo, pero no has probado nada más.'},
+     {t:'O un 6 % fijo o nada.',p:.2,k:[],d:{pide:'6 % o nada'},tec:S4,r:'Pues entonces, nada. Lo siento.',w:'b',x:'<b>Ultimátum al final.</b> Le obligas a elegir entre su presupuesto y tú, delante de Ramón.'}]},
+   {c:C,them:function(S,D){return /^6/.test(D.pide)?'De verdad que no puedo con un 6 %.':'Vale. Se lo llevo a Ramón.'},o:[
+     {t:'Genial. ¿Qué le vas a contar a Ramón, y cómo te ayudo para que te resulte fácil? Te preparo una página con los datos de la migración.',p:2,k:['cal'],s:'comp',tec:S3,r:function(S,D){return /^6/.test(D.pide)?'No hay nada que contarle con un 6 %.':'Mándamela el lunes y se la llevo el miércoles. Te digo algo el viernes.'},w:function(S,D){return /^6/.test(D.pide)?'m':'g'},x:function(S,D){return /^6/.test(D.pide)?'<b>Llega tarde.</b> El ultimátum cerró la puerta.':'<b>De un sí a un sí de compromiso.</b> Qué, cómo y cuándo: lunes, miércoles, viernes. Ahora el sí tiene fecha.'}},
+     {t:'Perfecto, gracias. Ya me dirás.',p:.6,k:[],tec:S3,r:'Sí, ya te diré.',w:'m',x:'<b>Un sí sin cómo ni cuándo.</b> En febrero seguirás esperando.'},
+     {t:'Vale, pero si Ramón dice que no, me voy.',p:.2,k:[],tec:S3,r:'Eso díselo tú a Ramón.',w:'b',x:'<b>Amenaza al final.</b> Le quitas las ganas de pelearlo por ti.'}]},
+   {c:C,them:'Pues quedamos así.',o:[
+     {t:function(S,D){return 'Te mando un correo con lo hablado: '+(S.pack?'4 % fijo desde enero si Ramón lo aprueba, 2 % más con dos objetivos al cierre de junio y un día más de teletrabajo desde enero':D.pide)+'. Te paso los datos el lunes y me respondes el viernes. ¿Me dejo algo?'},p:function(S){return S.pack&&S.comp?2:1.3},k:[],d:{escrito:'sí'},tec:S6,r:function(S){return S.pack&&S.comp?'No te dejas nada. Mándamelo y lo reenvío a Ramón tal cual.':'Mándamelo, sí.'},w:function(S){return S.pack&&S.comp?'g':'m'},x:function(S){return S.pack&&S.comp?'<b>Cierre por escrito con todo.</b> Cifras, condiciones, fechas y quién responde. Ese correo es el que Laura le enseñará a Ramón.':'<b>Buen cierre con huecos.</b> Lo que no se pactó en la mesa sigue sin pactar aunque lo escribas.'}},
+     {t:'Vale, quedamos así.',p:.6,k:[],tec:S6,r:'Venga.',w:'m',x:'<b>Sin nada escrito.</b> En junio nadie recordará qué objetivos eran.'},
+     {t:'¿Me lo puedes firmar en un papel ahora?',p:.5,k:[],tec:S6,r:'¿Firmar? Todavía no está aprobado.',w:'b',x:'<b>Fuera de tiempo.</b> Aún no hay nada aprobado que firmar: lo que toca es un correo de resumen.'}]}
+  ];
+  Simulador({T:T,who:'Laura',key:'neg-s18-best',D0:{pide:'nada',quien:'?',escrito:'no'},copy:function(t){copy(t,function(ok){toast(ok?'Mensaje copiado':'No se ha podido copiar')})},
+    end:function(n,S,D){
+      var msg=n>=9?'Examen superado con nota: datos, personas, ancla y cierre por escrito.':n>=6?'Aprobado. Mira el boletín: te dice qué semanas repasar.':'Suspenso en el simulador. Repasa el boletín y vuelve a intentarlo.';
+      return {msg:msg,extra:'<ul class="hoja" style="text-align:left"><li><span>Sobre la mesa</span><b>'+D.pide+'</b></li><li><span>Quién decide</span><b>'+D.quien+'</b></li><li><span>Por escrito</span><b>'+D.escrito+'</b></li></ul>',
+        fin:'Hola, Laura. Gracias por el rato de hoy. Te resumo lo hablado para que lo tengas a mano con Ramón: subida del 4 % fijo desde enero, si él lo aprueba; un 2 % más si cumplo los dos objetivos del primer semestre (los detallo abajo), revisados al cierre de junio; y un día más de teletrabajo desde enero. El lunes te paso la página con los datos de la migración y me dices algo el viernes. ¿Me dejo algo?',finT:'El correo de cierre del mejor camino:'}},
+    onEnd:function(n,hist){snota=n;shist=hist;
+      var set=[];var W={};hist.forEach(function(x){W[x.tec]=W[x.tec]||[];W[x.tec].push(x.p)});
+      Object.keys(W).forEach(function(k){var a=W[k],m=a.reduce(function(s,x){return s+x},0)/a.length;if(m>=1.8)set=set.concat(MAP[k])});
+      if(n>=8)set.push(17);light(set);bol()}});
+  ficha();
+})();
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

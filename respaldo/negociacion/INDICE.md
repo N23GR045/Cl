@@ -18,6 +18,8 @@
 | 2026-12-17 | 14 | Negociación · Sesión 14 — Harvard + Voss: MAAN, ZOPA y criterios | https://claude.ai/artifact/EJwcxLc8mTVRuQBzqUM6EN |
 | 2026-12-19 | 15 | Negociación · Sesión 15 — Negociar por WhatsApp y email | https://claude.ai/artifact/AznVcDYVSaMz7fv9GqHzz5 |
 | 2026-12-22 | 16 | Negociación · Sesión 16 — Cobrar una deuda a un amigo | https://claude.ai/artifact/YNkCBiVAhwt16weBGs7vDT |
+| 2026-12-24 | 17 | Negociación · Sesión 17 — Comprar un coche de segunda mano (recuperada el 26-12) | https://claude.ai/artifact/8Wgec5vUrxSRXvSFejhTz4 |
+| 2026-12-26 | 18 | Negociación · Sesión 18 — Examen final: pedir un aumento | https://claude.ai/artifact/YETdCk1bSNTFHG7Vb1Bt2A |
 
 ## Extras (maratón)
 
@@ -32,3 +34,5 @@
 |---|---|---|---|---|
 | 2026-12-13 | 12 | negociacion (`skills-propuestas/negociacion/SKILL.md`) | mejora: Ackerman con reglas y cierre de compraventa | pendiente de guardar en la app |
 | 2026-12-19 | 15 | negociacion (`skills-propuestas/negociacion/SKILL.md`) | mejora: negociar por escrito y cierre por email; incluye la del 13-12 | pendiente de guardar en la app |
+| 2026-12-26 | 18 | negociacion (`skills-propuestas/negociacion/SKILL.md`) | mejora: casos frecuentes (cobrar a un amigo, comprar usado, pedir aumento) y enlace a la ficha; incluye las anteriores | pendiente de guardar en la app (copia aquí: sin acceso a claude-conversaciones) |
+| 2026-12-26 | 18 | ficha-negociacion (`skills-propuestas/ficha-negociacion/SKILL.md`) | nueva: ficha de una página con 13 campos y rúbrica de 10 puntos | pendiente de guardar en la app (copia aquí: sin acceso a claude-conversaciones) |
