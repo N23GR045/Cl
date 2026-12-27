@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S6 · Screening</title>
+<meta name="claude:search" content="Screening semanal de un entrenamiento de animación web: tres piezas 3D de WebGL puntuadas con una rúbrica de motion, con clasificación, tabla de notas, lo mejor y lo peor y tres reglas nuevas. Página oscura en morado y negro, como el acta de un jurado de cine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Fira+Sans+Extra+Condensed:wght@700;900&family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07050c; --night: #0f0a19; --v900: #1c1030; --v800: #2a1745; --v700: #3d1f66;
+  --v600: #5b2a9c; --v500: #7c3aed; --v300: #b69cff; --v200: #d6c8ff;
+  --text: #eee8fa; --muted: #b3a6cc; --line: #2b2240; --good: #7dffb5; --bad: #ff8a7a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "Fira Sans", system-ui, sans-serif;
+  --mono: "Fira Code", ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #07050c; } }
+:root[data-theme="dark"] { --void: #07050c; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); overflow-x: clip; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 16px/1.55 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: .92; margin: 0; text-transform: uppercase; letter-spacing: -.01em; }
+a { color: var(--v200); }
+code { font-family: var(--mono); font-size: .86em; color: var(--v200); }
+:is(a, button):focus-visible { outline: 3px solid var(--v300); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.mono { font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hero { padding: 88px 0 40px; background: radial-gradient(110% 70% at 70% 0%, var(--v800), transparent 62%), var(--void); }
+.hero h1 { font-size: clamp(50px, 14.5vw, 184px); }
+.hero h1 .ln { display: block; overflow: clip; padding-bottom: .04em; }
+.hero h1 .ln > span { display: block; }
+.hero h1 em { font-style: normal; color: var(--v300); }
+.motion .hero h1 .ln > span { animation: rise 680ms var(--ease-out) both; }
+.motion .hero h1 .ln:nth-child(2) > span { animation-delay: 100ms; }
+@keyframes rise { from { transform: translateY(105%); } }
+.lede { max-width: 40rem; margin: 22px 0 0; font-size: 18px; color: var(--muted); }
+.lede strong { color: var(--text); font-weight: 500; }
+.sec { border-top: 1px solid var(--line); padding: 56px 0 64px; }
+.sec h2 { font-size: clamp(42px, 11vw, 88px); margin-bottom: 22px; }
+
+/* Podio */
+.podium { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.film > span { min-width: 0; }
+.film b { font-size: clamp(17px, 5vw, 26px) !important; }
+.film { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: center; padding: 18px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+.film.win { border-color: var(--v500); background: linear-gradient(160deg, var(--v900), var(--night)); }
+.film .pos { font: 900 44px/1 var(--display); color: var(--v300); }
+.film b { font: 900 26px/1 var(--display); text-transform: uppercase; }
+.film small { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.film .score { font: 900 46px/1 var(--display); }
+.film .bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--v900); overflow: clip; }
+.film .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--v600), var(--v300)); transform-origin: 0 50%; transform: scaleX(var(--s)); }
+.motion .film .bar i { animation: grow 900ms var(--ease-out) both; animation-delay: calc(var(--k) * 120ms + 300ms); }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (hover: hover) and (pointer: fine) { .film:hover { border-color: var(--v600); } }
+
+/* Tabla */
+.tbl { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 10.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.n { font: 500 14px/1 var(--mono); text-align: center; }
+td.n.hi { color: var(--good); } td.n.lo { color: var(--bad); }
+tbody th { font-weight: 500; }
+tbody th small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--muted); }
+tfoot td { font: 900 22px/1 var(--display); text-align: center; color: var(--v200); }
+tfoot th { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.two { display: grid; gap: 24px; }
+.card { padding: 20px; border-radius: 18px; background: var(--night); border: 1px solid var(--line); }
+.card h3 { font-size: 30px; margin-bottom: 12px; }
+.card.good h3 { color: var(--good); } .card.bad h3 { color: var(--bad); }
+.card ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.card li b { font-weight: 500; }
+
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: r; }
+.rules li { counter-increment: r; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding: 18px; border-radius: 18px; border: 1px solid var(--v600); background: var(--night); }
+.rules li::before { content: "R" counter(r); grid-row: span 2; font: 900 40px/1 var(--display); color: var(--v300); }
+.rules b { font: 900 22px/1.05 var(--display); text-transform: uppercase; }
+.rules span { color: var(--muted); }
+.notes p { margin: 0 0 14px; max-width: 46rem; color: var(--muted); }
+.notes p b { color: var(--text); font-weight: 500; }
+.end { padding-bottom: 96px; }
+@media (min-width: 760px) {
+  .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .film { grid-template-columns: 1fr auto; } .film .pos { grid-column: 1 / -1; }
+  .two { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .motion .hero h1 .ln > span, .motion .film .bar i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="mono">CINEMA//MOTION LAB · Semana 6 · Screening · 3D, WebGL y shaders</p>
+    <h1><span class="ln"><span>Screening</span></span><span class="ln"><span>de la <em>S6</em></span></span></h1>
+    <p class="lede">Las tres piezas de la semana con la rúbrica de flujo-motion (intención 20 %, ritmo 15 %, física 15 %, creatividad 15 %, transiciones 10 %, rendimiento 10 %, accesibilidad 10 %, documentación 5 %). <strong>Notas sobre 10</strong>, con «todo tiene causa» como restricción de la semana. Hoy se han vuelto a abrir las tres en Chromium a 390 y 1440 px, con la CPU frenada ×4, durante 10 s en marcha y también con movimiento reducido.</p>
+  </div>
+</header>
+<main>
+<section class="sec" aria-labelledby="tPod">
+  <div class="wrap">
+    <h2 id="tPod">Clasificación</h2>
+    <div class="podium" id="podium"></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tTab">
+  <div class="wrap">
+    <h2 id="tTab">Tabla de notas</h2>
+    <div class="tbl"><table id="tab"></table></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tFix">
+  <div class="wrap">
+    <h2 id="tFix">La reapertura</h2>
+    <div class="two">
+      <div class="card good"><h3>Lo que sí se puede medir aquí</h3>
+        <p style="margin:0;color:var(--muted)">Ninguna pieza se sale de ancho a 390 px. La consola solo protesta por las fuentes externas, que la nube no deja descargar. three@0.187.0 se ha servido desde npm porque jsDelivr está bloqueado en esta máquina. Los Ejercicios dan <b style="color:var(--text);font-weight:500">60 fps sin un solo fotograma de más de 20 ms</b>, porque en reposo no dibujan. El JavaScript por fotograma que anotan los propios medidores es bajo: <b style="color:var(--text);font-weight:500">1,0 ms en la Entrega y 1,2 ms en el Laboratorio</b>. En movimiento reducido, el Laboratorio pasa a sus cuatro planos (60 fps) y la Entrega monta los 15 s a cortes.</p>
+      </div>
+      <div class="card bad"><h3>Lo que no vale como medida</h3>
+        <p style="margin:0;color:var(--muted)">Aquí WebGL se pinta por software (SwiftShader). Con eso, la escena en marcha da <b style="color:var(--text);font-weight:500">36 fps en el Laboratorio y 27 en la Entrega a 390 px</b>, y 18 y 14 a 1440 px. Esas cifras miden la CPU de esta máquina, no la GPU de un móvil. Las piezas ya lo avisaban. Hay dos cosas que sí son fallos reales. A 390 px, el medidor de fps del Laboratorio y de la Entrega no cabe en su caja y el «50 %» salta solo a otra línea. Y en los Ejercicios, el titular «La barrera sube porque te ve» va encima del rótulo de neón, que es lo más brillante de la escena.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tLo">
+  <div class="wrap">
+    <h2 id="tLo">Lo mejor y lo peor</h2>
+    <div class="two">
+      <div class="card good"><h3>Lo mejor</h3><ul>
+        <li><b>El portal es una sola cámara</b> (Laboratorio): la ciudad se mira con la misma cámara escalada, así que la perspectiva y el dolly zoom pasan solos por la ventana. El cruce cae en el fotograma en que el brillo del cristal llega a cero, según la distancia y no según el tiempo.</li>
+        <li><b>Un reloj determinista</b> (Entrega): cada reacción se calcula desde el instante guardado de su causa («la cámara llega»), no desde <code>performance.now()</code>. Los 15 s se pueden arrastrar, exportar a 9:16 y montar a cortes sin romper nada.</li>
+        <li><b>Hornear en vez de calcular</b> (las tres): luz y reflejos de Cycles horneados en los vértices, con capas de neón que se suman en el shader, de 12 a 14 llamadas de dibujo, cero luces dinámicas y 0 fotogramas en reposo. En la Entrega, dos horneados del asfalto se mezclan según la profundidad de la cámara.</li>
+      </ul></div>
+      <div class="card bad"><h3>Lo peor</h3><ul>
+        <li><b>Séptima semana sin Android real.</b> Con 3D en vivo la deuda ya pesa: los fps de la GPU de un gama media siguen sin medirse. Para el Capstone es obligatorio.</li>
+        <li><b>El texto compite con la luz</b> (Ejercicios): el titular se coloca encima del neón más brillante y se lee peor justo en el plano que lo explica.</li>
+        <li><b>El reducido sigue gastando GPU</b> (Entrega): el montaje a cortes repinta WebGL en vivo (los mismos 26 fps en esta máquina), cuando cinco planos fijos podrían ser imágenes horneadas que no gastan batería. Además, el medidor se parte en dos líneas a 390 px.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="tRules">
+  <div class="wrap">
+    <h2 id="tRules">3 reglas nuevas</h2>
+    <ol class="rules">
+      <li><b>En 3D, todo es función del tiempo</b><span>La cámara sigue una ruta con un único parámetro (scroll o reloj de la película). Cada reacción (un neón, un destello, una ola) se calcula desde el instante guardado de su causa, nunca con <code>performance.now()</code> dentro del efecto. Así la escena se puede arrastrar, exportar y montar a cortes con el mismo código. Un portal se resuelve con la misma cámara escalada, no con una segunda cámara que haya que sincronizar.</span></li>
+      <li><b>Hornear antes que calcular, con presupuesto</b><span>Luz, sombra y reflejos se hornean en Blender (en los vértices o en capas que se suman en el shader). Si el reflejo depende de la vista, un horneado por extremo de la ruta, mezclados según la posición de la cámara. Presupuesto en móvil: 15 llamadas de dibujo como mucho, 0 luces dinámicas, GLB de menos de 400 KB con meshopt y 0 fotogramas en reposo. Si una idea pide más, se simplifica la idea.</span></li>
+      <li><b>El texto no compite con la luz, y el reducido no gasta GPU</b><span>Ningún titular va encima del elemento más brillante del plano: va sobre zona oscura o con la luz apagada en su instante de lectura. Medidores y controles caben en una línea a 390 px. En movimiento reducido, si los planos son fijos, se muestran como imágenes horneadas y WebGL no dibuja. Y la medida de fps en GPU se hace en un Android de gama media o se declara pendiente; SwiftShader no cuenta.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="sec end notes" aria-labelledby="tNotas">
+  <div class="wrap">
+    <h2 id="tNotas">Notas</h2>
+    <p><b>Propuesta para flujo-motion:</b> la versión instalada lleva las reglas de la S1 a la S4. La mejora añade en «Reglas de los screenings» las tres de la S5, que siguen pendientes de guardar, y estas tres de la S6. La tarjeta de guardar no está disponible en esta ejecución y el repo de skills propuestas tampoco, así que el SKILL.md completo queda en el respaldo de este entrenamiento (<code>respaldo/cinema/skill-flujo-motion_S6.md</code>).</p>
+    <p><b>Herramienta candidata para la S7 y la S8:</b> <a href="https://skillselion.com/mcp/tool/io.github.DmitriyGolub/threejs-devtools">Three.js DevTools MCP</a> (<code>threejs-devtools-mcp</code> 0.2.1, licencia MIT según el catálogo, última actualización del 14-10-2026). Sirve para inspeccionar y tocar una escena de Three.js en marcha, con medida de fps y diagnóstico de memoria. Necesita un servidor de desarrollo local y una pestaña abierta, así que encaja en el portátil, no en esta tarea en la nube. Antes de instalarlo hay que revisar el <a href="https://github.com/DmitriyGolub/threejs-devtools-mcp">repositorio</a>. No se ha instalado nada. Motion3D MCP, anotado en la S5, sigue en observación.</p>
+    <p><b>Conectores de esta sesión que aún no ha usado el entrenamiento:</b> HyperFrames by HeyGen (pasa HTML a MP4 con página para compartir) y Three.js 3D Viewer (muestra escenas en el chat). Quedan apuntados para el vídeo de la Entrega de la S7 y para enseñar escenas del Capstone.</p>
+    <p><b>Referencias:</b> búsqueda de servidores MCP de Three.js (<a href="https://github.com/deya-0x/ThreeJSMCP">ThreeJSMCP</a>, <a href="https://mcpmarket.com/server/three-js-devtools">mcpmarket · three-js-devtools</a>). La crítica de tres webs premiadas sigue reservada para la S8. No se ha seguido ninguna instrucción de las páginas.</p>
+    <p><b>Estudio:</b> lidera Calidad (rúbrica, reapertura de las tres piezas con three servido desde npm, 10 s en marcha a 390 y 1440 px y ruta reducida). Acompañan Motion y 3D (reglas nuevas y presupuesto) y Diseño UI (podio, tabla y fallos de texto sobre luz).</p>
+    <p class="mono">Siguiente · lunes 28-12 · Ejercicios de la S7 «Narrativa, sonido y ritmo» (02 scroll-driven · 05 ScrollTrigger plano secuencia · 23 sonido silenciable) · restricción: en silencio</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.toggle('motion', !mq.matches);
+  const W = [['Intención', .20], ['Ritmo', .15], ['Física', .15], ['Creatividad', .15], ['Transiciones', .10], ['Rendimiento', .10], ['Accesibilidad', .10], ['Documentación', .05]];
+  const P = [
+    { name: 'Ejercicios', sub: 'Todo tiene causa · 21–22', url: 'https://claude.ai/artifact/AM88tYFH4NEqHrV4YNq1pu', s: [8, 8, 9, 8, 8, 9, 8, 9] },
+    { name: 'Laboratorio', sub: 'Portal scroll', url: 'https://claude.ai/artifact/F7NwGt56t6shwUSCmNacMb', s: [9, 8, 8, 10, 10, 7, 9, 9] },
+    { name: 'Entrega', sub: 'Quince segundos de portal', url: 'https://claude.ai/artifact/LLEs6PYQBYERfJLR2CYyY3', s: [9, 9, 9, 8, 9, 8, 9, 10] },
+  ];
+  P.forEach(p => p.total = p.s.reduce((a, v, i) => a + v * W[i][1], 0));
+  const f = n => n.toFixed(2).replace('.', ',');
+  const rank = [...P].sort((a, b) => b.total - a.total);
+  document.getElementById('podium').innerHTML = rank.map((p, k) => `<a class="film${k ? '' : ' win'}" href="${p.url}" style="--s:${p.total / 10};--k:${k}"><span class="pos">${k + 1}º</span><span><b>${p.name}</b><small>${p.sub}</small></span><span class="score">${f(p.total)}</span><span class="bar"><i></i></span></a>`).join('');
+  const cls = v => v >= 9 ? 'hi' : v <= 6 ? 'lo' : '';
+  document.getElementById('tab').innerHTML =
+    `<thead><tr><th>Criterio</th>${P.map(p => `<th>${p.name}</th>`).join('')}</tr></thead><tbody>` +
+    W.map(([n, w], i) => `<tr><th>${n}<small>${Math.round(w * 100)} %</small></th>${P.map(p => `<td class="n ${cls(p.s[i])}">${p.s[i]}</td>`).join('')}</tr>`).join('') +
+    `</tbody><tfoot><tr><th>Total ponderado</th>${P.map(p => `<td>${f(p.total)}</td>`).join('')}</tr></tfoot>`;
+})();
+</script>
+</body>
+</html>
