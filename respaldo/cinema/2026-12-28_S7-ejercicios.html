@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CINEMA · S7 · Ejercicios — Lo que suena, se ve</title>
+<meta name="claude:search" content="Ejercicios de la semana 7 del entrenamiento de motion CINEMA//MOTION LAB: narrativa, sonido y ritmo con la regla «en silencio». Tres ejercicios para Natural Life RP: ondas de sonido dibujadas con scroll-driven animations nativas, un plano secuencia nocturno con GSAP ScrollTrigger y subtítulos de sonido, y un golpe de puerta con sonido sintetizado silenciable cuyo gemelo visual sale de la misma envolvente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#07050c;--night:#0e0918;--v900:#1a0f2e;--v800:#271543;--v700:#3b1e63;--v600:#5a2a9a;
+  --v500:#7c3aed;--v400:#9b6bff;--v300:#b69cff;--v200:#d8ccff;--amber:#ffc46b;
+  --text:#efe9fb;--muted:#b2a5cb;--line:#2a2140;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+  --dur-press:140ms;--dur-ui:200ms;--dur-panel:320ms;--dur-scene:600ms;
+  --stencil:"Big Shoulders Stencil","Arial Narrow",sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;--body:Barlow,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:max(5vw,16px);--ctrl:60px;
+}
+*{box-sizing:border-box}
+html{background:var(--void);color:var(--text);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 var(--body);padding-bottom:calc(var(--ctrl) + env(safe-area-inset-bottom));overflow-x:hidden}
+a{color:var(--v300)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+button{font:600 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:var(--v800);border:1px solid var(--v600);border-radius:999px;padding:.75em 1.1em;min-height:44px;cursor:pointer;transition:transform var(--dur-press) var(--ease-out),background var(--dur-ui) var(--ease-out)}
+button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){button:hover{background:var(--v700)}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+.kicker{font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--v300)}
+h1,h2{font-family:var(--stencil);font-weight:800;letter-spacing:.01em;line-height:.92;margin:.2em 0 .3em}
+h1{font-size:clamp(3.2rem,13vw,8.5rem)}
+h2{font-size:clamp(2.3rem,8vw,4.6rem)}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--v300);letter-spacing:0}
+p.lead{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);max-width:40ch}
+.sdh{font:500 .95rem/1.3 var(--mono);color:var(--amber)}
+section{padding:14vh 0 8vh}
+.note{border-left:2px solid var(--v600);padding:.2em 0 .2em 1em;color:var(--muted);max-width:62ch}
+.note b{color:var(--text)}
+
+/* ===== HERO ===== */
+.hero{min-height:92svh;display:grid;align-content:end;padding:12vh 0 8vh;position:relative;overflow:hidden;
+  background:radial-gradient(120% 70% at 70% 0%,#2a1450 0%,transparent 60%),var(--void)}
+.hero .wrap{position:relative;z-index:1}
+.hero-wave{position:absolute;inset:7vh 0 auto 0;height:18vh;display:flex;align-items:center;gap:3px;padding:0 var(--pad);opacity:.55}
+.hero-wave i{flex:1;height:100%;background:linear-gradient(var(--v500),var(--v300));border-radius:3px;transform:scaleY(.04);transform-origin:center}
+.hero.is-on .hero-wave i{transform:scaleY(var(--h));transition:transform 900ms var(--ease-out) calc(var(--i)*14ms)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.4rem;font:500 13px/1.2 var(--mono);color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--v400);margin-right:.45em;vertical-align:-.05em}
+
+/* ===== E1 · ONDAS DIBUJADAS (receta 02) ===== */
+.cues{display:grid;gap:9vh;margin-top:8vh}
+.cue{display:grid;gap:.9rem}
+.cue-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.cue-name{font:600 clamp(1.5rem,5vw,2.3rem)/1 var(--cond);text-transform:uppercase;letter-spacing:.03em}
+.wave{height:120px;display:flex;align-items:center;gap:2px;border-block:1px solid var(--line);position:relative}
+.wave i{flex:1;height:100%;border-radius:2px;background:var(--v400);transform:scaleY(var(--h));transform-origin:center}
+.cue[data-kind="puerta"] .wave i{background:var(--amber)}
+.cue[data-kind="sirena"] .wave i{background:linear-gradient(#5b8cff,var(--v400))}
+.cue .what{color:var(--muted);max-width:58ch;margin:0}
+.cue .twin{font:500 13px/1.3 var(--mono);color:var(--v200)}
+.stamp{position:absolute;right:0;top:-2.2rem;font:800 clamp(1.6rem,6vw,2.6rem)/1 var(--stencil);color:var(--amber);transform-origin:right bottom}
+@supports (animation-timeline: view()){
+  .wave i{animation:wv-grow linear both;animation-timeline:view();
+    animation-range:entry calc(20% + var(--i) * 1.6%) cover calc(42% + var(--i) * 1.1%)}
+  @keyframes wv-grow{from{transform:scaleY(.03)}}
+  .cue-name{animation:wv-name linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+  @keyframes wv-name{from{opacity:0;transform:translateY(28px)}}
+}
+/* Disparo único nativo (Chrome 145+): la marca «¡PAM!» se reproduce, no se arrastra */
+.stamp{opacity:0;transform:scale(1.6) rotate(-6deg)}
+.stamp.is-hit{animation:stamp-hit 420ms var(--ease-out) both}
+@supports (timeline-trigger-name: --t){
+  .cue[data-kind="puerta"]{timeline-trigger:--hit view() contain 0% contain 100% / entry 0% exit 100%;trigger-scope:--hit}
+  .stamp{animation:stamp-hit 420ms var(--ease-out) both;animation-trigger:--hit play-forwards play-backwards}
+}
+@keyframes stamp-hit{0%{opacity:0;transform:scale(1.6) rotate(-6deg)}55%{opacity:1;transform:scale(.94) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+
+/* ===== E2 · PLANO SECUENCIA (receta 05) ===== */
+.seq{padding:0;position:relative}
+.seq-intro{padding:14vh 0 6vh}
+.stage{position:relative;height:calc(100svh - var(--ctrl));overflow:hidden;background:var(--night);isolation:isolate;contain:paint}
+.world{position:absolute;inset:-8% -8%;transform-origin:50% 62%;will-change:transform}
+.sky{position:absolute;inset:0;background:linear-gradient(#05030a 0%,#120a24 48%,#1f1238 62%,#0a0712 63%)}
+.moonhaze{position:absolute;left:62%;top:9%;width:30vmin;height:30vmin;border-radius:50%;background:radial-gradient(circle,#3a2568 0%,transparent 70%)}
+.bld{position:absolute;bottom:37%;background:#140c26}
+.bld.f{background:#0f0a1c}
+.bld i{position:absolute;width:6%;height:3%;background:var(--amber);opacity:.0}
+.bld i.on{opacity:.75}
+.street{position:absolute;left:0;right:0;bottom:0;height:37%;background:linear-gradient(#0c0816,#06040b)}
+.lane{position:absolute;left:0;right:0;bottom:20%;height:3px;background:repeating-linear-gradient(90deg,#2b2140 0 40px,transparent 40px 90px)}
+.lamp{position:absolute;bottom:37%;width:4px;height:26%;background:#2a2140}
+.lamp::before{content:"";position:absolute;top:-4px;left:-10px;width:24px;height:6px;border-radius:3px;background:var(--v200)}
+.cone{position:absolute;bottom:0;width:38vmin;height:62%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(182,156,255,.22),transparent 70%);pointer-events:none}
+.car{position:absolute;bottom:22%;left:0;width:34vmin;height:11vmin;will-change:transform}
+.car .body{position:absolute;inset:30% 0 0 0;background:#2b1a4c;border-radius:12% 18% 8% 8%/40% 50% 20% 20%}
+.car .roof{position:absolute;left:22%;right:30%;top:0;height:46%;background:#22143d;border-radius:40% 50% 0 0}
+.car .win{position:absolute;left:28%;right:36%;top:12%;height:26%;background:#120a24;border-radius:30% 40% 0 0}
+.car .wheel{position:absolute;bottom:-14%;width:20%;aspect-ratio:1;border-radius:50%;background:#07050c;border:3px solid #1d1430}
+.car .w1{left:12%}.car .w2{right:12%}
+.car .beam{position:absolute;right:-120%;top:32%;width:130%;height:70%;background:linear-gradient(90deg,transparent,rgba(255,236,190,.0) 10%,rgba(255,226,170,.28));clip-path:polygon(100% 0,100% 100%,0 60%,0 40%);transform:scaleX(-1);transform-origin:left center;opacity:0}
+.car .door{position:absolute;left:38%;top:30%;width:26%;height:60%;border-left:2px solid #4a3378;border-right:2px solid #4a3378;transform-origin:left center}
+.siren{position:absolute;left:72%;bottom:37%;width:70vmin;height:44vmin;transform:translate(-50%,0);background:radial-gradient(ellipse at 50% 100%,rgba(91,140,255,.8),transparent 66%);opacity:0;mix-blend-mode:screen}
+.siren.b{background:radial-gradient(ellipse at 50% 100%,rgba(155,107,255,.85),transparent 66%)}
+.rain{position:absolute;inset:-40% 0 0 0;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(216,204,255,.13) 22px 23px);opacity:0;will-change:transform}
+.ring{position:absolute;width:30vmin;aspect-ratio:1;border-radius:50%;border:2px solid var(--amber);transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.clock{position:absolute;top:calc(14px + env(safe-area-inset-top));left:var(--pad);font:500 13px/1 var(--mono);letter-spacing:.12em;color:var(--v200)}
+.rec{position:absolute;top:calc(14px + env(safe-area-inset-top));right:var(--pad);font:500 12px/1 var(--mono);color:var(--muted)}
+.subs{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;min-height:5.4em;display:grid;align-items:end}
+.sub{grid-area:1/1;max-width:30ch;visibility:hidden}
+.sub .sdh{display:block;margin-bottom:.35em}
+.sub .line{font:600 clamp(1.35rem,4.8vw,2rem)/1.08 var(--cond);text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 18px #000}
+.endcard{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 var(--pad);visibility:hidden;z-index:4}
+.endcard h3{font:800 clamp(2.4rem,10vw,5rem)/.9 var(--stencil);margin:0}
+.endcard p{font:500 14px/1.5 var(--mono);color:var(--v200);margin:.8em 0 0}
+.shutter{position:absolute;inset:0;background:var(--void);transform:scaleY(0);transform-origin:bottom;z-index:3}
+.rm-cuts{display:none}
+
+/* ===== E3 · EL GOLPE QUE SE VE (receta 23) ===== */
+.bench{display:grid;gap:1.4rem;margin-top:5vh}
+@media (min-width:900px){.bench{grid-template-columns:1.25fr 1fr;align-items:start}}
+.room{position:relative;aspect-ratio:4/5;max-height:70svh;width:100%;background:radial-gradient(90% 60% at 50% 30%,#21143c,#0b0716);border:1px solid var(--line);border-radius:18px;overflow:hidden;perspective:900px}
+.cam{position:absolute;inset:0;will-change:transform}
+.frame{position:absolute;left:24%;top:16%;width:52%;height:66%;border:6px solid #2b2140;border-bottom:0;background:#05030a}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(#3b1e63,#120a24);opacity:.6}
+.dpanel{position:absolute;left:24%;top:16%;width:52%;height:66%;transform-origin:left center;background:linear-gradient(100deg,#3a2466,#241544);border:1px solid #5a2a9a;will-change:transform}
+.dpanel .handle{position:absolute;right:10%;top:50%;width:6%;height:10%;background:var(--v300);border-radius:3px}
+.floor{position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(#0e0918,#05030a)}
+.room .ring{width:42%;left:76%;top:60%}
+.dust{position:absolute;left:76%;top:82%;width:6px;height:6px;border-radius:50%;background:var(--v200);opacity:0}
+.room-sub{position:absolute;left:5%;right:5%;bottom:5%;font:600 clamp(1.1rem,4vw,1.5rem)/1.1 var(--cond);text-transform:uppercase;text-align:center;visibility:hidden}
+.room-sub .sdh{display:block;font-size:.8rem;margin-bottom:.2em}
+.vu{position:absolute;left:5%;top:5%;width:8px;height:30%;background:#1a1030;border-radius:4px;overflow:hidden}
+.vu i{position:absolute;inset:0;background:linear-gradient(0deg,var(--v500),var(--amber));transform:scaleY(0);transform-origin:bottom}
+.vu-l{position:absolute;left:calc(5% + 14px);top:5%;font:500 11px/1 var(--mono);color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.scrub{width:100%;accent-color:var(--v400);height:44px}
+.tc{font:500 13px/1 var(--mono);color:var(--v200);min-width:7ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:.55em .4em;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--v300)}
+
+/* ===== CIERRE ===== */
+.cards{display:grid;gap:1rem;margin-top:3vh}
+@media (min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--night);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.card h3{font:600 1.25rem/1.1 var(--cond);text-transform:uppercase;margin:0 0 .4em;color:var(--v200)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.src li{margin:.35em 0;color:var(--muted)}
+.studio{font:500 13.5px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2.5rem}
+
+/* ===== BARRA ===== */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--ctrl) + env(safe-area-inset-bottom));padding:0 var(--pad) env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:rgba(7,5,12,.92);border-top:1px solid var(--line)}
+.snd{display:flex;align-items:center;gap:.55rem}
+.snd[aria-pressed="true"]{background:var(--v600);border-color:var(--v400)}
+.snd .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.snd[aria-pressed="true"] .dot{background:var(--amber)}
+.fps{font:500 12px/1 var(--mono);color:#7CFFB2;white-space:nowrap}
+.fps.is-low{color:#ff8a5b}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== MOVIMIENTO REDUCIDO: otro montaje ===== */
+@media (prefers-reduced-motion: reduce){
+  .wave i,.cue-name{animation:none!important;transform:scaleY(var(--h))}
+  .cue-name{transform:none}
+  .stamp{animation:none!important;opacity:1;transform:rotate(-4deg)}
+  .hero .hero-wave i{transform:scaleY(var(--h));transition:opacity 200ms}
+  .rm-cuts{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem var(--pad) 0}
+  .rm-cuts button[aria-pressed="true"]{background:var(--v600)}
+  .stage .world,.stage .hud,.stage .endcard{transition:opacity 180ms linear}
+  .stage.is-cutting .world,.stage.is-cutting .hud,.stage.is-cutting .endcard{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-wave" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker">CINEMA//MOTION LAB · Semana 7 · Ejercicios · Natural Life RP</div>
+    <h1>Lo que suena,<br><em>se ve</em></h1>
+    <p class="lead">Semana de sonido con la regla «en silencio». Cada sonido de esta página tiene un gemelo visual que cuenta lo mismo. El audio empieza apagado y solo añade.</p>
+    <div class="legend" aria-label="Recetas de hoy"><span>02 · scroll-driven</span><span>05 · plano secuencia</span><span>23 · sonido silenciable</span></div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== E1 ===================== -->
+<section id="e1" aria-labelledby="e1-t">
+  <div class="wrap">
+    <div class="kicker">Ejercicio 1 · receta 02 · cero JavaScript para el movimiento</div>
+    <h2 id="e1-t">Ondas <em>dibujadas</em></h2>
+    <p class="note">Un subtítulo para sordos (<b>[puerta: golpe seco]</b>) dice qué suena. La forma de la onda dice <b>cómo</b>: si dura, si golpea o si sube y baja. Cada onda crece con el scroll (<code>animation-timeline: view()</code>) y su forma sale de la misma envolvente que usaría el sintetizador. El golpe no se arrastra: se dispara una vez con <code>animation-trigger</code> (Chrome 145+), y si el navegador no lo tiene, lo hace un IntersectionObserver.</p>
+    <div class="cues">
+      <article class="cue" data-kind="motor">
+        <div class="cue-head"><span class="cue-name">Motor al ralentí</span><span class="sdh">[motor al ralentí]</span></div>
+        <div class="wave" data-env="motor" aria-hidden="true"></div>
+        <p class="what">Un sonido que dura: pulsos iguales y seguidos, sin ataque. Visualmente, una banda estable que respira.</p>
+        <span class="twin">Gemelo visual en el plano secuencia: vibración del coche de 1 px y la luz de los faros.</span>
+      </article>
+      <article class="cue" data-kind="puerta">
+        <div class="cue-head"><span class="cue-name">Puerta de coche</span><span class="sdh">[puerta: golpe seco]</span></div>
+        <div class="wave" data-env="puerta" aria-hidden="true"><span class="stamp">¡pam!</span></div>
+        <p class="what">Un sonido que golpea: todo en el primer instante y cola corta. Visualmente, un pico y nada más.</p>
+        <span class="twin">Gemelo visual: anillo de contacto desde el pestillo y sacudida de 3 px durante 200 ms.</span>
+      </article>
+      <article class="cue" data-kind="sirena">
+        <div class="cue-head"><span class="cue-name">Sirena, lejos</span><span class="sdh">[sirena a lo lejos]</span></div>
+        <div class="wave" data-env="sirena" aria-hidden="true"></div>
+        <p class="what">Un sonido que sube y baja: dos colinas lentas. Visualmente, una luz que barre detrás de los edificios, nunca un destello.</p>
+        <span class="twin">Gemelo visual: dos halos (azul y violeta) que se alternan a menos de 1 vez por segundo.</span>
+      </article>
+      <article class="cue" data-kind="lluvia">
+        <div class="cue-head"><span class="cue-name">Lluvia sobre chapa</span><span class="sdh">[lluvia sobre chapa]</span></div>
+        <div class="wave" data-env="lluvia" aria-hidden="true"></div>
+        <p class="what">Un sonido sin forma: muchas gotas pequeñas e irregulares que crecen poco a poco. Visualmente, textura en vez de golpe.</p>
+        <span class="twin">Gemelo visual: estrías de lluvia que entran con la cámara y bajan el contraste de la calle.</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== E2 ===================== -->
+<section class="seq" id="e2" aria-labelledby="e2-t">
+  <div class="wrap seq-intro">
+    <div class="kicker">Ejercicio 2 · receta 05 · GSAP ScrollTrigger con pin</div>
+    <h2 id="e2-t">Una noche, <em>una toma</em></h2>
+    <p class="note">Plano secuencia fijado: el scroll es el reloj de la película. Los subtítulos de sonido van en la franja oscura del asfalto, nunca encima de una luz, y cada uno libera su sitio antes de que entre el siguiente. Con el sonido activado, cada efecto suena al cruzar su instante hacia delante; hacia atrás, solo se ve.</p>
+  </div>
+  <div class="rm-cuts" role="group" aria-label="Planos de la toma"></div>
+  <div class="stage" id="stage" aria-label="Plano secuencia: una calle de noche en Natural Life RP">
+    <div class="world">
+      <div class="sky"></div><div class="moonhaze"></div>
+      <div class="bld f" style="left:2%;width:16%;height:30%"></div>
+      <div class="bld f" style="left:40%;width:14%;height:36%"></div>
+      <div class="bld f" style="left:74%;width:20%;height:28%"></div>
+      <div class="bld" style="left:10%;width:20%;height:24%"></div>
+      <div class="bld" style="left:28%;width:16%;height:32%"></div>
+      <div class="bld" style="left:54%;width:22%;height:22%"></div>
+      <div class="bld" style="left:82%;width:16%;height:30%"></div>
+      <div class="siren" id="sirA"></div><div class="siren b" id="sirB"></div>
+      <div class="street"><div class="lane"></div></div>
+      <div class="lamp" style="left:20%"></div><div class="cone" style="left:20%"></div>
+      <div class="lamp" style="left:66%"></div><div class="cone" style="left:66%"></div>
+      <div class="car" id="car">
+        <div class="beam"></div><div class="roof"></div><div class="win"></div><div class="body"></div>
+        <div class="door"></div><div class="wheel w1"></div><div class="wheel w2"></div>
+      </div>
+      <div class="ring" id="seqRing" style="left:52%;top:72%"></div>
+      <div class="rain" id="rain"></div>
+    </div>
+    <div class="shutter" id="shutter"></div>
+    <div class="hud">
+      <div class="clock" id="clock">23:47</div>
+      <div class="rec">PLANO 1 · TOMA ÚNICA</div>
+      <div class="subs" aria-live="off">
+        <div class="sub" data-s="0"><span class="sdh">[motor al ralentí, lejos]</span><span class="line">La ciudad no duerme. Solo baja la voz.</span></div>
+        <div class="sub" data-s="1"><span class="sdh">[motor se acerca]</span><span class="line">Alguien llega tarde a su primer turno.</span></div>
+        <div class="sub" data-s="2"><span class="sdh">[puerta: golpe seco]</span><span class="line">Aquí cada decisión deja ruido.</span></div>
+        <div class="sub" data-s="3"><span class="sdh">[sirena a lo lejos]</span><span class="line">Y a veces el ruido viene a buscarte.</span></div>
+        <div class="sub" data-s="4"><span class="sdh">[lluvia sobre chapa]</span><span class="line">Rol serio. Sin atajos.</span></div>
+      </div>
+    </div>
+    <div class="endcard" id="endcard">
+      <h3>Natural Life RP</h3>
+      <p>Beta abierta · 18 plazas · gratis y sin pay to win<br>Se entra por el Discord</p>
+    </div>
+  </div>
+  <p class="sr" id="seqLive" aria-live="polite"></p>
+</section>
+
+<!-- ===================== E3 ===================== -->
+<section id="e3" aria-labelledby="e3-t">
+  <div class="wrap">
+    <div class="kicker">Ejercicio 3 · receta 23 · Web Audio sintetizado, apagado por defecto</div>
+    <h2 id="e3-t">El golpe <em>que se ve</em></h2>
+    <p class="note">Una puerta que se cierra en 2,4 s. El sonido (un clic metálico y un golpe grave de 90 a 40 Hz) y su gemelo visual salen de <b>la misma función de envolvente</b>: el medidor de la izquierda se mueve igual con el sonido apagado. Arrastrar la línea de tiempo no suena nunca; solo suena «Reproducir» con el sonido activado.</p>
+    <div class="bench">
+      <div class="room" id="room" aria-label="Escena: una puerta que se cierra de golpe">
+        <div class="cam" id="cam">
+          <div class="frame"></div>
+          <div class="dpanel" id="dpanel"><div class="handle"></div></div>
+          <div class="floor"></div>
+          <div class="ring" id="roomRing"></div>
+          <i class="dust"></i><i class="dust"></i><i class="dust"></i><i class="dust"></i><i class="dust"></i>
+        </div>
+        <div class="vu" aria-hidden="true"><i id="vu"></i></div><span class="vu-l" aria-hidden="true">nivel</span>
+        <div class="room-sub" id="roomSub"><span class="sdh">[puerta: golpe seco]</span>Se acabó la conversación.</div>
+      </div>
+      <div>
+        <div class="controls">
+          <button id="play" type="button">Reproducir</button>
+          <span class="tc" id="tc">0,00 s</span>
+        </div>
+        <label class="kicker" for="scrub" style="display:block;margin-top:1rem">Línea de tiempo (arrastra o usa las flechas)</label>
+        <input class="scrub" id="scrub" type="range" min="0" max="2400" step="10" value="0" aria-valuetext="0,00 segundos">
+        <table style="margin-top:1.2rem">
+          <thead><tr><th>Sonido</th><th>Gemelo visual</th><th>Instante</th></tr></thead>
+          <tbody>
+            <tr><td>Bisagra (roce)</td><td>la puerta se abre 6° más: anticipación</td><td>0,40–0,90 s</td></tr>
+            <tr><td>Clic del pestillo</td><td>el subtítulo entra en ese fotograma</td><td>1,60 s</td></tr>
+            <tr><td>Golpe grave</td><td>anillo de contacto + sacudida de 3 px, 200 ms</td><td>1,60–1,80 s</td></tr>
+            <tr><td>Cola (rebote)</td><td>rebote de 2° y polvo que cae</td><td>1,60–2,40 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CIERRE ===================== -->
+<section id="cierre" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="kicker">Cierre de la sesión</div>
+    <h2 id="c-t">Aprendizajes</h2>
+    <div class="cards">
+      <div class="card"><h3>La envolvente es el guion</h3><p>Una sola función por sonido (ataque, cuerpo y cola) mueve el gain del audio y la escala de su gemelo visual. Así el silencio no es una versión peor: es la misma curva sin altavoz.</p></div>
+      <div class="card"><h3>El scroll suena solo hacia delante</h3><p>Con scrub, el cursor puede cruzar un efecto diez veces. El sonido se dispara al cruzar su instante hacia delante y con el sonido activado. Hacia atrás, y al arrastrar, solo se ve.</p></div>
+      <div class="card"><h3>Lo que golpea se dispara, lo que dura se arrastra</h3><p>Ondas, cámara y lluvia van ligadas al scroll. El «¡pam!» no: se dispara entero con <code>animation-trigger</code>. Un golpe a medias no se lee como golpe.</p></div>
+    </div>
+    <h2 style="margin-top:8vh">Qué <em>mejorar</em></h2>
+    <div class="cards">
+      <div class="card"><h3>Android real, otra vez</h3><p>Octava semana con la misma deuda. Aquí no hay WebGL, así que la toma tendría que ir a 60 fps en un gama media; falta comprobarlo y además escuchar los graves por el altavoz del móvil, que corta por debajo de unos 100 Hz.</p></div>
+      <div class="card"><h3>Ritmo del montaje</h3><p>Los cinco subtítulos están repartidos casi por igual. El documental del miércoles tiene que acelerar y frenar: planos cortos antes del golpe y uno largo después.</p></div>
+    </div>
+    <h2 style="margin-top:8vh">Fuentes <em>(últimos 30 días y referencia)</em></h2>
+    <ul class="src">
+      <li><a href="https://developer.chrome.com/blog/scroll-triggered-animations" rel="noopener">Chrome for Developers · CSS scroll-triggered animations</a>: <code>timeline-trigger</code>, <code>animation-trigger</code> y <code>trigger-scope</code>, en Chrome 145.</li>
+      <li><a href="https://gsap.com/blog/3-15/" rel="noopener">GSAP · 3.15 Release</a>: <code>easeReverse</code> para la curva al ir hacia atrás (sustituye a <code>yoyoEase</code>).</li>
+      <li><a href="https://tympanus.net/codrops/discover/cuelume/" rel="noopener">Codrops · Cuelume</a> (01-11-2026, actualizado el 07-12-2026, MIT): sonidos de interfaz sintetizados con Web Audio, sin archivos.</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices" rel="noopener">MDN · Web Audio API best practices</a>: el contexto de audio se crea tras un gesto del usuario.</li>
+      <li>Subframe Motion (conector): la guía de scroll y de accesibilidad pide que el pin se pueda saltar y que pase a una maqueta estática con movimiento reducido.</li>
+    </ul>
+    <p class="studio">Estudio: lidera Motion y 3D (envolventes compartidas, scrub con disparo solo hacia delante, golpe único con animation-trigger); aporta Diseño UI (subtítulos en la franja oscura, barra de una línea a 390 px, foco y teclado); Calidad audita con capturas a 390 y 1440 px, movimiento reducido y prueba en vivo del reloj. Gana «el sonido como gemelo de una imagen» (8,6/10) frente a «banda sonora ambiental en bucle» (4,2/10), porque esta semana la regla es que funcione en silencio y un bucle ambiental no cuenta nada sin altavoz.</p>
+  </div>
+</section>
+</main>
+
+<nav class="bar" aria-label="Sonido y rendimiento">
+  <button class="snd" id="snd" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="sndTxt">Sonido: no</span></button>
+  <output class="fps" id="fps" aria-label="Fotogramas por segundo">— fps</output>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- Envolventes compartidas: una función por sonido, x en [0,1] -> nivel [0,1] ---------- */
+const ENV = {
+  motor:  x => 0.42 + 0.22 * Math.sin(x * Math.PI * 22) * Math.sin(x * Math.PI * 3 + 1) ** 2 + 0.08 * Math.sin(x * 61),
+  puerta: x => x < 0.12 ? 0.12 + x * 7.2 : 0.98 * Math.exp(-(x - 0.12) * 9) + 0.04,
+  sirena: x => 0.18 + 0.62 * Math.sin(x * Math.PI * 2 - Math.PI / 2) ** 2 * (0.6 + 0.4 * Math.sin(x * Math.PI)),
+  lluvia: x => (0.12 + 0.5 * x) * (0.55 + 0.45 * Math.abs(Math.sin(x * 97.3) * Math.cos(x * 41.7))),
+  /* golpe de la escena 3, en segundos de la película */
+  golpe:  t => t < 1.6 ? (t > 0.4 && t < 0.9 ? 0.12 * Math.sin((t - 0.4) / 0.5 * Math.PI) : 0) : Math.exp(-(t - 1.6) * 7.5)
+};
+function fillWave(el, fn, n) {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('i');
+    b.style.setProperty('--i', i);
+    b.style.setProperty('--h', clamp(fn(i / (n - 1)), 0.03, 1).toFixed(3));
+    frag.appendChild(b);
+  }
+  el.appendChild(frag);
+}
+const narrow = innerWidth < 600;
+document.querySelectorAll('.wave').forEach(w => fillWave(w, ENV[w.dataset.env], narrow ? 40 : 72));
+fillWave(document.querySelector('.hero-wave'), x => ENV.sirena(x) * 0.6 + ENV.puerta(Math.abs(x - 0.5) * 1.4) * 0.4, narrow ? 36 : 80);
+requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('is-on')));
+
+/* Respaldo del disparo único si no hay animation-trigger */
+if (!CSS.supports('timeline-trigger-name', '--t')) {
+  const stamp = document.querySelector('.stamp');
+  new IntersectionObserver(es => es.forEach(e => stamp.classList.toggle('is-hit', e.isIntersecting)), { threshold: 0.9 })
+    .observe(document.querySelector('.cue[data-kind="puerta"] .wave'));
+}
+
+/* ---------- Audio: sintetizado, apagado por defecto, contexto tras el gesto ---------- */
+let ac = null, master = null, soundOn = false;
+const sndBtn = document.getElementById('snd'), sndTxt = document.getElementById('sndTxt');
+function ensureAudio() {
+  if (ac) return ac;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  ac = new AC();
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
+  master = ac.createGain(); master.gain.value = 0.55;
+  master.connect(comp).connect(ac.destination);
+  return ac;
+}
+sndBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  sndBtn.setAttribute('aria-pressed', String(soundOn));
+  sndTxt.textContent = soundOn ? 'Sonido: sí' : 'Sonido: no';
+  if (soundOn) { ensureAudio(); ac && ac.resume(); }
+  else if (ac) ac.suspend();
+});
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : (soundOn && ac.resume()); });
+
+function noiseBuf(sec) {
+  const len = Math.ceil(ac.sampleRate * sec), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return b;
+}
+/* Aplica una envolvente al gain muestreándola (la misma función que dibuja la onda) */
+function envGain(g, fn, t0, dur, peak, steps = 48) {
+  const curve = new Float32Array(steps);
+  for (let i = 0; i < steps; i++) curve[i] = Math.max(0.0001, clamp(fn(i / (steps - 1)), 0, 1) * peak);
+  g.gain.setValueCurveAtTime(curve, t0, dur);
+}
+const SFX = {
+  motor() { const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(46, t); f.type = 'lowpass'; f.frequency.value = 240;
+    envGain(g, x => ENV.motor(x) * Math.sin(x * Math.PI), t, 1.4, 0.5);
+    o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + 1.45); },
+  puerta() { this.golpe(); },
+  golpe() { const t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.35);
+    envGain(g, ENV.puerta, t, 0.5, 0.9); o.connect(g).connect(master); o.start(t); o.stop(t + 0.52);
+    const n = ac.createBufferSource(), hp = ac.createBiquadFilter(), gn = ac.createGain();
+    n.buffer = noiseBuf(0.06); hp.type = 'highpass'; hp.frequency.value = 2500;
+    gn.gain.setValueAtTime(0.35, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    n.connect(hp).connect(gn).connect(master); n.start(t); },
+  bisagra() { const t = ac.currentTime, n = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf(0.5); bp.type = 'bandpass'; bp.Q.value = 9; bp.frequency.setValueAtTime(900, t); bp.frequency.linearRampToValueAtTime(1400, t + 0.5);
+    envGain(g, x => Math.sin(x * Math.PI), t, 0.5, 0.12); n.connect(bp).connect(g).connect(master); n.start(t); },
+  sirena() { const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(620, t); o.frequency.linearRampToValueAtTime(880, t + 1.1); o.frequency.linearRampToValueAtTime(620, t + 2.2);
+    f.type = 'lowpass'; f.frequency.value = 1100; envGain(g, ENV.sirena, t, 2.2, 0.16);
+    o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + 2.25); },
+  lluvia() { const t = ac.currentTime, n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf(2.6); f.type = 'highpass'; f.frequency.value = 1800;
+    envGain(g, x => ENV.lluvia(x) * Math.min(1, (1 - x) * 4), t, 2.6, 0.22); n.connect(f).connect(g).connect(master); n.start(t); }
+};
+function play(name) { if (!soundOn || !ac || ac.state !== 'running') return; try { SFX[name](); } catch (e) {} }
+
+/* ---------- E2 · plano secuencia ---------- */
+const stage = document.getElementById('stage');
+const world = stage.querySelector('.world'), car = document.getElementById('car');
+const subs = [...stage.querySelectorAll('.sub')], clock = document.getElementById('clock');
+const seqLive = document.getElementById('seqLive');
+// lights in buildings (deterministic pattern)
+stage.querySelectorAll('.bld').forEach((b, k) => {
+  for (let i = 0; i < 10; i++) { const w = document.createElement('i');
+    w.style.left = (12 + (i % 3) * 30) + '%'; w.style.top = (10 + Math.floor(i / 3) * 22) + '%';
+    if ((i * 7 + k * 3) % 5 < 2) w.className = 'on'; b.appendChild(w); }
+});
+// Cue times in timeline units (total 10)
+const CUES = [
+  { at: 0.3, sfx: 'motor',  sub: 0 },
+  { at: 2.0, sfx: 'motor',  sub: 1 },
+  { at: 4.2, sfx: 'golpe',  sub: 2 },
+  { at: 6.0, sfx: 'sirena', sub: 3 },
+  { at: 7.8, sfx: 'lluvia', sub: 4 }
+];
+const SUB_WIN = [[0.3, 1.7], [2.0, 3.8], [4.2, 5.7], [6.0, 7.5], [7.8, 9.0]];
+const T = 10;
+function clockAt(t) { const m = Math.round(47 + t / T * 25); const hh = m >= 60 ? '00' : '23'; return hh + ':' + String(m % 60).padStart(2, '0'); }
+
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+tl.to({}, { duration: T }, 0) // longitud fija
+  // cámara: dolly lento hacia la calle y deriva
+  .fromTo(world, { scale: 1, xPercent: 0, yPercent: 0 }, { scale: 1.22, xPercent: -4, yPercent: -3, duration: 4.2, ease: 'power1.inOut' }, 0)
+  .to(world, { scale: 1.34, xPercent: 3, yPercent: -5, duration: 3.6, ease: 'power1.inOut' }, 4.2)
+  .to(world, { scale: 1.12, xPercent: 0, yPercent: -1, duration: 2.2, ease: 'power2.inOut' }, 7.8)
+  // coche: entra con el motor, frena, puerta
+  .fromTo(car, { x: () => innerWidth * 1.15 }, { x: () => innerWidth * 0.36, duration: 2.1, ease: 'power2.out' }, 1.9)
+  .fromTo(car.querySelector('.beam'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.9)
+  .to(car.querySelector('.door'), { rotateY: -55, duration: 0.15, ease: 'power2.out' }, 4.0)
+  .to(car.querySelector('.door'), { rotateY: 0, duration: 0.08, ease: 'power3.in' }, 4.14)
+  .fromTo(car, { y: 0 }, { y: 3, duration: 0.05, ease: 'power3.out', yoyo: true, repeat: 3 }, 4.2)
+  .to(car.querySelector('.beam'), { opacity: 0.35, duration: 0.6 }, 4.4)
+  // anillo de contacto desde la puerta
+  .fromTo('#seqRing', { scale: 0, opacity: 0.95 }, { scale: 1.6, opacity: 0, duration: 0.7, ease: 'expo.out' }, 4.2)
+  // sirena: dos halos alternos, < 1 Hz
+  .fromTo('#sirA', { opacity: 0 }, { opacity: 0.9, duration: 0.55, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 6.0)
+  .fromTo('#sirB', { opacity: 0 }, { opacity: 0.9, duration: 0.55, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 6.55)
+  .fromTo('#sirA', { opacity: 0 }, { opacity: 0.6, duration: 0.55, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 7.1, '<')
+  // lluvia: entra y cae (transform)
+  .fromTo('#rain', { opacity: 0, yPercent: 0 }, { opacity: 1, yPercent: 30, duration: 2.2 }, 7.8)
+  // cierre: persiana desde abajo y cartela
+  .to('#shutter', { scaleY: 1, duration: 0.5, ease: 'power3.inOut' }, 9.1)
+  .fromTo('#endcard', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'expo.out' }, 9.45);
+// subtítulos: un titular cada vez, con hueco entre ellos
+subs.forEach((s, i) => {
+  const [a, b] = SUB_WIN[i];
+  tl.fromTo(s, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'expo.out' }, a)
+    .to(s, { autoAlpha: 0, y: -8, duration: 0.2, ease: 'power2.in' }, b - 0.2);
+});
+// reloj y sonido solo hacia delante
+let lastT = 0, lastSub = -1;
+tl.eventCallback('onUpdate', () => {
+  const t = tl.time();
+  clock.textContent = clockAt(t);
+  if (t > lastT) CUES.forEach(c => { if (lastT < c.at && t >= c.at) play(c.sfx); });
+  const cur = SUB_WIN.findIndex(([a, b]) => t >= a && t < b);
+  if (cur !== lastSub) { lastSub = cur; if (cur >= 0) seqLive.textContent = subs[cur].textContent.trim(); }
+  lastT = t;
+});
+
+gsap.registerPlugin(ScrollTrigger);
+let st = null;
+function setupSeq() {
+  if (st) { st.kill(); st = null; }
+  const cuts = document.querySelector('.rm-cuts');
+  if (!RM.matches) {
+    st = ScrollTrigger.create({ trigger: stage, start: 'top top', end: '+=380%', pin: true, scrub: 0.6, animation: tl,
+      invalidateOnRefresh: true });
+  } else {
+    // Movimiento reducido: otro montaje, cinco planos con nombre y corte con fundido corto
+    const PLANOS = [['La ciudad', 1.0], ['Llega', 3.2], ['El golpe', 4.6], ['La sirena', 6.6], ['Cartela', 10]];
+    if (!cuts.children.length) PLANOS.forEach(([n, t], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + ' · ' + n;
+      b.setAttribute('aria-pressed', i ? 'false' : 'true');
+      b.addEventListener('click', () => {
+        cuts.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        stage.classList.add('is-cutting');
+        setTimeout(() => { lastT = t; tl.time(t); stage.classList.remove('is-cutting'); }, 180);
+      });
+      cuts.appendChild(b);
+    });
+    lastT = 1.0; tl.time(1.0);
+  }
+}
+setupSeq();
+RM.addEventListener('change', () => { setupSeq(); ScrollTrigger.refresh(); });
+
+/* ---------- E3 · el golpe que se ve ---------- */
+const D = 2.4;
+const dpanel = document.getElementById('dpanel'), cam = document.getElementById('cam');
+const vu = document.getElementById('vu'), roomSub = document.getElementById('roomSub');
+const scrub = document.getElementById('scrub'), tc = document.getElementById('tc'), playBtn = document.getElementById('play');
+const dust = [...document.querySelectorAll('.room .dust')];
+let live = false;
+const t3 = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+t3.to({}, { duration: D }, 0)
+  .fromTo(dpanel, { rotateY: -62 }, { rotateY: -68, duration: 0.5, ease: 'sine.inOut' }, 0.4)   // anticipación
+  .to(dpanel, { rotateY: 0, duration: 0.7, ease: 'power4.in' }, 0.9)                            // cierre, impacto en 1,6
+  .to(dpanel, { rotateY: -2, duration: 0.09, ease: 'power2.out' }, 1.6)
+  .to(dpanel, { rotateY: 0, duration: 0.25, ease: 'power2.in' }, 1.69)
+  .fromTo('#roomRing', { scale: 0, opacity: 0.95 }, { scale: 1.5, opacity: 0, duration: 0.6, ease: 'expo.out' }, 1.6)
+  .fromTo(cam, { x: 0, y: 0 }, { keyframes: [{ x: 3, y: -2 }, { x: -2, y: 2 }, { x: 1, y: -1 }, { x: 0, y: 0 }], duration: 0.2 }, 1.6)
+  .fromTo(roomSub, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'expo.out' }, 1.6);
+dust.forEach((d, i) => t3.fromTo(d, { x: 0, y: 0, opacity: 0 },
+  { keyframes: [{ x: (i - 2) * 14, y: -18 - (i % 2) * 10, opacity: 0.9, duration: 0.18, ease: 'power2.out' },
+                { x: (i - 2) * 22, y: 22, opacity: 0, duration: 0.5, ease: 'power1.in' }] }, 1.6 + i * 0.015));
+t3.call(() => { if (live) play('bisagra'); }, null, 0.4)
+  .call(() => { if (live) play('golpe'); }, null, 1.6);
+t3.eventCallback('onUpdate', () => {
+  const t = t3.time();
+  vu.style.transform = 'scaleY(' + clamp(ENV.golpe(t), 0, 1).toFixed(3) + ')';
+  scrub.value = Math.round(t * 1000);
+  const s = t.toFixed(2).replace('.', ',');
+  tc.textContent = s + ' s'; scrub.setAttribute('aria-valuetext', s + ' segundos');
+});
+t3.eventCallback('onComplete', () => { live = false; playBtn.textContent = 'Otra vez'; });
+t3.progress(0);
+playBtn.addEventListener('click', () => {
+  live = true; playBtn.textContent = 'Reproduciendo';
+  if (RM.matches) { t3.progress(1); live = false; play('golpe'); playBtn.textContent = 'Otra vez'; return; }
+  t3.restart();
+});
+scrub.addEventListener('input', () => { live = false; t3.pause(); t3.time(scrub.value / 1000); });
+// Movimiento reducido: el estado final ya está puesto
+if (RM.matches) t3.progress(1);
+
+/* ---------- Medidor de fps (receta 24), parado si la pestaña no se ve ---------- */
+const fpsEl = document.getElementById('fps');
+let frames = 0, acc = 0, last = performance.now(), raf = 0;
+function tick(now) {
+  const dt = Math.min(50, Math.max(0, now - last)); last = now; frames++; acc += dt;
+  if (acc >= 1000) { const f = Math.round(frames * 1000 / acc); fpsEl.textContent = f + ' fps'; fpsEl.classList.toggle('is-low', f < 55); frames = 0; acc = 0; }
+  raf = requestAnimationFrame(tick);
+}
+raf = requestAnimationFrame(tick);
+document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } });
+
+window.__s7 = { tl, t3, ENV, get st() { return st; } };
+})();
+</script>
+</body>
+</html>
