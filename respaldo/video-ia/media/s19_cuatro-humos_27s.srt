@@ -1,0 +1,23 @@
+1
+00:00:01,380 --> 00:00:04,090
+El color del humo te dice qué le pasa.
+
+2
+00:00:04,130 --> 00:00:08,380
+Blanco y fino al arrancar en frío: es agua. Normal.
+
+3
+00:00:08,797 --> 00:00:13,047
+Blanco y espeso, y no se va: puede ser refrigerante.
+
+4
+00:00:13,463 --> 00:00:17,453
+Azul: está quemando aceite. Que lo revisen pronto.
+
+5
+00:00:18,130 --> 00:00:22,380
+Negro: sobra gasolina o falta aire. Mira el filtro.
+
+6
+00:00:24,130 --> 00:00:26,520
+Guárdalo para la próxima mañana fría.

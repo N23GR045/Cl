@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: K,Inter Display,46,&H00E8F2F6,&H00E8F2F6,&H00101010,&H96000000,-1,0,0,0,100,100,0,0,1,3,2,8,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.38,0:00:01.57,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}El{\c&H00E8F2F6\fscx100\fscy100} color del humo
+Dialogue: 0,0:00:01.57,0:00:01.94,K,,0,0,0,,{\pos(360,470)}El {\c&H003DC8FF\fscx106\fscy106}color{\c&H00E8F2F6\fscx100\fscy100} del humo
+Dialogue: 0,0:00:01.94,0:00:02.13,K,,0,0,0,,{\pos(360,470)}El color {\c&H003DC8FF\fscx106\fscy106}del{\c&H00E8F2F6\fscx100\fscy100} humo
+Dialogue: 0,0:00:02.13,0:00:02.51,K,,0,0,0,,{\pos(360,470)}El color del {\c&H003DC8FF\fscx106\fscy106}humo{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:02.51,0:00:02.69,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}te{\c&H00E8F2F6\fscx100\fscy100} dice qué le pasa.
+Dialogue: 0,0:00:02.69,0:00:03.07,K,,0,0,0,,{\pos(360,470)}te {\c&H003DC8FF\fscx106\fscy106}dice{\c&H00E8F2F6\fscx100\fscy100} qué le pasa.
+Dialogue: 0,0:00:03.07,0:00:03.26,K,,0,0,0,,{\pos(360,470)}te dice {\c&H003DC8FF\fscx106\fscy106}qué{\c&H00E8F2F6\fscx100\fscy100} le pasa.
+Dialogue: 0,0:00:03.26,0:00:03.44,K,,0,0,0,,{\pos(360,470)}te dice qué {\c&H003DC8FF\fscx106\fscy106}le{\c&H00E8F2F6\fscx100\fscy100} pasa.
+Dialogue: 0,0:00:03.44,0:00:04.09,K,,0,0,0,,{\pos(360,470)}te dice qué le {\c&H003DC8FF\fscx106\fscy106}pasa.{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:04.13,0:00:04.56,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}Blanco{\c&H00E8F2F6\fscx100\fscy100} y fino
+Dialogue: 0,0:00:04.56,0:00:04.77,K,,0,0,0,,{\pos(360,470)}Blanco {\c&H003DC8FF\fscx106\fscy106}y{\c&H00E8F2F6\fscx100\fscy100} fino
+Dialogue: 0,0:00:04.77,0:00:05.19,K,,0,0,0,,{\pos(360,470)}Blanco y {\c&H003DC8FF\fscx106\fscy106}fino{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:05.19,0:00:05.41,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}al{\c&H00E8F2F6\fscx100\fscy100} arrancar en frío:
+Dialogue: 0,0:00:05.41,0:00:06.05,K,,0,0,0,,{\pos(360,470)}al {\c&H003DC8FF\fscx106\fscy106}arrancar{\c&H00E8F2F6\fscx100\fscy100} en frío:
+Dialogue: 0,0:00:06.05,0:00:06.26,K,,0,0,0,,{\pos(360,470)}al arrancar {\c&H003DC8FF\fscx106\fscy106}en{\c&H00E8F2F6\fscx100\fscy100} frío:
+Dialogue: 0,0:00:06.26,0:00:06.85,K,,0,0,0,,{\pos(360,470)}al arrancar en {\c&H003DC8FF\fscx106\fscy106}frío:{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:06.85,0:00:07.07,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}es{\c&H00E8F2F6\fscx100\fscy100} agua. Normal.
+Dialogue: 0,0:00:07.07,0:00:07.66,K,,0,0,0,,{\pos(360,470)}es {\c&H003DC8FF\fscx106\fscy106}agua.{\c&H00E8F2F6\fscx100\fscy100} Normal.
+Dialogue: 0,0:00:07.66,0:00:08.38,K,,0,0,0,,{\pos(360,470)}es agua. {\c&H003DC8FF\fscx106\fscy106}Normal.{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:08.80,0:00:09.20,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}Blanco{\c&H00E8F2F6\fscx100\fscy100} y espeso,
+Dialogue: 0,0:00:09.20,0:00:09.40,K,,0,0,0,,{\pos(360,470)}Blanco {\c&H003DC8FF\fscx106\fscy106}y{\c&H00E8F2F6\fscx100\fscy100} espeso,
+Dialogue: 0,0:00:09.40,0:00:10.17,K,,0,0,0,,{\pos(360,470)}Blanco y {\c&H003DC8FF\fscx106\fscy106}espeso,{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:10.17,0:00:10.38,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}y{\c&H00E8F2F6\fscx100\fscy100} no se va:
+Dialogue: 0,0:00:10.38,0:00:10.58,K,,0,0,0,,{\pos(360,470)}y {\c&H003DC8FF\fscx106\fscy106}no{\c&H00E8F2F6\fscx100\fscy100} se va:
+Dialogue: 0,0:00:10.58,0:00:10.78,K,,0,0,0,,{\pos(360,470)}y no {\c&H003DC8FF\fscx106\fscy106}se{\c&H00E8F2F6\fscx100\fscy100} va:
+Dialogue: 0,0:00:10.78,0:00:11.15,K,,0,0,0,,{\pos(360,470)}y no se {\c&H003DC8FF\fscx106\fscy106}va:{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:11.15,0:00:11.55,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}puede{\c&H00E8F2F6\fscx100\fscy100} ser refrigerante.
+Dialogue: 0,0:00:11.55,0:00:11.75,K,,0,0,0,,{\pos(360,470)}puede {\c&H003DC8FF\fscx106\fscy106}ser{\c&H00E8F2F6\fscx100\fscy100} refrigerante.
+Dialogue: 0,0:00:11.75,0:00:13.05,K,,0,0,0,,{\pos(360,470)}puede ser {\c&H003DC8FF\fscx106\fscy106}refrigerante.{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:13.46,0:00:14.02,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}Azul:{\c&H00E8F2F6\fscx100\fscy100} está quemando aceite.
+Dialogue: 0,0:00:14.02,0:00:14.42,K,,0,0,0,,{\pos(360,470)}Azul: {\c&H003DC8FF\fscx106\fscy106}está{\c&H00E8F2F6\fscx100\fscy100} quemando aceite.
+Dialogue: 0,0:00:14.42,0:00:15.02,K,,0,0,0,,{\pos(360,470)}Azul: está {\c&H003DC8FF\fscx106\fscy106}quemando{\c&H00E8F2F6\fscx100\fscy100} aceite.
+Dialogue: 0,0:00:15.02,0:00:15.78,K,,0,0,0,,{\pos(360,470)}Azul: está quemando {\c&H003DC8FF\fscx106\fscy106}aceite.{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:15.78,0:00:15.98,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}Que{\c&H00E8F2F6\fscx100\fscy100} lo revisen pronto.
+Dialogue: 0,0:00:15.98,0:00:16.18,K,,0,0,0,,{\pos(360,470)}Que {\c&H003DC8FF\fscx106\fscy106}lo{\c&H00E8F2F6\fscx100\fscy100} revisen pronto.
+Dialogue: 0,0:00:16.18,0:00:16.77,K,,0,0,0,,{\pos(360,470)}Que lo {\c&H003DC8FF\fscx106\fscy106}revisen{\c&H00E8F2F6\fscx100\fscy100} pronto.
+Dialogue: 0,0:00:16.77,0:00:17.45,K,,0,0,0,,{\pos(360,470)}Que lo revisen {\c&H003DC8FF\fscx106\fscy106}pronto.{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:18.13,0:00:18.70,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}Negro:{\c&H00E8F2F6\fscx100\fscy100} sobra gasolina
+Dialogue: 0,0:00:18.70,0:00:19.10,K,,0,0,0,,{\pos(360,470)}Negro: {\c&H003DC8FF\fscx106\fscy106}sobra{\c&H00E8F2F6\fscx100\fscy100} gasolina
+Dialogue: 0,0:00:19.10,0:00:19.91,K,,0,0,0,,{\pos(360,470)}Negro: sobra {\c&H003DC8FF\fscx106\fscy106}gasolina{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:19.91,0:00:20.11,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}o{\c&H00E8F2F6\fscx100\fscy100} falta aire.
+Dialogue: 0,0:00:20.11,0:00:20.52,K,,0,0,0,,{\pos(360,470)}o {\c&H003DC8FF\fscx106\fscy106}falta{\c&H00E8F2F6\fscx100\fscy100} aire.
+Dialogue: 0,0:00:20.52,0:00:21.09,K,,0,0,0,,{\pos(360,470)}o falta {\c&H003DC8FF\fscx106\fscy106}aire.{\c&H00E8F2F6\fscx100\fscy100}
+Dialogue: 0,0:00:21.09,0:00:21.49,K,,0,0,0,,{\pos(360,470)}{\fad(70,0)}{\c&H003DC8FF\fscx106\fscy106}Mira{\c&H00E8F2F6\fscx100\fscy100} el filtro.
+Dialogue: 0,0:00:21.49,0:00:21.69,K,,0,0,0,,{\pos(360,470)}Mira {\c&H003DC8FF\fscx106\fscy106}el{\c&H00E8F2F6\fscx100\fscy100} filtro.
+Dialogue: 0,0:00:21.69,0:00:22.38,K,,0,0,0,,{\pos(360,470)}Mira el {\c&H003DC8FF\fscx106\fscy106}filtro.{\c&H00E8F2F6\fscx100\fscy100}
