@@ -1,0 +1,13 @@
+MUERTO quita validación de tipo
+MUERTO acepta bool otra vez
+MUERTO quita control de cuadre
+MUERTO menor importe primero
+MUERTO solo por nombre
+MUERTO orden por código Unicode
+MUERTO transfiere el máximo
+MUERTO incluye saldo 0 como deudor
+MUERTO sin casar parejas
+MUERTO sin tope
+MUERTO sin detectar duplicados
+MUERTO nombre no str permitido
+12/12 mutantes muertos

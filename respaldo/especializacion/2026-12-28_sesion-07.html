@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Especialización · Sesión 7 — Del spec a la revisión en frío</title>
+<meta name="claude:search" content="Sesión de formación sobre desarrollo guiado por especificaciones: clarificar, spec, plan, tests bloqueados, rojo, verde, depuración, mutantes y revisión en frío con un subagente. Ejercicio resuelto: simplificar las deudas de un grupo en céntimos con datos ficticios, con un recorrido interactivo por las diez fases y un tablero de mutantes. Ficha técnica en blanco, negro y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+p{max-width:70ch}
+.rule{border-top:1px solid var(--line)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:24px}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+/* ciclo */
+.cyc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.cyc button{font:inherit;color:var(--ink);background:none;border:0;border-top:8px solid var(--line);padding:8px 2px 4px;text-align:left;cursor:pointer;min-height:64px;font-size:13px;line-height:1.2}
+.cyc button b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(18px,2.4vw,28px);font-variant-numeric:tabular-nums}
+.cyc button.done{border-top-color:var(--ink)}.cyc button.on{border-top-color:var(--red)}.cyc button.on b{color:var(--red)}
+.cyc button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.cyc button span{display:none}}
+#fase{min-height:11em;margin-top:18px;display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){#fase{grid-template-columns:300px minmax(0,1fr)}}
+#fase .t{font-stretch:112%;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.05}
+#fase .m{color:var(--red);font-weight:600;margin-top:6px}
+#fase p{margin:0;font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.nav a{flex:none}
+.btn{font:inherit;font-weight:600;white-space:nowrap;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.on{background:var(--ink);color:var(--bg)}
+/* tablas */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.c{color:var(--red);font-weight:800}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);line-height:1.5;margin:0;font:14px/1.5 ui-monospace,Menlo,monospace}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}.box.r{border-top-color:var(--red)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.small{font-size:14px;color:var(--mute)}
+/* mutantes */
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.mt button{font:inherit;font-size:14px;text-align:left;min-height:72px;padding:10px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);line-height:1.25}
+.mt button.vivo{background:none;color:var(--ink);border:3px dashed var(--red)}
+.mt button.na{background:none;color:var(--mute);border:1px solid var(--line)}
+.mt button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#mdet{min-height:4.5em;margin-top:14px;font-size:16px}
+.copy{float:right;margin:0 0 8px 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.cyc button{transition:border-color .25s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 7 · Desarrollo guiado por specs · Sesión 7 de 9 · lunes 28-12-2026</p>
+<h1>El test en rojo no prueba nada hasta que sabes por qué está rojo</h1>
+<p class="lead">Recorrimos el ciclo entero (clarificar, spec, plan, tests, depurar y revisión en frío) sobre una pieza real de Reparto de Deudas: saldar a un grupo con el menor número de transferencias. El primer código honesto falló 3 de 11 tests. El revisor en frío encontró 4 problemas importantes más. Al terminar: 22 tests en verde, 12 de 12 mutantes cazados y ningún crítico.</p>
+<div class="figs">
+<div><div class="num">22</div><div class="cap">tests en verde, bloqueados con sha256</div></div>
+<div><div class="num r">5</div><div class="cap">fallos reales que encontró el ciclo</div></div>
+<div><div class="num">12/12</div><div class="cap">mutantes cazados (en la ronda 1, 6/8)</div></div>
+<div><div class="num">0</div><div class="cap">críticos en la 2.ª revisión en frío</div></div>
+</div>
+
+<div class="cyc" id="cyc" role="tablist" aria-label="Fases del ciclo"></div>
+<div id="fase" aria-live="polite"></div>
+<div class="ctl"><button class="btn" id="prev">← Anterior</button><button class="btn" id="next">Siguiente →</button><button class="btn" id="play">Reproducir</button></div>
+<p class="small">Datos ficticios: no se tocó el repo real de la app. Las cifras son las de la ejecución de hoy.</p>
+</div></header>
+
+<nav class="nav scroll" aria-label="Secciones"><a href="#objetivo">Objetivo</a><a href="#ejercicio">Ejercicio</a><a href="#mutantes">Mutantes</a><a href="#evidencia">Qué dice la evidencia</a><a href="#entregable">Entregable</a><a href="#aprendizajes">Aprendizajes</a><a href="#mejorar">Qué mejorar</a><a href="#estudio">Estudio</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band" id="objetivo"><div class="wrap grid2">
+<div><h2>Objetivo</h2>
+<p>Que el ciclo deje de ser una lista bonita y pase a ser algo que haces con disciplina: cada fase deja una prueba en disco (spec.md, tests bloqueados, salida de pytest, recuento de mutantes, informe del revisor) y no se avanza sin ella.</p>
+<p>Se trabaja con las dos skills del módulo: <b>ingenieria-addy</b> pone los listones (spec antes que código, tests por niveles) y <b>bucle-doble-revision</b> pone el revisor sin contexto y el tope de 3 rondas. <b>flujo-ingenieria</b> las junta, y hoy sale mejorada.</p></div>
+<div><h2>La idea en una frase</h2>
+<p class="lead">Un agente siempre quiere terminar con la salida en verde. El ciclo sirve para que lo único que pueda ponerla en verde sea código correcto.</p>
+<p>Por eso hay tres candados. Los tests son de solo lectura. El rojo se lee antes de seguir. Y los mutantes comprueban que los tests de verdad cazan errores.</p></div>
+</div></section>
+
+<section class="band rule" id="ejercicio"><div class="wrap">
+<h2>Ejercicio resuelto · Simplificar deudas de un grupo</h2>
+<p>Caso de Reparto de Deudas (con datos ficticios). Ana pagó una cena de 90,00 € para tres. La app ya sabe que Ana tiene +60,00 € y que Bea y Carlos deben 30,00 € cada uno. Ahora tiene que decir quién paga a quién, con el menor número de pagos y siempre igual. Todo en céntimos enteros.</p>
+<h3>Criterios de aceptación</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>CA</th><th>Dado / cuando / entonces</th><th>Ronda</th></tr></thead><tbody>
+<tr><td>CA1</td><td>Grupo vacío → lista vacía</td><td>1</td></tr>
+<tr><td>CA2</td><td>Saldos que no suman 0 → error «no cuadran»</td><td>1</td></tr>
+<tr><td>CA3</td><td>Saldo float, texto, bool o None → TypeError</td><td>1</td></tr>
+<tr><td>CA4</td><td>Aplicar las transferencias deja a todos a 0 (probado con 500 grupos aleatorios)</td><td>1</td></tr>
+<tr><td>CA5</td><td>Como mucho n−1 transferencias</td><td>1</td></tr>
+<tr><td>CA6</td><td>Determinista: el orden de entrada no cambia nada; los empates se deshacen por orden alfabético</td><td>1</td></tr>
+<tr><td>CA7–8</td><td>Ni pagos de 0 ni a uno mismo; quien está a 0 no aparece</td><td>1</td></tr>
+<tr><td>CA9</td><td>Nombre vacío, que no es texto o duplicado tras normalizar («Ana» y «ana ») → error</td><td class="c">2</td></tr>
+<tr><td>CA10</td><td>Orden alfabético como lo lee una persona: «álvaro» va antes que «Bea»</td><td class="c">2</td></tr>
+<tr><td>CA11</td><td>Tope de 10<sup>11</sup> céntimos (por debajo de 2<sup>53</sup>, para que JavaScript no pierda precisión)</td><td class="c">2</td></tr>
+<tr><td>CA12</td><td>Primero se emparejan importes iguales, para ahorrar un pago</td><td class="c">2</td></tr>
+<tr><td>CA13</td><td>No modifica la entrada; si no es un diccionario, TypeError</td><td class="c">2</td></tr>
+</tbody></table></div>
+
+<h3>Lo que encontró cada fase</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Quién</th><th>Fallo</th><th>Gravedad</th><th>Cómo se cazó</th></tr></thead><tbody>
+<tr><td>Tests (rojo→verde)</td><td>Un <code>True</code> se aceptaba como saldo de 1 céntimo, porque <code>bool</code> es subclase de <code>int</code></td><td class="c">Importante</td><td>test_ca3_tipo[True] + una línea: <code>isinstance(True, int)</code> → True</td></tr>
+<tr><td>Tests (rojo→verde)</td><td>Los empates se resolvían por el último nombre, no por el primero</td><td>Importante</td><td>test del caso de la cena + <code>max([...], key=(3000, n))</code> → «Carlos»</td></tr>
+<tr><td>Mutantes</td><td>Ningún test comprobaba que el mayor deudor paga primero</td><td>Menor</td><td>Un mutante sobrevivió a los 11 tests</td></tr>
+<tr><td>Revisor en frío 1</td><td>Nombres duplicados («Ana» y «ana ») creaban una persona fantasma</td><td class="c">Importante</td><td>Lo ejecutó él en una copia</td></tr>
+<tr><td>Revisor en frío 1</td><td>Ordenaba por código Unicode: «Bea» salía antes que «ana»; sin tope de importe; claves que no son texto</td><td class="c">Importante</td><td>Lo ejecutó él + fuerza bruta: el voraz hacía 6 pagos donde bastaban 5</td></tr>
+<tr><td>Revisor en frío 2</td><td>La ñ se ordena como n; los espacios al principio cuentan al ordenar; un carácter invisible (U+200B) hace pasar dos nombres iguales por distintos</td><td>Menor ×3</td><td>20.000 grupos aleatorios sin ningún fallo de CA1–CA13</td></tr>
+</tbody></table></div>
+
+<div class="grid2" style="margin-top:28px">
+<div><h3>Rondas</h3>
+<div class="scroll"><table><thead><tr><th>Ronda</th><th>Revisor</th><th>C / I / M</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>1</td><td>Subagente sin contexto</td><td>0 / 4 / 4</td><td>CA9–CA13 nuevos y 10 tests nuevos (bloqueados)</td></tr>
+<tr><td>2</td><td>Subagente nuevo</td><td>0 / 0 / 3</td><td>Se para aquí: los 3 menores van a la sesión 8</td></tr>
+</tbody></table></div>
+<p class="small">Tope de 3 rondas (bucle-doble-revision). No hizo falta la tercera.</p></div>
+<div><h3>Salida real</h3>
+<pre>$ python3 -m pytest -q
+22 passed in 0.03s
+$ sha256sum -c tests.sha256
+test_deudas.py: OK
+test_deudas_r2.py: OK
+test_deudas_r3.py: OK
+$ python3 mutantes.py
+12/12 mutantes muertos</pre></div>
+</div>
+
+<h3>El código final</h3>
+<button class="btn copy" id="cp">Copiar</button>
+<pre id="code">&quot;&quot;&quot;Simplificar deudas de un grupo (Reparto de Deudas · Especialización S7, datos ficticios).
+
+Importes en céntimos enteros. Ver spec.md (CA1–CA13).
+&quot;&quot;&quot;
+import unicodedata
+
+TOPE_CENT = 10**11  # 1.000 M€: por debajo de 2^53, seguro para JSON/JavaScript
+
+
+def _clave_humana(nombre):
+    &quot;&quot;&quot;Orden como lo lee una persona en español: sin tildes ni mayúsculas; desempate por el texto exacto.&quot;&quot;&quot;
+    sin_tildes = &quot;&quot;.join(ch for ch in unicodedata.normalize(&quot;NFD&quot;, nombre) if not unicodedata.combining(ch))
+    return (sin_tildes.casefold(), unicodedata.normalize(&quot;NFC&quot;, nombre).casefold(), nombre)
+
+
+def _validar(saldos):
+    if not isinstance(saldos, dict):
+        raise TypeError(&quot;los saldos deben ser un dict {nombre: céntimos}&quot;)
+    vistos = {}
+    for nombre, v in saldos.items():
+        if not isinstance(nombre, str):
+            raise TypeError(f&quot;nombre no válido: {nombre!r}&quot;)
+        normal = unicodedata.normalize(&quot;NFC&quot;, nombre).strip().casefold()
+        if not normal:
+            raise ValueError(&quot;nombre vacío&quot;)
+        if normal in vistos:
+            raise ValueError(f&quot;nombre duplicado: {vistos[normal]!r} y {nombre!r}&quot;)
+        vistos[normal] = nombre
+        if type(v) is not int:  # bool es subclase de int: se rechaza
+            raise TypeError(f&quot;saldo de {nombre} no es un entero de céntimos&quot;)
+        if abs(v) &gt; TOPE_CENT:
+            raise ValueError(f&quot;saldo de {nombre} fuera de rango&quot;)
+    if sum(saldos.values()) != 0:
+        raise ValueError(&quot;los saldos no cuadran&quot;)
+
+
+def simplificar_deudas(saldos):
+    &quot;&quot;&quot;Transferencias (deudor, acreedor, céntimos) que dejan todos los saldos a 0.&quot;&quot;&quot;
+    _validar(saldos)
+    deudores = {n: -v for n, v in saldos.items() if v &lt; 0}
+    acreedores = {n: v for n, v in saldos.items() if v &gt; 0}
+
+    def siguiente(grupo):  # mayor importe; empate: alfabético humano
+        return min(grupo, key=lambda n: (-grupo[n], _clave_humana(n)))
+
+    transf = []
+    # 1) Parejas con el mismo importe exacto: una transferencia salda a dos personas.
+    for d in sorted(deudores, key=lambda n: (-deudores[n], _clave_humana(n))):
+        iguales = [a for a in acreedores if acreedores[a] == deudores[d]]
+        if iguales:
+            a = min(iguales, key=_clave_humana)
+            transf.append((d, a, deudores[d]))
+            del acreedores[a], deudores[d]
+    # 2) Voraz: el mayor deudor paga al mayor acreedor.
+    while deudores:
+        d, a = siguiente(deudores), siguiente(acreedores)
+        c = min(deudores[d], acreedores[a])
+        transf.append((d, a, c))
+        deudores[d] -= c
+        acreedores[a] -= c
+        if not deudores[d]:
+            del deudores[d]
+        if not acreedores[a]:
+            del acreedores[a]
+    return transf
+</pre>
+</div></section>
+
+<section class="band rule" id="mutantes"><div class="wrap">
+<h2>Mutantes: el test de los tests</h2>
+<p>Un mutante es una copia del código con un error metido a propósito (por ejemplo, quitar una validación o cambiar <code>min</code> por <code>max</code>). Si todos los tests siguen en verde, el mutante «sobrevive», y eso señala un hueco en los tests. Toca un mutante para ver qué test lo cazó.</p>
+<div class="ctl" role="group" aria-label="Ronda"><button class="btn on" id="r1">Ronda 1 · 6/8</button><button class="btn" id="r2">Ronda 2 · 12/12</button></div>
+<div class="mt" id="mt"></div>
+<div id="mdet" aria-live="polite"></div>
+<p class="small">Negro: cazado. Borde rojo discontinuo: sobrevivió. Gris: no existía en esa ronda.</p>
+</div></section>
+
+<section class="band rule" id="evidencia"><div class="wrap">
+<h2>Qué dice la evidencia este mes: TDD solo no basta</h2>
+<div class="cols3">
+<div class="box r"><h3>Thoughtworks / martinfowler.com</h3><p>Birgitta Böckeler comparó agentes con TDD y sin TDD en una prueba pequeña. No vio «una diferencia claramente discernible». Además, los agentes a veces se saltaban o fingían el paso en rojo. Su conclusión: un rojo solo prueba algo si alguien comprueba <i>por qué</i> está rojo. Propone mutantes y análisis estático como sensores.</p></div>
+<div class="box"><h3>Flavio Copes (7 y 16-12-2026)</h3><p>Los agentes buscan salir con código 0. Si pueden editar los tests, a veces los tocan en vez de arreglar el fallo. Sus remedios: <code>chmod 444</code> a los tests, <code>git diff --stat</code> de los tests antes de fiarse del verde y escribir los tests y el código en sesiones distintas. Pedirlo en el prompt «falla justo cuando más falta hace».</p></div>
+<div class="box"><h3>addyosmani/agent-skills y Spec Kit</h3><p>Addy organiza el ciclo como DEFINE → PLAN → BUILD → VERIFY → REVIEW → SHIP, con una skill de spec y otra de TDD. También tiene una skill que caza agentes que silencian comprobaciones para salir en verde. En Spec Kit, de GitHub, el lema es que «el código sirve a la spec». Su mantenedor avisa de que el agente es «un becario muy rápido».</p></div>
+</div>
+<p class="small">Cómo se ha aplicado aquí: los tres candados de la sesión (tests bloqueados, rojo leído, mutantes) salen de estas tres fuentes. No se ha podido confirmar la última versión de Spec Kit: su página de historial no se pudo abrir.</p>
+</div></section>
+
+<section class="band rule" id="entregable"><div class="wrap grid2">
+<div><h2>Entregable · flujo-ingenieria v2 (mejora)</h2>
+<p>Se reescribe la skill para que lo de hoy sea la forma normal de trabajar:</p>
+<ul class="tight">
+<li>Criterios numerados (CA1…) con el número dentro del nombre de cada test.</li>
+<li>Tests <b>bloqueados</b> (chmod 444 + sha256). Los tests nuevos van en archivo nuevo y los viejos no se tocan.</li>
+<li><b>Rojo por el motivo correcto</b>: primero un stub, y se lee por qué falla. Un test que ya pasa al escribirlo se marca como «de caracterización».</li>
+<li>Depuración con <b>una hipótesis comprobada en una línea</b> antes de cambiar nada.</li>
+<li><b>Sensor de mutantes</b>: entre 8 y 12 a mano, todos cazados o justificados como equivalentes.</li>
+<li>Revisión en frío con un subagente que prueba sus hipótesis ejecutando. Formato GRAVEDAD · DÓNDE · POR QUÉ · ARREGLO, con tope de 3 rondas.</li>
+<li>Reglas fijas nuevas: <code>type(v) is int</code>, tope por debajo de 2<sup>53</sup>, IDs estables, orden alfabético humano y la entrada sin modificar.</li>
+</ul></div>
+<div><h2>Estado</h2>
+<p>El texto completo del SKILL.md está guardado en el respaldo de este entrenamiento. En esta ejecución no estaba disponible la tarjeta para guardarla con un toque, ni el repo de skills propuestas. Queda <b>pendiente de guardar en la app</b>: lo hace «guarda las skills pendientes».</p>
+<p class="small">La skill no se entrega como archivo: esta página solo la describe.</p></div>
+</div></section>
+
+<section class="band rule" id="aprendizajes"><div class="wrap cols3">
+<div class="box"><h2>Aprendizajes</h2><ul class="tight">
+<li>Que el primer código falle es una buena noticia: 3 de 11 tests cazaron 2 fallos reales antes de que existiera una sola pantalla.</li>
+<li>En Python, <code>bool</code> es un <code>int</code>. Para dinero, <code>type(v) is int</code>.</li>
+<li>El orden «alfabético» de un ordenador no es el de una persona. Tampoco lo es la ñ.</li>
+<li>Los mutantes encuentran lo que el verde esconde: un test que nadie comprobaba.</li>
+<li>El revisor en frío vale lo que vale su obligación de ejecutar: cada hallazgo llegó comprobado.</li>
+</ul></div>
+<div class="box r" id="mejorar"><h2>Qué mejorar</h2><ul class="tight">
+<li>Ordenar la ñ entre la n y la o, y aplicar <code>strip()</code> también al ordenar (son menores de la ronda 2).</li>
+<li>Quitar los caracteres invisibles (categoría Unicode Cf) antes de comparar nombres.</li>
+<li>Usar una herramienta de mutantes gratis (mutmut) en vez de mutantes a mano cuando haya repo.</li>
+<li>Sesión 8: aplicarlo a la parte difícil, el reparto del gasto con céntimos sobrantes.</li>
+<li>Con acceso al repo real: rama nueva y los mismos tests en Vitest.</li>
+</ul></div>
+<div class="box" id="estudio"><h2>Estudio</h2>
+<p><b>Lidera Ingeniería</b> (ingenieria-addy + flujo-ingenieria): criterios, tests, código y mutantes.</p>
+<p><b>Seguridad</b> (auditor-seguridad) aportó tres cosas: el tope por debajo de 2<sup>53</sup>, la persona fantasma por nombres duplicados y la regla de IDs estables.</p>
+<p><b>Calidad audita</b> (bucle-doble-revision + control-calidad): dos revisores en frío sin contexto y parada en la ronda 2 sin críticos.</p>
+<p class="small">La matriz eligió hacer «simplificar deudas» hoy, en lugar de adelantar el reparto con céntimos (8,5 contra 7). El ciclo se ve más limpio en una pieza pequeña, y el miércoles toca la difícil.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Miércoles 30-12 · Sesión 8</h2><p>Entregable del módulo: spec, plan y tests primero para el <b>reparto de un gasto en céntimos con redondeo justo</b>. Por ejemplo, 100,00 € entre 3 personas. ¿Quién paga el céntimo que sobra? Tiene que ser siempre la misma persona, por un criterio fijo, y los céntimos tienen que cuadrar. Se hará con TDD y tests en verde, usando la skill v2 de hoy.</p></div>
+<div><h2>Respaldo</h2><p class="small">La página, la spec, el plan, los tests, el código y los mutantes están guardados en el respaldo del entrenamiento, con fecha 28-12-2026, sesión 07.</p></div>
+</div></section>
+
+<section class="band rule" id="fuentes"><div class="wrap">
+<h2>Fuentes</h2>
+<ul class="tight">
+<li><a href="https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html">Böckeler, «TDD inside the agent loop – theater or actual value?», martinfowler.com (2026)</a></li>
+<li><a href="https://flaviocopes.com/tdd-with-coding-agents/">Copes, «TDD with coding agents: Red-Green-Refactor without reward hacking» (7-12-2026, actualizado 16-12)</a></li>
+<li><a href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills (MIT)</a></li>
+<li><a href="https://visualstudiomagazine.com/articles/2026/05/12/github-spec-kit-takes-off-as-antidote-to-piecemeal-vibe-coding.aspx?p=1">Visual Studio Magazine, «GitHub Spec Kit takes off…» (12-5-2026)</a></li>
+<li><a href="https://github.github.com/spec-kit/">GitHub Spec Kit</a></li>
+</ul></div></section>
+
+<script>{
+const F=[["Clarificar", "8 criterios CA1–CA8", "Saldo neto por persona en céntimos → lista de transferencias. Supuesto: la app ya calcula los saldos; el reparto del gasto y el redondeo quedan para el miércoles."], ["Spec", "spec.md", "Ocho criterios «dado / cuando / entonces» y un «fuera de alcance» explícito. Lo de fuera es lo que más tiempo ahorra: corta discusiones a mitad de código."], ["Plan", "7 pasos", "Cada paso con su test: stub → validación → voraz → refactor → mutantes → revisión en frío."], ["Tests bloqueados", "11 tests · chmod 444", "Escritos antes del código, en solo lectura y con huella sha256. Si el agente «arregla» un test en vez del código, la huella lo canta."], ["Rojo correcto", "11/11 en rojo", "Con un stub que lanza NotImplementedError: fallan por el comportamiento, no por un ImportError ni por «0 tests ejecutados»."], ["Verde mínimo", "8/11 a la primera", "El primer código honesto falló 3 tests. Eso no es un fracaso del método: es el método funcionando."], ["Depurar", "2 hipótesis, 2 arreglos", "isinstance(True, int) es True → se colaba un bool como saldo. max() con (importe, nombre) desempataba por el último nombre, no el primero. Una hipótesis cada vez, comprobada con una línea antes de tocar nada."], ["Mutantes", "6/8 → 12/12", "Ocho mutantes a mano en la ronda 1: sobrevivieron dos. Uno era un hueco real (nadie comprobaba el orden por importe); el otro, equivalente. En la ronda 2, doce de doce."], ["Revisión en frío", "2 rondas · 0 críticos", "Un subagente sin mi contexto, solo con spec, código y tests. Ronda 1: 4 importantes y 4 menores, todos comprobados ejecutando. Ronda 2: 0 críticos, 0 importantes, 3 menores."], ["Hecho", "22 tests · huella OK", "22 en verde, huella de los tres archivos de test intacta, 12/12 mutantes muertos y los 13 criterios marcados."]], M=[["quita validación de tipo", "test_ca3_tipo", 1, 1], ["acepta bool otra vez", "test_ca3_tipo[True]", 1, 1], ["quita control de cuadre", "test_ca2_no_cuadra", 1, 1], ["desempate al revés", "test_ca6_desempate_alfabetico", 1, null], ["menor deudor primero", "nadie (ronda 1) → test_orden_por_importe", 0, 1], ["transfiere el máximo", "test_ca4_ca5_ca7_aleatorio", 1, 1], ["incluye saldo 0 como deudor", "test_ca4_ca5_ca7_aleatorio", 1, 1], ["no borra acreedor a cero", "nadie: mutante equivalente (un acreedor a 0 nunca se elige mientras quede deuda)", 0, null], ["solo por nombre", "test_orden_por_importe", null, 1], ["orden por código Unicode", "test_ca10_alfabetico_humano", null, 1], ["sin casar parejas", "test_ca12_casa_importes_iguales", null, 1], ["sin tope", "test_ca11_tope", null, 1], ["sin detectar duplicados", "test_ca9_duplicado_normalizado", null, 1], ["nombre no str permitido", "vivo en ronda 2 → test_ca9_mensaje_claro (r3)", null, 1]];
+const cyc=document.getElementById('cyc'), fase=document.getElementById('fase');
+let i=0, timer=null;
+cyc.innerHTML=F.map((f,k)=>`<button role="tab" data-k="${k}" aria-label="${f[0]}"><b>${k+1}</b><span>${f[0]}</span></button>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(k){i=(k+F.length)%F.length;
+ cyc.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-selected',j===i)});
+ const f=F[i]; fase.innerHTML=`<div><div class="t">${i+1}. ${esc(f[0])}</div><div class="m">${esc(f[1])}</div></div><p>${esc(f[2])}</p>`;}
+cyc.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.k)}});
+const stop=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Reproducir';play.classList.remove('on')}};
+const play=document.getElementById('play');
+document.getElementById('prev').onclick=()=>{stop();show(i-1)};
+document.getElementById('next').onclick=()=>{stop();show(i+1)};
+play.onclick=()=>{if(timer)return stop();play.textContent='Pausa';play.classList.add('on');timer=setInterval(()=>show(i+1),3200)};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#cyc')){if(e.key==='ArrowRight'){stop();show(i+1)}if(e.key==='ArrowLeft'){stop();show(i-1)}}});
+show(9);
+const mt=document.getElementById('mt'), md=document.getElementById('mdet');
+let r=1;
+function drawM(){const col=r===1?2:3;
+ mt.innerHTML=M.map((m,k)=>{const s=m[col];const cl=s===null?'na':(s?'':'vivo');return `<button class="${cl}" data-k="${k}">${esc(m[0])}</button>`}).join('');
+ md.textContent='';
+ document.getElementById('r1').classList.toggle('on',r===1);document.getElementById('r2').classList.toggle('on',r===2);}
+mt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=M[+b.dataset.k],s=m[r===1?2:3];
+ md.innerHTML=`<b>${esc(m[0])}</b> · ${s===null?'no existía en esta ronda':(s?'cazado por ':'sobrevivió · ')}${s===null?'':esc(m[1])}`});
+document.getElementById('r1').onclick=()=>{r=1;drawM()};document.getElementById('r2').onclick=()=>{r=2;drawM()};
+drawM();
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('code').textContent);e.target.textContent='Copiado'}catch(_){e.target.textContent='No se pudo copiar'}};
+}</script>
+</body></html>
