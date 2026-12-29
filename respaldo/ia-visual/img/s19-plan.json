@@ -1,0 +1,105 @@
+{
+ "tam": [
+  1080,
+  1920
+ ],
+ "fps": 24,
+ "golpe_origen": 34,
+ "variantes": {
+  "bien": {
+   "cajas": {
+    "titulo": [
+     108,
+     300,
+     840,
+     260
+    ],
+    "sub": [
+     108,
+     580,
+     840,
+     70
+    ]
+   },
+   "intro_fotogramas": 0,
+   "desde_origen": 29,
+   "nota": "Empieza con la mano ya en marcha; golpe y sonido antes de medio segundo; texto en la zona segura."
+  },
+  "lento": {
+   "cajas": {
+    "titulo": [
+     108,
+     300,
+     840,
+     260
+    ],
+    "sub": [
+     108,
+     580,
+     840,
+     70
+    ]
+   },
+   "intro_fotogramas": 0,
+   "desde_origen": 0,
+   "nota": "Mismo plano desde el principio: un segundo de banco vacío antes de que pase nada."
+  },
+  "tapado": {
+   "cajas": {
+    "titulo": [
+     300,
+     1560,
+     760,
+     230
+    ],
+    "sub": [
+     300,
+     1800,
+     760,
+     70
+    ]
+   },
+   "intro_fotogramas": 0,
+   "desde_origen": 29,
+   "nota": "Igual que el bueno, pero el texto cae abajo a la derecha, debajo de los botones y el pie de la app."
+  },
+  "intro": {
+   "cajas": {
+    "titulo": [
+     108,
+     300,
+     840,
+     260
+    ],
+    "sub": [
+     108,
+     580,
+     840,
+     70
+    ]
+   },
+   "intro_fotogramas": 24,
+   "desde_origen": 29,
+   "nota": "Un segundo de cartela con el nombre de la serie antes de la acción."
+  },
+  "plano": {
+   "cajas": {
+    "titulo": [
+     108,
+     300,
+     840,
+     260
+    ],
+    "sub": [
+     108,
+     580,
+     840,
+     70
+    ]
+   },
+   "intro_fotogramas": 0,
+   "desde_origen": 29,
+   "nota": "El bueno, pero etalonado plano y con el texto gris: se mueve, pero no destaca en el feed."
+  }
+ }
+}

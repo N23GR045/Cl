@@ -1,0 +1,98 @@
+{
+ "bien": {
+  "clip": "s19-bien.mp4",
+  "fps": 24.0,
+  "t_mov": 0.041666666666666664,
+  "energia_1s": 14.55,
+  "contraste_f0": 0.78,
+  "t_sonido": 0.2,
+  "texto_fuera": {},
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": true,
+   "texto_en_zona_segura": true
+  },
+  "veredicto": "gancho"
+ },
+ "lento": {
+  "clip": "s19-lento.mp4",
+  "fps": 24.0,
+  "t_mov": 1.125,
+  "energia_1s": 0.02,
+  "contraste_f0": 0.78,
+  "t_sonido": 1.41,
+  "texto_fuera": {},
+  "pruebas": {
+   "arranca_en_marcha": false,
+   "se_mueve_el_primer_segundo": false,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": false,
+   "texto_en_zona_segura": true
+  },
+  "veredicto": "falla: arranca_en_marcha, se_mueve_el_primer_segundo, suena_antes_de_medio_segundo"
+ },
+ "tapado": {
+  "clip": "s19-tapado.mp4",
+  "fps": 24.0,
+  "t_mov": 0.041666666666666664,
+  "energia_1s": 14.13,
+  "contraste_f0": 0.78,
+  "t_sonido": 0.2,
+  "texto_fuera": {
+   "titulo": [
+    "TikTok",
+    "Reels",
+    "Shorts"
+   ],
+   "sub": [
+    "TikTok",
+    "Reels",
+    "Shorts"
+   ]
+  },
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": true,
+   "texto_en_zona_segura": false
+  },
+  "veredicto": "falla: texto_en_zona_segura"
+ },
+ "intro": {
+  "clip": "s19-intro.mp4",
+  "fps": 24.0,
+  "t_mov": 1.0,
+  "energia_1s": 10.73,
+  "contraste_f0": 0.725,
+  "t_sonido": 1.2,
+  "texto_fuera": {},
+  "pruebas": {
+   "arranca_en_marcha": false,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": false,
+   "texto_en_zona_segura": true
+  },
+  "veredicto": "falla: arranca_en_marcha, suena_antes_de_medio_segundo"
+ },
+ "plano": {
+  "clip": "s19-plano.mp4",
+  "fps": 24.0,
+  "t_mov": 0.041666666666666664,
+  "energia_1s": 13.08,
+  "contraste_f0": 0.525,
+  "t_sonido": 0.2,
+  "texto_fuera": {},
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": false,
+   "suena_antes_de_medio_segundo": true,
+   "texto_en_zona_segura": true
+  },
+  "veredicto": "falla: destaca_en_el_feed"
+ }
+}
