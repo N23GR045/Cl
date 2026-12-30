@@ -1,0 +1,86 @@
+{
+ "fotograma_inventado": 321,
+ "movimiento": 17.9,
+ "versiones": {
+  "V1_vertical_27s": {
+   "antes": {
+    "seg": 27.33,
+    "fotogramas": 656,
+    "distintos": 496,
+    "distintos_por_seg": 18.1,
+    "nitidez": 391.2,
+    "mbps": 1.25,
+    "mb": 4.28
+   },
+   "después": {
+    "seg": 27.33,
+    "fotogramas": 656,
+    "distintos": 655,
+    "distintos_por_seg": 24.0,
+    "nitidez": 394.1,
+    "mbps": 1.71,
+    "mb": 5.85
+   }
+  },
+  "V2_vertical_12s": {
+   "antes": {
+    "seg": 12.1,
+    "fotogramas": 288,
+    "distintos": 217,
+    "distintos_por_seg": 17.9,
+    "nitidez": 233.0,
+    "mbps": 1.22,
+    "mb": 1.84
+   },
+   "después": {
+    "seg": 12.1,
+    "fotogramas": 288,
+    "distintos": 286,
+    "distintos_por_seg": 23.6,
+    "nitidez": 228.9,
+    "mbps": 1.66,
+    "mb": 2.51
+   }
+  },
+  "V3_horizontal_27s": {
+   "antes": {
+    "seg": 27.33,
+    "fotogramas": 656,
+    "distintos": 514,
+    "distintos_por_seg": 18.8,
+    "nitidez": 725.1,
+    "mbps": 1.33,
+    "mb": 4.55
+   },
+   "después": {
+    "seg": 27.33,
+    "fotogramas": 656,
+    "distintos": 654,
+    "distintos_por_seg": 23.9,
+    "nitidez": 725.5,
+    "mbps": 1.55,
+    "mb": 5.29
+   }
+  },
+  "V4_feed_4x5_27s": {
+   "antes": {
+    "seg": 27.33,
+    "fotogramas": 656,
+    "distintos": 537,
+    "distintos_por_seg": 19.6,
+    "nitidez": 138.9,
+    "mbps": 1.49,
+    "mb": 5.09
+   },
+   "después": {
+    "seg": 27.33,
+    "fotogramas": 656,
+    "distintos": 655,
+    "distintos_por_seg": 24.0,
+    "nitidez": 139.3,
+    "mbps": 1.86,
+    "mb": 6.37
+   }
+  }
+ }
+}
