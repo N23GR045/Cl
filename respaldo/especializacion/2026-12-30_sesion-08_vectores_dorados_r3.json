@@ -1,0 +1,110 @@
+[
+ {
+  "total": 100,
+  "pesos": {
+   "Ana": 1,
+   "Bea": 1,
+   "Carlos": 1
+  },
+  "gasto_id": "h1",
+  "historial": {
+   "Ana": 2,
+   "Bea": 0,
+   "Carlos": 1
+  },
+  "partes": {
+   "Ana": 33,
+   "Bea": 34,
+   "Carlos": 33
+  }
+ },
+ {
+  "total": -100,
+  "pesos": {
+   "Ana": 1,
+   "Bea": 1,
+   "Carlos": 1
+  },
+  "gasto_id": "h2",
+  "historial": {
+   "Ana": 1,
+   "Bea": 0,
+   "Carlos": 0
+  },
+  "partes": {
+   "Ana": -34,
+   "Bea": -33,
+   "Carlos": -33
+  }
+ },
+ {
+  "total": -200,
+  "pesos": {
+   "Ana": 1,
+   "Bea": 1,
+   "Carlos": 1
+  },
+  "gasto_id": "h3",
+  "historial": {
+   "Ana": -1,
+   "Bea": 0,
+   "Carlos": 1
+  },
+  "partes": {
+   "Ana": -66,
+   "Bea": -67,
+   "Carlos": -67
+  }
+ },
+ {
+  "total": 1003,
+  "pesos": {
+   "Íker": 2,
+   "Lúa": 3,
+   "Dani": 2,
+   "Eva": 1
+  },
+  "gasto_id": "h4",
+  "historial": {
+   "Lúa": 4
+  },
+  "partes": {
+   "Íker": 251,
+   "Lúa": 376,
+   "Dani": 251,
+   "Eva": 125
+  }
+ },
+ {
+  "total": 7,
+  "pesos": {
+   "ΣΊΣΥΦΟΣ": 1,
+   "Ángela": 1,
+   "👩‍💻 Ana": 1
+  },
+  "gasto_id": "h5",
+  "historial": null,
+  "partes": {
+   "ΣΊΣΥΦΟΣ": 3,
+   "Ángela": 2,
+   "👩‍💻 Ana": 2
+  }
+ },
+ {
+  "total": -91285468805,
+  "pesos": {
+   "Ana": 972159,
+   "Bea": 4116,
+   "Carlos": 23725
+  },
+  "gasto_id": "h6",
+  "historial": {
+   "Bea": -3
+  },
+  "partes": {
+   "Ana": -88743990068,
+   "Bea": -375730990,
+   "Carlos": -2165747747
+  }
+ }
+]

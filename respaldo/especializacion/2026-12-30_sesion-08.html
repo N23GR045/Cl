@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Especialización · Sesión 8 — Céntimos con redondeo justo</title>
+<meta name="claude:search" content="Sesión de formación sobre desarrollo guiado por especificaciones aplicado al dinero: repartir un gasto en céntimos con el método del resto mayor, desempate justo con historial y reembolsos simétricos. Incluye una calculadora de reparto interactiva, una simulación de 300 gastos que compara tres reglas de desempate y un tablero de 31 mutantes. Ficha técnica en blanco, negro y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+p{max-width:70ch}
+.rule{border-top:1px solid var(--line)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:24px}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+/* ciclo */
+.cyc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.cyc button{font:inherit;color:var(--ink);background:none;border:0;border-top:8px solid var(--line);padding:8px 2px 4px;text-align:left;cursor:pointer;min-height:64px;font-size:13px;line-height:1.2}
+.cyc button b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(18px,2.4vw,28px);font-variant-numeric:tabular-nums}
+.cyc button.done{border-top-color:var(--ink)}.cyc button.on{border-top-color:var(--red)}.cyc button.on b{color:var(--red)}
+.cyc button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.cyc button span{display:none}}
+#fase{min-height:11em;margin-top:18px;display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){#fase{grid-template-columns:300px minmax(0,1fr)}}
+#fase .t{font-stretch:112%;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.05}
+#fase .m{color:var(--red);font-weight:600;margin-top:6px}
+#fase p{margin:0;font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.nav a{flex:none}
+.btn{font:inherit;font-weight:600;white-space:nowrap;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.on{background:var(--ink);color:var(--bg)}
+/* tablas */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.c{color:var(--red);font-weight:800}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);line-height:1.5;margin:0;font:14px/1.5 ui-monospace,Menlo,monospace}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}.box.r{border-top-color:var(--red)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.small{font-size:14px;color:var(--mute)}
+.calc{display:grid;gap:18px 40px;grid-template-columns:minmax(0,1fr);margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
+@media(min-width:860px){.calc{grid-template-columns:340px minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.bar .tr{height:34px;background:var(--panel);position:relative}
+.bar .fl{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .x{position:absolute;top:0;bottom:0;width:6px;background:var(--red)}
+.bar b{font-stretch:112%;font-size:20px;text-align:right}
+.bar small{display:block;font-size:13px;color:var(--mute);text-align:right;font-weight:400}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.05}
+.sim{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:860px){.sim{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sim h3{margin:0 0 8px}
+.sim .bar{grid-template-columns:4.5em minmax(0,1fr) 3em}
+.sim .bar .tr{height:24px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:2px solid var(--ink)}.tag.r{border-color:var(--red);color:var(--red)}
+/* mutantes */
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.mt button{font:inherit;font-size:14px;text-align:left;min-height:72px;padding:10px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);line-height:1.25}
+.mt button.vivo{background:none;color:var(--ink);border:3px dashed var(--red)}
+.mt button.na{background:none;color:var(--mute);border:1px solid var(--line)}
+.mt button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#mdet{min-height:4.5em;margin-top:14px;font-size:16px}
+.copy{float:right;margin:0 0 8px 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.cyc button{transition:border-color .25s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band top"><div class="wrap">
+<p class="kick">Especialización · Módulo 7 · Desarrollo guiado por specs · Sesión 8 de 9 · miércoles 30-12-2026</p>
+<h1>El céntimo que sobra no puede tocarle siempre a Ana</h1>
+<p class="lead">Entregable del módulo: spec, plan y tests primero para repartir un gasto de Reparto de Deudas en céntimos, con redondeo justo. El código pasó los 43 tests a la primera, y aun así el revisor en frío le encontró 5 problemas importantes. Al terminar: 80 tests en verde, 31 de 31 mutantes cazados y el mismo resultado en Python y en JavaScript.</p>
+<div class="figs">
+<div><div class="num">80</div><div class="cap">tests en verde (3 archivos, huella sha256)</div></div>
+<div><div class="num r">13</div><div class="cap">fallos que encontró la revisión en frío con todo en verde</div></div>
+<div><div class="num">31/31</div><div class="cap">mutantes cazados</div></div>
+<div><div class="num">12/12</div><div class="cap">vectores dorados iguales en JS</div></div>
+</div>
+
+<div class="calc" id="calc">
+<form id="f" novalidate>
+<label for="tot">Importe del gasto (€, admite negativo para un reembolso)</label><input id="tot" inputmode="decimal" value="100,00" autocomplete="off">
+<label for="per">Personas y peso (nombre peso, separados por comas)</label><input id="per" value="Ana 1, Bea 1, Carlos 1" autocomplete="off">
+<label for="gid">Identificador del gasto</label><input id="gid" value="gasto-0001" autocomplete="off">
+<label for="reg">Desempate cuando los restos empatan</label>
+<select id="reg"><option value="h">Historial, luego sorteo (el código)</option><option value="s">Solo sorteo SHA-256</option><option value="p">El primero de la lista (error típico)</option></select>
+<div class="ctl"><button class="btn on" id="add" type="button">Apuntar y pasar al siguiente</button><button class="btn" id="rst" type="button">Reiniciar historial</button></div>
+</form>
+<div>
+<div class="big" id="res" aria-live="polite">Calculando…</div>
+<p class="small" id="why"></p>
+<div class="bars" id="bars"></div>
+<p class="small">En negro, la parte entera; en rojo, el céntimo extra. A la derecha, cuántos extras lleva cada uno. Todo se calcula en enteros (BigInt), igual que en la app. Datos ficticios.</p>
+</div></div>
+</div></header>
+
+<nav class="nav scroll" aria-label="Secciones"><a href="#objetivo">Objetivo</a><a href="#ejercicio">Ejercicio</a><a href="#simulacion">300 gastos</a><a href="#rondas">Rondas</a><a href="#mutantes">Mutantes</a><a href="#evidencia">Fuentes de hoy</a><a href="#entregable">Entregable</a><a href="#aprendizajes">Aprendizajes</a><a href="#mejorar">Qué mejorar</a><a href="#estudio">Estudio</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band" id="objetivo"><div class="wrap grid2">
+<div><h2>Objetivo</h2>
+<p>Aplicar el ciclo de la sesión 7 (clarificar, spec, plan, tests bloqueados, rojo, verde, mutantes y revisión en frío) a la parte de Reparto de Deudas donde más fácil es equivocarse: dividir un importe entre personas sin perder ni inventar un céntimo.</p>
+<p>Se usaron las skills <b>flujo-ingenieria v2</b> (el ciclo), <b>ingenieria-addy</b> (los listones de calidad), <b>bucle-doble-revision</b> (el revisor sin contexto, con un máximo de 3 rondas) y <b>threat-model-fintech</b> como lente para el dinero.</p></div>
+<div><h2>La idea en una frase</h2>
+<p class="lead">Repartir bien no es solo que las partes sumen el total. También hay que decidir a quién le toca el céntimo que sobra, y que no le toque siempre a la misma persona.</p>
+<p>El miércoles pasado apunté «siempre la misma persona, por un criterio fijo». Fue el primer error que corrigió la spec. «Determinista» significa que la misma entrada da siempre el mismo resultado. No significa que el céntimo le toque siempre al mismo.</p></div>
+</div></section>
+
+<section class="band rule" id="ejercicio"><div class="wrap">
+<h2>Ejercicio resuelto · 100,00 € de taxi entre Ana, Bea y Carlos</h2>
+<div class="grid2">
+<div>
+<h3>1 · Clarificar: cuatro decisiones antes de escribir nada</h3>
+<table class="stack"><thead><tr><th>Pregunta</th><th>Decisión</th></tr></thead><tbody>
+<tr><td>¿Quién paga el céntimo que sobra?</td><td>Método del resto mayor (Hamilton, 1792). Primero la parte entera de cada uno. Los céntimos que faltan van a los restos más grandes.</td></tr>
+<tr><td>¿Y si los restos empatan?</td><td>Va a quien menos extras lleva. Sin historial, a un sorteo SHA-256 por gasto y persona. Nunca al primero de la lista.</td></tr>
+<tr><td>¿Y los reembolsos?</td><td>Simetría: repartir(−t) = −repartir(t). El céntimo de más que se devuelve va a quien más extras ha pagado.</td></tr>
+<tr><td>¿En qué tipo?</td><td>Solo int de céntimos. Nada de float, tampoco en JavaScript, donde se usa BigInt.</td></tr>
+</tbody></table>
+<h3>2 · Spec: 20 criterios en 3 rondas</h3>
+<p>En la ronda 1 salieron 11 criterios: suma exacta, cuota, resto mayor, determinismo, rotación, historial, simetría, validación, importes exactos, integración con <code>simplificar_deudas</code> y la paradoja de Alabama. En la ronda 2 la revisión en frío añadió 8 más y en la ronda 3, uno más. Dos tests de la ronda 1 se tocaron, y en los dos casos por un cambio de spec que quedó apuntado en spec.md, no para que pasara el código.</p>
+<h3>3 · Plan: 9 cortes finos</h3>
+<p>Validación → núcleo de Hamilton con enteros → sorteo → historial → negativos → importes → saldos e integración → Alabama → mutantes y revisión en frío.</p>
+</div>
+<div>
+<h3>4 · El núcleo, tal como quedó</h3>
+<button class="btn copy" id="cp" type="button">Copiar</button>
+<pre id="code">def repartir(total, pesos, gasto_id, historial=None):
+    """{persona: céntimos} que suman exactamente `total`."""
+    _validar(total, pesos, gasto_id, historial)
+    h = {_normal(k): v for k, v in (historial or {}).items()}
+    if total &lt; 0:
+        # Reembolso: el céntimo de más que se devuelve va a
+        # quien MÁS extras lleva (historial invertido).
+        inv = {k: -v for k, v in h.items()}
+        return {p: -v for p, v in
+                _hamilton(-total, pesos, gasto_id, inv).items()}
+    return _hamilton(total, pesos, gasto_id, h)
+
+
+def _hamilton(total, pesos, gasto_id, h):
+    W = sum(pesos.values())
+    partes, restos = {}, {}
+    for p, w in pesos.items():
+        partes[p], restos[p] = divmod(total * w, W)
+    faltan = total - sum(partes.values())
+    orden = sorted(pesos, key=lambda p: (
+        -restos[p],                  # 1) el resto mayor manda
+        h.get(_normal(p), 0),        # 2) quien menos extras lleva
+        _sorteo(gasto_id, p)))       # 3) SHA-256(gasto, persona)
+    for p in orden[:faltan]:
+        partes[p] += 1
+    return partes</pre>
+<p class="small">El archivo completo tiene 180 líneas, con validación, importes exactos, saldos y extras con signo. Está en el respaldo.</p>
+</div></div></div></section>
+
+<section class="band rule" id="simulacion"><div class="wrap">
+<h2>300 gastos de 1,00 € entre tres: la regla de desempate lo decide todo</h2>
+<p>En cada gasto sobra 1 céntimo y los tres restos empatan. Las barras cuentan cuántas veces pagó cada persona el céntimo extra. Se calcula en directo en esta página con el mismo algoritmo.</p>
+<div class="sim" id="sim"></div>
+<p class="small">Con el primero de la lista, Ana paga 3 € de más al año sin saber por qué. Con el sorteo, el reparto queda cerca de un tercio para cada uno, pero sin cota. Con el historial, la diferencia nunca pasa de 1 céntimo, y lo prueban 300 secuencias aleatorias con signo mixto.</p>
+</div></section>
+
+<section class="band rule" id="rondas"><div class="wrap">
+<h2>Tres rondas: «en verde» no es «correcto»</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Ronda</th><th>Tests</th><th>Qué encontró</th><th>Qué cambió</th></tr></thead><tbody>
+<tr><td>1 · TDD</td><td>43 en rojo con el stub → 43 en verde a la primera</td><td>Mutantes 17/18. Sobrevivió «float en vez de enteros», porque ningún test pasaba de 2^53.</td><td>Nada todavía. El verde a la primera fue la señal de alarma.</td></tr>
+<tr><td>2 · Revisión en frío</td><td>65</td><td><span class="c">5 importantes</span>: saldos() no agrupaba «Ana» con «ana»; los reembolsos premiaban a quien ya había ganado; saldos() no reproducía lo que vio el usuario; el float en JS; casefold no existe en JS. Además, 3 menores.</td><td>Extras con signo, saldos_de_partes (se guarda el reparto ya calculado), lower() portable, filtro de caracteres invisibles y BigInt.</td></tr>
+<tr><td>3 · Segunda revisión</td><td>80</td><td><span class="c">1 importante</span>: saldos_de_partes aceptaba gastos repetidos y partes incoherentes (un gasto de 0 € que movía 5 €). Además, 4 menores: la cota de CA14 solo vale a partes iguales, Unicode sin asignar, ZWJ y pocos vectores dorados.</td><td>Validación de cada gasto guardado, rechazo de Cn y Co, ZWJ y ZWNJ permitidos, y 6 vectores dorados nuevos con historial.</td></tr>
+</tbody></table></div>
+<h3>El incidente del día</h3>
+<p>El primer sensor de mutantes se detuvo a mitad de ejecución por un texto mal copiado y <b>dejó el código mutado en disco</b>: faltaba la comprobación de que los importes cuadraran y el signo de los extras. Lo cazaron los propios tests: aparecieron fallos que no tocaban. Ahora el script comprueba todos los textos antes de tocar el archivo y lo restaura en un <code>finally</code>, y una comparación con la copia buena confirma que el código terminó intacto.</p>
+</div></section>
+
+<section class="band rule" id="mutantes"><div class="wrap">
+<h2>31 mutantes, 31 cazados</h2>
+<p>Cada casilla es un error plantado a propósito. Toca una para ver qué cambia.</p>
+<div class="mt" id="mt"></div>
+<div id="mdet" aria-live="polite"></div>
+</div></section>
+
+<section class="band rule" id="evidencia"><div class="wrap grid2">
+<div><h2>Lo que dicen las fuentes de este mes</h2>
+<ul class="tight">
+<li>El artículo de dev genius del 17-8-2026 recupera la regla que Hamilton escribió en 1792 para repartir escaños y la aplica a los céntimos. Para los empates propone «quedarse con el que va primero en la lista». Es justo lo que hoy se descarta, porque así el céntimo le toca siempre al mismo.</li>
+<li>Betterment usa el mismo método del resto mayor con enteros. Admite que el orden de los empates «no es determinista» con <code>sort_by</code> de Ruby, que es el problema contrario.</li>
+<li>El informe técnico de arXiv sobre desarrollo guiado por specs distingue tres niveles: spec primero, spec anclada y spec como fuente. Su regla de oro es usar «el mínimo rigor que elimine la ambigüedad». Aquí estamos en spec anclada: spec.md y los tests evolucionan juntos.</li>
+<li>Agent Skills pasó el 22-10-2026 a la Agentic AI Foundation, bajo la Linux Foundation, con más de 70 plataformas integradas. La skill de hoy sigue ese estándar y es portable.</li>
+</ul></div>
+<div><h2>Herramientas de hoy</h2>
+<ul class="tight">
+<li><b>Hypothesis 6.179</b> (gratis): propiedades con semilla fija para que el resultado sea reproducible. Encontró sola el caso de ids repetidos de la ronda 3.</li>
+<li><b>Subagente revisor</b> sin contexto: hizo su propio port a JS y probó 3000 casos aleatorios.</li>
+<li><b>Node + BigInt</b>: port mínimo que reproduce 12 de 12 vectores dorados.</li>
+<li>No se usaron Supabase, Sentry ni PostHog: hoy no había datos ni despliegue. El RLS y la observabilidad quedan para cuando el reparto entre en la app.</li>
+</ul></div>
+</div></section>
+
+<section class="band rule" id="entregable"><div class="wrap grid2">
+<div><h2>Entregable · skill nueva «dinero-en-centimos»</h2>
+<p>Recoge en 7 reglas lo aprendido hoy, para cualquier código que divida dinero: Reparto de Deudas, Mi Calendario Laboral, facturas o propinas.</p>
+<ul class="tight">
+<li>Solo enteros de céntimos, con comprobación estricta de tipo.</li>
+<li>Método del resto mayor y, para los empates, historial y después sorteo.</li>
+<li>Reembolsos simétricos con extras con signo.</li>
+<li>Guardar el reparto ya calculado y validarlo al leerlo.</li>
+<li>Topes, y BigInt en JS.</li>
+<li>Nombres portables: NFC, trim, lower y rechazo de Cc, Cf, Cs, Cn y Co.</li>
+<li>Tests mínimos: propiedades, números grandes, Alabama, vectores dorados y un sensor de mutantes con <code>finally</code>.</li>
+</ul>
+<p class="small">La skill se entrega como propuesta para guardar en la app, no como archivo descargable.</p></div>
+<div><h2>Estado</h2>
+<p><span class="tag">Hecho</span> spec.md (20 criterios), plan.md, 3 archivos de tests bloqueados, reparto.py, reparto.mjs, vectores dorados y mutantes.</p>
+<p><span class="tag r">Pendiente</span> Llevarlo al repo real de Reparto de Deudas en una rama nueva. Hoy esta sesión no tenía acceso a ese repo, así que todo se hizo con datos ficticios.</p></div>
+</div></section>
+
+<section class="band rule" id="aprendizajes"><div class="wrap cols3">
+<div class="box"><h2>Aprendizajes</h2><ul class="tight">
+<li>Que los tests pasen a la primera es una alarma, no un premio. Con 43 tests en verde había 5 fallos importantes.</li>
+<li>El mutante que sobrevive señala el hueco: el float no se nota por debajo de 2^53.</li>
+<li>Un historial justo necesita extras con signo. Si no, los reembolsos deshacen lo que se había equilibrado.</li>
+<li>Hay que guardar lo que vio el usuario, no la receta para volver a calcularlo.</li>
+<li>La portabilidad es parte de la spec: casefold, trim y Unicode cambian entre Python y JS.</li>
+</ul></div>
+<div class="box r" id="mejorar"><h2>Qué mejorar</h2><ul class="tight">
+<li>Unificar la normalización de nombres en un módulo compartido. La sesión 7 usa casefold y la de hoy lower: en «Straße» frente a «STRASSE» todavía dan resultados distintos.</li>
+<li>Con pesos distintos no hay cota de justicia. Estudiar si interesa un historial ponderado.</li>
+<li>Pasar la suite de JS a fast-check y conectarla con los vectores dorados en CI.</li>
+<li>El sensor de mutantes tiene que ser seguro desde el primer día (con <code>finally</code>), no después de un susto.</li>
+</ul></div>
+<div class="box" id="estudio"><h2>Estudio</h2>
+<p><b>Lidera Ingeniería</b>, que hizo la spec, el TDD y el código. <b>Seguridad</b> se ocupó de los topes, el filtro Unicode y los datos guardados como frontera de confianza. <b>Calidad audita</b>: dos rondas en frío y 13 hallazgos, todos comprobados ejecutando.</p>
+<p class="small">Se compararon tres reglas de desempate: historial más sorteo, solo sorteo y dar el resto al pagador. Ganó la primera porque es la única con una cota demostrable. Dar el resto al pagador era la más simple, pero así quien paga pone siempre el céntimo.</p></div>
+</div></section>
+
+<section class="band rule"><div class="wrap grid2">
+<div><h2>Viernes 1-1-2027 · Sesión 9, cierre</h2><p>Resumen de los módulos 5, 6 y 7 y qué hacer después. El candidato principal es llevar <code>reparto.py</code> y <code>deudas.py</code> a la app real, en una rama nueva, con vectores dorados en CI.</p></div>
+<div><h2>Respaldo</h2><p class="small">La página, la spec, el plan, los tests, el código, el port a JS, los vectores dorados y los mutantes están guardados en el respaldo del entrenamiento, con fecha 30-12-2026, sesión 08.</p></div>
+</div></section>
+
+<section class="band rule" id="fuentes"><div class="wrap">
+<h2>Fuentes</h2>
+<ul class="tight">
+<li><a href="https://blog.devgenius.io/the-missing-penny-problem-and-the-1792-voting-rule-that-fixes-it-e1e2fa443c50">«The Missing Penny Problem, and the 1792 Voting Rule That Fixes It», dev genius (17-8-2026)</a></li>
+<li><a href="https://www.betterment.com/engineering/penny-precise-allocation-functions">Betterment, «A Functional Approach to Penny-Precise Allocation»</a></li>
+<li><a href="https://arxiv.org/html/2602.00180v1">Piskala, «Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants», arXiv 2602.00180 (2026)</a></li>
+<li><a href="https://claude.com/changelog/agent-skills-agentic-ai-foundation">Claude, «Agent Skills moves to the Agentic AI Foundation» (22-10-2026)</a></li>
+<li><a href="https://pypi.org/project/hypothesis/">Hypothesis en PyPI</a></li>
+</ul></div></section>
+<script>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normal=n=>n.normalize('NFC').trim().toLowerCase();
+const enc=new TextEncoder(), cache=new Map();
+async function sorteo(gid,p){const k=gid+'\u0000'+normal(p);if(cache.has(k))return cache.get(k);
+ let hex;try{const d=await crypto.subtle.digest('SHA-256',enc.encode(k));hex=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+ catch(e){let h=2166136261;for(const c of enc.encode(k)){h^=c;h=Math.imul(h,16777619)>>>0}hex=h.toString(16).padStart(8,'0')}
+ cache.set(k,hex);return hex}
+async function hamilton(total,pesos,gid,h,regla){
+ const W=pesos.reduce((a,[,w])=>a+BigInt(w),0n),T=BigInt(total),partes={},restos={};let suma=0n;
+ for(const [p,w] of pesos){const n=T*BigInt(w);partes[p]=n/W;restos[p]=n%W;suma+=partes[p]}
+ const faltan=Number(T-suma),s={};for(const [p] of pesos)s[p]=await sorteo(gid,p);
+ const orden=pesos.map(([p])=>p).sort((a,b)=>(restos[b]>restos[a]?1:restos[b]<restos[a]?-1:0)||
+   (regla==='p'?0:regla==='h'?((h[normal(a)]??0)-(h[normal(b)]??0)):0)||(regla==='p'?0:(s[a]<s[b]?-1:1)));
+ const extra={};for(const p of orden.slice(0,faltan)){partes[p]+=1n;extra[p]=1}
+ return {partes:Object.fromEntries(Object.entries(partes).map(([p,v])=>[p,Number(v)])),extra,restos};
+}
+async function repartir(total,pesos,gid,h,regla){
+ if(total<0){const inv={};for(const k in h)inv[k]=-h[k];const r=await hamilton(-total,pesos,gid,inv,regla);
+  for(const p in r.partes)r.partes[p]=-r.partes[p]||0;r.signo=-1;return r}
+ const r=await hamilton(total,pesos,gid,h,regla);r.signo=1;return r}
+const eur=c=>{const s=c<0?'−':'',a=Math.abs(c);return s+Math.floor(a/100).toLocaleString('es-ES')+','+String(a%100).padStart(2,'0')+'\u00a0€'};
+function leerTotal(t){const m=t.trim().replace(/\s|€/g,'').match(/^(-?)(\d{1,9})(?:[.,](\d{1,2}))?$/);
+ if(!m)throw 'Escribe un importe como 100,00 o -12,5';return (m[1]?-1:1)*(Number(m[2])*100+Number((m[3]||'0').padEnd(2,'0')))}
+function leerPersonas(t){const out=[],vistos=new Set();
+ for(const trozo of t.split(',').map(x=>x.trim()).filter(Boolean)){const m=trozo.match(/^(.*?)(?:\s+(\d{1,4}))?$/);const n=m[1].trim(),w=m[2]?Number(m[2]):1;
+  if(!n)throw 'Hay un nombre vacío';if(w<1)throw `El peso de ${n} debe ser 1 o más`;if(vistos.has(normal(n)))throw `${n} está repetido`;vistos.add(normal(n));out.push([n,w])}
+ if(!out.length)throw 'Añade al menos una persona';if(out.length>12)throw 'Máximo 12 personas en esta demo';return out}
+let hist={},n=1;
+try{const g=JSON.parse(localStorage.getItem('esp-s8')||'null');if(g&&typeof g==='object'){hist=g.hist||{};n=g.n||1}}catch(e){}
+const guardar=()=>{try{localStorage.setItem('esp-s8',JSON.stringify({hist,n}))}catch(e){}};
+let ultimo=null, ver=0;
+async function calc(){const v=++ver;
+ try{const total=leerTotal($('tot').value),pesos=leerPersonas($('per').value),gid=$('gid').value.trim()||'gasto';
+  const regla=$('reg').value,r=await repartir(total,pesos,gid,hist,regla);if(v!==ver)return;ultimo={total,pesos,gid,r};
+  const max=Math.max(1,...pesos.map(([p])=>Math.abs(r.partes[p]))),sob=Object.keys(r.extra).length;
+  $('res').textContent=`${eur(total)} → ${pesos.map(([p])=>p+' '+eur(r.partes[p])).join(' · ')}`;
+  const quien=Object.keys(r.extra);
+  $('why').textContent=sob?`Suma ${eur(pesos.reduce((a,[p])=>a+r.partes[p],0))}. ${sob===1?'Sobra 1 céntimo':'Sobran '+sob+' céntimos'}${total<0?' de devolución':''}: ${quien.join(', ')}. ${regla==='p'?'Regla: el primero de la lista.':regla==='h'?'Regla: resto mayor, luego quien menos extras lleva'+(total<0?' (en un reembolso, quien más lleva)':'')+', luego sorteo.':'Regla: resto mayor y sorteo SHA-256 de este gasto.'}`:`Suma ${eur(total)}. No sobra ningún céntimo: el reparto es exacto.`;
+  $('bars').innerHTML=pesos.map(([p,w])=>{const a=Math.abs(r.partes[p]),x=r.extra[p];const base=a-(x?1:0);
+   return `<div class="bar"><span>${esc(p)}${w>1?' ×'+w:''}</span><div class="tr"><div class="fl" style="width:${(base/max*100).toFixed(2)}%"></div>${x?`<div class="x" style="left:calc(${(base/max*100).toFixed(2)}% - 3px)"></div>`:''}</div><b>${eur(r.partes[p])}<small>extras: ${hist[normal(p)]??0}</small></b></div>`}).join('');
+ }catch(e){if(v!==ver)return;$('res').textContent=typeof e==='string'?e:'Revisa los datos';$('why').textContent='';$('bars').innerHTML=''}}
+$('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());
+$('add').onclick=async()=>{await calc();if(!ultimo)return;const {total,pesos,r}=ultimo,W=pesos.reduce((a,[,w])=>a+w,0);
+ for(const [p,w] of pesos){const base=(total<0?-1:1)*Math.floor(Math.abs(total)*w/W);hist[normal(p)]=(hist[normal(p)]??0)+(r.partes[p]-base)}
+ n++;$('gid').value='gasto-'+String(n).padStart(4,'0');guardar();calc()};
+$('rst').onclick=()=>{hist={};n=1;$('gid').value='gasto-0001';guardar();calc()};
+calc();
+// simulación de 300 gastos
+(async()=>{const P=[['Ana',1],['Bea',1],['Carlos',1]],cols=[['p','El primero de la lista'],['s','Solo sorteo SHA-256'],['h','Historial y sorteo']];
+ const out=[];for(const [reg,tit] of cols){const h={},c={Ana:0,Bea:0,Carlos:0};
+  for(let i=0;i<300;i++){const r=await hamilton(100,P,'gasto-'+String(i).padStart(4,'0'),h,reg);for(const p in r.extra){c[p]++;h[normal(p)]=(h[normal(p)]??0)+1}}
+  const mx=Math.max(...Object.values(c)),mn=Math.min(...Object.values(c));
+  out.push(`<div><h3>${tit}</h3>${Object.entries(c).map(([p,v])=>`<div class="bar"><span>${p}</span><div class="tr"><div class="fl" style="width:${v/3}%;${reg==='p'&&v?'background:var(--red)':''}"></div></div><b>${v}</b></div>`).join('')}<p class="small">Diferencia máx − mín: <b>${mx-mn}</b> céntimos</p></div>`)}
+ $('sim').innerHTML=out.join('')})();
+// mutantes
+const M=[["float en vez de enteros","test_cuota_numeros_grandes (ronda 2). En la ronda 1 sobrevivió: ningún total pasaba de 2^53."],["sobrante al primero de la lista","test_empates_rotan_sin_historial"],["resto menor primero","test_resto_mayor_gana"],["ignora historial","test_historial_justo"],["historial antes que el resto","test_resto_mayor_gana_al_historial"],["sorteo sin gasto_id","test_empate_no_depende_de_posicion"],["desempate alfabético","test_empates_rotan_sin_historial"],["sin simetría en negativos","test_simetria"],["acepta bool","test_total_no_int[True]"],["sin tope de total","test_total_tope"],["importes sin tope","test_importes_tope_signo_vacio"],["peso 0 permitido","test_pesos_invalidos"],["sin tope de pesos","test_pesos_invalidos"],["saldos sin ids únicos","test_saldos_de_partes_valida (ronda 3)"],["partes sin coherencia","test_saldos_de_partes_valida (ronda 3)"],["sin rechazar Cn","test_rechaza_sin_asignar_o_privado"],["sin permitir ZWJ","test_acepta_zwj_zwnj"],["gasto_id vacío permitido","test_gasto_id"],["historial sin tope","test_historial_tope (ronda 3, tras sobrevivir en la 2)"],["reembolso sin invertir historial","test_reembolso_devuelve_el_extra_a_quien_lo_pago"],["saldos sin normalizar","test_saldos_nombres_equivalentes"],["saldos sin tope acumulado","test_saldos_tope_acumulado"],["saldos sin cuadrar partes","test_saldos_de_partes_cuadra"],["casefold no portable","test_normalizacion_portable_sin_casefold"],["sin filtro de invisibles","test_nombres_con_caracteres_raros"],["importes sin signo","test_importes_tope_signo_vacio"],["extras sin signo","test_extras_con_signo"],["importes sin cuadrar","test_importes"],["saldo sin pagador","test_saldos_ejemplo"],["un céntimo de más","test_suma_exacta_y_cuota"],["sin duplicados","test_pesos_invalidos"]];
+$('mt').innerHTML=M.map((m,k)=>`<button type="button" data-k="${k}">${esc(m[0])}</button>`).join('');
+$('mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=M[+b.dataset.k];$('mdet').innerHTML=`<b>${esc(m[0])}</b>: lo mata ${esc(m[1])}.`});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar',1600)};
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

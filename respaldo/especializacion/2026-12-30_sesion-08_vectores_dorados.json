@@ -1,0 +1,90 @@
+[
+ {
+  "total": 100,
+  "pesos": {
+   "Ana": 1,
+   "Bea": 1,
+   "Carlos": 1
+  },
+  "gasto_id": "g5",
+  "partes": {
+   "Ana": 34,
+   "Bea": 33,
+   "Carlos": 33
+  }
+ },
+ {
+  "total": 100,
+  "pesos": {
+   "Strauß": 1,
+   "ΟΔΥΣΣΕΑΣ": 1,
+   "Ana": 1
+  },
+  "gasto_id": "g5",
+  "partes": {
+   "Strauß": 33,
+   "ΟΔΥΣΣΕΑΣ": 33,
+   "Ana": 34
+  }
+ },
+ {
+  "total": 1001,
+  "pesos": {
+   "Íker": 2,
+   "Lúa": 3,
+   "Dani": 2
+  },
+  "gasto_id": "cena-ñ",
+  "partes": {
+   "Íker": 286,
+   "Lúa": 429,
+   "Dani": 286
+  }
+ },
+ {
+  "total": -100,
+  "pesos": {
+   "Ana": 1,
+   "Bea": 1,
+   "Carlos": 1
+  },
+  "gasto_id": "devolución",
+  "partes": {
+   "Ana": -34,
+   "Bea": -33,
+   "Carlos": -33
+  }
+ },
+ {
+  "total": 91285468805,
+  "pesos": {
+   "Ana": 972159,
+   "Bea": 4116,
+   "Carlos": 23725
+  },
+  "gasto_id": "grande",
+  "partes": {
+   "Ana": 88743990068,
+   "Bea": 375730990,
+   "Carlos": 2165747747
+  }
+ },
+ {
+  "total": 7,
+  "pesos": {
+   "Ana": 1,
+   "Bea": 1,
+   "Carlos": 1,
+   "Dani": 1,
+   "Eva": 1
+  },
+  "gasto_id": "taxi-2027",
+  "partes": {
+   "Ana": 1,
+   "Bea": 2,
+   "Carlos": 1,
+   "Dani": 1,
+   "Eva": 2
+  }
+ }
+]

@@ -1,0 +1,32 @@
+MUERTO float en vez de enteros
+MUERTO sobrante al primero de la lista
+MUERTO resto menor primero
+MUERTO ignora historial
+MUERTO historial antes que el resto
+MUERTO sorteo sin gasto_id
+MUERTO desempate alfabético
+MUERTO sin simetría (floor en negativos)
+MUERTO acepta bool
+MUERTO sin tope de total
+MUERTO importes sin tope
+MUERTO peso 0 permitido
+MUERTO sin tope de pesos
+MUERTO saldos sin ids únicos
+MUERTO partes sin coherencia
+MUERTO sin rechazar Cn
+MUERTO sin permitir ZWJ
+MUERTO gasto_id vacío permitido
+MUERTO historial sin tope
+MUERTO reembolso sin invertir historial
+MUERTO saldos sin normalizar
+MUERTO saldos sin tope acumulado
+MUERTO saldos sin cuadrar partes
+MUERTO casefold no portable
+MUERTO sin filtro de invisibles
+MUERTO importes sin signo
+MUERTO extras sin signo
+MUERTO importes sin cuadrar
+MUERTO saldo sin pagador
+MUERTO un céntimo de más
+MUERTO sin duplicados
+31/31 mutantes muertos
