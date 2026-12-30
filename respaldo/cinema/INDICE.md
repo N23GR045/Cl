@@ -40,3 +40,4 @@ Propuesta de mejora de skill del Screening S5: `skill-flujo-motion_S5.md` (regla
 
 Propuesta de mejora de skill del Screening S6: `skill-flujo-motion_S6.md` (reglas S1–S6; mejora de flujo-motion, pendiente de guardar en la app; el repo claude-conversaciones no estaba disponible en esta ejecución).
 | 2026-12-28 | S7 · Ejercicios | CINEMA · S7 · Ejercicios — Lo que suena, se ve | https://claude.ai/artifact/J3eM7oYXan1U1Ncembm4Bh | 2026-12-28_S7-ejercicios.html |
+| 2026-12-30 | S7 · Laboratorio | CINEMA · S7 · Laboratorio — La noche cero | https://claude.ai/artifact/WBy9HV83EAtWEQRF2U7GK2 | 2026-12-30_S7-laboratorio.html |

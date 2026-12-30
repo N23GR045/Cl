@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CINEMA · S7 · Laboratorio — La noche cero</title>
+<meta name="claude:search" content="Mini documental interactivo de 50 segundos sobre un servidor de rol que abre su beta: una ciudad nocturna violeta en la que se encienden dieciocho ventanas. Se rueda bajando con el scroll o se ve como película, con subtítulos de narración y de sonido para verlo en silencio y sonido sintetizado opcional. Laboratorio de un entrenamiento de animación web, con notas de montaje, ritmo y accesibilidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07040d;--ink:#efe8ff;--mute:#b2a4d1;--v:#8b5cf6;--v3:#c9b0ff;--warm:#ffe6bf;--line:#2a1d44;--panel:#110a1f;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--dur-press:140ms;--dur-ui:200ms;
+--disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:Barlow,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;color-scheme:dark}
+a{color:var(--v3)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+
+/* ---------- escenario ---------- */
+#stage{position:relative;height:100svh;overflow:hidden;background:#07040d;isolation:isolate}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.label{position:absolute;left:clamp(16px,4vw,40px);top:max(14px,env(safe-area-inset-top));font:500 12px/1.3 var(--sans);color:var(--mute);letter-spacing:.02em}
+#chap{position:absolute;left:clamp(16px,4vw,40px);top:calc(max(14px,env(safe-area-inset-top)) + 22px);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:calc(100% - 32px)}
+#chapName{font:400 clamp(30px,5vw,52px)/1.02 var(--disp);letter-spacing:.01em;text-shadow:0 2px 18px #07040d}
+#tc{font:500 13px/1 var(--mono);color:var(--mute)}
+#intro{position:absolute;left:clamp(16px,4vw,40px);right:16px;top:18%;max-width:640px}
+#intro h1{font:400 clamp(72px,14vw,150px)/.9 var(--disp);margin:0;letter-spacing:.005em}
+#intro h1 em{font:italic 400 .52em/1 var(--serif);color:var(--v3);display:block;letter-spacing:0}
+#intro p{font-size:clamp(16px,2vw,19px);max-width:30ch;color:var(--ink);margin:.6em 0 0;text-shadow:0 1px 12px #07040d}
+#choice{position:absolute;left:50%;bottom:190px;transform:translate(-50%,0);background:rgba(10,6,20,.86);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;width:min(340px,calc(100% - 32px));visibility:hidden}
+#choice p{margin:0 0 10px;font-weight:600}
+#choice small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.picks button{flex:1 1 130px;min-height:44px;border-radius:999px;border:1px solid var(--v);background:transparent;padding:8px 14px;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out)}
+.picks button[aria-pressed=true]{background:var(--warm);color:#1a0f2e;border-color:var(--warm)}
+#hit{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:18vh;background:#07040d;text-align:center;font:400 clamp(64px,14vw,150px)/.9 var(--disp);color:var(--warm);visibility:hidden}
+#end{position:absolute;left:clamp(16px,4vw,40px);right:16px;top:16%;visibility:hidden;max-width:620px}
+#end h2{font:400 clamp(52px,9vw,104px)/.92 var(--disp);margin:0}
+#end p{margin:.35em 0 0;font-size:clamp(17px,2.2vw,21px);text-shadow:0 1px 12px #07040d}
+#end .tag{font:italic 400 clamp(22px,3vw,30px)/1.15 var(--serif);color:var(--v3)}
+#band{position:absolute;left:0;right:0;bottom:0;padding:28px clamp(12px,3vw,32px) max(10px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(7,4,13,0),rgba(7,4,13,.94) 34%,#07040d)}
+#caps{min-height:76px;max-width:760px;margin:0 auto 8px;text-align:center}
+#narr{font:500 clamp(17px,2.3vw,21px)/1.3 var(--sans);min-height:1.3em}
+#sfx{font:italic 400 clamp(16px,2vw,19px)/1.3 var(--serif);color:var(--v3);min-height:1.3em;margin-top:4px}
+#bar{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto}
+.ctl{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:#120a22;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.ctl[aria-pressed=true]{border-color:var(--warm);color:var(--warm)}
+#reel{flex:1;height:44px;position:relative;display:flex;align-items:center;border-radius:10px;touch-action:none}
+#segs{position:absolute;left:0;right:0;top:15px;height:14px;display:flex;gap:2px}
+#segs i{display:block;height:100%;background:#2a1d44;border-radius:2px}
+#segs i.cut{background:#3a2862}
+#segs i.hitseg{background:#6b4bb8}
+#fill{position:absolute;left:0;right:0;top:15px;height:14px;background:rgba(255,230,191,.32);transform-origin:left;transform:scaleX(0);border-radius:2px;pointer-events:none}
+#head{position:absolute;top:9px;width:2px;height:26px;background:var(--warm);left:0;pointer-events:none}
+#fps{font:500 12px/1 var(--mono);color:var(--mute);width:5.2em;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* decoración que se para fuera de pantalla */
+.dust{animation:dust 14s linear infinite}
+.blink{animation:blink 2.4s steps(2,jump-none) infinite}
+.idle{animation:idle .12s linear infinite alternate}
+@keyframes dust{to{transform:translate(-60px,-120px)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes idle{to{transform:translateY(1px)}}
+body.off .dust,body.off .blink,body.off .idle{animation-play-state:paused}
+#rules[data-pick="0"] .u2b,#rules[data-pick="1"] .u2a{display:none}
+#rules[data-pick="0"] .t0,#rules[data-pick="1"] .t1{fill:var(--warm)}
+
+/* montaje reducido: viñetas */
+.vig{display:none}
+.reduced #stage{position:sticky;top:0;height:64svh;transition:opacity 180ms ease}
+.reduced #stage.swap{opacity:.25}
+.reduced #playBtn{display:none}
+.reduced .vig{display:block;max-width:760px;margin:0 auto;padding:18vh 16px}
+.vig article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin-bottom:26vh}
+.vig h3{font:400 30px/1.05 var(--disp);margin:0 0 6px;letter-spacing:.01em}
+.vig p{margin:0;color:var(--mute)}
+.nogsap #intro,.nogsap #choice{display:none}
+.nogsap #end{visibility:visible}
+
+/* ---------- notas ---------- */
+.notes{max-width:1080px;margin:0 auto;padding:72px 16px 96px}
+.notes h2{font:400 clamp(36px,5vw,52px)/1.05 var(--disp);margin:56px 0 10px;letter-spacing:.01em}
+.notes h2:first-child{margin-top:0}
+.notes p,.notes li{max-width:68ch}
+.lead{font-size:18px}
+.rows{display:grid;gap:8px;margin:18px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.row b{font-weight:500}
+.row .t{height:18px;background:#1a1030;border-radius:3px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--v)}
+.row.k .t i{background:var(--warm)}
+.row span:last-child{font:500 13px var(--mono);color:var(--mute);text-align:right}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em}.ctl{padding:0 10px}#fps{width:4.2em}}
+@media (prefers-reduced-motion:reduce){.dust,.blink,.idle{animation:none}.picks button{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<section id="doc" aria-label="Mini documental La noche cero">
+  <div id="stage">
+    <svg id="world" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="label">CINEMA//MOTION LAB · S7 · Laboratorio · en silencio</div>
+    <div id="chap"><span id="chapName">La noche cero</span><span id="tc">00:00 / 00:50</span></div>
+    <div id="intro">
+      <h1>La noche cero<em>un mini documental</em></h1>
+      <p>Cincuenta segundos sobre Natural Life RP antes de su primera noche. Baja para rodarlo o pulsa «Ver».</p>
+    </div>
+    <div id="choice" role="group" aria-labelledby="choiceQ">
+      <p id="choiceQ">¿Qué regla subrayamos?</p>
+      <div class="picks">
+        <button type="button" data-pick="0" aria-pressed="true">Rol serio</button>
+        <button type="button" data-pick="1" aria-pressed="false">Caos controlado</button>
+      </div>
+      <small>Cambia la última frase de la película. Si no eliges, sigue con «Rol serio».</small>
+    </div>
+    <div id="hit" aria-hidden="true">Beta abierta</div>
+    <div id="end">
+      <h2>Natural Life RP</h2>
+      <p>Beta abierta · 18 plazas · gratis</p>
+      <p class="tag" id="endTag">Aquí se viene a rolear en serio.</p>
+      <p>Se entra por el Discord.</p>
+    </div>
+    <div id="band">
+      <div id="caps" aria-hidden="true"><div id="narr"></div><div id="sfx"></div></div>
+      <div id="bar">
+        <button type="button" class="ctl" id="sndBtn" aria-pressed="false">Sonido: no</button>
+        <button type="button" class="ctl" id="playBtn" aria-pressed="false">Ver</button>
+        <div id="reel" role="slider" tabindex="0" aria-label="Línea de tiempo del documental" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-valuetext="00:00, Una ciudad sin nadie">
+          <div id="segs"></div><div id="fill"></div><div id="head"></div>
+        </div>
+        <span id="fps" aria-hidden="true">— fps</span>
+      </div>
+    </div>
+  </div>
+  <div class="vig" id="vig"></div>
+</section>
+
+<section class="notes">
+  <h2>Cómo está montado</h2>
+  <p class="lead">Un solo plano secuencia de 50 s sobre una línea de tiempo de GSAP. El scroll es el cabezal: cada segundo de película son 8 % de pantalla de recorrido, así que un plano largo también se siente largo bajo el dedo. «Ver» mueve ese mismo scroll a velocidad real, y cualquier toque, rueda o tecla lo para.</p>
+  <p>El lunes los subtítulos iban repartidos por igual. Aquí el montaje acelera antes del golpe y se abre después: cuatro cortes cada vez más cortos hasta que se enciende la ventana 18 y se abre la puerta. El título «Beta abierta» no va encima de la luz: llega en un corte a negro justo después del golpe.</p>
+  <div class="rows" id="rhythm"></div>
+  <p class="small">Duración de cada plano, en segundos. En color claro, el golpe.</p>
+
+  <h2>Lo que suena, se ve</h2>
+  <p>La restricción de la semana es «en silencio». El sonido empieza apagado y solo añade: cada efecto tiene un gemelo visual y su subtítulo. Los subtítulos van en dos voces: arriba la narración y debajo, en cursiva y entre corchetes, el sonido. Si dos sonidos se pisan, solo se lee el último, para que nunca haya dos corchetes a 390 px.</p>
+  <table class="stack">
+    <thead><tr><th>Sonido</th><th>Gemelo visual</th><th>Cuándo</th></tr></thead>
+    <tbody id="twins"></tbody>
+  </table>
+
+  <h2>La pregunta que no espera</h2>
+  <p>En el segundo plano la película pregunta qué regla subrayar. La respuesta cambia dos cosas que vienen después: qué línea recibe la segunda pasada de rotulador y cuál es la última frase, también en el cartel final. Si no contestas, sigue con «Rol serio». Puedes cambiarlo volviendo atrás.</p>
+
+  <h2>Movimiento reducido</h2>
+  <p>Con movimiento reducido no hay plano secuencia ni botón de reproducir. La película se monta como seis viñetas con nombre: el escenario se queda fijo arriba y cada viñeta, al llegar, pone su fotograma con un fundido de 180 ms. No hay cámara, ni coche que cruza, ni sacudida.</p>
+
+  <details>
+    <summary>Guion y transcripción completa</summary>
+    <table class="stack">
+      <thead><tr><th>Tiempo</th><th>Narración</th><th>Sonido</th></tr></thead>
+      <tbody id="script"></tbody>
+    </table>
+  </details>
+
+  <h2>Aprendizajes</h2>
+  <div class="grid3">
+    <div class="card"><h3>El ritmo es recorrido</h3><p>Como la línea de tiempo va pegada al scroll, la duración de un plano es la distancia que recorre el dedo. Los 15 s del plano final piden 120 % de pantalla; los cuatro cortes del golpe caben en uno. El mismo montaje sirve para el dedo y para el modo película.</p></div>
+    <div class="card"><h3>Una pregunta que cambia el final</h3><p>La elección no reconstruye la línea de tiempo: las dos versiones del subrayado ya están animadas y un atributo decide cuál se ve. Así se puede cambiar de idea arrastrando hacia atrás sin que nada salte.</p></div>
+    <div class="card"><h3>Dos voces de subtítulo</h3><p>Separar la narración del sonido deja que cada uno tenga su ritmo. Los corchetes cambian con los cortes y la narración cambia con las frases. En silencio se entiende igual que con sonido.</p></div>
+  </div>
+  <h2>Qué mejorar</h2>
+  <ul>
+    <li><b>El modo película arrastra medio segundo.</b> «Ver» mueve el scroll y el suavizado del scrub (0,5 s) añade retraso, así que el golpe llega tarde respecto al sonido. En la Entrega, al reproducir, la película debe mover la línea de tiempo directamente y dejar que el scroll la siga.</li>
+    <li><b>Android real, otra vez.</b> Falta medir los 60 fps en un móvil de gama media y escuchar el cerrojo por su altavoz (por eso su cuerpo va a 160 Hz y no más grave).</li>
+  </ul>
+
+  <h2>Fuentes</h2>
+  <ul class="small">
+    <li><a href="https://tympanus.net/codrops/2026/12/21/197-historias-ilustradas/">Codrops · Designing for Memory: 197 Historias Ilustradas</a> (Ismael Martínez, 21-12-2026): una timeline maestra de GSAP para la intro y un texto que se pinta con el scroll animando una variable CSS, fijada al 100 % con movimiento reducido.</li>
+    <li><a href="https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling">Chrome for Developers · Scrollytelling</a> (actualizada el 08-11-2026): view-timeline con timeline-scope y animation-range, detección con @supports y respaldo con IntersectionObserver.</li>
+    <li><a href="https://www.awwwards.com/sound-design-for-web-experiences.html">Awwwards · Sound Design for Web Experiences</a> (2022, referencia): paisajes sonoros y narración en off para contar una historia.</li>
+    <li><a href="https://www.awwwards.com/inspiration/scroll-driven-chapter-journey-ending-on-awards-moremedia-r">Awwwards · Scroll-driven chapter journey</a> y <a href="https://www.awwwards.com/inspiration/scrollytelling-experience-creativcurrent">Scrollytelling experience</a>: capítulos con scroll como referencia de estructura.</li>
+    <li>Tipografía: Bebas Neue (Ryoichi Tsunekawa, Dharma Type), sugerida por la recomendación de fuentes de Adobe para títulos de cine; servida desde Google Fonts.</li>
+  </ul>
+  <p class="small">Estudio: lidera Motion y 3D (timeline única, cortes en el instante sin información, sonido que solo suena hacia delante); acompañan Diseño UI (dos voces de subtítulo, barra en una línea a 390 px, la pregunta) y Calidad (capturas a 390 y 1440 px en seis momentos, movimiento reducido, prueba en vivo del reloj y fps). Gana «plano secuencia con montaje que acelera» (8,7/10) frente a «galería de capítulos con vídeo» (6,1/10) y «documental de texto con parallax» (5,4/10): es el único que deja oír el ritmo sin altavoz.</p>
+  <p class="small" id="measure">Sonido: apagado por defecto, sintetizado con Web Audio y sin archivos · fps: 60 en Chromium a 390 y 1440 px, en marcha y con el modo película; en un Android de gama media, pendiente.</p>
+  <p class="small">Siguiente · viernes 01-01 · Entrega de la S7: experiencia de 45–60 s a partir de este montaje.</p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+{
+const D = 50;
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = t => { const s = Math.max(0, Math.min(D, t)); return '00:' + String(Math.floor(s)).padStart(2, '0'); };
+
+/* ---------- datos ---------- */
+const shots = [
+  { t: 0, d: 13, n: 'Una ciudad sin nadie' },
+  { t: 13, d: 9, n: 'Las reglas, antes que la gente' },
+  { t: 22, d: 3, n: 'Dieciocho plazas', c: 1 },
+  { t: 25, d: 2.3, n: 'Dieciocho plazas', c: 1 },
+  { t: 27.3, d: 1.7, n: 'Dieciocho plazas', c: 1 },
+  { t: 29, d: 1.4, n: 'Dieciocho plazas', c: 1 },
+  { t: 30.4, d: 0.6, n: 'La puerta', k: 1 },
+  { t: 31, d: 1.2, n: 'Beta abierta', c: 1 },
+  { t: 32.2, d: 13.8, n: 'Gratis, sin pay to win' },
+  { t: 46, d: 4, n: 'Cartel final' }
+];
+let pick = 0;
+const lastLine = () => pick ? 'Habrá caos. Pero controlado.' : 'Aquí se viene a rolear en serio.';
+const caps = [
+  [0.9, 5.6, 'Esto es Natural Life RP, un servidor de rol en FiveM.'],
+  [6.2, 12.6, 'Todavía no vive nadie aquí. Empieza de cero.'],
+  [13.4, 17.6, 'Antes de abrir la puerta, se escriben las reglas.'],
+  [17.9, 21.8, 'Rol serio, con algo de caos. Pero controlado.'],
+  [22.2, 24.9, 'Dieciocho plazas para la beta.'],
+  [25.1, 28.9, 'Sin whitelist: se entra por el Discord.'],
+  [31.6, 36.2, 'Es gratis. Sin pay to win: las donaciones son opcionales y solo estéticas.'],
+  [36.6, 41.2, 'Lo que consigas en la beta se queda para la apertura.'],
+  [41.6, 45.8, lastLine]
+];
+const sfx = [
+  [0.3, 9.3, '[viento entre edificios]'], [9.4, 12.9, '[farola que zumba]'], [13.2, 14.5, '[papel]'],
+  [14.6, 18, '[rotulador]'], [19.5, 21.9, '[rotulador, otra vez]'], [22.3, 29.4, '[interruptores, cada vez más rápido]'],
+  [29.5, 30.3, '[un interruptor]'], [30.4, 31.4, '[cerrojo: golpe seco]'], [32, 38, '[coche que pasa]'],
+  [38, 45.8, '[motor que se aleja]'], [46, 50, '[la ciudad, encendida]']
+];
+/* ventanas: índice = fila*3 + columna. Se encienden acelerando. */
+const lights = [];
+[[16,15,17,13,12,14], [1,0,2,4,3,5], [7,6,8,10], [11]].forEach((g, gi) => {
+  const t0 = [22.4, 25.25, 27.45, 29.5][gi], step = [0.36, 0.27, 0.18, 0][gi];
+  g.forEach((w, i) => lights.push([t0 + i * step, w]));
+});
+lights.push([30.4, 9]);
+const sounds = [[0.3,'wind'],[9.4,'hum'],[13.2,'paper'],[14.6,'marker'],[15.8,'marker'],[17,'marker'],[19.5,'marker'],
+  ...lights.slice(0, 17).map(l => [l[0], 'click']), [30.4,'latch'], [32,'car'], [46,'pad']];
+const vigs = [
+  [8, 'Una ciudad sin nadie', 'Todas las ventanas a oscuras. Solo zumba una farola.'],
+  [20.5, 'Las reglas, antes que la gente', 'Rol serio, caos controlado y sin whitelist. La regla elegida lleva doble subrayado.'],
+  [28.2, 'Dieciocho plazas', 'Las luces se encienden en tandas, cada vez más seguidas.'],
+  [30.9, 'Beta abierta', 'La ventana 18 y la puerta, en el mismo instante.'],
+  [40, 'Gratis, sin pay to win', 'Plano largo. Solo está encendido el edificio de la beta.'],
+  [48, 'Se entra por el Discord', 'El cartel final repite la regla que elegiste.']
+];
+const twins = [
+  ['Viento entre edificios', 'Polvo que deriva despacio y cámara que se acerca sin parar', '0–9 s'],
+  ['Farola que zumba', 'La luz de la farola parpadea cuatro veces en medio segundo', '9,4 s'],
+  ['Rotulador', 'Cada regla aparece de golpe y se subraya de izquierda a derecha', '14,6–19,5 s'],
+  ['Interruptores', 'Una ventana se enciende con un anillo de luz por cada clic', '22,4–29,5 s'],
+  ['Cerrojo: golpe seco', 'Puerta que se abre, anillo grande, «¡clac!» y sacudida de 3 px en 200 ms; después, corte a negro con «Beta abierta»', '30,4 s'],
+  ['Coche que pasa', 'Faros que barren la calle de izquierda a derecha y vibración de 1 px', '32–44 s'],
+  ['La ciudad, encendida', 'Halo cálido detrás del edificio de las 18 plazas', '46 s']
+];
+
+/* ---------- notas (estáticas) ---------- */
+$('#rhythm').innerHTML = shots.map(s => `<div class="row${s.k ? ' k' : ''}"><b>${s.n}${s.c ? ' · corte' : ''}</b><span class="t"><i style="width:${(s.d / 15 * 100).toFixed(1)}%"></i></span><span>${String(s.d).replace('.', ',')} s</span></div>`).join('');
+$('#twins').innerHTML = twins.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const scriptRows = () => caps.map(c => {
+  const sf = sfx.filter(s => s[0] < c[1] && s[1] > c[0]).map(s => s[2]).join(' ');
+  return `<tr><td>${fmt(c[0])}–${fmt(c[1])}</td><td>${typeof c[2] === 'function' ? c[2]() : c[2]}</td><td>${sf}</td></tr>`;
+}).join('');
+$('#script').innerHTML = scriptRows();
+$('#segs').innerHTML = shots.map(s => `<i class="${s.k ? 'hitseg' : s.c ? 'cut' : ''}" style="flex:${s.d}"></i>`).join('');
+$('#vig').innerHTML = vigs.map((v, i) => `<article data-i="${i}"><h3>${v[1]}</h3><p>${v[2]}</p></article>`).join('');
+
+/* ---------- mundo SVG ---------- */
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const GROUND = 800;
+function layer(fill, minH, maxH, skip, win) {
+  let x = -30, out = '';
+  while (x < 2030) {
+    const w = 70 + rnd() * 130, h = minH + rnd() * (maxH - minH), y = GROUND - h;
+    if (!(skip && x + w > skip[0] && x < skip[1])) {
+      out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${fill}"/>`;
+      if (win) for (let wy = y + 24; wy < GROUND - 40; wy += 34) for (let wx = x + 14; wx < x + w - 18; wx += 26)
+        if (rnd() < win) out += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="10" height="15" fill="#2a1c46"/>`;
+    }
+    x += w + rnd() * 16;
+  }
+  return out;
+}
+const stars = Array.from({ length: 46 }, () => `<circle cx="${(rnd() * 2000).toFixed(0)}" cy="${(rnd() * 420).toFixed(0)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="#cbb8ff" opacity="${(0.25 + rnd() * 0.5).toFixed(2)}"/>`).join('');
+const dust = Array.from({ length: 14 }, (_, i) => `<circle class="dust" style="animation-delay:-${(i * 1.1).toFixed(1)}s" cx="${(780 + rnd() * 460).toFixed(0)}" cy="${(420 + rnd() * 380).toFixed(0)}" r="${(1.2 + rnd() * 1.6).toFixed(1)}" fill="#a58bd6" opacity=".35"/>`).join('');
+const cols = [885, 970, 1055], rowY = r => 290 + r * 68;
+let wins = '';
+for (let i = 0; i < 18; i++) {
+  const c = i % 3, r = Math.floor(i / 3), x = cols[c], y = rowY(r);
+  wins += `<rect x="${x}" y="${y}" width="60" height="44" rx="2" fill="#0e0819"/>
+  <rect class="lit" id="w${i}" x="${x}" y="${y}" width="60" height="44" rx="2" fill="url(#warmG)"/>
+  <circle class="ring" id="r${i}" cx="${x + 30}" cy="${y + 22}" r="34" fill="none" stroke="#ffe6bf" stroke-width="3" opacity="0"/>`;
+}
+const rules = ['Rol serio', 'Caos controlado', 'Sin whitelist'];
+const rulesSvg = rules.map((t, i) => {
+  const y = 418 + i * 62;
+  return `<g id="rl${i}"><text class="t${i}" x="584" y="${y}" font-family="Bebas Neue, Impact, sans-serif" font-size="36" fill="#d9c6ff">${t}</text></g>
+  <rect class="ul" id="ul${i}" x="584" y="${y + 8}" width="${[140, 220, 186][i]}" height="5" fill="#8b5cf6"/>
+  ${i < 2 ? `<rect class="u2 ${i ? 'u2b' : 'u2a'}" id="u2${i}" x="580" y="${y + 17}" width="${[150, 230][i]}" height="4" fill="#ffe6bf"/>` : ''}`;
+}).join('');
+$('#world').innerHTML = `
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05030a"/><stop offset=".7" stop-color="#120826"/><stop offset="1" stop-color="#1d0d38"/></linearGradient>
+  <linearGradient id="warmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1d6"/><stop offset="1" stop-color="#f1b9ff"/></linearGradient>
+  <radialGradient id="glowG"><stop offset="0" stop-color="#b98cff" stop-opacity=".55"/><stop offset="1" stop-color="#b98cff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6bf" stop-opacity=".55"/><stop offset="1" stop-color="#ffe6bf" stop-opacity="0"/></linearGradient>
+  <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3dc" stop-opacity=".6"/><stop offset="1" stop-color="#fff3dc" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="2000" height="1000" fill="url(#sky)"/>
+<g id="shake"><g id="cam">
+  ${stars}
+  <ellipse id="glow" cx="1000" cy="470" rx="420" ry="360" fill="url(#glowG)"/>
+  <g>${layer('#100a1c', 260, 470, null, 0)}</g>
+  <g>${layer('#160d28', 180, 380, [520, 1450], 0.18)}</g>
+  <rect x="540" y="330" width="290" height="470" fill="#1a0f2e"/>
+  <rect x="1170" y="380" width="260" height="420" fill="#1a0f2e"/>
+  ${[1200, 1250, 1300, 1350].map((x, i) => `<rect x="${x}" y="${430 + i % 2 * 68}" width="26" height="36" fill="#241640"/>`).join('')}
+  <g id="rules" data-pick="0">${rulesSvg}</g>
+  <rect x="850" y="240" width="300" height="560" fill="#221438"/>
+  <rect x="842" y="232" width="316" height="12" fill="#2b1a47"/>
+  <rect x="998" y="168" width="4" height="66" fill="#2b1a47"/>
+  <circle class="blink" cx="1000" cy="166" r="5" fill="#ff8ad8"/>
+  ${wins}
+  <rect id="doorLight" x="962" y="690" width="76" height="110" fill="url(#warmG)"/>
+  <rect id="doorL" x="962" y="690" width="38" height="110" fill="#120a20" stroke="#3a2862" stroke-width="2"/>
+  <rect id="doorR" x="1000" y="690" width="38" height="110" fill="#120a20" stroke="#3a2862" stroke-width="2"/>
+  <circle class="ring" id="rDoor" cx="1000" cy="745" r="60" fill="none" stroke="#ffe6bf" stroke-width="4" opacity="0"/>
+  <text id="clac" x="1046" y="735" font-family="Bebas Neue, Impact, sans-serif" font-size="46" fill="#ffe6bf" opacity="0">¡clac!</text>
+  <rect x="-200" y="800" width="2400" height="300" fill="#0b0614"/>
+  <rect x="-200" y="800" width="2400" height="6" fill="#20143a"/>
+  ${Array.from({ length: 22 }, (_, i) => `<rect x="${-180 + i * 110}" y="900" width="54" height="5" fill="#1d1233"/>`).join('')}
+  <polygon id="cone" points="760,578 668,800 852,800" fill="url(#coneG)" opacity=".5"/>
+  <rect x="756" y="560" width="8" height="240" fill="#2a1d44"/>
+  <rect x="740" y="556" width="40" height="10" rx="4" fill="#3a2862"/>
+  <g id="car"><g class="idle">
+    <polygon points="190,-34 560,-80 560,8" fill="url(#beamG)"/>
+    <path d="M0 -6 L8 -30 Q14 -40 40 -42 L64 -64 Q74 -72 96 -72 L138 -72 Q154 -72 164 -60 L178 -42 Q196 -40 198 -26 L200 -6 Z" fill="#2c1b4a"/>
+    <path d="M70 -60 L96 -66 L136 -66 L150 -48 L64 -46 Z" fill="#0f0a1c"/>
+    <rect x="186" y="-32" width="12" height="7" rx="2" fill="#fff1d6"/>
+    <rect x="2" y="-30" width="8" height="6" rx="2" fill="#ff5f9e"/>
+    <circle cx="44" cy="-4" r="15" fill="#0a0612"/><circle cx="160" cy="-4" r="15" fill="#0a0612"/>
+  </g></g>
+  ${dust}
+</g></g>`;
+document.querySelector('#car').setAttribute('transform', 'translate(-500 798)');
+
+/* ---------- sonido (Web Audio, sintetizado; empieza apagado) ---------- */
+let ac = null, soundOn = false, master = null, noiseBuf = null;
+function initAudio() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = 0.55; master.connect(ac.destination);
+  noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+  const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function env(g, t, a, peak, hold, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.exponentialRampToValueAtTime(0.0001, t + a + hold + rel); return t + a + hold + rel; }
+function noise(type, f, q, a, peak, hold, rel, pan) {
+  const t = ac.currentTime, s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noiseBuf; s.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+  let out = g; if (pan) { const p = ac.createStereoPanner(); p.pan.setValueAtTime(pan[0], t); p.pan.linearRampToValueAtTime(pan[1], t + a + hold + rel); g.connect(p); out = p; }
+  s.connect(fl).connect(g); out.connect(master); const end = env(g, t, a, peak, hold, rel); s.start(t); s.stop(end + .05); return fl;
+}
+function tone(type, f0, f1, a, peak, hold, rel) {
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + a + hold + rel);
+  o.connect(g).connect(master); const end = env(g, t, a, peak, hold, rel); o.start(t); o.stop(end + .05);
+}
+const play = {
+  wind: () => { const f = noise('bandpass', 420, 0.7, 2.2, 0.18, 4, 2.6); f.frequency.linearRampToValueAtTime(680, ac.currentTime + 6); },
+  hum: () => { tone('triangle', 120, 118, 0.08, 0.05, 2.6, 0.8); tone('sine', 240, 238, 0.08, 0.025, 2.6, 0.8); },
+  paper: () => noise('highpass', 3200, 0.6, 0.02, 0.12, 0.18, 0.3),
+  marker: () => noise('bandpass', 2400, 2.2, 0.01, 0.16, 0.32, 0.12),
+  click: () => { tone('square', 1700, 1500, 0.002, 0.05, 0.008, 0.03); noise('highpass', 4000, 0.7, 0.001, 0.08, 0.005, 0.03); },
+  latch: () => { tone('sine', 190, 150, 0.004, 0.55, 0.02, 0.32); tone('square', 2100, 1900, 0.001, 0.12, 0.01, 0.05); noise('bandpass', 900, 1, 0.002, 0.2, 0.02, 0.18); },
+  car: () => { noise('lowpass', 520, 0.8, 2.4, 0.22, 2.5, 5, [-0.9, 0.9]); tone('sawtooth', 96, 84, 2.4, 0.04, 2.5, 5); },
+  pad: () => { [262, 330, 392].forEach(f => tone('sine', f, f, 1.2, 0.035, 1.6, 1.6)); }
+};
+function fire(name) { if (!soundOn || !ac) return; try { play[name](); } catch (e) {} }
+$('#sndBtn').addEventListener('click', () => {
+  try { if (!ac) initAudio(); soundOn = !soundOn; if (soundOn) ac.resume(); } catch (e) { soundOn = false; }
+  $('#sndBtn').setAttribute('aria-pressed', soundOn); $('#sndBtn').textContent = soundOn ? 'Sonido: sí' : 'Sonido: no';
+});
+
+/* ---------- elección ---------- */
+document.querySelectorAll('.picks button').forEach(b => b.addEventListener('click', () => {
+  pick = +b.dataset.pick;
+  document.querySelectorAll('.picks button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#rules').dataset.pick = pick; $('#endTag').textContent = lastLine(); $('#script').innerHTML = scriptRows();
+  lastCap = null; render(curT);
+}));
+
+/* ---------- pintar texto y barra desde el tiempo ---------- */
+let curT = 0, lastShot = -1, lastCap = null, lastSfx = null, prevT = 0;
+const active = (list, t) => { let a = null; for (const x of list) if (t >= x[0] && t < x[1]) a = x; return a; };
+function render(t) {
+  curT = t;
+  let si = 0; for (let i = 0; i < shots.length; i++) if (t >= shots[i].t) si = i;
+  if (si !== lastShot) { lastShot = si; $('#chapName').textContent = t < 2.6 ? 'La noche cero' : shots[si].n; }
+  if (t < 2.6 && $('#chapName').textContent !== 'La noche cero') $('#chapName').textContent = 'La noche cero';
+  if (t >= 2.6 && $('#chapName').textContent !== shots[si].n) $('#chapName').textContent = shots[si].n;
+  $('#tc').textContent = fmt(t) + ' / 00:50';
+  const c = active(caps, t), cs = c ? (typeof c[2] === 'function' ? c[2]() : c[2]) : '';
+  if (cs !== lastCap) { lastCap = cs; $('#narr').textContent = cs; }
+  const s = active(sfx, t), ss = s ? s[2] : '';
+  if (ss !== lastSfx) { lastSfx = ss; $('#sfx').textContent = ss; }
+  const p = t / D;
+  $('#fill').style.transform = `scaleX(${p.toFixed(4)})`;
+  $('#head').style.transform = `translateX(${(p * $('#reel').clientWidth).toFixed(1)}px)`;
+  const r = $('#reel'); r.setAttribute('aria-valuenow', t.toFixed(0)); r.setAttribute('aria-valuetext', fmt(t) + ', ' + shots[si].n);
+  /* el sonido solo suena hacia delante y sin saltos */
+  if (t > prevT && t - prevT < 1.5) for (const [st, n] of sounds) if (st > prevT && st <= t) fire(n);
+  prevT = t;
+}
+
+/* ---------- fps (solo con el escenario a la vista) ---------- */
+let visible = true, fpsRaf = 0, fFrames = 0, fLast = 0;
+function fpsLoop(now) {
+  if (!fLast) fLast = now; fFrames++;
+  const el = now - fLast;
+  if (el >= 500) { $('#fps').textContent = Math.round(fFrames * 1000 / el) + ' fps'; fFrames = 0; fLast = now; }
+  fpsRaf = visible ? requestAnimationFrame(fpsLoop) : 0;
+}
+new IntersectionObserver(es => { visible = es[0].isIntersecting; document.body.classList.toggle('off', !visible); if (visible && !fpsRaf) { fLast = 0; fFrames = 0; fpsRaf = requestAnimationFrame(fpsLoop); } }).observe($('#stage'));
+
+if (!window.gsap || !window.ScrollTrigger) {
+  document.documentElement.classList.add('nogsap');
+  $('#narr').textContent = 'La animación no ha cargado: este es el último fotograma.';
+  $('#playBtn').hidden = true;
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  const q = s => document.querySelector(s);
+  const lit = [...Array(18)].map((_, i) => q('#w' + i)), rings = [...Array(18)].map((_, i) => q('#r' + i));
+  /* estado inicial (el SVG sin JS ya es el último fotograma) */
+  /* cámara propia: GSAP anima números y aquí se escribe la matriz (el origen no depende de la caja del grupo) */
+  const cam = { s: 1, x: 0, y: 0, sh: 0 }, camEl = q('#cam'), shEl = q('#shake');
+  const applyCam = () => { camEl.setAttribute('transform', `matrix(${cam.s.toFixed(4)},0,0,${cam.s.toFixed(4)},${(cam.x + 1000 * (1 - cam.s)).toFixed(2)},${(cam.y + 600 * (1 - cam.s)).toFixed(2)})`); shEl.setAttribute('transform', `translate(${cam.sh.toFixed(2)} 0)`); };
+  gsap.set(lit, { opacity: 0 }); gsap.set([...rings, '#rDoor'], { transformOrigin: '50% 50%', scale: .4, opacity: 0 });
+  gsap.set(['#rl0', '#rl1', '#rl2'], { opacity: 0 }); gsap.set('.ul,.u2', { transformOrigin: '0% 50%', scaleX: 0 });
+  gsap.set('#doorLight', { opacity: 0 }); gsap.set('#glow', { opacity: 0 }); gsap.set('#clac', { opacity: 0, transformOrigin: '50% 50%' });
+  gsap.set('#car', { x: -500, y: 798 }); gsap.set(['#hit', '#end', '#choice'], { autoAlpha: 0 }); gsap.set('#intro', { autoAlpha: 1 });
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: () => { applyCam(); render(tl.time()); } });
+  const shot = (t, d, s0, s1, x0, y0, x1, y1) => { tl.set(cam, { s: s0, x: x0, y: y0 }, t); tl.to(cam, { s: s1, x: x1, y: y1, duration: d, ease: 'sine.inOut' }, t); };
+  shot(0, 13, 1, 1.06, 0, 0, 0, -12);
+  shot(13, 9, 1.5, 1.56, 427.5, -25, 444.6, -17);
+  shot(22, 3, 1.6, 1.64, 0, -36, 0, -38);
+  shot(25, 2.3, 1.8, 1.84, 0, 296, 0, 305);
+  shot(27.3, 1.7, 2.0, 2.04, 0, 260, 0, 267);
+  shot(29, 2, 1.25, 1.27, 0, 0, 0, 2);
+  shot(32.2, 13.8, 1.15, 1.0, 0, -40, 0, 200);
+  tl.to(cam, { s: 1.02, y: 194, duration: 4, ease: 'sine.inOut' }, 46);
+
+  tl.set('#intro', { autoAlpha: 0 }, 2.6);
+  tl.to('#cone', { keyframes: { opacity: [.5, .15, .55, .2, .5] }, duration: .5 }, 9.4);
+  [14.6, 15.8, 17].forEach((t, i) => { tl.set('#rl' + i, { opacity: 1 }, t); tl.to('#ul' + i, { scaleX: 1, duration: .5, ease: 'power2.out' }, t); });
+  tl.to(['#u20', '#u21'], { scaleX: 1, duration: .6, ease: 'power2.out' }, 19.5);
+  tl.set('#choice', { autoAlpha: 1 }, 16.6); tl.set('#choice', { autoAlpha: 0 }, 22);
+  tl.set('#rules', { opacity: 0 }, 22);
+  lights.forEach(([t, w]) => {
+    tl.set(lit[w], { opacity: 1 }, t);
+    tl.fromTo(rings[w], { scale: .4, opacity: .9 }, { scale: 1.8, opacity: 0, duration: .35, ease: 'expo.out', immediateRender: false }, t);
+  });
+  /* el golpe: ventana 18, puerta, anillo, ¡clac! y sacudida */
+  tl.set('#doorLight', { opacity: 1 }, 30.4);
+  tl.to('#doorL', { x: -34, duration: .45, ease: 'expo.out' }, 30.4);
+  tl.to('#doorR', { x: 34, duration: .45, ease: 'expo.out' }, 30.4);
+  tl.fromTo('#rDoor', { scale: .3, opacity: 1 }, { scale: 2.6, opacity: 0, duration: .6, ease: 'expo.out', immediateRender: false }, 30.4);
+  tl.fromTo('#clac', { opacity: 1, scale: .7 }, { scale: 1, duration: .25, ease: 'back.out(3)', immediateRender: false }, 30.4);
+  tl.set('#clac', { opacity: 0 }, 31.2);
+  if (!reduced) tl.to(cam, { keyframes: { sh: [0, 3, -2, 1, 0] }, duration: .2 }, 30.4);
+  tl.set('#hit', { autoAlpha: 1 }, 31); tl.set('#hit', { autoAlpha: 0 }, 32.2);
+  tl.to('#glow', { opacity: .9, duration: 6, ease: 'sine.out' }, 30.4);
+  tl.fromTo('#car', { x: -500 }, { x: 2500, duration: 12, ease: 'power1.inOut', immediateRender: false }, 32);
+  tl.set('#end', { autoAlpha: 1 }, 46);
+  tl.set({}, {}, D);
+  applyCam(); render(0);
+
+  const reel = $('#reel');
+  if (reduced) {
+    document.documentElement.classList.add('reduced');
+    const stage = $('#stage');
+    let cur = -1;
+    const setFrame = i => {
+      if (i === cur) return; cur = i; stage.classList.add('swap');
+      setTimeout(() => { prevT = 999; tl.seek(vigs[i][0]); prevT = vigs[i][0]; render(vigs[i][0]); stage.classList.remove('swap'); }, 180);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setFrame(+e.target.dataset.i)), { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('.vig article').forEach(a => io.observe(a));
+    tl.seek(vigs[0][0]); render(vigs[0][0]); cur = 0;
+    const goVig = i => document.querySelectorAll('.vig article')[i].scrollIntoView({ block: 'center' });
+    reel.addEventListener('click', e => { const t = (e.clientX - reel.getBoundingClientRect().left) / reel.clientWidth * D; let i = 0; vigs.forEach((v, k) => { if (t >= v[0] - 3) i = k; }); goVig(i); });
+    reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goVig(Math.max(0, Math.min(vigs.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+  } else {
+    const st = ScrollTrigger.create({ trigger: '#doc', start: 'top top', end: () => '+=' + Math.round(D * 0.08 * innerHeight), pin: '#stage', scrub: 0.5, animation: tl, invalidateOnRefresh: true });
+    const yAt = t => st.start + (t / D) * (st.end - st.start);
+    let playing = false, raf = 0, y = 0, last = 0;
+    const stop = () => { if (!playing) return; playing = false; cancelAnimationFrame(raf); $('#playBtn').textContent = 'Ver'; $('#playBtn').setAttribute('aria-pressed', 'false'); };
+    const step = now => {
+      const dt = Math.min(50, Math.max(0, now - last)); last = now;
+      y += dt / 1000 * (st.end - st.start) / D;
+      if (y >= st.end) { y = st.end; window.scrollTo(0, y); stop(); return; }
+      window.scrollTo(0, y); raf = requestAnimationFrame(step);
+    };
+    $('#playBtn').addEventListener('click', () => {
+      if (playing) return stop();
+      if (scrollY >= st.end - 4 || scrollY < st.start) window.scrollTo(0, st.start);
+      y = Math.max(st.start, scrollY); playing = true; last = performance.now();
+      $('#playBtn').textContent = 'Pausa'; $('#playBtn').setAttribute('aria-pressed', 'true');
+      raf = requestAnimationFrame(step);
+    });
+    ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+    addEventListener('keydown', e => { if (!e.target.closest('#bar')) stop(); });
+    const seekTo = t => { stop(); window.scrollTo(0, yAt(Math.max(0, Math.min(D, t)))); };
+    const tFromX = x => (x - reel.getBoundingClientRect().left) / reel.clientWidth * D;
+    let drag = false;
+    reel.addEventListener('pointerdown', e => { drag = true; reel.setPointerCapture(e.pointerId); seekTo(tFromX(e.clientX)); });
+    reel.addEventListener('pointermove', e => { if (drag) seekTo(tFromX(e.clientX)); });
+    reel.addEventListener('pointerup', () => { drag = false; });
+    const chapT = [0, 13, 22, 30.4, 31, 46];
+    reel.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); const t = tl.time(); let i = 0; chapT.forEach((c, k) => { if (t >= c - 0.05) i = k; });
+        if (e.key === 'ArrowRight') i = Math.min(chapT.length - 1, i + 1); else if (t - chapT[i] < 0.6) i = Math.max(0, i - 1);
+        seekTo(chapT[i] + 0.05);
+      } else if (e.key === ' ' || e.key === 'k') { e.preventDefault(); $('#playBtn').click(); }
+    });
+    addEventListener('resize', () => render(curT));
+  }
+}
+}
+</script>
+</body>
+</html>
