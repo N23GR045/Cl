@@ -1,0 +1,255 @@
+{
+ "tam": [
+  1080,
+  1920
+ ],
+ "fps": 24,
+ "duracion": 15.0,
+ "versiones": {
+  "bien": {
+   "nota": "Gancho en movimiento desde el fotograma 0, marca pequeña a los 2,5 s, cierre de 4 s.",
+   "textos": [
+    {
+     "de": 0.0,
+     "a": 2.5,
+     "texto": "¿NPC o jugador?",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 2.5,
+     "a": 5.0,
+     "texto": "Es un jugador.\nComo tú.",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 5.0,
+     "a": 6.0,
+     "texto": "Taller",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 6.0,
+     "a": 7.0,
+     "texto": "Policía",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 7.0,
+     "a": 8.0,
+     "texto": "Negocios",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 8.0,
+     "a": 11.0,
+     "texto": "Aquí nadie es NPC",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 2.5,
+     "a": 11.0,
+     "texto": "NATURAL LIFE RP",
+     "xy": [
+      96,
+      250
+     ]
+    }
+   ]
+  },
+  "marca": {
+   "nota": "Abre con 2 s de cierre (logo y nombre): la marca llega antes que el gancho y se pierde el plano de la promesa.",
+   "textos": [
+    {
+     "de": 2.0,
+     "a": 4.5,
+     "texto": "¿NPC o jugador?",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 4.5,
+     "a": 7.0,
+     "texto": "Es un jugador.\nComo tú.",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 7.0,
+     "a": 8.0,
+     "texto": "Taller",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 8.0,
+     "a": 9.0,
+     "texto": "Policía",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 9.0,
+     "a": 10.0,
+     "texto": "Negocios",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 10.0,
+     "a": 13.0,
+     "texto": "Aquí nadie es NPC",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 4.5,
+     "a": 13.0,
+     "texto": "NATURAL LIFE RP",
+     "xy": [
+      96,
+      250
+     ]
+    }
+   ]
+  },
+  "corto": {
+   "nota": "La calle vacía se queda 3 s y la llamada a la acción dura 1 s: no da tiempo a leerla.",
+   "textos": [
+    {
+     "de": 0.0,
+     "a": 2.5,
+     "texto": "¿NPC o jugador?",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 2.5,
+     "a": 5.0,
+     "texto": "Es un jugador.\nComo tú.",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 5.0,
+     "a": 6.0,
+     "texto": "Taller",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 6.0,
+     "a": 7.0,
+     "texto": "Policía",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 7.0,
+     "a": 8.0,
+     "texto": "Negocios",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 8.0,
+     "a": 11.0,
+     "texto": "Aquí nadie es NPC",
+     "xy": [
+      540,
+      430
+     ]
+    },
+    {
+     "de": 2.5,
+     "a": 11.0,
+     "texto": "NATURAL LIFE RP",
+     "xy": [
+      96,
+      250
+     ]
+    }
+   ]
+  },
+  "abajo": {
+   "nota": "Mismo vídeo, pero los textos son frases largas en la franja de abajo, debajo del pie y los botones de la app; sin firma.",
+   "textos": [
+    {
+     "de": 0.0,
+     "a": 2.5,
+     "texto": "Te lo juro, pensaba que era\nun NPC y resulta que no",
+     "xy": [
+      330,
+      1640
+     ]
+    },
+    {
+     "de": 2.5,
+     "a": 5.0,
+     "texto": "Es un jugador de verdad,\nigual que tú cuando entras",
+     "xy": [
+      330,
+      1640
+     ]
+    },
+    {
+     "de": 5.0,
+     "a": 8.0,
+     "texto": "Taller, policía, negocios\ny mucho más en la ciudad",
+     "xy": [
+      330,
+      1640
+     ]
+    },
+    {
+     "de": 8.0,
+     "a": 11.0,
+     "texto": "Aquí nadie es un NPC,\ntodos son personas",
+     "xy": [
+      330,
+      1640
+     ]
+    }
+   ]
+  }
+ }
+}

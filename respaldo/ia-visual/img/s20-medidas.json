@@ -1,0 +1,188 @@
+{
+ "bien": {
+  "clip": "s20-bien.mp4",
+  "duracion": 15.0,
+  "t_mov": 0.08333333333333333,
+  "t_sonido": 0.16,
+  "energia_1s": 17.94,
+  "contraste_f0": 0.624,
+  "palabras_gancho": [
+   "jugador?",
+   "¿npc"
+  ],
+  "fuera_de_zona": [],
+  "n_fuera": 0,
+  "t_marca": 2.5,
+  "cta_seguida_s": 4.0,
+  "cta_en_ultimo": true,
+  "portada_t": 0.0,
+  "portada_fuera_3_4": [],
+  "lufs": -16.2,
+  "pico_dbtp": -2.1,
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": true,
+   "palabras_gancho": true,
+   "zona_segura": true,
+   "marca_3s": true,
+   "cta_3s": true,
+   "portada_3_4": true,
+   "sonoridad": true
+  },
+  "veredicto": "listo"
+ },
+ "marca": {
+  "clip": "s20-marca.mp4",
+  "duracion": 15.0,
+  "t_mov": 0.20833333333333334,
+  "t_sonido": 0.09,
+  "energia_1s": 3.29,
+  "contraste_f0": 0.91,
+  "palabras_gancho": [
+   "18",
+   "aqui",
+   "de",
+   "discord",
+   "en",
+   "es",
+   "gratis",
+   "life",
+   "nadie",
+   "natural",
+   "npc",
+   "rol",
+   "rp",
+   "serio",
+   "servidor",
+   "unete"
+  ],
+  "fuera_de_zona": [],
+  "n_fuera": 0,
+  "t_marca": 0.0,
+  "cta_seguida_s": 4.0,
+  "cta_en_ultimo": true,
+  "portada_t": 0.0,
+  "portada_fuera_3_4": [],
+  "lufs": -15.5,
+  "pico_dbtp": -2.0,
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": false,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": true,
+   "palabras_gancho": false,
+   "zona_segura": true,
+   "marca_3s": true,
+   "cta_3s": true,
+   "portada_3_4": true,
+   "sonoridad": true
+  },
+  "veredicto": "falla: se_mueve_el_primer_segundo, palabras_gancho"
+ },
+ "corto": {
+  "clip": "s20-corto.mp4",
+  "duracion": 15.0,
+  "t_mov": 0.08333333333333333,
+  "t_sonido": 0.16,
+  "energia_1s": 17.94,
+  "contraste_f0": 0.624,
+  "palabras_gancho": [
+   "jugador?",
+   "¿npc"
+  ],
+  "fuera_de_zona": [],
+  "n_fuera": 0,
+  "t_marca": 2.5,
+  "cta_seguida_s": 1.0,
+  "cta_en_ultimo": true,
+  "portada_t": 0.0,
+  "portada_fuera_3_4": [],
+  "lufs": -16.3,
+  "pico_dbtp": -2.1,
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": true,
+   "suena_antes_de_medio_segundo": true,
+   "palabras_gancho": true,
+   "zona_segura": true,
+   "marca_3s": true,
+   "cta_3s": false,
+   "portada_3_4": true,
+   "sonoridad": true
+  },
+  "veredicto": "falla: cta_3s"
+ },
+ "abajo": {
+  "clip": "s20-abajo.mp4",
+  "duracion": 15.0,
+  "t_mov": 0.08333333333333333,
+  "t_sonido": 0.16,
+  "energia_1s": 17.82,
+  "contraste_f0": 0.451,
+  "palabras_gancho": [
+   "no",
+   "que",
+   "ueno"
+  ],
+  "fuera_de_zona": [
+   [
+    0.0,
+    "que"
+   ],
+   [
+    0.0,
+    "ueno"
+   ],
+   [
+    0.25,
+    "que"
+   ],
+   [
+    0.25,
+    "no"
+   ],
+   [
+    0.5,
+    "esu"
+   ],
+   [
+    0.75,
+    "qu"
+   ],
+   [
+    0.75,
+    "re"
+   ],
+   [
+    1.0,
+    "Te"
+   ]
+  ],
+  "n_fuera": 308,
+  "t_marca": 11.0,
+  "cta_seguida_s": 4.0,
+  "cta_en_ultimo": true,
+  "portada_t": 0.0,
+  "portada_fuera_3_4": [
+   "ueno"
+  ],
+  "lufs": -16.2,
+  "pico_dbtp": -2.1,
+  "pruebas": {
+   "arranca_en_marcha": true,
+   "se_mueve_el_primer_segundo": true,
+   "destaca_en_el_feed": false,
+   "suena_antes_de_medio_segundo": true,
+   "palabras_gancho": true,
+   "zona_segura": false,
+   "marca_3s": false,
+   "cta_3s": true,
+   "portada_3_4": false,
+   "sonoridad": true
+  },
+  "veredicto": "falla: destaca_en_el_feed, zona_segura, marca_3s, portada_3_4"
+ }
+}
