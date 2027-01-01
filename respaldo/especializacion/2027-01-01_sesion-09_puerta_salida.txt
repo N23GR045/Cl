@@ -1,0 +1,15 @@
+PASA     skill-analisis-riesgo_S6.md  ·  sin avisos
+PASA     skill-auditor-seguridad_S6.md  ·  MEDIO: description sin cuándo usarla
+PASA     skill-auditoria-perfil_S2.md  ·  sin avisos
+REVISAR  skill-blindaje-web_S3.md  ·  ALTO: ignorar instrucciones (citado como ejemplo)
+PASA     skill-dinero-en-centimos_S8.md  ·  sin avisos
+PASA     skill-director-de-flujos_S4.md  ·  sin avisos
+PASA     skill-estudio-agentes_S4.md  ·  sin avisos
+PASA     skill-explorador-redes_S2.md  ·  sin avisos
+PASA     skill-flujo-ingenieria_S7.md  ·  sin avisos
+PASA     skill-radar-tendencias_S2.md  ·  sin avisos
+PASA     skill-reporte-semanal-auto_S3.md  ·  sin avisos
+PASA     skill-sintesis-paralela_S5.md  ·  sin avisos
+PASA     skill-skills-portables_S3.md  ·  sin avisos
+PASA     skill-threat-model-fintech_S6.md  ·  sin avisos
+RESUMEN {'PASA': 13, 'REVISAR': 1, 'BLOQUEAR': 0}

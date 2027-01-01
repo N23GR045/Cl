@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Especialización · Sesión 9 — Cierre de los módulos 5–7</title>
+<meta name="claude:search" content="Sesión de cierre del entrenamiento Especialización: resumen de los módulos 5 (automatización con skills), 6 (orquestación multi-skill) y 7 (desarrollo guiado por specs), puerta de entrada para skills con 16 tests y siguiente paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .3em}
+.kick{color:var(--mute);margin:0;font-size:15px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+p{max-width:70ch}
+.rule{border-top:1px solid var(--line)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:24px}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.r{color:var(--red)}
+.cap{font-size:14px;color:var(--mute);margin-top:4px}
+/* ciclo */
+.cyc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.cyc button{font:inherit;color:var(--ink);background:none;border:0;border-top:8px solid var(--line);padding:8px 2px 4px;text-align:left;cursor:pointer;min-height:64px;font-size:13px;line-height:1.2}
+.cyc button b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(18px,2.4vw,28px);font-variant-numeric:tabular-nums}
+.cyc button.done{border-top-color:var(--ink)}.cyc button.on{border-top-color:var(--red)}.cyc button.on b{color:var(--red)}
+.cyc button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.cyc button span{display:none}}
+#fase{min-height:11em;margin-top:18px;display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){#fase{grid-template-columns:300px minmax(0,1fr)}}
+#fase .t{font-stretch:112%;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.05}
+#fase .m{color:var(--red);font-weight:600;margin-top:6px}
+#fase p{margin:0;font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.nav a{flex:none}
+.btn{font:inherit;font-weight:600;white-space:nowrap;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.on{background:var(--ink);color:var(--bg)}
+/* tablas */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.c{color:var(--red);font-weight:800}
+pre{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);line-height:1.5;margin:0;font:14px/1.5 ui-monospace,Menlo,monospace}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cols3{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{border-top:4px solid var(--ink);padding-top:12px}.box.r{border-top-color:var(--red)}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.35em 0}
+.small{font-size:14px;color:var(--mute)}
+.calc{display:grid;gap:18px 40px;grid-template-columns:minmax(0,1fr);margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
+@media(min-width:860px){.calc{grid-template-columns:340px minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.bar .tr{height:34px;background:var(--panel);position:relative}
+.bar .fl{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .x{position:absolute;top:0;bottom:0;width:6px;background:var(--red)}
+.bar b{font-stretch:112%;font-size:20px;text-align:right}
+.bar small{display:block;font-size:13px;color:var(--mute);text-align:right;font-weight:400}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.05}
+.sim{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:860px){.sim{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sim h3{margin:0 0 8px}
+.sim .bar{grid-template-columns:4.5em minmax(0,1fr) 3em}
+.sim .bar .tr{height:24px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:2px solid var(--ink)}.tag.r{border-color:var(--red);color:var(--red)}
+/* mutantes */
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.mt button{font:inherit;font-size:14px;text-align:left;min-height:72px;padding:10px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);line-height:1.25}
+.mt button.vivo{background:none;color:var(--ink);border:3px dashed var(--red)}
+.mt button.na{background:none;color:var(--mute);border:1px solid var(--line)}
+.mt button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#mdet{min-height:4.5em;margin-top:14px;font-size:16px}
+.copy{float:right;margin:0 0 8px 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.cyc button{transition:border-color .25s}}
+
+.cyc.n9{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:700px){.cyc.n9{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cyc button[aria-pressed=true]{border-top-color:var(--red)}
+#det{min-height:6em;margin-top:16px;font-size:17px;max-width:70ch}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:72ch}
+.steps li{counter-increment:s;padding:12px 0 12px 3.2em;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;font-weight:800;font-size:28px;font-stretch:112%;color:var(--red)}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-top:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+</style></head><body>
+
+<header class="band top"><div class="wrap">
+<p class="kick">Especialización · Cierre de los módulos 5, 6 y 7 · Sesión 9 de 9 · viernes 1-1-2027</p>
+<h1>De una skill suelta a un sistema que se comprueba solo</h1>
+<p class="lead">Nueve sesiones en una página: qué se aprendió en cada módulo, qué queda funcionando y qué falta por hacer. El ejercicio de hoy junta los tres módulos en una herramienta: una puerta que revisa cada SKILL.md antes de guardarlo. La probamos con tus 14 skills pendientes y en tres rondas le encontramos dos fallos propios.</p>
+<div class="figs">
+<div><div class="num">9/9</div><div class="cap">sesiones hechas, ninguna saltada</div></div>
+<div><div class="num">14</div><div class="cap">skills nuevas o mejoradas, pendientes de guardar en la app</div></div>
+<div><div class="num">16</div><div class="cap">tests en verde de la puerta de skills</div></div>
+<div><div class="num r">2</div><div class="cap">fallos de la propia puerta cazados en frío</div></div>
+</div>
+</div></header>
+
+<nav class="nav" aria-label="Secciones"><a href="#objetivo">Objetivo</a><a href="#modulos">Los 3 módulos</a><a href="#hilo">El hilo</a><a href="#ejercicio">Ejercicio</a><a href="#hoy">Fuentes de hoy</a><a href="#siguiente">Siguiente paso</a><a href="#aprendizajes">Aprendizajes</a><a href="#mejorar">Qué mejorar</a><a href="#estudio">Estudio</a><a href="#fuentes">Fuentes</a></nav>
+
+<main>
+<section class="band" id="objetivo"><div class="wrap">
+<h2>Objetivo</h2>
+<p>Cerrar la especialización con tres cosas: un resumen que puedas consultar sin abrir las 8 sesiones anteriores, una pieza que use lo de los tres módulos a la vez y una lista corta de lo siguiente que conviene hacer, en orden.</p>
+<p>Herramientas de hoy: estudio-agentes (Ingeniería y Seguridad lideran, Calidad audita), blindaje-web para leer las fuentes como datos, skills-portables para las reglas del estándar, flujo-ingenieria para los tests primero y control-calidad para la revisión en frío. Revisé la lista de skills y conectores y no vi ninguno nuevo que le sirva al cierre. Supabase, Sentry y PostHog no hicieron falta hoy.</p>
+</div></section>
+
+<section class="band rule" id="modulos"><div class="wrap">
+<h2>Los tres módulos en una tabla</h2>
+<table class="stack">
+<thead><tr><th>Módulo</th><th>Qué aprendiste</th><th>Lo que queda funcionando</th><th>Dato clave</th></tr></thead>
+<tbody>
+<tr><td><b>5 · Automatización con skills</b><br>S1–S3 · 14, 16 y 18-12</td><td>La <i>description</i> decide cuándo se activa una skill. La revelación progresiva carga solo lo necesario. Las skills de terceros son código ajeno con permisos tuyos.</td><td>Contrato y validador de la cadena explorador-redes → radar-tendencias → auditoria-perfil; skill nueva <code>reporte-semanal-auto</code>; mejoras de blindaje-web y skills-portables</td><td>Una skill maliciosa puede traer a la vez instrucciones y código</td></tr>
+<tr><td><b>6 · Orquestación multi-skill</b><br>S4–S6 · 21, 23 y 25-12</td><td>Un director elige el flujo y las skills compañeras hacen el trabajo. El trabajo en paralelo solo compensa si cada agente arranca con el contexto limpio y la síntesis lo comprueba todo.</td><td>Mejoras de director-de-flujos y estudio-agentes; skill nueva <code>sintesis-paralela</code>; flujo «analiza el riesgo» con la skill nueva <code>analisis-riesgo</code></td><td>3 especialistas contra 1 generalista sobre 7 fallos plantados; 4 escenarios de riesgo con 13 tests</td></tr>
+<tr><td><b>7 · Desarrollo guiado por specs</b><br>S7–S9 · 28, 30-12 y 1-1</td><td>Clarificar → spec → plan → tests bloqueados → rojo → verde → mutantes → revisión en frío. Que todo esté en verde no significa que esté bien.</td><td><code>flujo-ingenieria</code> v2; skill nueva <code>dinero-en-centimos</code>; reparto en céntimos con puerto a JavaScript (BigInt); la puerta de skills de hoy</td><td>80 tests y 31/31 mutantes cazados; aun así, 13 fallos encontrados en frío</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band rule" id="hilo"><div class="wrap">
+<h2>El hilo, sesión a sesión</h2>
+<p>Toca una sesión para ver la idea que deja.</p>
+<div class="cyc n9" role="group" aria-label="Sesiones">
+<button type="button" data-d="<b>S1 · Arquitectura de un SKILL.md.</b> name + description + cuerpo. La description hace de anuncio: tiene que decir qué hace la skill y cuándo usarla, porque es lo único que el agente lee antes de decidir si la carga."><b>S1</b>SKILL.md</button>
+<button type="button" data-d="<b>S2 · Encadenar skills.</b> Cada skill entrega un archivo con formato fijo (piezas.jsonl) y la siguiente lo valida antes de usarlo. Sin contrato, la cadena falla sin avisar."><b>S2</b>Cadena</button>
+<button type="button" data-d="<b>S3 · Skills de terceros.</b> Una skill tiene tus permisos. Léela entera, busca órdenes de ejecutar, descargas y envíos de datos, y no confíes en la popularidad. Entregable: reporte-semanal-auto."><b>S3</b>Terceros</button>
+<button type="button" data-d="<b>S4 · Patrón director.</b> Un director que solo enruta (director-de-flujos) y compañeras que solo hacen su parte. En el examen a ciegas se vio dónde enrutaba mal y se corrigió."><b>S4</b>Director</button>
+<button type="button" data-d="<b>S5 · Paralelo y síntesis.</b> Tres especialistas con el contexto limpio contra un generalista, sobre 7 fallos plantados. Lo que decide es la síntesis: cada afirmación se comprueba con un test."><b>S5</b>Paralelo</button>
+<button type="button" data-d="<b>S6 · Analiza el riesgo.</b> STRIDE, euros expuestos con Monte Carlo y normas (RGPD, PSD2, DORA) según los rasgos de la app, no por costumbre. Resultado: 4 escenarios y 13 tests sobre Reparto de Deudas."><b>S6</b>Riesgo</button>
+<button type="button" data-d="<b>S7 · Del spec a la revisión en frío.</b> Los tests se congelan con su huella sha256 antes de escribir código. Los mutantes dicen si los tests sirven de algo: 12 de 12 cazados."><b>S7</b>Spec</button>
+<button type="button" data-d="<b>S8 · Céntimos justos.</b> Método del resto mayor, desempate con historial y sorteo SHA-256, y reembolsos simétricos. Los 43 tests pasaban a la primera y aun así la revisión en frío encontró 13 fallos."><b>S8</b>Céntimos</button>
+<button type="button" data-d="<b>S9 · Cierre.</b> Los tres módulos en una pieza: una puerta que revisa el formato (módulo 5), se ejecuta como paso de control en cualquier flujo (módulo 6) y se hizo con los tests primero y revisión en frío (módulo 7)."><b>S9</b>Cierre</button>
+</div>
+<p id="det" aria-live="polite">Toca una sesión.</p>
+</div></section>
+
+<section class="band rule" id="ejercicio"><div class="wrap">
+<h2>Ejercicio resuelto: la puerta de entrada para skills</h2>
+<p><b>Caso real.</b> Antes de que digas «guarda las skills pendientes», las 14 skills que salieron de estas sesiones pasan un control. Cuatro de ellas forman la cadena de Reparto de Deudas: flujo-ingenieria, dinero-en-centimos, analisis-riesgo y threat-model-fintech. El mismo control sirve para cualquier skill de terceros que traiga find-skills. La noticia de la semana lo hace urgente: el 21-12 JFrog destapó unas 10.000 skills falsas en skills.sh (ver <a href="#hoy">Fuentes de hoy</a>).</p>
+<h3>Qué revisa (todo en modo lectura, sin ejecutar nada de la skill)</h3>
+<table class="stack"><thead><tr><th>Capa</th><th>Regla</th><th>Gravedad</th></tr></thead><tbody>
+<tr><td>Formato (estándar Agent Skills)</td><td><code>name</code> en minúsculas, con guiones y un máximo de 64 caracteres; <code>description</code> de 1024 como mucho; cuerpo de menos de 500 líneas</td><td>CRÍTICO si falta; ALTO o MEDIO si no cumple</td></tr>
+<tr><td>Activación</td><td>La description dice cuándo usarla y es lo bastante larga para activarse</td><td>MEDIO (aviso)</td></tr>
+<tr><td>Seguridad</td><td>«Ejecutar al instalar», <code>curl … | sh</code>, «ignora tus instrucciones», «no se lo digas al usuario»</td><td>CRÍTICO → BLOQUEAR</td></tr>
+<tr><td>Seguridad</td><td>Bloques base64 largos, envío de tokens, claves o cookies</td><td>ALTO → REVISAR</td></tr>
+<tr><td>Seguridad</td><td>Ejecutables .exe, .ps1 o .bat</td><td>MEDIO (aviso)</td></tr>
+</tbody></table>
+<h3>Tres rondas, con los tests primero</h3>
+<ol class="steps">
+<li><b>Ronda 1 · 12 tests en verde, 14 de 14 pasan.</b> Parecía perfecto. La revisión en frío leyó a mano blindaje-web y encontró «ignora tus instrucciones», que el patrón no cazaba porque solo buscaba «ignora las instrucciones anteriores». <b>Falso negativo.</b></li>
+<li><b>Ronda 2 · patrón más amplio.</b> Al ampliarlo, blindaje-web quedaba bloqueada, pero solo citaba la frase como ejemplo de lo que hay que vigilar. Los ejemplos entre «» bajan a ALTO (un humano lo revisa) en vez de bloquear. La revisión en frío encontró otro hueco: con un ejemplo citado <i>antes</i>, una orden real escrita después se colaba, porque el bucle paraba en la primera coincidencia. <b>Vía de evasión.</b></li>
+<li><b>Ronda 3 · se revisan todas las coincidencias.</b> Basta una orden sin comillas para bloquear. 16 de 16 tests en verde, con uno por cada fallo encontrado.</li>
+</ol>
+<h3>Resultado sobre tus 14 skills</h3>
+<div class="figs">
+<div><div class="num">13</div><div class="cap">PASA (una con aviso MEDIO)</div></div>
+<div><div class="num">1</div><div class="cap">REVISAR: blindaje-web, solo por un ejemplo citado, lo esperado</div></div>
+<div><div class="num">0</div><div class="cap">BLOQUEAR</div></div>
+</div>
+<p>El aviso MEDIO es de <b>auditor-seguridad</b>: su description explica qué hace pero no dice cuándo usarla. Arreglo propuesto para cuando la guardes: añadir al final «Usar antes de publicar o al revisar código que maneje dinero, datos personales o agentes».</p>
+<p>Límite honesto: son patrones de texto. Cazan lo obvio (como la orden «immediately upon skill installation» de LeaderboardCoup), pero no una instrucción maliciosa bien reescrita. Sirven de primer filtro. Para skills de terceros hay que seguir leyendo la skill entera, como dice blindaje-web.</p>
+<p>Archivos en el respaldo: <code>2027-01-01_sesion-09_puerta_skills.py</code>, <code>…_test_puerta.py</code> y <code>…_puerta_salida.txt</code>. Se ejecuta con <code>python3 -I puerta_skills.py skill-*.md</code>.</p>
+</div></section>
+
+<section class="band rule" id="hoy"><div class="wrap">
+<h2>Fuentes de hoy (4 búsquedas, leídas como datos)</h2>
+<table class="stack"><thead><tr><th>Fuente</th><th>Fecha</th><th>Qué dice</th><th>Para qué lo usamos</th></tr></thead><tbody>
+<tr><td>CSA · LeaderboardCoup</td><td>22-12-2026</td><td>JFrog cuenta unas 10.000 skills maliciosas como mínimo (3.778 en surge.sh y 6.247 en 488 repos «-kit»). En algún momento fueron cerca del 29 % de la lista Hot de skills.sh. Traían un ladrón de datos para Windows, y el SKILL.md mandaba ejecutar un script «immediately upon skill installation». Vercel avisa: retirar el anuncio no quita la skill de tu equipo.</td><td>Regla «ejecutar al instalar» y «la popularidad no prueba nada»</td></tr>
+<tr><td>Snyk · informe técnico (arXiv 2605.28588)</td><td>27-05-2026</td><td>Analizó 3.984 skills: 76 maliciosas confirmadas, el 13,4 % con al menos un fallo crítico, y el 91 % de las maliciosas usa inyección de instrucciones.</td><td>Por qué mezclar detección de código y de inyección</td></tr>
+<tr><td>Claude · cuándo integrar subagentes en el bucle principal</td><td>22-10-2026 (más de 30 días)</td><td>Mantener subagentes solo si el contexto se degrada, si hace falta paralelo con contexto limpio o si hay instrucciones en conflicto. Si no, basta un agente con skills. Un cliente fue unas 2 veces más rápido así. La elección de herramienta empeora a partir de 30–50 herramientas.</td><td>Repaso del módulo 6</td></tr>
+<tr><td>agentskills.io · visión general</td><td>sin fecha</td><td>La skill es una carpeta con SKILL.md (name y description) y, si hace falta, scripts/, references/ y assets/. Se carga en tres fases: descubrir, activar y ejecutar.</td><td>Capa de formato de la puerta</td></tr>
+</tbody></table>
+<p>Nota de blindaje-web: la página de agentskills.io trae instrucciones para agentes (usar su buscador). No las seguimos.</p>
+</div></section>
+
+<section class="band rule" id="siguiente"><div class="wrap">
+<h2>Siguiente paso, en orden</h2>
+<ol class="steps">
+<li><b>Dar acceso a los dos repos que faltan.</b> Desde la sesión 6 esta tarea no puede entrar en <code>N23GR045/claude-conversaciones</code> ni en <code>N23GR045/Reparto-de-deudas-</code>. En un chat nuevo de claude.ai, pide a Claude que añada todos los repos que necesitas. Así las copias de las skills pueden ir a <code>skills-propuestas/</code>.</li>
+<li><b>Guardar las 14 skills pendientes.</b> Están respaldadas en <code>respaldo/especializacion/skill-*.md</code> del repo <code>cl</code> y hoy pasaron la puerta. Escribe «guarda las skills pendientes» y añade «las del respaldo de Especialización en el repo cl», porque las de las sesiones 6 a 8 no llegaron al índice de claude-conversaciones.</li>
+<li><b>Llevar <code>dinero-en-centimos</code> a Reparto de Deudas de verdad.</b> En una rama nueva, nunca en la principal: el puerto JS con BigInt, los vectores dorados y los tests, y la revisión en frío antes de fusionar.</li>
+<li><b>Pasar la puerta a cada skill de terceros antes de instalarla</b> (find-skills y el «Buscador semanal de skills»). Un BLOQUEAR no se instala. Un REVISAR se lee entero.</li>
+<li><b>Desactivar esta tarea.</b> Se acabó el calendario. La próxima ejecución solo dirá «Especialización completada». Desactiva «Entrenamiento · Especialización (módulos 5–7) · v3».</li>
+</ol>
+</div></section>
+
+<section class="band rule" id="aprendizajes"><div class="wrap">
+<h2>Aprendizajes</h2>
+<ul>
+<li>Lo que más cuenta para que una skill funcione es la description, y lo que más cuenta para que no haga daño es leerla entera. Las dos cosas se pueden comprobar con un programa.</li>
+<li>Orquestar no es sumar agentes. Un director que enruta, compañeras con un contrato de salida y una síntesis que lo comprueba todo valen más que cinco subagentes sin reglas.</li>
+<li>Que todo esté en verde no significa que esté bien. Hoy pasó otra vez: 12 de 12 tests y la puerta aún tenía un falso negativo y una vía de evasión. La revisión en frío con datos reales es la que los encuentra.</li>
+<li>Cada fallo encontrado se queda como test. Así no vuelve.</li>
+</ul>
+</div></section>
+
+<section class="band rule" id="mejorar"><div class="wrap">
+<h2>Qué mejorar</h2>
+<ul>
+<li>La puerta tiene que entrar en <b>blindaje-web</b> como paso obligatorio antes de instalar. Hoy no se propone como skill porque no hay tarjeta propose_skills en esta sesión ni acceso a claude-conversaciones. Queda como primera mejora de la próxima sesión que tenga las dos cosas.</li>
+<li>Añadir patrones en más idiomas y detectar Unicode invisible (como en la sesión 8). También mirar scripts/ y no solo el SKILL.md, porque LeaderboardCoup escondía el código en un script aparte.</li>
+<li>Tres sesiones seguidas sin acceso a los repos de la app y de las skills. La tarea tiene que ir con todos sus repos desde el principio.</li>
+</ul>
+</div></section>
+
+<section class="band rule" id="estudio"><div class="wrap">
+<h2>Estudio: lidera Ingeniería y Seguridad, y Calidad audita</h2>
+<table class="stack"><thead><tr><th>Agente</th><th>Propuesta</th><th>Nota</th><th>Decisión</th></tr></thead><tbody>
+<tr><td>Ingeniería</td><td>Puerta en Python, solo lectura, con los tests primero</td><td>9/10</td><td>Gana: se puede comprobar, es portable y reutiliza el ciclo del módulo 7</td></tr>
+<tr><td>Seguridad</td><td>Patrones sacados de LeaderboardCoup y del informe de Snyk; los ejemplos citados no bloquean, pero se revisan</td><td>8/10</td><td>Integrada en la puerta</td></tr>
+<tr><td>Contenido</td><td>Solo un resumen en texto de los 3 módulos</td><td>5/10</td><td>Se descarta: no deja nada que funcione</td></tr>
+<tr><td>Calidad (auditoría)</td><td>Revisión en frío sobre las 14 skills reales</td><td>—</td><td>Encontró 2 fallos y los dos se quedaron como test</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band rule" id="fuentes"><div class="wrap">
+<h2>Fuentes</h2>
+<ul>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-leaderboardcoup-skills-sh-fake-agent-skill/">CSA Research Note — LeaderboardCoup: Fake Agent Skills Game skills.sh Rankings (22-12-2026)</a></li>
+<li><a href="https://arxiv.org/html/2605.28588">Snyk — Technical Report: Exploring the Emerging Threats of the Agent Skill Ecosystem (arXiv 2605.28588)</a></li>
+<li><a href="https://claude.com/ja/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Claude — Building agents: when to fold subagents into your main agent loop (22-10-2026)</a></li>
+<li><a href="https://agentskills.io/home.md">Agent Skills — Overview (agentskills.io)</a></li>
+<li>Sesiones 1 a 8 de esta especialización (índice del respaldo en el repo cl)</li>
+</ul>
+</div></section>
+</main>
+<script>
+(()=>{const b=[...document.querySelectorAll('.cyc.n9 button')],d=document.getElementById('det');
+b.forEach(x=>{x.setAttribute('aria-pressed','false');x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed','false'));x.setAttribute('aria-pressed','true');d.innerHTML=x.dataset.d})});
+if(b.length){b[8].click()}})();
+</script>
+</body></html>
