@@ -1,0 +1,63 @@
+{
+ "archivo": "s20_cuatro_humos_master_acabado.mp4",
+ "fotogramas": 656,
+ "fps": 24.0,
+ "segundos": 27.33,
+ "distintas_por_seg": 21.3,
+ "movimiento_tipico": 2.14,
+ "cortes": 4,
+ "audio": {
+  "lufs": -18.3,
+  "pico_real_dbtp": -1.4,
+  "muestras_recortadas": 0,
+  "tramos_recortados_s": []
+ },
+ "fallos": [
+  {
+   "f": 9,
+   "tipo": "parpadeo",
+   "valor": 3.3
+  },
+  {
+   "f": 10,
+   "tipo": "parpadeo",
+   "valor": 4.0
+  },
+  {
+   "f": 26,
+   "tipo": "parpadeo",
+   "valor": 3.4
+  },
+  {
+   "f": 318,
+   "tipo": "inventado",
+   "valor": 0.53
+  },
+  {
+   "f": 319,
+   "tipo": "inventado",
+   "valor": 0.5
+  },
+  {
+   "f": 573,
+   "tipo": "congelado",
+   "valor": 3
+  },
+  {
+   "f": 576,
+   "tipo": "salto",
+   "valor": 7.1
+  },
+  {
+   "f": 585,
+   "tipo": "congelado",
+   "valor": 33
+  }
+ ],
+ "cortes_en": [
+  2,
+  4,
+  32,
+  544
+ ]
+}

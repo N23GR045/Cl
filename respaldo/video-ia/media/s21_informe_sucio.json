@@ -1,0 +1,142 @@
+{
+ "archivo": "sucio.mp4",
+ "fotogramas": 654,
+ "fps": 24.0,
+ "segundos": 27.25,
+ "distintas_por_seg": 21.1,
+ "movimiento_tipico": 2.17,
+ "cortes": 5,
+ "audio": {
+  "lufs": -15.4,
+  "pico_real_dbtp": 2.4,
+  "muestras_recortadas": 161,
+  "tramos_recortados_s": [
+   [
+    14.01,
+    14.18
+   ],
+   [
+    15.13,
+    15.2
+   ]
+  ]
+ },
+ "fallos": [
+  {
+   "f": 0,
+   "tipo": "audio",
+   "valor": [
+    [
+     14.01,
+     14.18
+    ],
+    [
+     15.13,
+     15.2
+    ]
+   ]
+  },
+  {
+   "f": 9,
+   "tipo": "parpadeo",
+   "valor": 3.3
+  },
+  {
+   "f": 10,
+   "tipo": "parpadeo",
+   "valor": 4.0
+  },
+  {
+   "f": 26,
+   "tipo": "parpadeo",
+   "valor": 3.4
+  },
+  {
+   "f": 203,
+   "tipo": "parpadeo",
+   "valor": 9.1
+  },
+  {
+   "f": 204,
+   "tipo": "parpadeo",
+   "valor": 8.9
+  },
+  {
+   "f": 209,
+   "tipo": "parpadeo",
+   "valor": -8.7
+  },
+  {
+   "f": 212,
+   "tipo": "parpadeo",
+   "valor": 6.3
+  },
+  {
+   "f": 213,
+   "tipo": "parpadeo",
+   "valor": 7.5
+  },
+  {
+   "f": 250,
+   "tipo": "congelado",
+   "valor": 8
+  },
+  {
+   "f": 258,
+   "tipo": "salto",
+   "valor": 8.5
+  },
+  {
+   "f": 318,
+   "tipo": "inventado",
+   "valor": 0.53
+  },
+  {
+   "f": 319,
+   "tipo": "inventado",
+   "valor": 0.5
+  },
+  {
+   "f": 396,
+   "tipo": "color",
+   "valor": 3.2
+  },
+  {
+   "f": 458,
+   "tipo": "color",
+   "valor": 3.8
+  },
+  {
+   "f": 480,
+   "tipo": "negro",
+   "valor": 0.9
+  },
+  {
+   "f": 544,
+   "tipo": "inventado",
+   "valor": 0.5
+  },
+  {
+   "f": 573,
+   "tipo": "congelado",
+   "valor": 3
+  },
+  {
+   "f": 576,
+   "tipo": "salto",
+   "valor": 7.1
+  },
+  {
+   "f": 585,
+   "tipo": "congelado",
+   "valor": 17
+  }
+ ],
+ "cortes_en": [
+  2,
+  4,
+  32,
+  480,
+  482
+ ]
+}

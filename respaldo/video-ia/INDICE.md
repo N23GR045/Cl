@@ -24,3 +24,4 @@ Copia del HTML de cada sesión (artifact privado en claude.ai). Fotogramas, prev
 | 2026-12-25 | 18 | Explicativo para Averías Comunes («Cuatro humos») | https://claude.ai/artifact/S8ZX5sC5kGoEhodh4AseCh |
 | 2026-12-28 | 19 | Montaje, subtítulos y versiones por red (4 versiones de «Cuatro humos») | https://claude.ai/artifact/TqYRwjoFkbW1osU7AnMSg7 |
 | 2026-12-30 | 20 | Reescalado, interpolación y acabado (placa limpia de 12 a 24 img/s, saltos protegidos, 4 versiones rehechas) | https://claude.ai/artifact/Ja1qexAQYVgHuTLXthxeWC |
+| 2027-01-01 | 21 | Auditoría y arreglo de fallos típicos (auditor + banco de 6 fallos + «Cuatro humos» v2 a −14,9 LUFS) | https://claude.ai/artifact/Ba2ZZkvWZPesrrvEPFVR28 |
